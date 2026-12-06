@@ -1,0 +1,111 @@
+[
+ {
+  "id": "eff.edhj737.search.anyCard.handOrGraveyard",
+  "kind": "effect",
+  "since": 737,
+  "status": "stable",
+  "cr": [
+   "CR 701.23a",
+   "CR 701.23b",
+   "CR 701.20a",
+   "CR 608.2d",
+   "CR 400.3"
+  ],
+  "pattern": "search your library for a card , put it into your hand or graveyard , then shuffle",
+  "build": [
+   {
+    "op": "search",
+    "who": {
+     "ref": "you"
+    },
+    "zone": "library",
+    "filter": {},
+    "max": 1,
+    "as": "search"
+   },
+   {
+    "op": "chooseValue",
+    "who": {
+     "ref": "you"
+    },
+    "what": "option",
+    "as": "destination",
+    "link": "destination",
+    "options": [
+     "hand",
+     "graveyard"
+    ],
+    "guard": {
+     "cond": "exists",
+     "of": {
+      "ref": "bound",
+      "name": "search"
+     }
+    }
+   },
+   {
+    "op": "if",
+    "cond": {
+     "cond": "chosen",
+     "link": "destination",
+     "equals": "hand"
+    },
+    "then": [
+     {
+      "op": "move",
+      "what": {
+       "ref": "bound",
+       "name": "search"
+      },
+      "to": {
+       "zone": "hand"
+      }
+     }
+    ]
+   },
+   {
+    "op": "if",
+    "cond": {
+     "cond": "chosen",
+     "link": "destination",
+     "equals": "graveyard"
+    },
+    "then": [
+     {
+      "op": "move",
+      "what": {
+       "ref": "bound",
+       "name": "search"
+      },
+      "to": {
+       "zone": "graveyard"
+      }
+     }
+    ]
+   },
+   {
+    "op": "shuffle",
+    "who": {
+     "ref": "you"
+    }
+   }
+  ],
+  "subject": "none",
+  "examples": [
+   {
+    "text": "Search your library for a card, put it into your hand or graveyard, then shuffle. You lose 2 life."
+   },
+   {
+    "text": "Search your library for a card, put it into your hand or graveyard, then shuffle. You gain 2 life."
+   }
+  ],
+  "counterExamples": [
+   "Search your library for a card, put it into your hand, then shuffle. You lose 2 life.",
+   "Search your library for a card, put it into your hand or on top of your library, then shuffle.",
+   "Search your library for a creature card, put it into your hand or graveyard, then shuffle."
+  ],
+  "consumes": [
+   "then"
+  ]
+ }
+]

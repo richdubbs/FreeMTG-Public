@@ -1,0 +1,3 @@
+# edh-j-109 (Commander EDHREC top 30,000, part 109): an unblocked attacker's delayed trigger, a cost that removes all counters from the granting Equipment, the creature and N others attacked this combat, must attack this planeswalker next turn. After editing: npm run cards -- fixtures
+Delif's Cone
+The Brothers' War

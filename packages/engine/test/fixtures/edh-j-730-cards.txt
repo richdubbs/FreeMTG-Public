@@ -1,0 +1,3 @@
+# edh-j-730 (Commander cards left outside the top 30,000): a creature spell that does not share a color with a creature you control; the chosen player controlling a permanent of the chosen color. After editing: npm run cards -- fixtures
+Invoke Prejudice
+Jihad

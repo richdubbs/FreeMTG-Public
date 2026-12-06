@@ -1,0 +1,73 @@
+[
+ {
+  "id": "sta.edhj747.draftOnly.circle",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 103.1"
+  ],
+  "pattern": "as you create your deck , circle two of the colors below",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "as you create your deck, circle two of the colors below"
+  },
+  "examples": [
+   {
+    "text": "As you create your deck, circle two of the colors below."
+   },
+   {
+    "text": "As you create your deck, circle two of the colors below.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "As you create your deck, circle two of the colors below twice.",
+   "As you create your deck, circle three of the colors below.",
+   "Flying\nAs you create your deck, circle two of the colors below."
+  ]
+ },
+ {
+  "id": "eff.edhj747.mana.circled",
+  "kind": "effect",
+  "since": 10,
+  "priority": 1,
+  "status": "stable",
+  "subject": "none",
+  "cr": [
+   "CR 106.1",
+   "CR 605.1a"
+  ],
+  "pattern": "add one mana of either of the circled colors",
+  "build": {
+   "op": "addMana",
+   "who": {
+    "ref": "you"
+   },
+   "dynamic": {
+    "kind": "circled",
+    "count": 1
+   }
+  },
+  "consumes": [
+   "either"
+  ],
+  "needs": [
+   "feature:mana.circled"
+  ],
+  "examples": [
+   {
+    "text": "{T}: Add one mana of either of the circled colors."
+   },
+   {
+    "text": "{2}, {T}: Add one mana of either of the circled colors."
+   }
+  ],
+  "counterExamples": [
+   "{T}: Add one mana of any of the circled colors.",
+   "{T}: Add two mana of either of the circled colors.",
+   "{T}: Add one mana of either of the chosen colors."
+  ]
+ }
+]

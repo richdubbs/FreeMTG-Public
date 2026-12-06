@@ -1,0 +1,125 @@
+[
+  {
+    "id": "eff.edhe140.return.objFromYourGraveyardToHand",
+    "kind": "effect",
+    "since": 140,
+    "status": "stable",
+    "cr": [
+      "CR 400.3",
+      "CR 400.7",
+      "CR 701.9a",
+      "CR 608.2c"
+    ],
+    "pattern": "return {o:Obj} from your graveyard to your hand",
+    "build": {
+      "op": "move",
+      "what": "$o",
+      "to": {
+        "zone": "hand"
+      },
+      "guard": {
+        "cond": "matches",
+        "object": {
+          "ref": "event",
+          "role": "subject"
+        },
+        "filter": {
+          "zone": "graveyard"
+        }
+      }
+    },
+    "subject": "none",
+    "weak": 1,
+    "examples": [
+      {
+        "text": "Whenever you discard a card, return the discarded card from your graveyard to your hand."
+      },
+      {
+        "text": "Whenever you discard a card, you may pay {1}. If you do, return the discarded card from your graveyard to your hand."
+      }
+    ],
+    "counterExamples": [
+      "Whenever you discard a card, return the discarded card from your graveyard to the battlefield.",
+      "Whenever you discard a card, return the discarded card from exile to your hand.",
+      "Whenever an opponent discards a card, return the discarded card from your graveyard to your hand."
+    ]
+  },
+  {
+    "id": "eff.edhe140.put.self.exile.bf.tapped",
+    "kind": "effect",
+    "since": 140,
+    "status": "stable",
+    "cr": [
+      "CR 113.6m",
+      "CR 400.7",
+      "CR 608.2b"
+    ],
+    "pattern": "put ~ from exile onto the battlefield tapped",
+    "build": {
+      "op": "move",
+      "what": {
+        "ref": "self"
+      },
+      "to": {
+        "zone": "battlefield",
+        "controller": {
+          "ref": "you"
+        },
+        "tapped": true
+      }
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "{4}{G}: Put ~ from exile onto the battlefield tapped. Activate only as a sorcery."
+      },
+      {
+        "text": "{2}{B}{B}: Put ~ from exile onto the battlefield tapped."
+      }
+    ],
+    "counterExamples": [
+      "{4}{G}: Put ~ from exile onto the battlefield. Activate only as a sorcery.",
+      "{4}{G}: Put ~ from your graveyard onto the battlefield tapped. Activate only as a sorcery.",
+      "{4}{G}: Put ~ from exile into your hand."
+    ]
+  },
+  {
+    "id": "eff.edhe140.return.self.gyOrExile.bf.tapped",
+    "kind": "effect",
+    "since": 140,
+    "status": "stable",
+    "cr": [
+      "CR 113.6m",
+      "CR 400.7",
+      "CR 608.2b"
+    ],
+    "pattern": "return ~ from your graveyard or from exile to the battlefield tapped",
+    "build": {
+      "op": "move",
+      "what": {
+        "ref": "self"
+      },
+      "to": {
+        "zone": "battlefield",
+        "controller": {
+          "ref": "you"
+        },
+        "tapped": true
+      }
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "{1}{U}: Return ~ from your graveyard or from exile to the battlefield tapped."
+      },
+      {
+        "text": "{3}{W}: Return ~ from your graveyard or from exile to the battlefield tapped. Activate only during your turn."
+      }
+    ],
+    "counterExamples": [
+      "{1}{U}: Return ~ from your graveyard to the battlefield tapped.",
+      "{1}{U}: Return ~ from your graveyard or from exile to the battlefield.",
+      "{1}{U}: Return ~ from your graveyard or from exile to your hand."
+    ]
+  }
+]

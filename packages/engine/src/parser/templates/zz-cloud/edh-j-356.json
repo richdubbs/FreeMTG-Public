@@ -1,0 +1,122 @@
+[
+  {
+    "id": "sta.edhj356.grant.andPump.perDungeon",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 613.1f",
+      "CR 613.4c",
+      "CR 309.7",
+      "CR 201.2"
+    ],
+    "pattern": "{f:Filter} have {a:Abilities} and get {pt:PT} for each differently named dungeon you've completed",
+    "build": {
+      "s": "continuous",
+      "affects": {
+        "ref": "each",
+        "filter": "$f"
+      },
+      "mods": [
+        {
+          "layer": 6,
+          "add": "$a"
+        },
+        {
+          "layer": "7c",
+          "power": {
+            "q": "math",
+            "op": "*",
+            "args": [
+              "$pt.p",
+              {
+                "q": "completedDungeons",
+                "of": {
+                  "ref": "you"
+                }
+              }
+            ]
+          },
+          "toughness": {
+            "q": "math",
+            "op": "*",
+            "args": [
+              "$pt.t",
+              {
+                "q": "completedDungeons",
+                "of": {
+                  "ref": "you"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "Elves you control have trample and get +1/+1 for each differently named dungeon you've completed."
+      },
+      {
+        "text": "Creatures you control have flying and haste and get +2/+0 for each differently named dungeon you've completed."
+      }
+    ],
+    "counterExamples": [
+      "Elves you control have trample and get +1/+1 for each dungeon you've completed.",
+      "Elves you control have trample and get +1/+1 until end of turn for each differently named dungeon you've completed.",
+      "Elves you control have trample and get +1/+1 for each differently named dungeon you've visited."
+    ],
+    "consumes": [
+      "each"
+    ]
+  },
+  {
+    "id": "trg.edhj356.opponent.casts.orActivates",
+    "kind": "trigger",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 603.2",
+      "CR 601.2",
+      "CR 602.2",
+      "CR 605.1a",
+      "CR 605.3b"
+    ],
+    "pattern": "whenever an opponent casts a spell or activates an ability",
+    "build": {
+      "on": [
+        {
+          "ev": "cast",
+          "player": "opponent"
+        },
+        {
+          "ev": "activate",
+          "player": "opponent",
+          "manaAbility": false
+        },
+        {
+          "ev": "activate",
+          "player": "opponent",
+          "manaAbility": true
+        }
+      ]
+    },
+    "consumes": [
+      "whenever"
+    ],
+    "examples": [
+      {
+        "text": "Whenever an opponent casts a spell or activates an ability, you draw a card."
+      },
+      {
+        "text": "Whenever an opponent casts a spell or activates an ability, if mana from a Treasure was spent to cast it or activate it, you gain 1 life."
+      }
+    ],
+    "counterExamples": [
+      "Whenever you cast a spell or activate an ability, you draw a card.",
+      "Whenever an opponent casts a spell or activates an ability that isn't a mana ability, you draw a card.",
+      "Whenever an opponent casts a spell or activates a loyalty ability, you draw a card."
+    ]
+  }
+]

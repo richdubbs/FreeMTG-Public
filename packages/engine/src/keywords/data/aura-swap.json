@@ -1,0 +1,108 @@
+{
+  "name": "aura swap",
+  "rule": "702.65",
+  "params": [
+    {
+      "name": "cost",
+      "type": "cost"
+    }
+  ],
+  "mechanisms": [
+    "expands"
+  ],
+  "reminder": "{cost}: Exchange this Aura with an Aura card in your hand.",
+  "multiple": "independent",
+  "status": "implemented",
+  "expand": [
+    {
+      "kind": "activated",
+      "text": "{cost}: You may exchange ~ with an Aura card in your hand.",
+      "cost": "$cost",
+      "effect": {
+        "targets": [],
+        "steps": [
+          {
+            "op": "if",
+            "cond": {
+              "cond": "all",
+              "of": [
+                {
+                  "cond": "exists",
+                  "of": {
+                    "ref": "self"
+                  }
+                },
+                {
+                  "cond": "matches",
+                  "object": {
+                    "ref": "self"
+                  },
+                  "filter": {
+                    "owner": "you"
+                  }
+                }
+              ]
+            },
+            "then": [
+              {
+                "op": "chooseObjects",
+                "who": {
+                  "ref": "you"
+                },
+                "from": {
+                  "ref": "each",
+                  "filter": {
+                    "subtypes": [
+                      "Aura"
+                    ],
+                    "zone": "hand",
+                    "owner": "you",
+                    "isCard": true
+                  }
+                },
+                "min": 0,
+                "max": 1,
+                "as": "put"
+              },
+              {
+                "op": "move",
+                "what": {
+                  "ref": "bound",
+                  "name": "put"
+                },
+                "to": {
+                  "zone": "battlefield",
+                  "controller": {
+                    "ref": "you"
+                  },
+                  "attachedTo": {
+                    "ref": "attachedTo"
+                  }
+                },
+                "as": "did"
+              },
+              {
+                "op": "if",
+                "cond": {
+                  "cond": "did",
+                  "step": "did"
+                },
+                "then": [
+                  {
+                    "op": "move",
+                    "what": {
+                      "ref": "self"
+                    },
+                    "to": {
+                      "zone": "hand"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

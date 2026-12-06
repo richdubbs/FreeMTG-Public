@@ -1,0 +1,193 @@
+[
+  {
+    "id": "sta.edhm16.enters.chooseOneOfTwoColors",
+    "kind": "static",
+    "since": 16,
+    "status": "stable",
+    "cr": [
+      "CR 614.1c",
+      "CR 614.12",
+      "CR 614.12a",
+      "CR 607.2a",
+      "CR 105.1"
+    ],
+    "pattern": "as ~ enters , choose {c1:Color} or {c2:Color}",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "choose": [
+              {
+                "what": "color",
+                "link": "color",
+                "options": [
+                  "$c1",
+                  "$c2"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "As ~ enters, choose green or blue."
+      },
+      {
+        "text": "As this enchantment enters, choose white or blue."
+      }
+    ],
+    "counterExamples": [
+      "As ~ enters, choose black or a creature type.",
+      "As ~ enters, choose black, red, or green.",
+      "As ~ enters, choose black and red."
+    ]
+  },
+  {
+    "id": "eff.edhm16.forEach.preventCombatDamageUnlessControllerPays",
+    "kind": "effect",
+    "since": 16,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 615.1",
+      "CR 510.1",
+      "CR 118.12a",
+      "CR 101.4"
+    ],
+    "pattern": "for each {f:Filter} , prevent all combat damage that would be dealt by that creature this turn unless its controller pays {c:ManaCost}",
+    "build": {
+      "op": "forEach",
+      "over": {
+        "ref": "each",
+        "filter": "$f"
+      },
+      "as": "eachOne",
+      "do": [
+        {
+          "op": "pay",
+          "who": {
+            "ref": "controllerOf",
+            "object": {
+              "ref": "bound",
+              "name": "eachOne"
+            }
+          },
+          "cost": {
+            "mana": "$c"
+          },
+          "else": [
+            {
+              "op": "effect",
+              "duration": {
+                "d": "endOfTurn"
+              },
+              "effects": [
+                {
+                  "s": "replace",
+                  "replaces": {
+                    "ev": "damage",
+                    "combat": true,
+                    "source": {
+                      "is": {
+                        "ref": "bound",
+                        "name": "eachOne"
+                      }
+                    }
+                  },
+                  "body": {
+                    "b": "prevent",
+                    "amount": "all"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "each",
+      "unless",
+      "all",
+      "would"
+    ],
+    "examples": [
+      {
+        "text": "{2}, {T}: For each attacking green creature, prevent all combat damage that would be dealt by that creature this turn unless its controller pays {1}{G}."
+      },
+      {
+        "text": "{1}, {T}: For each attacking creature, prevent all combat damage that would be dealt by that creature this turn unless its controller pays {1}."
+      }
+    ],
+    "counterExamples": [
+      "{2}, {T}: For each attacking red creature, prevent all combat damage that would be dealt by that creature this turn.",
+      "{2}, {T}: For each attacking red creature, prevent all combat damage that would be dealt by that creature this turn unless you pay {2}{R}.",
+      "{2}, {T}: For each attacking red creature, prevent all damage that would be dealt by that creature this turn unless its controller pays {2}{R}."
+    ]
+  },
+  {
+    "id": "eff.edhm16.may.havePlayerPlayWithHandRevealed",
+    "kind": "effect",
+    "since": 16,
+    "status": "stable",
+    "cr": [
+      "CR 402.3",
+      "CR 604.1",
+      "CR 611.2b",
+      "CR 608.2d"
+    ],
+    "pattern": "you may have {p:Player} play with their hand revealed {d:Dur}",
+    "build": {
+      "op": "may",
+      "who": {
+        "ref": "you"
+      },
+      "do": [
+        {
+          "op": "effect",
+          "duration": "$d",
+          "effects": [
+            {
+              "s": "permit",
+              "who": "$p",
+              "action": "revealHand"
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, you may have defending player play with their hand revealed for as long as ~ remains on the battlefield."
+      },
+      {
+        "text": "When ~ enters, you may have target opponent play with their hand revealed until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, you may have target opponent play with their hand revealed unless they pay {1}.",
+      "When ~ enters, you may have target opponent play with the top card of their library revealed until end of turn.",
+      "When ~ enters, target opponent may play with their hand revealed until end of turn."
+    ]
+  }
+]

@@ -1,0 +1,117 @@
+[
+ {
+  "id": "eff.edhj13.delay.whenThatCreatureLeaves",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 603.7",
+   "CR 603.7c",
+   "CR 603.10a",
+   "CR 700.4",
+   "CR 400.7j"
+  ],
+  "pattern": "when {o:ThatCreature} leaves the battlefield , {x:Effects}",
+  "build": {
+   "op": "delay",
+   "when": {
+    "at": "event",
+    "event": {
+     "ev": "zoneChange",
+     "subject": {
+      "is": "$o"
+     },
+     "from": "battlefield"
+    }
+   },
+   "do": "$x"
+  },
+  "subject": "none",
+  "consumes": [
+   "when"
+  ],
+  "examples": [
+   {
+    "text": "Put a creature card from a graveyard onto the battlefield under your control. When that creature leaves the battlefield, you draw a card."
+   },
+   {
+    "text": "Put a creature card from a graveyard onto the battlefield under your control. When that creature leaves the battlefield, its owner loses the game."
+   }
+  ],
+  "counterExamples": [
+   "Put a creature card from a graveyard onto the battlefield under your control. Whenever that creature leaves the battlefield, you draw a card.",
+   "Put a creature card from a graveyard onto the battlefield under your control. When that creature leaves the battlefield this turn, you draw a card."
+  ]
+ },
+ {
+  "id": "eff.edhj13.return.self.fromExile.battlefield.owner",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 400.7",
+   "CR 406.1",
+   "CR 110.2",
+   "CR 603.7"
+  ],
+  "pattern": "return ~ from exile to the battlefield under its owner 's control",
+  "build": {
+   "op": "move",
+   "what": {
+    "ref": "self"
+   },
+   "to": {
+    "zone": "battlefield",
+    "controller": "owner"
+   }
+  },
+  "subject": "none",
+  "consumes": [],
+  "examples": [
+   {
+    "text": "When ~ dies, exile it and choose target creature an opponent controls. When that creature leaves the battlefield, return ~ from exile to the battlefield under its owner's control."
+   },
+   {
+    "text": "When ~ dies, exile it and choose target creature you don't control. When that creature leaves the battlefield, return ~ from exile to the battlefield under its owner's control."
+   }
+  ],
+  "counterExamples": [
+   "When ~ dies, exile it and choose target creature an opponent controls. When that creature leaves the battlefield, return ~ from exile to the battlefield under your control.",
+   "When ~ dies, exile it and choose target creature an opponent controls. When that creature leaves the battlefield, return ~ from exile to your hand."
+  ]
+ },
+ {
+  "id": "sta.edhj13.attacker.choosesBlocks",
+  "kind": "static",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 509.1",
+   "CR 509.1a",
+   "CR 724.1",
+   "CR 604.1"
+  ],
+  "pattern": "the attacking player chooses how each creature blocks each combat",
+  "build": {
+   "s": "rule",
+   "rule": "attackerChoosesBlocks"
+  },
+  "consumes": [
+   "each",
+   "the"
+  ],
+  "examples": [
+   {
+    "text": "Creatures you control have flying. The attacking player chooses how each creature blocks each combat."
+   },
+   {
+    "text": "Players can't gain life. The attacking player chooses how each creature blocks each combat."
+   }
+  ],
+  "counterExamples": [
+   "The attacking player chooses how each creature blocks this combat.",
+   "The defending player chooses how each creature blocks each combat.",
+   "The attacking player chooses how each creature attacks each combat."
+  ]
+ }
+]

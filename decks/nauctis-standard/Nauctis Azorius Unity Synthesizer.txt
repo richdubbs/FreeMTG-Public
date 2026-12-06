@@ -1,0 +1,36 @@
+// Nauctis Standard — Azorius Unity Synthesizer
+// Format: Standard
+// Cover: Ring of Unity
+// Notes: Floods the board with cheap artifacts (Spyglass Siren Maps, Novice Inspector Clues, Scene of the Crime, Fabrication Foundry, Simulacrum Synthesizer, Perilous Snare, Repurposing Bay) so Repurposing Bay chains into Ring of Unity or Salinae, the Ocean Mother. Once Ring of Unity lands, every Clue, Map, Construct, and utility artifact taps for two colorless mana, letting Salinae double giant Construct-triggering artifacts every turn.
+
+Main
+3 Ring of Unity
+3 Salinae, the Ocean Mother
+3 Abyssal Lotus
+4 Simulacrum Synthesizer
+3 Repurposing Bay
+4 Perilous Snare
+3 Fabrication Foundry
+4 Novice Inspector
+4 Spyglass Siren
+3 Mendicant Core, Guidelight
+1 Solemn Simulacrum
+2 Tezzeret, Cruel Captain
+1 No More Lies
+4 Shimmering Citadel
+4 Hallowed Fountain
+4 Floodfarm Verge
+3 Scene of the Crime
+2 Meticulous Archive
+1 Restless Anchorage
+2 Island
+2 Plains
+
+Sideboard
+3 Get Lost
+2 Negate
+2 Rest in Peace
+2 Authority of the Consuls
+2 Three Steps Ahead
+2 Split Up
+2 Esoteric Duplicator

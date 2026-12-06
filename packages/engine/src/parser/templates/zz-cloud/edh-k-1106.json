@@ -1,0 +1,44 @@
+[
+ {
+  "id": "eff.edhk1106.mana.paliano",
+  "kind": "effect",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 106.1",
+   "CR 607.2d",
+   "CR 113.6n"
+  ],
+  "pattern": "add one mana of any color chosen as you drafted cards named ( ~ | {nm:Name} )",
+  "build": {
+   "op": "addMana",
+   "who": {
+    "ref": "you"
+   },
+   "dynamic": {
+    "kind": "chosen",
+    "link": "draftColors",
+    "count": 1,
+    "noted": true,
+    "drafted": "chosen"
+   }
+  },
+  "subject": "none",
+  "consumes": [
+   "noted",
+   "chosen"
+  ],
+  "examples": [
+   {
+    "text": "{T}: Add one mana of any color chosen as you drafted cards named ~."
+   },
+   {
+    "text": "{2}, {T}: Add one mana of any color chosen as you drafted cards named ~."
+   }
+  ],
+  "counterExamples": [
+   "{T}: Add two mana of any color chosen as you drafted cards named ~.",
+   "{T}: Add one mana of any color chosen as you shuffled cards named ~."
+  ]
+ }
+]

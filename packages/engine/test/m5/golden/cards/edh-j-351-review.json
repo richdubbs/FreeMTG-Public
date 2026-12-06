@@ -1,0 +1,60 @@
+[
+ {
+  "card": "Soul Burn",
+  "expect": "full",
+  "verified": "edh-j-351 review, by hand against the Oracle text and CR 107.3a, 106.6, 120.3, 601.2h (cites from memory, unverified): the X of the cost is paid with black or red mana only (a hybrid X mana marked for X, spell.spendOnlyX with two colors), X damage is dealt to any target, and the life gained is the damage dealt limited by the life total, loyalty or toughness before the damage and by the {B} spent on X (q:damageDealt capped, spentOnX B; Drain Life's reading plus the mana of that color that paid X, ManaUnit.forX); a copy has no mana spent on X.",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "spell",
+      "text": "Spend only black and/or red mana on X.\n~ deals X damage to any target. You gain life equal to the damage dealt, but not more than the amount of {B} spent on X, the player's life total before the damage was dealt, the planeswalker's loyalty before the damage was dealt, or the creature's toughness.",
+      "effect": {
+       "targets": [
+        {
+         "id": "t0",
+         "kind": "anyTarget",
+         "min": 1,
+         "max": 1,
+         "text": "any target"
+        }
+       ],
+       "steps": [
+        {
+         "op": "damage",
+         "source": {
+          "ref": "self"
+         },
+         "to": {
+          "ref": "target",
+          "id": "t0"
+         },
+         "amount": {
+          "q": "X"
+         },
+         "as": "dealt"
+        },
+        {
+         "op": "gainLife",
+         "who": {
+          "ref": "you"
+         },
+         "amount": {
+          "q": "damageDealt",
+          "step": "dealt",
+          "capped": true,
+          "spentOnX": "B"
+         }
+        }
+       ]
+      },
+      "spendOnlyX": [
+       "B",
+       "R"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

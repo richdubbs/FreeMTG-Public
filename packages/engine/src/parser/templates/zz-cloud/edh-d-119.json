@@ -1,0 +1,240 @@
+[
+ {
+  "id": "eff.edhd119.obj.getsAdditional.pt.andGains",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "subject": "object",
+  "cr": [
+   "CR 611.2a",
+   "CR 611.2c",
+   "CR 613.4c",
+   "CR 613.1f"
+  ],
+  "pattern": "{o:Obj} gets an additional {pt:PT} and gains {a:Abilities} {d:Dur}",
+  "build": {
+   "op": "effect",
+   "duration": "$d",
+   "effects": [
+    {
+     "s": "continuous",
+     "affects": "$o",
+     "mods": [
+      {
+       "layer": "7c",
+       "power": "$pt.p",
+       "toughness": "$pt.t"
+      },
+      {
+       "layer": 6,
+       "add": "$a"
+      }
+     ]
+    }
+   ]
+  },
+  "consumes": [
+   "additional"
+  ],
+  "examples": [
+   {
+    "text": "Target creature gets +1/+1 until end of turn. That creature gets an additional +2/+2 and gains reach until end of turn."
+   },
+   {
+    "text": "Target creature gets +1/+0 until end of turn. It gets an additional +0/+3 and gains vigilance and lifelink until end of turn."
+   }
+  ],
+  "counterExamples": [
+   "Target creature gets an additional +1/+1 and gains reach.",
+   "Target creature gets an additional reach until end of turn.",
+   "Target creature gets additionally +1/+1 and gains reach until end of turn."
+  ]
+ },
+ {
+  "id": "eff.edhd119.forEachCostSacrificed.obj.getsAdditional.pt",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "subject": "none",
+  "cr": [
+   "CR 601.2b",
+   "CR 601.2h",
+   "CR 608.2h",
+   "CR 611.2a",
+   "CR 613.4c"
+  ],
+  "pattern": "for each {f:Filter} sacrificed this way , {o:Obj} gets an additional {pt:PT} {d:Dur}",
+  "build": {
+   "op": "effect",
+   "duration": "$d",
+   "effects": [
+    {
+     "s": "continuous",
+     "affects": "$o",
+     "mods": [
+      {
+       "layer": "7c",
+       "power": {
+        "q": "math",
+        "op": "*",
+        "args": [
+         "$pt.p",
+         {
+          "q": "count",
+          "of": {
+           "ref": "costSacrificed"
+          }
+         }
+        ]
+       },
+       "toughness": {
+        "q": "math",
+        "op": "*",
+        "args": [
+         "$pt.t",
+         {
+          "q": "count",
+          "of": {
+           "ref": "costSacrificed"
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "consumes": [
+   "additional",
+   "each",
+   "this way"
+  ],
+  "examples": [
+   {
+    "text": "As an additional cost to cast this spell, you may sacrifice any number of Goblins.\nTarget creature gets +1/+1 until end of turn. For each Goblin sacrificed this way, that creature gets an additional +2/+0 until end of turn."
+   },
+   {
+    "text": "As an additional cost to cast this spell, you may sacrifice any number of Zombies.\nTarget creature gets +0/+2 until end of turn. For each Zombie sacrificed this way, it gets an additional +1/+1 until end of turn."
+   }
+  ],
+  "counterExamples": [
+   "Target creature gets +1/+1 until end of turn. For each Goblin sacrificed this way, that creature gets an additional +2/+0.",
+   "Target creature gets +1/+1 until end of turn. For each Goblin you control, that creature gets an additional +2/+0 until end of turn.",
+   "Target creature gets +1/+1 until end of turn. For each Goblin sacrificed this way, that creature gains haste until end of turn."
+  ]
+ },
+ {
+  "id": "eff.edhd119.thenDamage.ifCond",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "subject": "none",
+  "cr": [
+   "CR 608.2c",
+   "CR 608.2h",
+   "CR 120.3"
+  ],
+  "pattern": "then ~ deals {n:Qty} damage to {r:Recipient} if {c:Cond}",
+  "build": {
+   "op": "if",
+   "cond": "$c",
+   "then": [
+    {
+     "op": "damage",
+     "source": {
+      "ref": "self"
+     },
+     "to": "$r",
+     "amount": "$n"
+    }
+   ]
+  },
+  "consumes": [
+   "if",
+   "then"
+  ],
+  "examples": [
+   {
+    "text": "~ deals 3 damage to target creature an opponent controls. Then ~ deals 1 damage to each other creature that player controls if you control an artifact."
+   },
+   {
+    "text": "~ deals 2 damage to target creature. Then ~ deals 2 damage to each opponent if you control a creature with power 4 or greater."
+   }
+  ],
+  "counterExamples": [
+   "~ deals 3 damage to target creature an opponent controls. Then ~ deals 1 damage to each other creature that player controls unless you control an artifact.",
+   "~ deals 3 damage to target creature an opponent controls. Then ~ deals 1 damage to each other creature that player controls if.",
+   "~ deals 3 damage to target creature an opponent controls. Then you draw a card if you control an artifact."
+  ]
+ },
+ {
+  "id": "eff.edhd119.pump.additional.forEach.controlledAsCast",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "subject": "object",
+  "cr": [
+   "CR 601.2i",
+   "CR 608.2h",
+   "CR 611.2a",
+   "CR 613.4c"
+  ],
+  "pattern": "{o:Obj} gets an additional {pt:PT} {d:Dur} for each {f:Filter} you controlled as you cast ~",
+  "build": {
+   "op": "effect",
+   "duration": "$d",
+   "effects": [
+    {
+     "s": "continuous",
+     "affects": "$o",
+     "mods": [
+      {
+       "layer": "7c",
+       "power": {
+        "q": "math",
+        "op": "*",
+        "args": [
+         "$pt.p",
+         {
+          "lower": "controlledAsCast",
+          "filter": "$f"
+         }
+        ]
+       },
+       "toughness": {
+        "q": "math",
+        "op": "*",
+        "args": [
+         "$pt.t",
+         {
+          "lower": "controlledAsCast",
+          "filter": "$f"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "consumes": [
+   "each",
+   "additional",
+   "as you cast"
+  ],
+  "examples": [
+   {
+    "text": "Target creature gets -1/-1 until end of turn. That creature gets an additional -1/-1 until end of turn for each artifact you controlled as you cast ~."
+   },
+   {
+    "text": "Target creature gets +2/+0 until end of turn. It gets an additional +1/+0 until end of turn for each enchanted creature you controlled as you cast ~."
+   }
+  ],
+  "counterExamples": [
+   "Target creature gets -1/-1 until end of turn. That creature gets an additional -1/-1 for each artifact you controlled as you cast ~.",
+   "Target creature gets -1/-1 until end of turn. That creature gets an additional -1/-1 until end of turn for each artifact an opponent controlled as you cast ~.",
+   "Target creature gets -1/-1 until end of turn. That creature gets an additional -1/-1 until end of turn for each artifact you controlled as ~ resolved."
+  ]
+ }
+]

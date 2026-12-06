@@ -1,0 +1,2 @@
+# edh-j-325 (Commander worker J325; test/cloud/edh-j-325, golden edh-j-325-review.json): the emerge cost paid, the sacrificed creature of an enters trigger
+Adipose Offspring

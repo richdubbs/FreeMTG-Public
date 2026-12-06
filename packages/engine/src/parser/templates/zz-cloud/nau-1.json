@@ -1,0 +1,119 @@
+[
+  {
+    "id": "eff.nau1.copy.spell.sizedSubtypeCreature",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 707.9b",
+      "CR 707.10",
+      "CR 707.10f",
+      "CR 205.1b",
+      "CR 205.3m",
+      "CR 613.4b"
+    ],
+    "pattern": "copy {o:Obj} , except the copy is ( a | an ) {pt:BasePT} {st:Subtypes} creature in addition to its other types",
+    "build": {
+      "op": "copy",
+      "what": "$o",
+      "result": "spell",
+      "who": {
+        "ref": "you"
+      },
+      "except": [
+        {
+          "layer": 4,
+          "types": {
+            "add": [
+              "Creature"
+            ]
+          },
+          "subtypes": {
+            "add": "$st"
+          }
+        },
+        {
+          "layer": "7b",
+          "power": "$pt.p",
+          "toughness": "$pt.t"
+        }
+      ]
+    },
+    "consumes": [
+      "except",
+      "in addition",
+      "other"
+    ],
+    "examples": [
+      {
+        "text": "Whenever you cast an enchantment or creature spell, you may copy it, except the copy is a 2/2 Crab creature in addition to its other types."
+      },
+      {
+        "text": "Whenever you cast a noncreature artifact spell, copy it, except the copy is a 3/3 Golem creature in addition to its other types."
+      }
+    ],
+    "counterExamples": [
+      "Whenever you cast an artifact or creature spell, copy it, except the copy is a 1/1 Crab creature.",
+      "Whenever you cast an artifact or creature spell, copy it, except the copy is a Crab creature in addition to its other types.",
+      "Whenever you cast an artifact or creature spell, copy it twice, except the copies are 1/1 Crab creatures in addition to their other types."
+    ]
+  },
+  {
+    "id": "eff.nau1.durFirst.basePT.gains.isSubtype",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "object",
+    "cr": [
+      "CR 205.1a",
+      "CR 205.3m",
+      "CR 613.1d",
+      "CR 613.1f",
+      "CR 613.4b",
+      "CR 611.2a"
+    ],
+    "pattern": "{d:Dur} , {o:Obj} has base power and toughness {pt:BasePT} , gains {a:Abilities} , and is ( a | an ) {st:Subtypes}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "subtypes": {
+                "set": "$st"
+              }
+            },
+            {
+              "layer": "7b",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            },
+            {
+              "layer": 6,
+              "add": "$a"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [],
+    "examples": [
+      {
+        "text": "{2}{G}: Until end of turn, ~ has base power and toughness 4/4, gains vigilance, and is a Bear."
+      },
+      {
+        "text": "Until end of turn, target creature has base power and toughness 3/2, gains flying, and is an Angel."
+      }
+    ],
+    "counterExamples": [
+      "Until end of turn, target creature has base power and toughness 3/2, gains flying, and isn't an Angel.",
+      "Until end of turn, target creature has base power and toughness 3/2, gains flying, and is an Angel in addition to its other types.",
+      "Target creature has base power and toughness 3/2, gains flying, and is an Angel."
+    ]
+  }
+]

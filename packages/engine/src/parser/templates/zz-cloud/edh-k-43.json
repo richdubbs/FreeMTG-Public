@@ -1,0 +1,201 @@
+[
+  {
+    "id": "eff.edhk43.youAndPlayer.secretlyChoose.oneTwoOrThree",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 107.1b"
+    ],
+    "note": "edh-k-43 (Expert-Level Safe): the controller and one other player each choose 1, 2 or 3 without seeing the other's (CR 608.2d); the next sentence, rid.edhk43.thoseChoicesRevealed, reveals them together and cond 'choicesMatch' compares them.",
+    "pattern": "you and {p:Player} each secretly choose 1 , 2 , or 3",
+    "build": {
+      "op": "chooseValue",
+      "who": {
+        "ref": "youAnd",
+        "other": "$p"
+      },
+      "what": "number",
+      "min": 1,
+      "max": 3,
+      "secret": true,
+      "as": "secretChoice",
+      "link": "secretChoice"
+    },
+    "subject": "none",
+    "consumes": [
+      "each"
+    ],
+    "needs": [],
+    "examples": [
+      {
+        "text": "{1}, {T}: You and target opponent each secretly choose 1, 2, or 3. Then those choices are revealed. If they match, draw a card. Otherwise, you lose 1 life."
+      },
+      {
+        "text": "When ~ enters, you and target player each secretly choose 1, 2, or 3. Then those choices are revealed. If they match, you gain 2 life. Otherwise, you lose 1 life."
+      }
+    ],
+    "counterExamples": [
+      "{1}, {T}: Each player secretly chooses 1, 2, or 3. Then those choices are revealed. If they match, draw a card. Otherwise, you lose 1 life.",
+      "{1}, {T}: You and target opponent each choose 1, 2, or 3. Then those choices are revealed. If they match, draw a card. Otherwise, you lose 1 life.",
+      "{1}, {T}: You and target opponent each secretly choose 1, 2, or 4. Then those choices are revealed. If they match, draw a card. Otherwise, you lose 1 life."
+    ]
+  },
+  {
+    "id": "rid.edhk43.thoseChoicesRevealed",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 101.4"
+    ],
+    "note": "edh-k-43 (Expert-Level Safe): \"Then those choices are revealed.\" after two players secretly chose a number: the choices are revealed at once (`reveal`, op:chooseValue.secretReveal).",
+    "pattern": "then those choices are revealed",
+    "build": {
+      "$patchPrevious": {
+        "@require": {
+          "op": "chooseValue",
+          "what": "number",
+          "secret": true,
+          "reveal": null
+        },
+        "reveal": {
+          "@new": true
+        }
+      }
+    },
+    "attachTo": "chooseValue",
+    "consumes": [
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "{1}, {T}: You and target opponent each secretly choose 1, 2, or 3. Then those choices are revealed. If they match, draw a card. Otherwise, you lose 1 life."
+      },
+      {
+        "text": "When ~ enters, you and target player each secretly choose 1, 2, or 3. Then those choices are revealed. If they match, you gain 2 life. Otherwise, you lose 1 life."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, you and target player each secretly choose a color. Then those choices are revealed.",
+      "When ~ enters, you gain 2 life. Then those choices are revealed."
+    ]
+  },
+  {
+    "id": "eff.edhk43.youAndPlayer.secretlyChoose.creatureThatPlayerControls",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 101.4"
+    ],
+    "note": "edh-k-43 (Malik, Grim Manipulator): the controller and the target player each choose, in secret, a creature the target player controls (the next sentence, rid.edhk43.thoseCreatureChoicesRevealedSacrificed, reveals both choices at once and that player sacrifices them).",
+    "pattern": "you and {p:Player} each secretly choose a creature that player controls",
+    "build": {
+      "op": "forEach",
+      "over": {
+        "ref": "youAnd",
+        "other": "$p"
+      },
+      "as": "secretChooser",
+      "gather": "secretPicked",
+      "do": [
+        {
+          "op": "chooseObjects",
+          "who": {
+            "ref": "iterating"
+          },
+          "from": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "controller": "$p"
+            }
+          },
+          "min": 1,
+          "max": 1,
+          "as": "secretPicked",
+          "secret": true
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "each"
+    ],
+    "needs": [
+      "op:chooseObjects.secret"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, you and target opponent each secretly choose a creature that player controls. Then those choices are revealed, and that player sacrifices those creatures. You gain 2 life."
+      },
+      {
+        "text": "Whenever ~ attacks, you and target player each secretly choose a creature that player controls. Then those choices are revealed, and that player sacrifices those creatures. You gain 2 life."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, each player secretly chooses a creature that player controls. Then those choices are revealed, and that player sacrifices those creatures. You gain 2 life.",
+      "When ~ enters, you and target opponent each choose a creature that player controls. Then those choices are revealed, and that player sacrifices those creatures. You gain 2 life.",
+      "When ~ enters, you and target opponent each secretly choose a land that player controls. Then those choices are revealed, and that player sacrifices those creatures. You gain 2 life."
+    ]
+  },
+  {
+    "id": "rid.edhk43.thoseCreatureChoicesRevealedSacrificed",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 701.21a"
+    ],
+    "note": "edh-k-43 (Malik, Grim Manipulator): \"Then those choices are revealed, and that player sacrifices those creatures.\": both secret choices are revealed at once (`revealChoices`, op:forEach.revealChoices) and each chosen creature is sacrificed by its controller, once (op:sacrifice.byControllers).",
+    "pattern": "then those choices are revealed , and that player sacrifices those creatures",
+    "build": {
+      "$patchPrevious": {
+        "@require": {
+          "op": "forEach",
+          "gather": "secretPicked",
+          "revealChoices": null
+        },
+        "revealChoices": {
+          "@new": true
+        },
+        "@after": [
+          {
+            "op": "sacrifice",
+            "what": {
+              "ref": "bound",
+              "name": "secretPicked"
+            },
+            "byControllers": true
+          }
+        ]
+      }
+    },
+    "attachTo": "forEach",
+    "consumes": [
+      "then",
+      "those"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, you and target opponent each secretly choose a creature that player controls. Then those choices are revealed, and that player sacrifices those creatures. You gain 2 life."
+      },
+      {
+        "text": "Whenever ~ attacks, you and target player each secretly choose a creature that player controls. Then those choices are revealed, and that player sacrifices those creatures. You gain 2 life."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, you gain 2 life. Then those choices are revealed, and that player sacrifices those creatures. You gain 2 life.",
+      "When ~ enters, you and target opponent each secretly choose a creature that player controls. Then those choices are revealed, and that player destroys those creatures."
+    ]
+  }
+]

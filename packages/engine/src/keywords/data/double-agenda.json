@@ -1,0 +1,27 @@
+{
+  "name": "double agenda",
+  "rule": "702.106",
+  "params": [],
+  "mechanisms": [
+    "expands"
+  ],
+  "reminder": "Start the game with this conspiracy face down in the command zone and secretly choose two different card names. You may turn this conspiracy face up any time and reveal those names.",
+  "multiple": "independent",
+  "status": "implemented",
+  "expand": [
+    {
+      "kind": "static",
+      "zone": [
+        "command"
+      ],
+      "effects": [
+        {
+          "s": "pregame",
+          "action": "chooseTwoNames",
+          "optional": false
+        }
+      ],
+      "text": "Start the game with this conspiracy face down in the command zone and secretly choose two different card names. You may turn this conspiracy face up any time and reveal those names."
+    }
+  ]
+}

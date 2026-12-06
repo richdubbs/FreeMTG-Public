@@ -1,0 +1,106 @@
+// Temmet, Naktamun's Will — Eternal Might Upgraded
+// Format: Commander
+// Cover: Temmet, Naktamun's Will
+// Notes: Builds a wide army of resilient Zombies and overwhelms opponents with mass combat buffs triggered by repeated card draws. Combat-damage draw enchantments and efficient cantrips continuously pump the undead legion into an unstoppable alpha strike.
+
+Commander
+1 Temmet, Naktamun's Will
+
+Main
+1 Accursed Duneyard
+1 Adarkar Wastes
+1 Anguished Unmaking
+1 Arcane Denial
+1 Arcane Sanctum
+1 Arcane Signet
+1 Archfiend of Ifnir
+1 Azorius Signet
+1 Bident of Thassa
+1 Binding Mummy
+1 Bojuka Bog
+1 Brainstorm
+1 Caves of Koilos
+1 Cemetery Reaper
+1 Champion of Wits
+1 Cleaver Skaab
+1 Coastal Piracy
+1 Command Tower
+1 Corpse Augur
+1 Corpse Knight
+1 Counterspell
+1 Cryptbreaker
+1 Damn
+1 Death-Priest of Myrkul
+1 Deserted Beach
+1 Despark
+1 Dimir Signet
+1 Diregraf Captain
+1 Dovin's Veto
+1 Dreadhorde Invasion
+1 Eiganjo, Seat of the Empire
+1 Eternal Skylord
+1 Exotic Orchard
+1 Fell the Profane // Fell Mire
+1 Fellwar Stone
+1 Flooded Strand
+1 Frantic Search
+1 Gleaming Overseer
+1 God-Eternal Oketra
+1 Godless Shrine
+1 Grave Titan
+1 Gravecrawler
+1 Hallowed Fountain
+1 Headless Rider
+1 Hordewing Skaab
+2 Island
+1 Lazotep Chancellor
+1 Liliana, Death's Majesty
+1 Lord of the Accursed
+1 Lost Monarch of Ifnir
+1 Malakir Rebirth // Malakir Mire
+1 Marsh Flats
+1 Midnight Reaper
+1 Mind Stone
+1 Morphic Pool
+1 On Wings of Gold
+1 Orzhov Signet
+1 Otawara, Soaring City
+1 Path of Ancestry
+1 Path to Exile
+1 Plague Belcher
+1 Plains
+1 Polluted Delta
+1 Priest of the Crossing
+1 Prophet of the Scarab
+1 Raffine's Tower
+1 Reconnaissance Mission
+1 Reliquary Tower
+1 Renewed Solidarity
+1 Rot Hulk
+1 Sea of Clouds
+1 Shattered Sanctum
+1 Shipwreck Marsh
+1 Sink into Stupor // Soporific Springs
+1 Sol Ring
+1 Stroke of Midnight
+1 Sunken Hollow
+2 Swamp
+1 Swords to Plowshares
+1 Takenuma, Abandoned Mire
+1 Talisman of Dominance
+1 Talisman of Hierarchy
+1 Talisman of Progress
+1 The Scarab God
+1 Thought Vessel
+1 Toxic Deluge
+1 Undead Augur
+1 Undead Warchief
+1 Underground River
+1 Unholy Grotto
+1 Vault of Champions
+1 Vizier of Many Faces
+1 Watery Grave
+1 Wayward Servant
+1 Wilhelt, the Rotcleaver
+1 Windfall
+1 Zombie Master

@@ -1,0 +1,106 @@
+[
+{
+"card": "Fight with Fire",
+"expect": "full",
+"verified": "edh-j-20 review (Commander effort, EDHREC rank 21884; tuning half), by hand against the Oracle text, the Scryfall rulings (2018-04-27) and the Comprehensive Rules (cited from memory, unverified): Kicker {5}{R}; the sentence is `if wasCast kicked then damage(self -> t1, 10, divided announced) else damage(self -> t0, 5)` (fl.edhj20.kicked.itDealsInstead, CR 702.33a, 614.15): the creature target t0 is chosen only when the spell was not kicked and the any-number target t1 (at least 1 damage to each, ruling) only when it was, with the division total 10 announced with the targets (CR 601.2c-d); the damage source is the spell itself, never the creature target (the generic reading bound `it` to the target creature, a wrong source). Template ids: (fl.edhj20.kicked.itDealsInstead).",
+"faces": [
+{
+"abilities": [
+{
+"kind": "keyword",
+"keyword": "kicker",
+"cost": {
+"mana": [
+{
+"kind": "generic",
+"amount": 5
+},
+{
+"kind": "colored",
+"color": "R"
+}
+]
+}
+},
+{
+"kind": "spell",
+"effect": {
+"targets": [
+{
+"id": "t0",
+"kind": "object",
+"min": 1,
+"max": 1,
+"text": "target creature",
+"filter": {
+"types": [
+"Creature"
+]
+},
+"onlyIf": {
+"cond": "not",
+"of": {
+"cond": "wasCast",
+"kicked": true
+}
+}
+},
+{
+"id": "t1",
+"kind": "anyTarget",
+"min": 0,
+"max": "any",
+"text": "any number of targets",
+"onlyIf": {
+"cond": "wasCast",
+"kicked": true
+},
+"divide": {
+"what": "damage",
+"total": 10
+}
+}
+],
+"steps": [
+{
+"op": "if",
+"cond": {
+"cond": "wasCast",
+"kicked": true
+},
+"then": [
+{
+"op": "damage",
+"source": {
+"ref": "self"
+},
+"to": {
+"ref": "target",
+"id": "t1"
+},
+"amount": 10,
+"divided": "announced"
+}
+],
+"else": [
+{
+"op": "damage",
+"source": {
+"ref": "self"
+},
+"to": {
+"ref": "target",
+"id": "t0"
+},
+"amount": 5
+}
+]
+}
+]
+}
+}
+]
+}
+]
+}
+]

@@ -1,0 +1,91 @@
+[
+  {
+    "id": "eff.edhe155.loses.banding.andBandsWithOther",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 702.22b",
+      "CR 611.2a",
+      "CR 613.1f"
+    ],
+    "pattern": "{o:Obj} loses banding and all {q:BandsWithOtherQuote} abilities {d:Dur}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 6,
+              "remove": [
+                "banding",
+                "bands with other"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "examples": [
+      {
+        "text": "Target creature loses banding and all \"bands with other\" abilities until your next turn."
+      },
+      {
+        "text": "~ loses banding and all \"bands with other\" abilities until end of combat."
+      }
+    ],
+    "counterExamples": [
+      "Target creature loses banding until end of turn and all \"bands with other\" abilities.",
+      "Target creature loses banding and all \"bands with other\" abilities.",
+      "Target creature loses banding and all \"banding\" abilities until end of turn."
+    ],
+    "consumes": [
+      "all"
+    ]
+  },
+  {
+    "id": "sta.edhe155.cantChooseAsCastTarget",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 601.2c",
+      "CR 115.1",
+      "CR 303.4a"
+    ],
+    "pattern": "you can't choose {f:Filter} as ~ 's target as you cast it",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack"
+      ],
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "castTargetNot",
+          "of": "$f"
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "You can't choose a tapped creature as ~'s target as you cast it."
+      },
+      {
+        "text": "You can't choose a red artifact as ~'s target as you cast it."
+      }
+    ],
+    "counterExamples": [
+      "You can't choose an untapped creature as ~'s target.",
+      "You can't choose an untapped creature as ~'s target as you cast it, or ever.",
+      "You can't choose an untapped creature as a target as you cast it."
+    ],
+    "consumes": [
+      "can't"
+    ]
+  }
+]

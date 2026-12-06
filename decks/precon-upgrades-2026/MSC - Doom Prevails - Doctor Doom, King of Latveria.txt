@@ -1,0 +1,108 @@
+// Doctor Doom, King of Latveria — Doom Prevails Upgraded
+// Format: Commander
+// Cover: Doctor Doom, King of Latveria
+// Notes: Drains opponents out through continuous land discard and connive triggers, using Trade Routes and Tectonic Reformation to turn excess lands into lethal burn. Generates overwhelming card advantage and board control with Archfiend of Ifnir, Crucible of Worlds, and high-impact Villains.
+
+Commander
+1 Doctor Doom, King of Latveria
+
+Main
+1 An Offer You Can't Refuse
+1 Arcane Denial
+1 Arcane Signet
+1 Archfiend of Ifnir
+1 Ash Barrens
+1 Baron Strucker, HYDRA Overlord
+1 Barren Moor
+1 Bedevil
+1 Big Score
+1 Black Market Connections
+1 Blasphemous Act
+1 Blood Crypt
+1 Boggart Trawler // Boggart Bog
+1 Bojuka Bog
+1 Bone Miser
+1 Canyon Slough
+1 Chaos Warp
+1 Chart a Course
+1 Command Tower
+1 Conspiracy Theorist
+1 Containment Construct
+1 Counterspell
+1 Crucible of Worlds
+1 Currency Converter
+1 Damocles Base, Sword of Kang
+1 Decaying Time Loop
+1 Dimir Signet
+1 Dragonskull Summit
+1 Drowned Catacomb
+1 Exotic Orchard
+1 Faithless Looting
+1 Feed the Swarm
+1 Fell the Profane // Fell Mire
+1 Fellwar Stone
+1 Fetid Pools
+1 Flame Jab
+1 Forgotten Cave
+1 Frantic Search
+1 Glint-Horn Buccaneer
+1 Glorious Purpose
+1 Haunted Ridge
+1 Infernal Grasp
+1 Iron Monger, Sadistic Tycoon
+1 Island
+1 Izzet Signet
+1 Kang, Temporal Tyrant
+1 Leader, Super-Genius
+1 Lethal Scheme
+1 Lightning Greaves
+1 Liquimetal Torque
+1 Lonely Sandbar
+1 Luxury Suite
+1 M.O.D.O.K.
+1 Malakir Rebirth // Malakir Mire
+1 Mind Stone
+1 Molten Vortex
+1 Moonstone, Harsh Mistress
+1 Morphic Pool
+1 Mountain
+1 Otawara, Soaring City
+1 Polluted Mire
+1 Prowler, Clawed Thief
+1 Rakdos Signet
+1 Raven's Crime
+1 Reliquary Tower
+1 Remote Isle
+1 Rielle, the Everwise
+1 Roaming Throne
+1 Seismic Assault
+1 Shadow of the Grave
+1 Shipwreck Marsh
+1 Sink into Stupor // Soporific Springs
+1 Slip Out the Back
+1 Smoldering Crater
+1 Sokenzan, Crucible of Defiance
+1 Sol Ring
+1 Spymaster's Vault
+1 Steam Vents
+1 Stormcarved Coast
+1 Sulfur Falls
+1 Sundering Eruption // Volcanic Fissure
+1 Surly Badgersaur
+1 Swan Song
+1 Swamp
+1 Swiftfoot Boots
+1 Syphon Life
+1 Talisman of Creativity
+1 Talisman of Dominance
+1 Talisman of Indulgence
+1 Tectonic Reformation
+1 The Frightful Four
+1 Throes of Chaos
+1 Toxic Deluge
+1 Trade Routes
+1 Training Center
+1 Ultron, Unlimited
+1 Villainous Hideout
+1 Watery Grave
+1 Wayfarer's Bauble

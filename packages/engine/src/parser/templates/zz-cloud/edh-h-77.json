@@ -1,0 +1,81 @@
+[
+ {
+  "id": "trg.edhh77.spellOrAbilityCausesItsControllerToShuffle",
+  "kind": "trigger",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 701.24a",
+   "CR 603.2",
+   "CR 109.5"
+  ],
+  "pattern": "whenever a spell or ability causes its controller to shuffle their library",
+  "build": {
+   "on": [
+    {
+     "ev": "action",
+     "verb": "shuffle",
+     "actor": "any",
+     "byActor": true
+    }
+   ]
+  },
+  "consumes": [
+   "whenever",
+   "its",
+   "their"
+  ],
+  "examples": [
+   {
+    "text": "Whenever a spell or ability causes its controller to shuffle their library, that player loses 1 life."
+   },
+   {
+    "text": "Whenever a spell or ability causes its controller to shuffle their library, you draw a card."
+   }
+  ],
+  "counterExamples": [
+   "Whenever a spell or ability causes its owner to shuffle their library, that player loses 1 life.",
+   "Whenever a spell or ability causes its controller to search their library, that player loses 1 life.",
+   "Whenever a spell causes its controller to shuffle their library, that player loses 1 life."
+  ]
+ },
+ {
+  "id": "trg.edhh77.selfEchoCostIsPaid",
+  "kind": "trigger",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 702.30a",
+   "CR 603.2"
+  ],
+  "pattern": "when ~ 's echo cost is paid",
+  "build": {
+   "on": [
+    {
+     "ev": "action",
+     "verb": "payEcho",
+     "actor": "any",
+     "object": {
+      "self": true
+     }
+    }
+   ]
+  },
+  "consumes": [
+   "when"
+  ],
+  "examples": [
+   {
+    "text": "Echo {2}\nWhen ~'s echo cost is paid, draw a card."
+   },
+   {
+    "text": "Echo {1}{R}\nWhen ~'s echo cost is paid, you gain 3 life."
+   }
+  ],
+  "counterExamples": [
+   "Echo {2}\nWhen ~'s echo cost isn't paid, draw a card.",
+   "Echo {2}\nWhen ~'s mana cost is paid, draw a card.",
+   "Echo {2}\nWhen an echo cost is paid, draw a card."
+  ]
+ }
+]

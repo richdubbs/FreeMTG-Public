@@ -1,0 +1,459 @@
+[
+  {
+    "id": "eff.edhb49.bid.eachPlayer.forControl",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 119.3",
+      "CR 110.2",
+      "CR 613.1b"
+    ],
+    "pattern": "each player may bid life for control of target creature . you start the bidding with a bid of {n:Qty} . in turn order , each player may top the high bid . the bidding ends if the high bid stands . the high bidder loses life equal to the high bid and gains control of the creature",
+    "build": [
+      {
+        "op": "bid",
+        "who": {
+          "ref": "each",
+          "who": "player"
+        },
+        "start": "$n",
+        "as": "bidder",
+        "amountAs": "bid"
+      },
+      {
+        "op": "loseLife",
+        "who": {
+          "ref": "bound",
+          "name": "bidder"
+        },
+        "amount": {
+          "q": "var",
+          "name": "bid"
+        }
+      },
+      {
+        "op": "effect",
+        "duration": {
+          "d": "permanent"
+        },
+        "effects": [
+          {
+            "s": "continuous",
+            "affects": {
+              "ref": "target",
+              "id": "",
+              "$target": {
+                "kind": "object",
+                "filter": {
+                  "types": [
+                    "Creature"
+                  ]
+                },
+                "min": 1,
+                "max": 1,
+                "text": "target creature"
+              }
+            },
+            "mods": [
+              {
+                "layer": 2,
+                "controller": {
+                  "ref": "bound",
+                  "name": "bidder"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "each",
+      "may",
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "Each player may bid life for control of target creature. You start the bidding with a bid of 1. In turn order, each player may top the high bid. The bidding ends if the high bid stands. The high bidder loses life equal to the high bid and gains control of the creature."
+      },
+      {
+        "text": "Each player may bid life for control of target creature. You start the bidding with a bid of 2. In turn order, each player may top the high bid. The bidding ends if the high bid stands. The high bidder loses life equal to the high bid and gains control of the creature."
+      }
+    ],
+    "counterExamples": [
+      "Each player may bid life for control of target creature. You start the bidding with a bid of 1. In turn order, each player may top the high bid. The bidding ends if the high bid stands. The high bidder gains life equal to the high bid and gains control of the creature.",
+      "Each player may bid life for control of target creature. You start the bidding with a bid of 1. In turn order, each player may top the high bid. The bidding ends if the high bid stands. The high bidder loses life equal to the high bid and draws four cards.",
+      "Each player may bid life for control of target creature. You start the bidding with a bid of 1. The high bidder loses life equal to the high bid and gains control of the creature."
+    ]
+  },
+  {
+    "id": "eff.edhb49.bid.youAndSpellController.counterIfYouWin",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 119.3",
+      "CR 701.6a"
+    ],
+    "pattern": "you and target spell 's controller bid life . you start the bidding with a bid of {n:Qty} . in turn order , each player may top the high bid . the bidding ends if the high bid stands . the high bidder loses life equal to the high bid . if you win the bidding , counter that spell",
+    "build": [
+      {
+        "op": "bid",
+        "who": {
+          "ref": "controllerOf",
+          "object": {
+            "ref": "target",
+            "id": "",
+            "$target": {
+              "kind": "spell",
+              "min": 1,
+              "max": 1,
+              "text": "target spell"
+            }
+          }
+        },
+        "start": "$n",
+        "as": "bidder",
+        "amountAs": "bid"
+      },
+      {
+        "op": "loseLife",
+        "who": {
+          "ref": "bound",
+          "name": "bidder"
+        },
+        "amount": {
+          "q": "var",
+          "name": "bid"
+        }
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "playerIs",
+          "who": {
+            "ref": "bound",
+            "name": "bidder"
+          },
+          "is": "you"
+        },
+        "then": [
+          {
+            "op": "counter",
+            "what": {
+              "ref": "target",
+              "id": "",
+              "$target": {
+                "kind": "spell",
+                "min": 1,
+                "max": 1,
+                "text": "target spell"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "each",
+      "may",
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "You and target spell's controller bid life. You start the bidding with a bid of 2. In turn order, each player may top the high bid. The bidding ends if the high bid stands. The high bidder loses life equal to the high bid. If you win the bidding, counter that spell."
+      },
+      {
+        "text": "You and target spell's controller bid life. You start the bidding with a bid of 3. In turn order, each player may top the high bid. The bidding ends if the high bid stands. The high bidder loses life equal to the high bid. If you win the bidding, counter that spell."
+      }
+    ],
+    "counterExamples": [
+      "You and target spell's controller bid life. You start the bidding with a bid of 2. In turn order, each player may top the high bid. The bidding ends if the high bid stands. The high bidder loses life equal to the high bid. If you win the bidding, draw a card.",
+      "You and target spell's controller bid life. You start the bidding with a bid of 2. In turn order, each player may top the high bid. The bidding ends if the high bid stands. The high bidder loses life equal to the high bid. If you lose the bidding, counter that spell.",
+      "You and target spell's controller bid life. You start the bidding with a bid of 2. In turn order, each player may top the high bid. The bidding ends if the high bid stands. The high bidder gains life equal to the high bid. If you win the bidding, counter that spell."
+    ]
+  },
+  {
+    "id": "eff.edhb49.bid.eachPlayer.anyNumber.draws",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 119.3",
+      "CR 121.1"
+    ],
+    "pattern": "each player may bid life . you start the bidding with a bid of any number . in turn order , each player may top the high bid . the bidding ends if the high bid stands . the high bidder loses life equal to the high bid and draws {c:Qty} card[s]",
+    "build": [
+      {
+        "op": "bid",
+        "who": {
+          "ref": "each",
+          "who": "player"
+        },
+        "start": "any",
+        "as": "bidder",
+        "amountAs": "bid"
+      },
+      {
+        "op": "loseLife",
+        "who": {
+          "ref": "bound",
+          "name": "bidder"
+        },
+        "amount": {
+          "q": "var",
+          "name": "bid"
+        }
+      },
+      {
+        "op": "draw",
+        "who": {
+          "ref": "bound",
+          "name": "bidder"
+        },
+        "count": "$c"
+      }
+    ],
+    "consumes": [
+      "each",
+      "may",
+      "if",
+      "any number"
+    ],
+    "examples": [
+      {
+        "text": "Each player may bid life. You start the bidding with a bid of any number. In turn order, each player may top the high bid. The bidding ends if the high bid stands. The high bidder loses life equal to the high bid and draws three cards."
+      },
+      {
+        "text": "Each player may bid life. You start the bidding with a bid of any number. In turn order, each player may top the high bid. The bidding ends if the high bid stands. The high bidder loses life equal to the high bid and draws two cards."
+      }
+    ],
+    "counterExamples": [
+      "Each player may bid life. You start the bidding with a bid of any number. In turn order, each player may top the high bid. The bidding ends if the high bid stands. The high bidder loses life equal to the high bid and discards three cards.",
+      "Each player may bid life. You start the bidding with a bid of any number. In turn order, each player may top the high bid. The bidding ends if the high bid stands. The high bidder gains life equal to the high bid and draws three cards.",
+      "Each player may bid life. You start the bidding with a bid of any number. The high bidder loses life equal to the high bid and draws three cards."
+    ]
+  },
+  {
+    "id": "eff.edhb49.redistribute.lifeTotals",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 119.5",
+      "CR 608.2d"
+    ],
+    "pattern": "redistribute any number of players' life totals",
+    "build": {
+      "op": "redistributeLife",
+      "who": {
+        "ref": "you"
+      }
+    },
+    "consumes": [
+      "any number"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, redistribute any number of players' life totals."
+      },
+      {
+        "text": "{5}, {T}: Redistribute any number of players' life totals."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, redistribute any number of players' hands.",
+      "When ~ enters, redistribute two players' life totals.",
+      "When ~ enters, target player redistributes any number of players' life totals."
+    ]
+  },
+  {
+    "id": "eff.edhb49.choose.youThenOthers.notControlled.destroyOther",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 701.8a",
+      "CR 109.4"
+    ],
+    "pattern": "choose ( a | an ) {f:Filter} you don't control , then each other player chooses ( a | an ) {g:Filter} they don't control that hasn't been chosen this way . destroy all other {h:Filter}",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$f"
+            ],
+            "controller": "opponent"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "chosen"
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "each",
+          "who": "opponent"
+        },
+        "startingWith": {
+          "ref": "active"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$g"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "controller": {
+                    "ref": "iterating"
+                  }
+                },
+                {
+                  "is": {
+                    "ref": "bound",
+                    "name": "chosen"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "unchosen": true,
+        "as": "chosen2"
+      },
+      {
+        "op": "destroy",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$h"
+            ],
+            "not": {
+              "is": {
+                "ref": "union",
+                "of": [
+                  {
+                    "ref": "bound",
+                    "name": "chosen"
+                  },
+                  {
+                    "ref": "bound",
+                    "name": "chosen2"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ],
+    "needs": [
+      "op:chooseObjects.unchosen",
+      "op:chooseObjects.startingWith"
+    ],
+    "consumes": [
+      "each",
+      "each other",
+      "other",
+      "they",
+      "then",
+      "all",
+      "chosen",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "Choose an artifact you don't control, then each other player chooses an artifact they don't control that hasn't been chosen this way. Destroy all other artifacts."
+      },
+      {
+        "text": "When ~ enters, choose a creature you don't control, then each other player chooses a creature they don't control that hasn't been chosen this way. Destroy all other creatures."
+      }
+    ],
+    "counterExamples": [
+      "Choose an artifact you don't control, then each other player chooses an artifact they control that hasn't been chosen this way. Destroy all other artifacts.",
+      "Choose an artifact you don't control, then each other player chooses an artifact they don't control that hasn't been chosen this way. Exile all other artifacts.",
+      "Choose an artifact you control, then each other player chooses an artifact they don't control that hasn't been chosen this way. Destroy all other artifacts."
+    ]
+  },
+  {
+    "id": "eff.edhb49.choose.eachDifferentPower",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2d",
+      "CR 208.1",
+      "CR 608.2c"
+    ],
+    "pattern": "for each different power among creatures on the battlefield , choose a creature with that power",
+    "build": {
+      "op": "chooseObjects",
+      "who": {
+        "ref": "you"
+      },
+      "from": {
+        "ref": "each",
+        "filter": {
+          "types": [
+            "Creature"
+          ]
+        }
+      },
+      "min": 1,
+      "max": 1,
+      "eachDistinct": "power",
+      "as": "chosen"
+    },
+    "needs": [
+      "op:chooseObjects.eachDistinct"
+    ],
+    "consumes": [
+      "each",
+      "for each",
+      "different",
+      "that"
+    ],
+    "examples": [
+      {
+        "text": "For each different power among creatures on the battlefield, choose a creature with that power. Exile each creature not chosen this way."
+      },
+      {
+        "text": "When ~ enters, for each different power among creatures on the battlefield, choose a creature with that power. Return each creature not chosen this way to its owner's hand."
+      }
+    ],
+    "counterExamples": [
+      "For each different toughness among creatures on the battlefield, choose a creature with that toughness. Exile each creature not chosen this way.",
+      "For each different power among creatures you control, choose a creature with that power. Exile each creature not chosen this way.",
+      "For each different power among creatures on the battlefield, choose two creatures with that power. Exile each creature not chosen this way."
+    ]
+  }
+]

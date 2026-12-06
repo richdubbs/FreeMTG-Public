@@ -1,0 +1,86 @@
+// Goreclaw, Terror of Qal Sisma — Tramplesaurus Rex Upgraded
+// Format: Commander
+// Cover: Goreclaw, Terror of Qal Sisma
+// Notes: Exploits Goreclaw's cost reduction to deploy terrifying power-4-or-greater threats ahead of curve while chaining continuous card draw. Overwhelms opponents with a relentless trampling herd augmented by power buffs and combat-damage engines.
+
+Commander
+1 Goreclaw, Terror of Qal Sisma
+
+Main
+1 Apex Altisaur
+1 Apex Devastator
+1 Arasta of the Endless Web
+1 Augur of Autumn
+1 Bala Ged Recovery // Bala Ged Sanctuary
+1 Beast Whisperer
+1 Beast Within
+1 Birds of Paradise
+1 Bonders' Enclave
+1 Boseiju, Who Endures
+1 Bridgeworks Battle // Tanglespan Bridgeworks
+1 Carnage Tyrant
+1 Challenger Troll
+1 Collective Resistance
+1 Cultivate
+1 Defiler of Vigor
+1 Delighted Halfling
+1 Disciple of Freyalise // Garden of Freyalise
+1 Elder Gargaroth
+1 Elemental Bond
+1 Elvish Mystic
+1 Emerald Medallion
+1 Ezuri's Predation
+1 Fanatic of Rhonas
+23 Forest
+1 Fyndhorn Elves
+1 Garruk's Packleader
+1 Garruk's Uprising
+1 Gemrazer
+1 Ghalta, Primal Hunger
+1 Giant-Man, Gargantuan Genius
+1 God-Eternal Rhonas
+1 Guardian Project
+1 Heroic Intervention
+1 Hulking Raptor
+1 Ilysian Caryatid
+1 Kenrith's Transformation
+1 Kogla, the Titan Ape
+1 Krosan Grip
+1 Llanowar Elves
+1 Mosswort Bridge
+1 Nature's Claim
+1 Nature's Lore
+1 Nykthos, Shrine to Nyx
+1 Nylea, Keen-Eyed
+1 Ohran Frostfang
+1 Outcaster Trailblazer
+1 Overwhelming Stampede
+1 Rampant Growth
+1 Regal Force
+1 Reliquary Tower
+1 Return of the Wildspeaker
+1 Rhonas's Monument
+1 Ripjaw Raptor
+1 Rogue's Passage
+1 Scavenging Ooze
+1 Scrapshooter
+1 Shamanic Revelation
+1 Shifting Woodland
+1 Silverback Elder
+1 Sol Ring
+1 Surrak and Goreclaw
+1 Swiftfoot Boots
+1 Talon Gates of Madara
+1 Tamiyo's Safekeeping
+1 Terrian, World Tyrant
+1 Thorn Mammoth
+1 Three Visits
+1 Toski, Bearer of Secrets
+1 Tribute to the World Tree
+1 Turntimber Symbiosis // Turntimber, Serpentine Wood
+1 Tyvar's Stand
+1 Up the Beanstalk
+1 Vaultborn Tyrant
+1 Vizier of the Menagerie
+1 War Room
+1 Yavimaya, Cradle of Growth

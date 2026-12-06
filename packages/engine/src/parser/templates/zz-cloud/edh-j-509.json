@@ -1,0 +1,53 @@
+[
+  {
+    "id": "eff.edhj509.attacking.noTap.dur.if",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 508.1f",
+      "CR 702.20b",
+      "CR 611.2a"
+    ],
+    "pattern": "attacking doesn't cause creatures you control to tap {d:Dur} if {c:Cond}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "attackNoTap",
+          "of": {
+            "types": [
+              "Creature"
+            ],
+            "controller": "you"
+          },
+          "while": "$c"
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "Attacking doesn't cause creatures you control to tap this combat if you control an artifact."
+      },
+      {
+        "text": "Attacking doesn't cause creatures you control to tap this turn if ~ is tapped."
+      }
+    ],
+    "counterExamples": [
+      "Attacking doesn't cause creatures you control to tap this combat.",
+      "Attacking doesn't cause creatures you control to untap this combat if you control an artifact.",
+      "Attacking causes creatures you control to tap this combat if you control an artifact.",
+      "Attacking doesn't cause creatures to tap this combat if you control an artifact.",
+      "Attacking doesn't cause creatures your opponents control to tap this combat if you control an artifact."
+    ]
+  }
+]

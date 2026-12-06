@@ -1,0 +1,156 @@
+[
+  {
+    "id": "eff.edhj603.cast.costsLessThisWay",
+    "kind": "effect",
+    "since": 603,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 601.2f",
+      "CR 118.7",
+      "CR 608.2g"
+    ],
+    "pattern": "you may cast {o:Obj} . ( it | ~ ) costs {m:ManaCost} less to cast this way",
+    "build": {
+      "op": "cast",
+      "who": {
+        "ref": "you"
+      },
+      "what": "$o",
+      "optional": true,
+      "costChange": {
+        "kind": "reduce",
+        "mana": "$m"
+      }
+    },
+    "consumes": [
+      "may",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, exile the top card of your library. You may cast it. It costs {2} less to cast this way."
+      },
+      {
+        "text": "At the beginning of your end step, exile the top card of your library. You may cast that card. It costs {4} less to cast this way."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your upkeep, exile the top card of your library. You may cast it. It costs {2} more to cast this way.",
+      "At the beginning of your upkeep, exile the top card of your library. You may cast it without paying its mana cost. It costs {2} less to cast this way.",
+      "At the beginning of your upkeep, exile the top card of your library. You may cast it. They cost {2} less to cast this way."
+    ]
+  },
+  {
+    "id": "eff.edhj603.creatureCastThisWay.gainsDur",
+    "kind": "effect",
+    "since": 603,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 400.7a",
+      "CR 400.7h",
+      "CR 611.2a",
+      "CR 613.1f",
+      "CR 608.2c"
+    ],
+    "pattern": "if you cast a creature spell this way , it gains {a:Abilities} {d:Dur}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "each",
+            "filter": {
+              "is": {
+                "ref": "bound",
+                "name": "@castThisWay"
+              },
+              "types": [
+                "Creature"
+              ],
+              "zone": "stack"
+            }
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "add": "$a"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "When this creature enters, target opponent reveals cards from the top of their library until they reveal a creature card. You may cast that card without paying its mana cost. If you cast a creature spell this way, it gains haste until end of turn."
+      },
+      {
+        "text": "{3}, {T}: Exile the top card of your library. You may cast that card without paying its mana cost. If you cast a creature spell this way, it gains trample until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "Exile the top card of your library. You may cast that card without paying its mana cost. If you cast an instant spell this way, it gains haste until end of turn.",
+      "Exile the top card of your library. You may cast that card. If you cast a creature spell this way, it gains haste until end of turn.",
+      "Exile the top card of your library. You may cast that card without paying its mana cost. If you cast a creature spell this way, it gets +2/+2 until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhj603.removeCounter.eachOtherCardYouOwnInExile",
+    "kind": "effect",
+    "since": 603,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 122.1",
+      "CR 109.2",
+      "CR 400.7",
+      "CR 608.2c"
+    ],
+    "pattern": "remove a {k:CounterKind} counter from each other card you own in exile",
+    "build": {
+      "op": "removeCounters",
+      "from": {
+        "ref": "each",
+        "filter": {
+          "owner": "you",
+          "zone": "exile",
+          "isCard": true,
+          "not": {
+            "is": {
+              "ref": "bound",
+              "name": "@exiledByAbility"
+            }
+          }
+        }
+      },
+      "kind": "$k",
+      "count": 1
+    },
+    "consumes": [
+      "each",
+      "each other",
+      "other"
+    ],
+    "examples": [
+      {
+        "text": "{T}: Draw a card, then exile a card from your hand and put a number of time counters on it equal to its mana value. Then remove a time counter from each other card you own in exile."
+      },
+      {
+        "text": "{T}: Exile a card from your hand and put three time counters on it. Then remove a time counter from each other card you own in exile."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Draw a card, then exile a card from your hand and put a number of time counters on it equal to its mana value. Then remove a time counter from each card you own in exile.",
+      "{T}: Draw a card, then exile a card from your hand and put a number of time counters on it equal to its mana value. Then remove two time counters from each other card you own in exile.",
+      "{T}: Draw a card. Then remove a time counter from each other card you own in exile."
+    ],
+    "priority": 1
+  }
+]

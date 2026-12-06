@@ -1,0 +1,90 @@
+[
+  {
+    "id": "trg.edhb32.dealtExcess.one",
+    "kind": "trigger",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 120.10",
+      "CR 603.2"
+    ],
+    "pattern": "whenever ( a | an ) {f:Filter} is dealt excess damage",
+    "build": {
+      "on": [
+        {
+          "ev": "damage",
+          "recipient": {
+            "object": "$f"
+          },
+          "excess": true
+        }
+      ]
+    },
+    "consumes": [
+      "whenever"
+    ],
+    "needs": [
+      "feature:ev.damage.excess"
+    ],
+    "examples": [
+      {
+        "text": "Whenever a creature an opponent controls is dealt excess damage, you gain 1 life."
+      },
+      {
+        "text": "Whenever an artifact creature you control is dealt excess damage, draw a card."
+      }
+    ],
+    "counterExamples": [
+      "Whenever a creature an opponent controls is dealt excess noncombat damage, you gain 1 life.",
+      "Whenever a creature an opponent controls is dealt damage, you gain 1 life.",
+      "Whenever one or more creatures an opponent controls are dealt excess damage, you gain 1 life."
+    ]
+  },
+  {
+    "id": "eff.edhb32.forEachLifeLost.unlessYou",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "priority": 1,
+    "cr": [
+      "CR 119.3",
+      "CR 608.2c",
+      "CR 118.12a"
+    ],
+    "pattern": "for each 1 life you lost , {e:Effects} unless you {c:Cost}",
+    "build": {
+      "op": "repeat",
+      "times": {
+        "q": "eventAmount"
+      },
+      "do": [
+        {
+          "op": "pay",
+          "who": {
+            "ref": "you"
+          },
+          "cost": "$c",
+          "else": "$e"
+        }
+      ]
+    },
+    "consumes": [
+      "each",
+      "unless"
+    ],
+    "examples": [
+      {
+        "text": "Whenever you lose life, for each 1 life you lost, sacrifice a creature unless you discard a card."
+      },
+      {
+        "text": "Whenever you lose life, for each 1 life you lost, sacrifice a land unless you discard two cards."
+      }
+    ],
+    "counterExamples": [
+      "Whenever you lose life, for each 2 life you lost, sacrifice a creature unless you discard a card.",
+      "Whenever you lose life, sacrifice a creature unless you discard a card.",
+      "Whenever you lose life, for each 1 life you lost, sacrifice a creature."
+    ]
+  }
+]

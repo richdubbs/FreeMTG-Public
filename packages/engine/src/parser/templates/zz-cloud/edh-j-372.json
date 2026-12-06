@@ -1,0 +1,73 @@
+[
+  {
+    "id": "rid.edhj372.removeFromCombat.unblockThenReblock",
+    "kind": "rider",
+    "cr": [
+      "CR 506.4",
+      "CR 509.1h",
+      "CR 506.3e",
+      "CR 608.2c"
+    ],
+    "pattern": "creatures it was blocking that hadn't become blocked by another creature this combat become unblocked , then it blocks an attacking creature of your choice",
+    "build": {
+      "$patchPrevious": {
+        "reblock": true
+      }
+    },
+    "attachTo": "removeFromCombat",
+    "consumes": [
+      "another",
+      "become",
+      "then"
+    ],
+    "priority": 1,
+    "examples": [
+      {
+        "text": "{2}, {T}: Remove target blocking creature from combat. Creatures it was blocking that hadn't become blocked by another creature this combat become unblocked, then it blocks an attacking creature of your choice."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Remove target blocking creature from combat. Creatures it was blocking that hadn't become blocked by another creature this combat become unblocked.",
+      "{T}: Remove target blocking creature from combat. Creatures it was blocking that hadn't become blocked by another creature this combat become unblocked, then it blocks target attacking creature.",
+      "{T}: Remove target blocking creature from combat. Creatures it was blocking become unblocked, then it blocks an attacking creature of your choice.",
+      "{2}, {T}: Remove target blocking creature from combat. Creatures it was blocking that hadn't become blocked by another creature this combat become unblocked, then it blocks a creature of your choice."
+    ],
+    "status": "stable",
+    "since": 372
+  },
+  {
+    "id": "rid.edhj372.damage.controllerMayRedirectToCreature",
+    "kind": "rider",
+    "cr": [
+      "CR 614.9",
+      "CR 120.3",
+      "CR 608.2d"
+    ],
+    "pattern": "that player or that planeswalker 's controller may choose a creature they control and have ~ deal that damage to it instead",
+    "build": {
+      "$patchPrevious": {
+        "redirect": true
+      }
+    },
+    "attachTo": "damage",
+    "consumes": [
+      "may",
+      "instead"
+    ],
+    "priority": 1,
+    "examples": [
+      {
+        "text": "~ deals 4 damage to target player or planeswalker. That player or that planeswalker's controller may choose a creature they control and have ~ deal that damage to it instead."
+      }
+    ],
+    "counterExamples": [
+      "~ deals 4 damage to target player or planeswalker. That player or that planeswalker's controller may choose a creature they control and have ~ deal that damage to it.",
+      "~ deals 4 damage to target player or planeswalker. That player or that planeswalker's controller may choose a creature an opponent controls and have ~ deal that damage to it instead.",
+      "~ deals 4 damage to target player or planeswalker. That player or that planeswalker's controller may choose a creature they control and have ~ deal half that damage to it instead.",
+      "~ deals 4 damage to target creature or planeswalker. That player or that planeswalker's controller may choose a creature they control and have ~ deal that damage to it instead.",
+      "~ deals 4 damage to target player or planeswalker. That player or that planeswalker's controller chooses a creature they control and has ~ deal that damage to it instead."
+    ],
+    "status": "stable",
+    "since": 372
+  }
+]

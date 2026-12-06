@@ -1,0 +1,156 @@
+[
+ {
+  "card": "Musician",
+  "expect": "full",
+  "verified": "edh-j-512 review, by hand against the Oracle text and the rules cited (CR from memory, unverified: CR 113.1, 113.3, 611.2a, 613.1f, 118.12a, 122.1, 701.8) (eff.edhj512.ifLacksAbility.gainsIt, eff.edhj512.destroySelf.unlessPay.perCounter): cumulative upkeep {1}; {T}: put a music counter on target creature (any creature, not up to one, not only the controller's), then, if that creature does not already have the ability with exactly the quoted words, it gains it permanently (no duration, CR 611.2a: the effect is from a resolving spell or ability so it lasts until the object leaves the battlefield; layer 6, CR 613.1f); the granted upkeep trigger belongs to the creature (the controller of the creature pays {1} for each music counter on it or destroys it). Held-out, held-out; EDHREC rank 23101.",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "cost": {
+       "mana": [
+        {
+         "amount": 1,
+         "kind": "generic"
+        }
+       ]
+      },
+      "keyword": "cumulative upkeep",
+      "kind": "keyword",
+      "prov": {
+       "by": "keyword",
+       "id": "cumulative upkeep"
+      },
+      "src": [
+       0
+      ]
+     },
+     {
+      "cost": {
+       "tap": true
+      },
+      "effect": {
+       "steps": [
+        {
+         "count": 1,
+         "kind": "music",
+         "on": {
+          "id": "t0",
+          "ref": "target"
+         },
+         "op": "putCounters"
+        },
+        {
+         "cond": {
+          "cond": "not",
+          "of": {
+           "cond": "matches",
+           "filter": {
+            "abilityText": "At the beginning of your upkeep, destroy this creature unless you pay {1} for each music counter on it."
+           },
+           "object": {
+            "id": "t0",
+            "ref": "target"
+           }
+          }
+         },
+         "op": "if",
+         "then": [
+          {
+           "duration": {
+            "d": "permanent"
+           },
+           "effects": [
+            {
+             "affects": {
+              "id": "t0",
+              "ref": "target"
+             },
+             "mods": [
+              {
+               "add": [
+                {
+                 "effect": {
+                  "steps": [
+                   {
+                    "cost": {
+                     "mana": [
+                      {
+                       "amount": 1,
+                       "kind": "generic"
+                      }
+                     ]
+                    },
+                    "else": [
+                     {
+                      "op": "destroy",
+                      "what": {
+                       "ref": "self"
+                      }
+                     }
+                    ],
+                    "op": "pay",
+                    "times": {
+                     "kind": "music",
+                     "on": {
+                      "ref": "self"
+                     },
+                     "q": "counters"
+                    },
+                    "who": {
+                     "ref": "you"
+                    }
+                   }
+                  ],
+                  "targets": []
+                 },
+                 "kind": "triggered",
+                 "trigger": {
+                  "on": [
+                   {
+                    "ev": "step",
+                    "step": "upkeep",
+                    "whose": "you"
+                   }
+                  ]
+                 }
+                }
+               ],
+               "layer": 6
+              }
+             ],
+             "s": "continuous"
+            }
+           ],
+           "op": "effect"
+          }
+         ]
+        }
+       ],
+       "targets": [
+        {
+         "filter": {
+          "types": [
+           "Creature"
+          ]
+         },
+         "id": "t0",
+         "kind": "object",
+         "max": 1,
+         "min": 1
+        }
+       ]
+      },
+      "kind": "activated",
+      "prov": {
+       "by": "template"
+      },
+      "src": [
+       1
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

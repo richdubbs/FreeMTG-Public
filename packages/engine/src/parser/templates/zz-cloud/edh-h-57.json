@@ -1,0 +1,78 @@
+[
+ {
+  "id": "eff.edhh57.groupAttacksIfAble.nextEnd.destroyThoseThatDidntAttack",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 508.1d",
+   "CR 611.2c",
+   "CR 603.7c",
+   "CR 701.8a"
+  ],
+  "pattern": "{f:Filter} attack this turn if able . at the beginning of the next end step , destroy each of those creatures that didn't attack this turn",
+  "build": [
+   {
+    "op": "effect",
+    "duration": {
+     "d": "endOfTurn"
+    },
+    "effects": [
+     {
+      "s": "restrict",
+      "subject": {
+       "ref": "each",
+       "filter": "$f"
+      },
+      "mode": "mustIfAble",
+      "action": "attack"
+     }
+    ],
+    "as": "forced"
+   },
+   {
+    "op": "delay",
+    "when": {
+     "at": "step",
+     "step": "end",
+     "next": true
+    },
+    "do": [
+     {
+      "op": "destroy",
+      "what": {
+       "ref": "each",
+       "filter": {
+        "is": {
+         "ref": "bound",
+         "name": "forced"
+        },
+        "attackedThisTurn": false
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "subject": "none",
+  "consumes": [
+   "each",
+   "next",
+   "if",
+   "if able"
+  ],
+  "examples": [
+   {
+    "text": "{T}: Creatures target player controls attack this turn if able. At the beginning of the next end step, destroy each of those creatures that didn't attack this turn."
+   },
+   {
+    "text": "{2}: Goblin creatures your opponents control attack this turn if able. At the beginning of the next end step, destroy each of those creatures that didn't attack this turn."
+   }
+  ],
+  "counterExamples": [
+   "{T}: Creatures target player controls attack this turn if able. At the beginning of the next end step, destroy each of those creatures that attacked this turn.",
+   "{T}: Creatures target player controls block this turn if able. At the beginning of the next end step, destroy each of those creatures that didn't attack this turn.",
+   "{T}: Creatures target player controls attack this turn if able. At the beginning of the next end step, exile each of those creatures that didn't attack this turn."
+  ]
+ }
+]

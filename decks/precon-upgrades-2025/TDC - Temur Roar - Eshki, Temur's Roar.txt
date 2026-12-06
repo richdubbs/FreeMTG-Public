@@ -1,0 +1,104 @@
+// Eshki, Temur's Roar — Temur Roar Upgraded
+// Format: Commander
+// Cover: Eshki, Temur's Roar
+// Notes: Rapidly curves into aggressive 4-power beaters and colossal 6-power monsters to trigger Eshki's explosive card draw and table-wide burn. Efficient cost reducers and ferocious synergies maintain relentless tempo while burning down all three opponents simultaneously.
+
+Commander
+1 Eshki, Temur's Roar
+
+Main
+1 An Offer You Can't Refuse
+1 Apex Altisaur
+1 Arcane Signet
+1 Bala Ged Recovery // Bala Ged Sanctuary
+1 Beast Within
+1 Birds of Paradise
+1 Blasphemous Act
+1 Bonehoard Dracosaur
+1 Boseiju, Who Endures
+1 Breeding Pool
+1 Bridgeworks Battle // Tanglespan Bridgeworks
+1 Carnage Tyrant
+1 Chaos Warp
+1 Command Tower
+1 Commercial District
+1 Counterspell
+1 Defiler of Vigor
+1 Delighted Halfling
+1 Disciple of Freyalise // Garden of Freyalise
+1 Dreamroot Cascade
+1 Elemental Bond
+1 Etali, Primal Conqueror // Etali, Primal Sickness
+1 Exotic Orchard
+1 Fanatic of Rhonas
+1 Farseek
+4 Forest
+1 Garruk's Uprising
+1 Ghalta, Primal Hunger
+1 Ghalta, Stampede Tyrant
+1 Goreclaw, Terror of Qal Sisma
+1 Halana and Alena, Partners
+1 Hedge Maze
+1 Heroic Intervention
+1 Hulking Raptor
+1 Hullbreaker Horror
+1 Ilysian Caryatid
+1 Island
+1 Karplusan Forest
+1 Kessig Wolf Run
+1 Ketria Triome
+1 Kogla and Yidaro
+1 Kogla, the Titan Ape
+1 Lightning Greaves
+1 Lovestruck Beast // Heart's Desire
+1 Misty Rainforest
+2 Mountain
+1 Nature's Lore
+1 Negate
+1 Nezahal, Primal Tide
+1 Old One Eye
+1 Otawara, Soaring City
+1 Outcaster Trailblazer
+1 Pongify
+1 Questing Beast
+1 Railway Brawler
+1 Rapid Hybridization
+1 Reflecting Pool
+1 Rejuvenating Springs
+1 Return of the Wildspeaker
+1 Rhonas the Indomitable
+1 Rishkar's Expertise
+1 Roaming Throne
+1 Rockfall Vale
+1 Sarkhan's Unsealing
+1 Scalding Tarn
+1 Selvala, Heart of the Wilds
+1 Shadowspear
+1 Shatterskull Smashing // Shatterskull, the Hammer Pass
+1 Shifting Ceratops
+1 Shivan Reef
+1 Sink into Stupor // Soporific Springs
+1 Sol Ring
+1 Spire Garden
+1 Steam Vents
+1 Stomping Ground
+1 Stormcarved Coast
+1 Stubborn Denial
+1 Surrak and Goreclaw
+1 Surrak Dragonclaw
+1 Surrak, the Hunt Caller
+1 Swan Song
+1 Talisman of Curiosity
+1 Talisman of Impulse
+1 Temur Ascendancy
+1 Temur Sabertooth
+1 Terror of the Peaks
+1 Three Visits
+1 Thundering Falls
+1 Titan of Industry
+1 Training Center
+1 Tribute to the World Tree
+1 Turntimber Symbiosis // Turntimber, Serpentine Wood
+1 Wooded Foothills
+1 Xenagos, God of Revels
+1 Yavimaya Coast

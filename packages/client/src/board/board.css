@@ -1,0 +1,5265 @@
+/*
+ * Game board, laid out like MTG Arena. Theme colours come from the brand variables (theme.ts) and theme/styles.css; the mana and
+ * frame colours below are our own (no Wizards symbols or frames). The table is a size container: every card size follows the table's height and width, so
+ * both battlefields, both hands and the side rail (stack, log, turn, prompt) fit from about 1000x640 up (measured at 1098x698 and 1400x900).
+ *
+ * Card images (ARCHITECTURE.md "Card images"): nothing here changes or covers a card image. Highlights and depth are box shadows outside the frame,
+ * phased-out is a dashed outline outside it, hand cards overlap only while no Scryfall image can be on screen, a crowded row scrolls (its hints sit only
+ * over the edge of a card the row already cuts), and every state rule
+ * targets a slot's own frame (`.board-card.x > .board-card-image`), never an attachment's. Keyframes, container queries and the fx layer live in arena.css.
+ */
+.game-board {
+  --rail-w: clamp(256px, 25vw, 360px);
+  --ratio: 1.4;
+  --mana-w: #f4ecd2;
+  /* blue and green dark enough for white glyph text (WCAG 1.4.3: 5.8:1 and 5.4:1) */
+  --mana-u: #1f66b3;
+  --mana-b: #4a4152;
+  --mana-r: #d2452f;
+  --mana-g: #1f7a3a;
+  --mana-c: #a9a9b3;
+  --hl-playable: var(--accent);
+  /* A land playable from the graveyard, shown in the hand (Hand.tsx). */
+  --hl-graveyard: #c27bff;
+  --hl-select: var(--accent-2);
+  --danger: #ff6b6b;
+  /* Card depth: a thin dark edge under the frame and a soft shadow on the table. */
+  --card-depth: 0 1px 0 rgba(0, 0, 0, 0.7), 0 2px 0 rgba(2, 6, 16, 0.85), 0 3px 0 rgba(2, 6, 16, 0.7), 0 7px 8px -2px rgba(0, 0, 0, 0.7), 0 14px 22px rgba(0, 0, 0, 0.55);
+  --card-depth-lift: 0 1px 0 rgba(0, 0, 0, 0.7), 0 2px 0 rgba(2, 6, 16, 0.85), 0 16px 26px rgba(0, 0, 0, 0.62);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--rail-w);
+  grid-template-rows: minmax(0, 1fr);
+  /* The parent's height (the game screen's slot below its top bar); 100vh would push the rail below the window. */
+  height: 100%;
+  min-height: 520px;
+  overflow: hidden;
+  background: #02050c;
+  color: var(--text);
+  /* rem, not px: the table's text follows the look's text size and the browser's own text size (13px at the usual 16px). */
+  font-size: 0.8125rem;
+}
+
+.game-board button {
+  min-width: 0;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  --btn-depth: 3px;
+}
+
+/* ---- the table ------------------------------------------------------------------------------------------------------------------ */
+
+/* The zoom is positioned in here, so it never covers the side rail with the stack. */
+.board-main {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  /* Clipped, not a scroll box: focusing a hand card (its lower part sits below the table's edge) would otherwise scroll the whole table up. */
+  overflow: clip;
+  container-type: size;
+  container-name: board-table; /* the table's own height queries name it: the own battlefield below is a size container too */
+}
+
+/*
+ * Card widths from the table's size (the table is the size container; these are registered lengths in arena.css, so they are computed here, against the
+ * table, and inherited as pixels): the far side a little smaller than the near side, the hand largest. These are the creatures' widths; the row behind them is drawn a little smaller (`.bf-support`).
+ * The zone layer beside the stage (GameBoard.tsx) takes the same widths: a zone viewer's cards are drawn at the hand's size.
+ */
+.arena-stage,
+.zone-layer {
+  /* less a fixed part: the labels, the band and the paddings take the same pixels on a short table, which leaves less room per card */
+  --cw-far: clamp(44px, min(calc(18.5cqh - 16px), 12.2cqw), 184px);
+  --cw-near: clamp(48px, min(calc(20.5cqh - 18px), 13.6cqw), 210px);
+  --cw-hand: clamp(112px, min(28cqh, 17cqw), 250px);
+  --disc: clamp(50px, 11cqh, 96px);
+  --pile-w: clamp(26px, 5cqh, 46px);
+  --back-w: clamp(22px, 4.6cqh, 40px);
+  --cw-s: var(--cw-near);
+  --cw-n: var(--cw-hand);
+}
+
+.arena-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 12px 2px;
+}
+
+.fx-under,
+.fx-arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.fx-under {
+  z-index: 0;
+}
+
+.fx-arrows {
+  z-index: 1;
+  overflow: visible;
+}
+
+.board-top,
+.board-middle,
+.board-bottom {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+.board-top {
+  flex: 1 1 0;
+  display: flex;
+  gap: 8px;
+  min-height: 0;
+}
+
+.board-top > .side {
+  flex: 1;
+}
+
+/* The band only shows the step and the result: a card that reaches under it (an attacker stepping forward, a crowded row) still takes the click or tap. */
+.board-middle {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 0;
+  pointer-events: none;
+}
+
+.board-bottom {
+  flex: 1.22 1 0;
+  display: flex;
+  min-height: 0;
+}
+
+.board-bottom > .side {
+  flex: 1;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/*
+ * The strip with the hand, the identity disc and the piles: at the top edge for the opponents (hand of backs, then disc and piles at the right), along the
+ * bottom for the viewer (piles and disc at the left, then the hand across the rest).
+ */
+.side-bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  gap: 10px;
+  min-width: 0;
+}
+
+.side-bar:has(> .hand:not(:empty)) {
+  --hand-floor: calc(var(--back-w) * 1.9);
+}
+
+.game-board[data-overlap='no'] .side-bar:has(> .hand-open:not(:empty)) {
+  --hand-floor: calc(var(--back-w) * 3.2);
+}
+
+.side-top > .side-bar {
+  grid-template-columns: minmax(var(--hand-floor, 0px), 1fr) minmax(0, max-content);
+  align-items: start;
+}
+
+/*
+ * The viewer's side: the battlefield across the whole width, and along the bottom edge the piles and the disc at the left, the
+ * hand in the middle (its cards never wider than its column: they overlap instead, Hand.tsx) and the prompt's action buttons at the right (`.table-actions`).
+ * The strip's box is dropped (`display: contents`) and its parts placed on this grid; the two side columns share the room equally, so the hand stays centred.
+ */
+.side-bottom {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.side-bottom > .battlefield {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.side-bottom > .side-bar {
+  display: contents;
+}
+
+.side-bottom .seat-cluster {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+}
+
+.side-bottom .hand {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+/*
+ * The current prompt's action buttons (Pass, Auto pay, Attack with all, OK ...) on the table at the bottom right, Arena style: the prompt in the rail keeps
+ * its question and choices and sends its rows of buttons here (prompts/PromptActions.tsx, styled by prompts.css). The main action is the big button at
+ * the bottom.
+ */
+.table-actions {
+  grid-column: 3;
+  grid-row: 2;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+  max-width: clamp(148px, 18cqw, 204px);
+  padding: 0 0 8px 6px;
+}
+
+/*
+ * The plate's glass and gaps let the pointer through (an attacking or lifted card may reach toward it), and only its controls take clicks.
+ */
+.table-actions,
+.table-actions * {
+  pointer-events: none;
+}
+
+.table-actions :is(button, input, select, textarea, label, a, [role='button'], [tabindex]) {
+  pointer-events: auto;
+}
+
+.table-actions:empty {
+  padding: 0;
+}
+
+/*
+ * A decision drawn large over the table, Arena style (the opening hand, assigning combat damage): the prompt fills this layer
+ * (prompts/stage.tsx, styled in prompts.css). Over the cards and under the zoom, so a card on it can still be pointed at and read.
+ */
+.decision-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  container-type: size;
+  pointer-events: none;
+}
+
+/* Hidden, not removed: taking an absolutely positioned box in or out of the table (a size container) lays the whole table out and styles it again (perf,
+   see .board-side). */
+.decision-stage:empty {
+  visibility: hidden;
+}
+
+.seat-cluster {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  min-width: 0;
+  padding-bottom: 8px;
+}
+
+.side-top .seat-cluster {
+  align-items: flex-start;
+}
+
+/* At the top edge nothing is below the opponent's disc and piles but their battlefield, which needs the room. */
+.board-top .seat-cluster {
+  padding-bottom: 0;
+}
+
+/* Battlefield */
+.battlefield {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 2px;
+  min-width: 0;
+  min-height: 0;
+}
+
+/*
+ * On the two-player and across-the-top tables each battlefield is a size container, so its two rows also fit its height: `--cw-fit` is the widest
+ * creature for which the creature row and the row behind it (0.78 as wide), their markers and paddings, stand in the box (the table's own widths
+ * stay the limit when they are smaller). A short table (a phone) gets smaller cards instead of rows that run under the hand or the action plate.
+ */
+.board-top .side > .battlefield,
+.board-bottom .side-bottom > .battlefield {
+  container-type: size;
+  --cw-fit: calc((100cqh - 52px) / 2.5);
+}
+
+/*
+ * Cards never shrink below 26px for the height (`.bf-slot`). When even that does not fit (a phone while the action plate is tall), the viewer's rows
+ * run over toward the middle of the table, never down under the hand or the plate: laid out from the bottom, the overflow goes up. The rows keep their
+ * order on screen (the creatures above the row behind them) and in the page.
+ */
+.board-bottom .side-bottom > .battlefield {
+  flex-direction: column-reverse;
+  /* flex-start is the bottom here, so an overflow runs to the end, upward (`safe` would fall back to the box's top and push it down) */
+  justify-content: flex-start;
+}
+
+/* A row behind the creatures with no cards in it takes no height, which a short box needs for its creatures. */
+.bf-support:not(:has(.bf-slot)) > .bf-row {
+  min-height: 0;
+  padding-block: 0;
+}
+
+.board-bottom .side-bottom > .battlefield > .bf-support {
+  order: -1;
+}
+
+.bf-far {
+  justify-content: space-evenly;
+}
+
+/*
+ * A row stays inside its battlefield's box, on one line: its cards share its width (`--n` cards needing `--units` card widths, set by Battlefield.tsx) and
+ * shrink to fit down to `--cw-min`, a size whose name can still be read; past that the row scrolls sideways (rowScroll.ts marks it `data-scroll`), never
+ * wrapping onto lines that would run under the hand or the action plate. `safe` keeps the first card reachable when the cards are wider than the row.
+ */
+.bf-row {
+  --cw-min: 40px;
+  /* the row's card width: the table's, or less when the battlefield's height asks for it (`--fit-k`: the row behind the creatures is 0.78 as wide) */
+  --cw-eff: min(var(--cw-row, var(--cw-near)), calc(var(--cw-fit, 1000px) * var(--fit-k, 1)));
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: safe center;
+  align-items: flex-end;
+  gap: var(--bf-gap, 6px);
+  flex: none;
+  min-width: 0;
+  min-height: calc(var(--cw-eff) * var(--ratio) * 0.72);
+  padding: 2px 4px;
+  container-type: inline-size;
+}
+
+/*
+ * A crowded row scrolls sideways (a vertical wheel scrolls it too, rowScroll.ts). A scrolling box clips both ways, so its padding above and below (taken
+ * back by a negative margin: the layout is the same) leaves room for an attachment's peek and a lifted, attacking or blocking card; the scroll bar
+ * stays visible as the hint that more cards are there, and an arrow marks each end that holds hidden cards.
+ */
+.bf-row[data-scroll] {
+  --bleed: calc(min(var(--cw-min), var(--cw-eff)) * var(--ratio) * 0.4);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) rgba(255, 255, 255, 0.08);
+  padding-block: var(--bleed);
+  margin-block: calc(-1 * var(--bleed));
+}
+
+.side-top .bf-creatures[data-scroll] {
+  padding-bottom: 8px;
+  margin-bottom: 0;
+}
+
+.bf-row[data-scroll]::before,
+.bf-row[data-scroll]::after {
+  position: sticky;
+  z-index: 3;
+  flex: none;
+  display: flex;
+  align-items: center;
+  width: 18px;
+  height: calc(min(var(--cw-min), var(--cw-eff)) * var(--ratio));
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.bf-row[data-scroll]::before {
+  content: '\2039';
+  order: -1;
+  left: 0;
+  justify-content: flex-start;
+  margin-inline-end: -18px;
+  background: linear-gradient(to right, rgba(2, 5, 12, 0.85), transparent);
+}
+
+.bf-row[data-scroll]::after {
+  content: '\203A';
+  order: 99999;
+  right: 0;
+  justify-content: flex-end;
+  margin-inline-start: -18px;
+  background: linear-gradient(to left, rgba(2, 5, 12, 0.85), transparent);
+}
+
+.bf-row[data-more-start]::before,
+.bf-row[data-more-end]::after {
+  opacity: 1;
+}
+
+/* the number of cards hidden past that end, beside its arrow */
+.bf-row[data-more-start-n]::before,
+.bf-row[data-more-end-n]::after {
+  width: 40px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.bf-row[data-more-start-n]::before {
+  content: '\2039\00a0' attr(data-more-start-n);
+  margin-inline-end: -40px;
+}
+
+.bf-row[data-more-end-n]::after {
+  content: attr(data-more-end-n) '\00a0\203A';
+  margin-inline-start: -40px;
+}
+
+.side-top .bf-row {
+  --cw-row: var(--cw-far);
+  align-items: flex-start;
+}
+
+.side-bottom .bf-row {
+  --cw-row: var(--cw-near);
+}
+
+/* The row behind the creatures (lands, other permanents) at 0.78 of their width: both rows and the hand fit the table's height. */
+.board-bottom .bf-support > .bf-row {
+  --cw-row: calc(var(--cw-near) * 0.78);
+}
+
+/*
+ * The viewer's own battlefield is a size container: on a short table the row behind the creatures takes only the height left under the creatures
+ * (a creature card, its label and the paddings), so it never hangs into the strip below, where the hand and the action buttons would cover it.
+ */
+.side-bottom > .battlefield {
+  container-type: size;
+}
+
+.side-bottom .bf-support > .bf-row {
+  --cw-row: max(34px, min(calc(var(--cw-near) * 0.78), calc((100cqh - var(--cw-near) * var(--ratio) - 56px) / var(--ratio))));
+}
+
+.battlefield:has(> .bf-creatures.is-empty) > .bf-creatures {
+  min-height: 0;
+  padding-block: 0;
+  flex: 0 0 0;
+}
+
+.board-bottom .side-bottom > .battlefield > .bf-support > .bf-row {
+  --cw-row: max(42px, min(calc(var(--cw-near) * 0.78), calc((100cqh - min(var(--cw-near), var(--cw-fit)) * var(--ratio) - 44px) / var(--ratio))));
+}
+
+.board-bottom .side-bottom > .battlefield:has(> .bf-creatures.is-empty) > .bf-support > .bf-row {
+  --cw-row: min(calc(var(--cw-near) * 0.78), calc((100cqh - 24px) / var(--ratio)));
+}
+
+.board-top .bf-support > .bf-row {
+  --cw-row: calc(var(--cw-far) * 0.78);
+}
+
+.bf-support > .bf-row {
+  --fit-k: 0.78;
+}
+
+/* The main line: the creatures (with what is attached to them) hold the middle of the table. */
+.bf-creatures {
+  flex: 1 0 auto;
+}
+
+/* When a player has many creatures, arrange them in 2 rows so twice as many fit before scrolling sideways. */
+.bf-creatures[data-rows='2'] {
+  --fit-k: 0.62;
+  display: grid;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  justify-content: safe center;
+  align-content: center;
+  align-items: end;
+  row-gap: 4px;
+  column-gap: var(--bf-gap, 6px);
+}
+
+.side-top .bf-creatures[data-rows='2'] {
+  align-items: start;
+}
+
+.bf-creatures[data-rows='2'][data-scroll]::before,
+.bf-creatures[data-rows='2'][data-scroll]::after {
+  grid-row: 1 / -1;
+  align-self: center;
+}
+
+/*
+ * The row behind the main line, Arena style: the lands gather at the left, the other permanents (artifacts, enchantments, planeswalkers, battles) at the
+ * right. The others take the width their cards need, up to half the row; the lands take the rest. Each is a size container, so neither width comes from
+ * its content: the others' width is set from their card count (`--units`, `--n`).
+ */
+.bf-support {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  flex: none;
+  min-width: 0;
+}
+
+.bf-support:has(> .bf-others.is-empty) {
+  gap: 0;
+}
+
+.side-top .bf-support {
+  align-items: flex-start;
+}
+
+.bf-lands {
+  flex: var(--lands-u, 1) var(--lands-u, 1) 0;
+  min-width: 0;
+  justify-content: safe flex-start;
+  padding-inline: 1% 4px;
+}
+
+.bf-others {
+  flex: var(--others-u, 0) var(--others-u, 1) 0;
+  width: calc(var(--units, 1) * var(--cw-eff) + (var(--n, 1) - 1) * var(--bf-gap, 6px) + 16px);
+  max-width: calc(var(--units, 1) * var(--cw-eff) + (var(--n, 1) - 1) * var(--bf-gap, 6px) + 16px);
+  /* a card is never drawn narrower than the 26px floor (`.bf-slot`), so the width the cards need counts that floor, not only `--cw-eff` */
+  --others-cw: max(min(26px, var(--cw-row, var(--cw-near))), var(--cw-eff));
+  width: calc(var(--units, 1) * var(--others-cw) + (var(--n, 1) - 1) * var(--bf-gap, 6px) + 16px);
+  max-width: calc(var(--units, 1) * var(--others-cw) + (var(--n, 1) - 1) * var(--bf-gap, 6px) + 16px);
+  min-width: 0;
+  justify-content: safe flex-end;
+  padding-inline: 4px;
+  margin-inline-end: 1%;
+}
+
+.bf-others.is-empty {
+  flex: 0 0 0;
+  width: 0;
+  max-width: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.bf-support {
+  justify-content: space-between;
+}
+
+.bf-lands.is-empty {
+  flex: 0 0 0;
+  width: 0;
+  max-width: 0;
+  padding: 0;
+  margin: 0;
+}
+
+@media (min-width: 701px) {
+  .bf-support > .bf-lands:not(.is-empty) {
+    --lands-cw: max(min(26px, var(--cw-row, var(--cw-near))), var(--cw-eff));
+    flex: 1 var(--lands-u, 1) calc(var(--units, 1) * var(--lands-cw) + (var(--n, 1) - 1) * var(--bf-gap, 6px) + 20px);
+  }
+
+  .bf-support > .bf-others:not(.is-empty) {
+    flex: 0 var(--others-u, 1) calc(var(--units, 1) * var(--others-cw) + (var(--n, 1) - 1) * var(--bf-gap, 6px) + 24px);
+    width: calc(var(--units, 1) * var(--others-cw) + (var(--n, 1) - 1) * var(--bf-gap, 6px) + 24px);
+    max-width: min(100%, calc(var(--units, 1) * var(--others-cw) + (var(--n, 1) - 1) * var(--bf-gap, 6px) + 24px));
+    min-width: min(55%, calc(var(--units, 1) * min(var(--cw-min, 40px), var(--others-cw)) + (var(--n, 1) - 1) * var(--bf-gap, 6px) + 24px));
+    padding-inline: 4px 10px;
+  }
+}
+
+.bf-slot {
+  --row-cw: max(min(26px, var(--cw-row, var(--cw-near))), min(var(--cw-min, 40px), var(--cw-eff)), min(var(--cw-eff), calc((100cqw - (var(--n, 1) - 1) * var(--bf-gap, 6px) - 8px) / var(--units, 1))));
+  display: flex;
+  flex: none;
+}
+
+.bf-run {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: var(--bf-gap, 6px);
+  flex: none;
+}
+
+.side-top .bf-run {
+  align-items: flex-start;
+}
+
+/*
+ * Identical lands or other permanents next to each other make a pile (Battlefield.tsx): each card after the first covers the one before it but a strip
+ * (`PILE_STEP`, 0.4 of a card width; a tapped card is as wide as a card is tall), and the last card shows the pile's size.
+ */
+.bf-slot.is-piled {
+  margin-inline-start: calc(var(--row-cw) * -0.6 - var(--bf-gap, 6px));
+}
+
+.bf-slot.is-piled-tapped {
+  margin-inline-start: calc(var(--row-cw) * (0.4 - var(--ratio)) - var(--bf-gap, 6px));
+}
+
+.bf-slot:has(> .bf-pile-count) {
+  position: relative;
+}
+
+.bf-pile-count {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 2;
+  padding: 1px 5px;
+  border-radius: 8px;
+  background: rgba(2, 5, 12, 0.85);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+/* Collapsed stack of > 5 identical tokens: layered card edges behind the top token and a prominent gold-rimmed ×N badge. */
+.bf-slot.is-token-stack {
+  position: relative;
+  margin-inline-end: 5px;
+}
+
+.bf-slot.is-token-stack::before,
+.bf-slot.is-token-stack::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 224, 140, 0.42);
+  background: rgba(14, 18, 28, 0.88);
+  pointer-events: none;
+}
+
+.bf-slot.is-token-stack::before {
+  transform: translate(5px, -4px);
+  z-index: 0;
+  opacity: 0.62;
+}
+
+.bf-slot.is-token-stack::after {
+  transform: translate(2.5px, -2px);
+  z-index: 0;
+  opacity: 0.82;
+}
+
+.bf-slot.is-token-stack > .board-card {
+  position: relative;
+  z-index: 1;
+}
+
+.bf-token-stack-count {
+  z-index: 4;
+  top: -5px;
+  right: -5px;
+  padding: 2px 6px;
+  border: 1px solid rgba(255, 214, 110, 0.85);
+  background: rgba(10, 14, 24, 0.95);
+  color: #ffe8a3;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+}
+
+/* ---- cards ---------------------------------------------------------------------------------------------------------------------- */
+
+.board-card {
+  --lift-y: 0px;
+  --combat-y: 0px;
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  border-radius: 8px;
+  outline-offset: 2px;
+  translate: 0 calc(var(--lift-y) + var(--combat-y));
+  transition: translate 160ms cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+.board-card-image {
+  /* The card component's public custom properties (cards.css header): its text frame scales with --card-w, the width of this box, and never goes below --card-min-font,
+     so names stay readable at board size (the zoom shows the whole card). Nothing here styles the card component's own classes. */
+  container-type: inline-size;
+  --card-w: 100cqw;
+  --card-min-font: 7px;
+  --ring: 0 0 0 0 transparent;
+  --badge-rot: 0deg;
+  position: relative;
+  flex: none;
+  border-radius: 6px;
+  box-shadow: var(--ring), var(--card-depth);
+  transition:
+    transform var(--anim-ms, 250ms) cubic-bezier(0.3, 1.35, 0.5, 1),
+    box-shadow 160ms ease;
+  line-height: 0;
+}
+
+.slot-small .board-card-image {
+  width: var(--row-cw, var(--cw-s));
+  height: calc(var(--row-cw, var(--cw-s)) * var(--ratio));
+}
+
+.slot-normal .board-card-image {
+  width: var(--cw-n);
+  height: calc(var(--cw-n) * var(--ratio));
+}
+
+.slot-small.is-tapped > .board-card-image {
+  margin-inline: calc(var(--row-cw, var(--cw-s)) * (var(--ratio) - 1) / 2);
+}
+
+.slot-normal.is-tapped > .board-card-image {
+  margin-inline: calc(var(--cw-n) * (var(--ratio) - 1) / 2);
+}
+
+/* CR 701.26a: tapped is turned sideways, with a small overshoot so the tap is felt; on-card badges counter-rotate so symbols stay upright. */
+.board-card.is-tapped > .board-card-image {
+  --badge-rot: -90deg;
+  transform: rotate(90deg) scale(0.9);
+}
+
+/* Paying by hand (CR 601.2g-h): a mana source picked for the payment already turns, so it reads as tapped before the payment is sent. */
+.game-board[data-decision='payCost'] .board-card.hl-selected > .board-card-image {
+  --badge-rot: -90deg;
+  transform: rotate(90deg) scale(0.9);
+}
+
+/* Phased out (CR 702.26): a dashed outline outside the image and the "Phased out" marker; the image itself is never dimmed. */
+.board-card.is-phased > .board-card-image {
+  outline-style: dashed;
+  outline-width: 2px;
+  outline-color: var(--text-muted);
+  outline-offset: 3px;
+}
+
+.game-board .is-clickable {
+  cursor: pointer;
+}
+
+/* Pointing at a card you can use lifts it off the table toward you. */
+.board-card.is-clickable:hover,
+.board-card:focus-visible {
+  --lift-y: -5px;
+}
+
+.board-card.is-clickable:hover > .board-card-image,
+.board-card:focus-visible > .board-card-image {
+  box-shadow: var(--ring), var(--card-depth-lift);
+}
+
+.board-card:focus-visible {
+  outline: 2px solid var(--focus, var(--accent-2));
+}
+
+/* The opponents' cards face the middle of the table: their status chips sit above the card, toward the far edge. */
+.side-top .board-card {
+  flex-direction: column-reverse;
+}
+
+/* Combat (CR 508.1, 509.1): attackers step toward the defender, blockers toward the attackers. */
+.side-bottom .board-card.is-attacking {
+  --combat-y: calc(var(--row-cw, var(--cw-s)) * -0.13);
+}
+
+.side-top .board-card.is-attacking {
+  --combat-y: calc(var(--row-cw, var(--cw-s)) * 0.13);
+}
+
+.side-bottom .board-card.is-blocking {
+  --combat-y: calc(var(--row-cw, var(--cw-s)) * -0.12);
+}
+
+.side-top .board-card.is-blocking {
+  --combat-y: calc(var(--row-cw, var(--cw-s)) * 0.12);
+}
+
+.board-card.is-attacking > .board-card-image {
+  --ring: 0 0 0 2px rgba(255, 140, 60, 0.95), 0 0 18px rgba(255, 110, 40, 0.65);
+}
+
+.board-card.is-blocking > .board-card-image {
+  --ring: 0 0 0 2px rgba(120, 170, 255, 0.95), 0 0 16px rgba(90, 150, 255, 0.6);
+}
+
+.board-card.hl-playable > .board-card-image {
+  --ring: 0 0 0 2px var(--hl-playable), 0 0 14px var(--hl-playable);
+}
+
+.board-card.hl-mana > .board-card-image {
+  --ring: 0 0 0 1px var(--hl-playable), 0 0 6px rgba(var(--neon-rgb), 0.45);
+}
+
+.board-card.hl-selectable > .board-card-image {
+  --ring: 0 0 0 2px var(--hl-select), 0 0 14px var(--hl-select);
+}
+
+/* A permanent with nothing to do but a by-hand tool for its manual text: a quiet ring, never the playable glow. */
+.board-card.hl-byhand > .board-card-image {
+  --ring: 0 0 0 1px var(--hl-select), 0 0 6px rgba(255, 255, 255, 0.25);
+}
+
+.board-card.hl-selected > .board-card-image {
+  --ring: 0 0 0 3px var(--hl-select), 0 0 22px var(--hl-select);
+}
+
+.board-card.hl-targeted > .board-card-image {
+  --ring: 0 0 0 2px var(--danger), 0 0 10px rgba(255, 107, 107, 0.5);
+}
+
+.board-card.hl-focus > .board-card-image {
+  --ring: 0 0 0 3px var(--danger), 0 0 22px var(--danger);
+}
+
+/* The card a waiting ability comes from: yellow, quiet while it waits, strong while its stack entry is pointed at or tapped. */
+.board-card.hl-source:not(.is-attacking, .is-blocking) > .board-card-image {
+  --ring: 0 0 0 2px #ffe45c, 0 0 10px rgba(255, 228, 92, 0.55);
+}
+
+.board-card.hl-source-focus > .board-card-image {
+  --ring: 0 0 0 3px #ffe45c, 0 0 22px #ffe45c;
+}
+
+.board-card-back {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+/*
+ * A permanent with attachments (CR 301.5, 303.4), as at a real table: each attachment lies UNDER its host, moved up so its name
+ * bar shows above the host's top edge, the first attached furthest back (`--k` steps of `--peek`, CardSlot.tsx). The host's picture moves down by the room
+ * they need, so nothing reaches into the row or the half beyond. The attachments are positioned from the host's picture: from the top for our cards (the
+ * marker strip is below the picture), from the bottom for the opponents' (their strip is above it).
+ */
+.permanent-group {
+  --peek: calc(var(--row-cw, var(--cw-s)) * var(--ratio) * 0.17);
+  position: relative;
+  display: inline-flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.permanent-group > .board-card {
+  z-index: 1;
+  /* The host's box reaches up over its attachments' name bars (the picture's margin-top): only its picture and strip take the pointer, so pointing at an
+     attachment's bar zooms the attachment, not the host. */
+  pointer-events: none;
+}
+
+.permanent-group > .board-card > * {
+  pointer-events: auto;
+}
+
+.permanent-group > .board-card > .board-card-image {
+  margin-top: calc(var(--att-n, 0) * var(--peek));
+}
+
+.attachments {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.attachment {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc((var(--att-n, 1) - var(--k, 1)) * var(--peek));
+  display: flex;
+  justify-content: center;
+  transition: translate 160ms cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+.side-top .attachment {
+  top: auto;
+  bottom: calc(var(--k, 1) * var(--peek));
+}
+
+.attachment > .board-card {
+  pointer-events: auto;
+}
+
+/* The attachments go with their host when it attacks or blocks (the same steps as .board-card.is-attacking). */
+.side-bottom .permanent-group.is-attacking .attachment { translate: 0 calc(var(--row-cw, var(--cw-s)) * -0.13); }
+.side-top .permanent-group.is-attacking .attachment { translate: 0 calc(var(--row-cw, var(--cw-s)) * 0.13); }
+.side-bottom .permanent-group.is-blocking .attachment { translate: 0 calc(var(--row-cw, var(--cw-s)) * -0.12); }
+.side-top .permanent-group.is-blocking .attachment { translate: 0 calc(var(--row-cw, var(--cw-s)) * 0.12); }
+
+/* A token copy of a card (CardSlot.tsx, CR 111.10): its picture is the card's own, so a "Token" band sits across the top of the art, under the name bar. */
+.token-tag {
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  translate: -50% 0;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid #f5d76e;
+  background: rgba(30, 22, 4, 0.92);
+  color: #f5d76e;
+  font-size: max(8px, 10cqw);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  white-space: nowrap;
+  /* above the text frame's name bar (cards.css z-index 1 to 3); its own line height, since the image box's 0 drew the pill 4 px tall across the word */
+  z-index: 4;
+  line-height: 1.25;
+}
+
+.zoom-token {
+  color: #f5d76e;
+  font-weight: 700;
+}
+
+/*
+ * On the card (CardOverlay.tsx): the current P/T on the card's own P/T corner, coloured when it differs from the printed one, and
+ * the counters as small icons with their numbers on the art's left edge. Sized from the card's width (the image box is an inline-size container); they
+ * turn with the card when it is tapped. Never over the artist and copyright line at the bottom edge.
+ * Above the layers of our own text frame it shares the card with (cards.css: its P/T box and type emblem have z-index 1 to 3, and the frame's inline-size
+ * container does not keep them to itself): the frame's printed P/T box covered the current one (a 0/0 Germ token at 12/12 read 0/0). The name bar
+ * (z-index 5, over the art so the mana cost shows) is on the top edge, above the badges and counters.
+ */
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  line-height: 1.1;
+  text-align: left;
+}
+
+/*
+ * The badges stay inside the card (a crowded row draws the next token over anything past its edge, which read "+1/+1 x3" for 352 counters): a badge too
+ * wide for the card cuts its icon, never its count (on a card too small even for the count, the count is drawn whole past the edge).
+ */
+.card-counters {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 22%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 1px 4px 1px 3px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: rgba(4, 10, 26, 0.9);
+  color: #fff;
+  font-size: clamp(9px, 11cqw, 14px);
+  font-weight: 800;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+  pointer-events: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.card-counter-icon {
+  color: var(--accent);
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.card-counter-n {
+  flex: none;
+}
+
+/* +1/+1 and -1/-1 counters (also in the P/T): the same green and red as the changed P/T. */
+.card-counter[data-counter='+1/+1'] { border-color: #2ecc71; }
+.card-counter[data-counter='+1/+1'] .card-counter-icon { color: #4ee88a; }
+.card-counter[data-counter='-1/-1'] { border-color: #ff5252; }
+.card-counter[data-counter='-1/-1'] .card-counter-icon { color: #ff7a7a; }
+
+/*
+ * Past the cap (CardOverlay MAX_BOARD_COUNTERS) the other kinds fold into an "N more" chip. A card too narrow for more than one badge (a crowded phone
+ * table) shows the first kind with "…" after it when there are others (the "narrow" item is then read by screen readers only), and +1/+1 and -1/-1
+ * read "+3" / "−2", since the long name would be cut to nothing. The zoom (pointing at the card or holding a finger on it) lists them all.
+ */
+.card-counter-more { border-color: rgba(255, 255, 255, 0.7); }
+.card-counter-more[data-more='narrow'],
+.card-counter-short { display: none; }
+@container (width < 54px) {
+  .card-counters > .card-counter:not(:first-child) { display: none; }
+  .card-counters > .card-counter-more[data-more='narrow'] {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .card-counter { padding-inline: 2px; max-width: calc(100% + 6px); }
+  .card-counters:has(> .card-counter-more[data-more='narrow']) > .card-counter:first-child::after {
+    content: '\2026';
+    flex: none;
+    font-size: 0.75em;
+    color: #cfd6e6;
+  }
+  .card-counter:has(.card-counter-short) > :is(.card-counter-icon, .card-counter-n) { display: none; }
+  .card-counter-short { display: inline; color: #4ee88a; }
+  .card-counter[data-counter='-1/-1'] .card-counter-short { color: #ff7a7a; }
+}
+
+/* On-card keyword and status symbol medallions: right side of the art box, strictly above the P/T plate and bottom artist credit. */
+.overlay-badges {
+  position: absolute;
+  right: 4%;
+  top: 15%;
+  max-height: 62%;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap-reverse;
+  align-items: flex-end;
+  align-content: flex-end;
+  gap: clamp(1.5px, 2.5cqw, 4px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.overlay-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: clamp(10px, 21cqw, 28px);
+  height: clamp(10px, 21cqw, 28px);
+  padding: 0;
+  border-radius: 999px;
+  border: 1.25px solid rgba(155, 224, 255, 0.85);
+  background: radial-gradient(circle at 35% 28%, rgba(24, 48, 88, 0.96), rgba(4, 10, 24, 0.96));
+  color: #eef9ff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transform: rotate(var(--badge-rot, 0deg));
+  pointer-events: auto;
+}
+
+.overlay-badge.has-num,
+.overlay-badge.is-more {
+  padding-inline: clamp(2px, 4cqw, 6px);
+}
+
+.overlay-badge-svg {
+  width: 72%;
+  height: 72%;
+  flex: none;
+}
+
+.overlay-badge.has-num .overlay-badge-svg {
+  width: clamp(7px, 14cqw, 16px);
+  height: clamp(7px, 14cqw, 16px);
+}
+
+.overlay-badge-num {
+  font-size: clamp(7.5px, 12cqw, 13px);
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.overlay-badge[data-tone='granted'] {
+  border-color: #f57cff;
+  background: radial-gradient(circle at 35% 28%, rgba(74, 20, 96, 0.96), rgba(18, 4, 32, 0.96));
+  color: #ffe8ff;
+  box-shadow: 0 0 6px rgba(245, 124, 255, 0.55), 0 1px 4px rgba(0, 0, 0, 0.88);
+}
+
+.overlay-badge[data-tone='attacking'] {
+  border-color: #ffc259;
+  background: radial-gradient(circle at 35% 28%, rgba(114, 58, 8, 0.96), rgba(38, 16, 2, 0.96));
+  color: #ffe8ad;
+}
+
+.overlay-badge[data-tone='blocking'] {
+  border-color: #8cc0ff;
+  background: radial-gradient(circle at 35% 28%, rgba(22, 59, 114, 0.96), rgba(7, 21, 46, 0.96));
+  color: #e4f1ff;
+}
+
+.overlay-badge[data-tone='sick'] {
+  border-color: #b7c5ff;
+  background: radial-gradient(circle at 35% 28%, rgba(38, 43, 82, 0.96), rgba(11, 14, 34, 0.96));
+  color: #dce4ff;
+}
+
+.overlay-badge[data-tone='damage'] {
+  border-color: #ff8585;
+  background: radial-gradient(circle at 35% 28%, rgba(158, 25, 25, 0.96), rgba(59, 6, 6, 0.96));
+  color: #fff2f2;
+}
+
+.overlay-badge[data-tone='shield'] {
+  border-color: #6ff0c8;
+  background: radial-gradient(circle at 35% 28%, rgba(14, 84, 67, 0.96), rgba(4, 31, 24, 0.96));
+  color: #dcfff3;
+}
+
+.overlay-badge[data-tone='target'] {
+  border-color: #ff6b8b;
+  background: radial-gradient(circle at 35% 28%, rgba(110, 18, 44, 0.96), rgba(41, 5, 16, 0.96));
+  color: #ffe3ea;
+}
+
+.overlay-badge[data-tone='pending'] {
+  border-color: var(--hl-select);
+  background: radial-gradient(circle at 35% 28%, rgba(88, 22, 92, 0.96), rgba(24, 6, 30, 0.96));
+  color: #fff;
+}
+
+.overlay-badge[data-tone='source'] {
+  border-color: #ffe45c;
+  background: radial-gradient(circle at 35% 28%, rgba(102, 62, 8, 0.96), rgba(38, 22, 2, 0.96));
+  color: #fff2dc;
+}
+
+.overlay-badge[data-tone='status'] {
+  border-color: #d9b8ff;
+  background: radial-gradient(circle at 35% 28%, rgba(56, 32, 88, 0.96), rgba(18, 8, 34, 0.96));
+  color: #f3e8ff;
+}
+
+/*
+ * A card too narrow for a column of symbols beside the counters (a crowded phone table, cards about 26 px wide): three bands that never meet, each
+ * turning with the card when it is tapped: the first counter kind at the top, one pill in the middle with the first symbol (attacking, blocking,
+ * sick, damage...) and "+N" for the others, and the P/T at the bottom. The zoom (pointing at the card or holding a finger on it) shows every symbol.
+ */
+.overlay-badge[data-more='narrow'] { display: none; }
+.overlay-badge-rest {
+  font-size: clamp(6.5px, 10cqw, 11px);
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0.9;
+}
+@container (width < 54px) {
+  .card-counters { top: 1px; }
+  .card-counter { line-height: 1; padding-block: 0; }
+  .card-pt { line-height: 1; padding-inline: 1.5px; letter-spacing: -0.03em; }
+  .card-pt .pt-mark { margin-left: 0; font-size: 0.45em; }
+  .overlay-badges {
+    top: auto;
+    bottom: calc(4.5% + 11.5px);
+    max-height: none;
+    flex-direction: row;
+    flex-wrap: nowrap;
+  }
+  .overlay-badges:has(> [data-more='narrow']) > .overlay-badge:not([data-more='narrow']) { display: none; }
+  .overlay-badges > .overlay-badge[data-more='narrow'] {
+    display: inline-flex;
+    gap: 0;
+    padding-inline: 1px;
+    transform: none;
+  }
+  .overlay-badge[data-more='narrow'] .overlay-badge-svg { width: 6px; height: 6px; }
+  .token-tag {
+    top: 0;
+    padding: 0;
+    width: 100%;
+    height: 2px;
+    translate: -50% 0;
+    font-size: 0;
+    border-radius: 6px 6px 0 0;
+    border-width: 0;
+    background: #f5d76e;
+  }
+  .board-card-image:has(> .token-tag) .card-counters { top: 2px; }
+}
+
+/*
+ * A mid-size card with counters (a tablet or a crowded laptop table): the symbols stay in one column on the right, two of them and "+N", and the
+ * counters keep clear of it; wrapped into more columns they lay across the counters. With a "Token" band both start under it.
+ */
+.overlay-badge[data-more='column'] { display: none; }
+@container (54px <= width < 100px) {
+  .card-overlay:has(> .card-counters) > .overlay-badges:has(> [data-more='column']) { flex-wrap: nowrap; }
+  .card-overlay:has(> .card-counters) > .overlay-badges:has(> [data-more='column']) > .overlay-badge:not([data-more]):nth-child(n + 3) { display: none; }
+  .card-overlay:has(> .card-counters) > .overlay-badges > .overlay-badge[data-more='column'] { display: inline-flex; }
+  .card-overlay:has(> .overlay-badges) > .card-counters {
+    top: 15%;
+    right: calc(6% + clamp(10px, 21cqw, 28px));
+    gap: 1px;
+  }
+  .card-overlay:has(> .overlay-badges > .overlay-badge.has-num:not([data-more]):nth-child(-n + 2)) > .card-counters { right: calc(6% + 34cqw); }
+  .card-overlay:has(> .overlay-badges) .card-counter { line-height: 1; padding-block: 0; }
+  .board-card-image:has(> .token-tag) > .card-overlay > :is(.card-counters, .overlay-badges) { top: calc(12% + max(10px, 12.5cqw) + 4px); }
+}
+
+/* A tapped card's wide symbol badges (a number, "+N") turn with it like its counters and P/T: turned upright they stood across their neighbours. */
+.board-card.is-tapped > .board-card-image .overlay-badge:is(.has-num, .is-more) { transform: none; }
+
+.card-pt {
+  position: absolute;
+  right: 3%;
+  bottom: 4.5%;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #ffffff, #cfd6e6);
+  color: var(--brand-black, #111);
+  font-size: clamp(9px, 13cqw, 16px);
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+  pointer-events: auto;
+}
+
+.zoom-card .card-pt {
+  right: 3.5%;
+  bottom: 2.2%;
+  padding: 1px 6px;
+  font-size: clamp(11px, 5.5cqw, 16px);
+}
+
+/* Changed from the printed value: the number itself in green (higher) or red (lower), and a glow round the plate. */
+.card-pt .pt-up { color: #0a8f36; }
+.card-pt .pt-down { color: #c62828; }
+.card-pt[data-tone='up'] { box-shadow: 0 0 0 2px #2ecc71, 0 0 10px rgba(46, 204, 113, 0.9); }
+.card-pt[data-tone='down'] { box-shadow: 0 0 0 2px #ff5252, 0 0 10px rgba(255, 82, 82, 0.85); }
+.card-pt[data-tone='mixed'] { box-shadow: 0 0 0 2px #f5c76b, 0 0 10px rgba(245, 199, 107, 0.85); }
+
+/* Loyalty (CR 306.5b) and defense (CR 310.4b): the same corner, dark like the printed shields. */
+.card-pt.card-loyalty,
+.card-pt.card-defense {
+  min-width: 1.6em;
+  text-align: center;
+  background: linear-gradient(180deg, #3a3a44, #121218);
+  color: #fff;
+}
+
+.card-pt.card-defense {
+  background: linear-gradient(180deg, #7a2a22, #2a0c08);
+}
+
+.card-pt.card-loyalty .pt-up,
+.card-pt.card-defense .pt-up { color: #6dff9e; }
+.card-pt.card-loyalty .pt-down,
+.card-pt.card-defense .pt-down { color: #ff8a80; }
+
+/* Our own placeholder frame (the card component replaces it on the game screen) */
+.placeholder-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  border-radius: 6px;
+  border: 2px solid var(--frame, var(--mana-c));
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.35)), var(--brand-navy);
+  color: var(--text);
+  line-height: 1.15;
+  overflow: hidden;
+  text-align: left;
+}
+
+.placeholder-card.pc-small {
+  padding: 2px 3px;
+  font-size: 9px;
+}
+
+.placeholder-card.pc-normal {
+  font-size: 10px;
+}
+
+.placeholder-card.pc-large {
+  font-size: 14px;
+  padding: 10px;
+}
+
+.frame-w { --frame: var(--mana-w); }
+.frame-u { --frame: var(--mana-u); }
+.frame-b { --frame: #8a7b99; }
+.frame-r { --frame: var(--mana-r); }
+.frame-g { --frame: var(--mana-g); }
+.frame-multi { --frame: #d4af37; }
+.frame-colorless { --frame: var(--mana-c); }
+
+.pc-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 2px;
+  font-weight: 700;
+}
+
+.pc-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pc-type {
+  margin-top: 2px;
+  font-style: italic;
+  opacity: 0.85;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pc-text {
+  flex: 1;
+  margin-top: 4px;
+  white-space: pre-wrap;
+  overflow: hidden;
+}
+
+.pc-pt {
+  margin-top: auto;
+  align-self: flex-end;
+  font-weight: 700;
+}
+
+/* Mana symbols: our own lettered circles */
+.board-mana-cost {
+  display: inline-flex;
+  gap: 1px;
+  flex-shrink: 0;
+}
+
+.board-mana-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35em;
+  height: 1.35em;
+  padding: 0 2px;
+  border-radius: 999px;
+  font-size: 0.85em;
+  font-weight: 700;
+  line-height: 1;
+  color: #111;
+  background: var(--mana-c);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.mana-w { background: var(--mana-w); }
+.mana-u { background: var(--mana-u); color: #fff; }
+.mana-b { background: var(--mana-b); color: #fff; }
+.mana-r { background: var(--mana-r); color: #fff; }
+.mana-g { background: var(--mana-g); color: #fff; }
+.mana-hybrid { background: linear-gradient(135deg, var(--mana-w), var(--mana-g)); }
+.mana-generic { background: var(--mana-c); }
+
+/* Markers, always outside the card image: compact chips under the card */
+.marker-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+  max-width: calc(var(--row-cw, var(--cw-s)) * 1.7);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slot-normal .marker-strip {
+  max-width: calc(var(--cw-n) * 1.4);
+}
+
+.bf-slot .slot-small > .marker-strip {
+  max-width: var(--row-cw, var(--cw-s));
+}
+
+.bf-slot .slot-small.is-tapped > .marker-strip {
+  max-width: calc(var(--row-cw, var(--cw-s)) * var(--ratio));
+}
+
+/* Battlefield permanents draw their state and keyword symbols on the card itself; the strip stays for screen readers only. */
+.board-card[data-zone='battlefield'] > .marker-strip {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.marker {
+  max-width: 100%;
+  padding: 0 4px;
+  border-radius: 4px;
+  border: 1px solid rgba(var(--neon-rgb), 0.25);
+  background: rgba(4, 10, 26, 0.92);
+  font-size: 11px;
+  line-height: 1.4;
+  /* long markers ("Target of Ability of ...") wrap inside the strip's width instead of sticking out of the row */
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.marker-icon {
+  font-weight: 700;
+}
+
+.marker-icon + .marker-text {
+  margin-left: 3px;
+}
+
+.marker.is-compact {
+  padding: 0 3px;
+}
+
+.marker-damage { background: var(--danger); border-color: transparent; color: #111; font-weight: 800; }
+.marker-shield { background: #7fd6c2; border-color: transparent; color: #111; font-weight: 700; }
+.marker-attacking { background: #e0a030; border-color: transparent; color: #111; font-weight: 700; }
+.marker-blocking { background: #8fb3ff; border-color: transparent; color: #111; font-weight: 700; }
+.marker-sick { opacity: 0.85; }
+/* Tapped is shown by the rotation; the marker stays for screen readers only. */
+.marker-tapped {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.marker-target { border: 1px solid var(--danger); }
+.marker-source { border: 1px solid #ffe45c; }
+.marker-granted { border: 1px solid var(--accent-2); }
+/* A lasting effect or a delayed triggered ability that names the card (lasting.ts): dashed, as something that ends or happens later */
+.marker-lasting { border: 1px dashed var(--accent-2); color: var(--text); }
+.marker-automation { border: 1px dashed var(--accent-2); }
+/* A partly automated card in hand or on the stack: it may not work as written (Markers.tsx), so its marker reads as a warning. */
+.marker-automation.is-warning {
+  border: 1px solid #e0a030;
+  background: rgba(58, 38, 0, 0.94);
+  color: #ffe2a8;
+  font-weight: 700;
+}
+.marker-automation.is-warning .marker-icon { color: #ffc04d; }
+/* "Fully automated" is on almost every card: a quiet tick beside the other markers, not a chip of its own. */
+.marker-automation.is-compact {
+  border: 0;
+  background: transparent;
+  color: rgba(150, 225, 255, 0.7);
+  font-size: 9px;
+  padding: 0 1px;
+}
+/*
+ * A marker with a short form (a pending attack or block: the icon and the defender's or attackers' name) is as wide as the card and at most two lines,
+ * broken between words only, the rest cut: wrapped anywhere in a card a phone draws 44px wide it read "attacki / ng / Player / 2". Its own width never
+ * widens the card (containment).
+ */
+.marker.has-short {
+  contain: inline-size;
+  width: 100%;
+  box-sizing: border-box;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: normal;
+  word-break: normal;
+  line-height: 1.25;
+}
+
+.marker-strip:has(> .has-short) {
+  align-self: stretch;
+}
+
+/* The current decision's choice, not made yet (a pending attack or block, a click order): outlined, never filled like a declared one. */
+.marker-pending { border: 1px dashed var(--hl-select); color: var(--text); font-weight: 600; }
+/* M6-11: layout and double-faced states (face up, chapter, level, prototyped, prepared): an outlined chip, never a fill that reads as a counter */
+.marker-layout { border: 1px solid var(--accent-2); color: var(--text); }
+
+/* ---- identity discs ------------------------------------------------------------------------------------------------------------- */
+
+/* The disc with the name, badges, counters and mana pool beside or under it (bounded so long counter lists wrap instead of pushing neighbours). */
+.player-panel {
+  --disc-c: var(--neon);
+  --disc-glow: var(--glow);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 1 auto;
+  min-width: 0;
+  border-radius: 999px;
+}
+
+.panel-top {
+  flex-direction: row-reverse;
+}
+
+.panel-top {
+  --disc-c: var(--neon-2);
+  --disc-glow: var(--glow-2);
+}
+
+.panel-top .avatar-disc {
+  --disc-d: calc(var(--disc) * 0.86);
+  width: calc(var(--disc) * 0.86);
+  height: calc(var(--disc) * 0.86);
+}
+
+.panel-top .stat-life {
+  font-size: calc(var(--disc) * 0.36);
+}
+
+.player-panel.hl-selectable,
+.player-panel.hl-selected {
+  cursor: pointer;
+}
+
+.avatar-disc {
+  /* its diameter, for what is drawn the disc's size (the deciding player's light, arena.css) */
+  --disc-d: var(--disc);
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--disc);
+  height: var(--disc);
+  border-radius: 50%;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 50% 24%, rgba(255, 255, 255, 0.22), transparent 40%),
+    radial-gradient(circle at 50% 62%, #143466 0%, #071636 55%, #02060f 100%);
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--disc-c) 75%, white),
+    0 0 26px var(--disc-glow),
+    inset 0 0 18px color-mix(in srgb, var(--disc-c) 40%, transparent),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.55),
+    0 14px 22px rgba(0, 0, 0, 0.65);
+  transition: box-shadow 200ms ease;
+}
+
+/* A bevelled metal rim in the player's colour, lit from above (a medallion standing on the table). */
+.avatar-disc::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--disc) * -0.075);
+  z-index: -1;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 210deg,
+    #0a1530,
+    color-mix(in srgb, var(--disc-c) 70%, white) 11%,
+    #0b1834 27%,
+    color-mix(in srgb, var(--disc-c) 50%, #0b1630) 46%,
+    #040a1a 64%,
+    color-mix(in srgb, var(--disc-c) 85%, white) 87%,
+    #0a1530
+  );
+  -webkit-mask: radial-gradient(circle, transparent calc(var(--disc) * 0.5 - 1px), #000 calc(var(--disc) * 0.5));
+  mask: radial-gradient(circle, transparent calc(var(--disc) * 0.5 - 1px), #000 calc(var(--disc) * 0.5));
+}
+
+/* The DigiDice mark behind the life total: a die turned on its corner, faint. */
+.avatar-disc::after {
+  content: '';
+  position: absolute;
+  inset: 24%;
+  z-index: -1;
+  border-radius: 20%;
+  border: 1px solid color-mix(in srgb, var(--disc-c) 45%, transparent);
+  background:
+    radial-gradient(circle at 26% 26%, var(--disc-c) 0 8%, transparent 9%),
+    radial-gradient(circle at 74% 26%, var(--disc-c) 0 8%, transparent 9%),
+    radial-gradient(circle at 50% 50%, var(--disc-c) 0 8%, transparent 9%),
+    radial-gradient(circle at 26% 74%, var(--disc-c) 0 8%, transparent 9%),
+    radial-gradient(circle at 74% 74%, var(--disc-c) 0 8%, transparent 9%);
+  opacity: 0.2;
+  rotate: 45deg;
+}
+
+.avatar-ring {
+  position: absolute;
+  inset: calc(var(--disc) * -0.17);
+  border-radius: 50%;
+  border: 2px dashed color-mix(in srgb, var(--disc-c) 55%, transparent);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.player-panel.is-active .avatar-ring {
+  opacity: 1;
+}
+
+.stat-life {
+  position: relative;
+  margin-top: -6%;
+  font-size: calc(var(--disc) * 0.4);
+  font-weight: 900;
+  line-height: 1;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 10px var(--disc-glow), 0 2px 0 rgba(0, 0, 0, 0.6);
+}
+
+.avatar-disc.is-low .stat-life {
+  color: #ffd27a;
+}
+
+.avatar-disc.is-critical .stat-life {
+  color: #ff6b6b;
+}
+
+.player-meta {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 6px;
+  min-width: 0;
+  max-width: min(200px, 24cqw);
+}
+
+.panel-top .player-meta {
+  justify-content: flex-end;
+}
+
+.panel-top .player-stats {
+  justify-content: flex-end;
+}
+
+.player-meta:empty {
+  display: none;
+}
+
+/* The deck the player plays (a local game: every deck was chosen in the open on New game). */
+.player-deck {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  opacity: 0.8;
+}
+
+/* The name sits inside the disc under the life total; the turn and priority badges hang on the disc's lower rim. */
+.player-id {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 21%;
+  display: flex;
+  justify-content: center;
+  font-weight: 800;
+  font-size: max(7px, calc(var(--disc) * 0.125));
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+
+.disc-badges {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: -7px;
+  display: flex;
+  gap: 2px;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+
+.disc-badges .badge {
+  padding: 0 5px;
+  font-size: 9px;
+  line-height: 1.5;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* Whose turn it is shows in the disc's turning ring and the band across the table; the word stays for screen readers. */
+.disc-badges .badge-turn {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.player-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
+}
+
+/* A long name is shortened in the disc; the full name is also written beside the disc. */
+.player-fullname {
+  max-width: 100%;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
+}
+
+/* A name that ends in a number (FitName.tsx): only the words before the number are cut, so "Computer 3" and "Computer 4" stay apart on a small disc. */
+.player-name:has(> .name-tail) {
+  display: inline-flex;
+  min-width: 0;
+}
+
+.player-id.is-clickable {
+  left: 6%;
+  right: 6%;
+  border-radius: 999px;
+  outline: 1px solid var(--hl-select);
+  background: rgba(var(--neon-2-rgb), 0.22);
+}
+
+.player-panel.hl-selectable .avatar-disc,
+.player-panel.hl-selected .avatar-disc {
+  box-shadow:
+    0 0 0 3px var(--hl-select),
+    0 0 0 6px rgba(2, 6, 15, 0.95),
+    0 0 0 7px var(--hl-select),
+    0 0 30px var(--glow-2),
+    inset 0 0 22px rgba(var(--neon-2-rgb), 0.5);
+}
+
+.player-panel.hl-targeted .avatar-disc,
+.player-panel.hl-focus .avatar-disc {
+  box-shadow:
+    0 0 0 3px var(--danger),
+    0 0 0 6px rgba(2, 6, 15, 0.95),
+    0 0 26px rgba(255, 107, 107, 0.6);
+}
+
+.player-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.player-stats .stat {
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--neon-rgb), 0.3);
+  background: rgba(4, 10, 26, 0.85);
+  font-size: 11px;
+}
+
+.stat-poison {
+  color: #9be37c;
+  font-weight: 700;
+}
+
+/* This turn's life changes in words, under the disc (CR 119.3). */
+.player-life-changes {
+  margin: 0;
+  max-width: 100%;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.player-life-changes .life-net {
+  color: var(--text);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.player-life-changes .life-net.is-loss {
+  color: var(--danger);
+}
+
+.player-life-changes .life-net.is-gain {
+  color: #9be37c;
+}
+
+/* M11-2: compact combat damage pips from opposing commanders on the top rim of the life disc, brighter from 15 on. */
+.disc-commander-damage {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  pointer-events: auto;
+}
+
+.disc-commander-damage .stat-commander-damage,
+.disc-commander-damage .stat-commander-more {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 5px;
+  min-height: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 214, 110, 0.7);
+  background: rgba(12, 16, 28, 0.94);
+  color: #ffe39c;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+.disc-commander-damage .commander-damage-icon {
+  font-size: 9px;
+  line-height: 1;
+  color: #f5c95c;
+}
+
+.disc-commander-damage .stat-commander-damage.is-high {
+  border-color: #ff7a3c;
+  background: rgba(56, 16, 8, 0.96);
+  color: #ffc2a3;
+  box-shadow: 0 0 8px rgba(255, 122, 60, 0.65);
+}
+
+/*
+ * M11-2: a player's commanders beside the piles (CommandZone.tsx): the card a little larger than a pile, where it is, its tax and the Cast button under it.
+ * In the seat's HUD cluster only (bottom left for the viewer, top for the other player): the right rail never changes.
+ */
+.command-zone {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  flex: none;
+}
+
+.side-top .command-zone {
+  align-items: flex-start;
+}
+
+.commander-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.command-card {
+  --row-cw: calc(var(--pile-w) * 1.3);
+  display: block;
+  line-height: 0;
+}
+
+.command-card-away {
+  display: block;
+  container-type: inline-size;
+  --card-w: 100cqw;
+  --card-min-font: 5px;
+  width: var(--row-cw);
+  height: calc(var(--row-cw) * var(--ratio));
+  border-radius: 4px;
+  /* Never dimmed or filtered (a Scryfall picture is shown as it is, ARCHITECTURE.md "Card images"): a dashed frame outside it says it is away. */
+  outline: 1px dashed rgba(var(--neon-rgb), 0.45);
+  outline-offset: 2px;
+}
+
+.commander-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  max-width: calc(var(--pile-w) * 2.4);
+  text-align: center;
+}
+
+.commander-where {
+  color: var(--text-muted);
+}
+
+.commander-tax {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* A revealed companion (CompanionSlot.tsx): outside the game, so always in the dashed "away" frame, in the companion's own tint. */
+.companion-slot .companion-card {
+  outline-color: rgba(214, 160, 255, 0.55);
+}
+
+.game-board .commander-cast {
+  padding: 2px 6px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/*
+ * "Cast {2}{W} + {4} tax" is wider than its slot: with two commanders side by side (partners, a background) it ran over the other commander's place and
+ * tax, and its end went under the life disc. It wraps inside its own slot instead. The looks' button plates (theme/*.css) set a larger letter size and a
+ * single line (a flex row); this rule is more specific than theirs, so the board's small size stays.
+ */
+.game-board .commander-slot .commander-info button.commander-cast {
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 3px;
+  max-width: 100%;
+  height: auto;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  white-space: normal;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+
+.badge-turn {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--accent-text);
+}
+
+/* black on magenta: 6.2:1 (white was 2.8:1) */
+.badge-deciding {
+  background: var(--accent-2);
+  border-color: transparent;
+  color: var(--brand-black);
+}
+
+.badge-status {
+  background: #2b2b33;
+}
+
+.badge-top {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--accent-text);
+}
+
+.badge-copy {
+  background: var(--surface-strong);
+  border-style: dashed;
+}
+
+.table-stack-copy {
+  position: absolute;
+  /* on the picture, below the title bar, so the name of each older object behind stays readable */
+  top: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px dashed var(--border);
+  background: var(--surface-strong);
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.6;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.rule-chip {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--surface-strong);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+/* ---- piles ---------------------------------------------------------------------------------------------------------------------- */
+
+.piles {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  flex: none;
+}
+
+.side-top .piles {
+  align-items: flex-start;
+}
+
+.pile {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-items: baseline;
+  column-gap: 3px;
+  row-gap: 0;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  color: var(--text);
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.game-board .pile:hover,
+.game-board .pile:active {
+  background: none;
+  box-shadow: none;
+}
+
+.game-board .pile::after {
+  display: none;
+}
+
+.pile:hover .pile-art {
+  translate: 0 -3px;
+}
+
+.pile-art {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin-bottom: 6px;
+  display: block;
+  container-type: inline-size;
+  --card-w: 100cqw;
+  --card-min-font: 5px;
+  width: var(--pile-w);
+  height: calc(var(--pile-w) * var(--ratio));
+  border-radius: 4px;
+  line-height: 0;
+  overflow: visible;
+  box-shadow:
+    2px 2px 0 rgba(1, 4, 12, 0.95),
+    3px 3px 0 rgba(var(--neon-rgb), 0.25),
+    5px 5px 0 rgba(1, 4, 12, 0.95),
+    0 8px 14px rgba(0, 0, 0, 0.6);
+  transition: translate 140ms ease;
+}
+
+.pile-empty {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  border: 1px dashed rgba(var(--neon-rgb), 0.35);
+  box-shadow: none;
+}
+
+.pile-exile .pile-art {
+  box-shadow:
+    2px 2px 0 rgba(1, 4, 12, 0.95),
+    3px 3px 0 rgba(var(--neon-2-rgb), 0.35),
+    5px 5px 0 rgba(1, 4, 12, 0.95),
+    0 8px 14px rgba(0, 0, 0, 0.6);
+}
+
+.zone-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.game-board .count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+/* A pile's count is a small lit tag under it, readable at a glance. */
+.pile .count {
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--neon-rgb), 0.45);
+  background: rgba(3, 10, 28, 0.9);
+  color: #eaf7ff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.pile-hand-count {
+  align-self: center;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* The viewer's own hand is on screen: its count is for screen readers only, unless the hand is big (more than seven cards, PlayerPanel.tsx Piles). */
+.is-own .pile-hand-count:not(.is-big) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* More than seven cards in the own hand (draw spells, no maximum hand size): the cards are too narrow to count, so the count shows. */
+.is-own .pile-hand-count[data-many] {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+}
+
+/* A big own hand: the count, and under it how many of its cards can be played now. */
+.pile-hand-count.is-big {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.pile-hand-ready {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.zone-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.zone-button .count {
+  margin-left: 4px;
+}
+
+/* Zone buttons say when the zone holds cards to use or pick (text, not colour alone) */
+.zone-flag {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin-top: 2px;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.zone-button.has-playable .pile-art {
+  box-shadow: 0 0 0 2px var(--hl-playable), 0 0 12px var(--hl-playable);
+}
+
+.zone-button.has-playable .zone-flag {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.zone-button.has-selectable .pile-art {
+  box-shadow: 0 0 0 2px var(--hl-select), 0 0 12px var(--hl-select);
+}
+
+.zone-button.has-selectable .zone-flag:last-child {
+  background: var(--accent-2);
+  color: var(--brand-black);
+}
+
+/* The library pile: its top card playable or to choose (Future Sight, Courser of Kruphix), and the warning that it is empty */
+.pile-library.has-playable {
+  cursor: pointer;
+}
+
+.pile-library.has-playable .pile-art {
+  box-shadow: 0 0 0 2px var(--hl-playable), 0 0 12px var(--hl-playable);
+}
+
+.pile-library.has-playable .zone-flag:first-of-type {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.pile-library.has-selectable {
+  cursor: pointer;
+}
+
+.pile-library.has-selectable .pile-art {
+  box-shadow: 0 0 0 2px var(--hl-select), 0 0 12px var(--hl-select);
+}
+
+.pile-library.is-empty-library .zone-flag:last-child {
+  background: var(--danger);
+  color: var(--brand-black);
+}
+
+.mana-pool {
+  display: flex;
+  gap: 5px;
+}
+
+.pool-unit {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 5px 0 2px;
+  border-radius: 999px;
+  background: rgba(4, 10, 26, 0.9);
+  border: 1px solid rgba(var(--neon-rgb), 0.3);
+  font-size: 13px;
+}
+
+/* ---- hands ---------------------------------------------------------------------------------------------------------------------- */
+
+.hand {
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+}
+
+/*
+ * The own hand, Arena style, never wider than its column. Each card is as wide as the hand size or as the hand's width divided by
+ * the number of cards (`--hand-n`, set by Hand.tsx), whichever is smaller (a big hand gives narrow cards, each still in the column, so each can be
+ * pointed at and zoomed; the column ends before the prompt's action plate): edge to edge, never overlapping, while Scryfall images can be on
+ * screen (a card image is never covered). Otherwise (`data-overlap="yes"`) the cards keep the hand size and overlap just enough to fit. `safe center` keeps
+ * the first card reachable.
+ */
+.hand-own {
+  flex: 1;
+  justify-content: safe center;
+  gap: 0;
+  container-type: inline-size;
+  /* room for the arc and the raise on hover, so no card is cut off */
+  padding: 10px 4px 0;
+  overflow: visible;
+}
+
+.hand-card {
+  --hand-cw: max(84px, min(var(--cw-hand), calc(100cqw - 8px)));
+  position: relative;
+  flex: none;
+  /* the fan's arc (--arc-y, Hand.tsx) and, while another card is dragged along the hand, the room made for it (--shift-x) */
+  transform: translate(var(--shift-x, 0px), var(--arc-y, 0px));
+  transition: transform 180ms ease;
+  touch-action: none;
+}
+
+.hand-card + .hand-card {
+  margin-left: min(-10px, calc((100cqw - 8px - var(--hand-n, 1) * var(--hand-cw)) / max(1, var(--hand-n, 1) - 1)));
+}
+
+/* Overlap allowed: full-size cards, each pulled over the one before it by the share of the hand's width they lack. */
+.game-board[data-overlap='yes'] .hand-card {
+  --hand-cw: max(84px, min(var(--cw-hand), calc(100cqw - 8px)));
+}
+
+.game-board[data-overlap='yes'] .hand-card + .hand-card {
+  margin-left: min(-10px, calc((100cqw - 8px - var(--hand-n, 1) * var(--hand-cw)) / max(1, var(--hand-n, 1) - 1)));
+}
+
+/* Mana costs on hand cards stay in their natural top-right corner of the title bar (cards.css .frame-title). */
+
+/* A card set down in a new place: the hand takes its new order at once, without sliding (Hand.tsx). */
+/* A hand played revealed to every player (Telepathy, CR 402.3): its owner reads so above the cards. */
+.hand-own[data-revealed='all'] {
+  position: relative;
+}
+
+.hand-own[data-revealed='all']::before {
+  content: 'Revealed to every player';
+  position: absolute;
+  top: -1.2em;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 0.75em;
+  white-space: nowrap;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+}
+
+.hand-own.is-settling .hand-card {
+  transition: none;
+}
+
+.hand-own .board-card-image {
+  width: var(--hand-cw);
+  height: calc(var(--hand-cw) * var(--ratio));
+}
+
+.hand-own .marker-strip {
+  max-width: var(--hand-cw);
+}
+
+/* Raised while pointed at (OwnHand sets .is-hovered from resting card slots so a lifted card never blocks its neighbours), or while keyboard-focused. */
+.hand-card.is-hovered,
+.hand-card:has(:focus-visible) {
+  z-index: 20;
+}
+
+/*
+ * The viewer's hand peeks up from the bottom edge, Arena style: large cards with most of the bottom tucked offscreen
+ * so the battlefield stays spacious; pointing at or focusing a card raises it cleanly into full view.
+ */
+.side-bottom .hand-own {
+  align-items: flex-start;
+  height: calc(var(--cw-hand) * var(--ratio) * 0.42 + 10px);
+}
+
+.hand-card.is-hovered .board-card,
+.hand-card:has(:focus-visible) .board-card {
+  --lift-y: calc(var(--hand-cw) * var(--ratio) * -0.58 - 8px);
+}
+
+.hand-card.is-draggable {
+  cursor: grab;
+}
+
+.hand-card.is-dragging {
+  z-index: 30;
+  cursor: grabbing;
+  transform: translate(var(--drag-x, 0px), var(--drag-y, 0px)) rotate(0deg) scale(1.08) !important;
+  transition: none;
+}
+
+.hand-card.is-dragging .board-card-image {
+  box-shadow: var(--ring), 0 26px 40px rgba(0, 0, 0, 0.7);
+}
+
+.hand-card.will-play .board-card-image {
+  --ring: 0 0 0 3px var(--neon), 0 0 34px var(--neon);
+}
+
+/*
+ * A land the player may play from their graveyard (Hand.tsx graveyardLandPlays): at the right end of the hand, glowing violet
+ * instead of the playable blue, with a "Graveyard" tag just above the card (outside the picture).
+ */
+.hand-card.is-from-graveyard {
+  --hl-playable: var(--hl-graveyard);
+}
+
+.hand-card.is-from-graveyard::before {
+  content: 'Graveyard';
+  position: absolute;
+  z-index: 3;
+  bottom: 100%;
+  left: 50%;
+  transform: translate(-50%, -3px);
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--hl-graveyard);
+  color: #14051f;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.hand-hidden {
+  flex: 1;
+  justify-content: safe center;
+  align-items: flex-start;
+  gap: 0;
+  padding: 2px 4px 0;
+  container-type: inline-size;
+}
+
+.hand-hidden:not(:has(.is-known)) {
+  overflow-x: clip;
+}
+
+.hand-hidden:has(> .hand-back:nth-child(2)) { --hand-k: 2; }
+.hand-hidden:has(> .hand-back:nth-child(3)) { --hand-k: 3; }
+.hand-hidden:has(> .hand-back:nth-child(4)) { --hand-k: 4; }
+.hand-hidden:has(> .hand-back:nth-child(5)) { --hand-k: 5; }
+.hand-hidden:has(> .hand-back:nth-child(6)) { --hand-k: 6; }
+.hand-hidden:has(> .hand-back:nth-child(7)) { --hand-k: 7; }
+.hand-hidden:has(> .hand-back:nth-child(8)) { --hand-k: 8; }
+.hand-hidden:has(> .hand-back:nth-child(9)) { --hand-k: 9; }
+.hand-hidden:has(> .hand-back:nth-child(10)) { --hand-k: 10; }
+
+/*
+ * Another player's hand: overlapping card backs (our own art, never a card face). Each casts a box shadow the shape of the back (a drop-shadow filter on
+ * every back was a filter pass per card, again whenever the fan moved). When the hand's track is narrow, the overlap tightens so backs stay inside their seat.
+ */
+.hand-back {
+  flex: none;
+  transform-origin: 50% -80%;
+  border-radius: 6px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.6);
+}
+
+.hand-back + .hand-back {
+  --hand-cnt: var(--hand-n, var(--hand-k, 1));
+  margin-left: min(calc(var(--back-w) * -0.42), calc((100cqw - 4px - var(--hand-cnt) * var(--back-w)) / max(1, var(--hand-cnt) - 1)));
+}
+
+.hand-hidden:has(> .more) .hand-back + .hand-back {
+  --hand-cnt: var(--hand-n, var(--hand-k, 10));
+  margin-left: min(calc(var(--back-w) * -0.42), calc((100cqw - 32px - var(--hand-cnt) * var(--back-w)) / max(1, var(--hand-cnt) - 1)));
+}
+
+/* A card of that hand the viewer has seen (Hand.tsx): face up in the fan, lifted a little so it reads as known. */
+.hand-back.is-known {
+  position: relative;
+  z-index: 1;
+  cursor: zoom-in;
+}
+
+.game-board[data-overlap='no'] .hand-back.is-known + .hand-back.is-known {
+  margin-left: 2px;
+}
+
+.hand-known-card {
+  width: var(--back-w);
+  height: calc(var(--back-w) * var(--ratio));
+  container-type: inline-size;
+  --card-w: 100cqw;
+  --card-min-font: 5px;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px #f5d76e, 0 0 10px rgba(245, 215, 110, 0.55);
+}
+
+.hand-known-card > * {
+  width: 100%;
+  height: 100%;
+}
+
+.hand-back .board-card-back {
+  width: var(--back-w);
+  height: calc(var(--back-w) * var(--ratio));
+}
+
+.hand .more {
+  margin-left: 5px;
+  font-size: 11px;
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+
+/*
+ * RPL-2: another player's hand in a replay's open view (Hand.tsx OpenHand), face up in a row where their backs would be. Each card is a back's width
+ * (`--row-cw`, which sizes a small card), or the hand's width divided by the number of cards (`--hand-n`) when that is less, down to 16px: edge to
+ * edge, never overlapping, while Scryfall images can be on screen (a card image is never covered). Otherwise (`data-overlap="yes"`) the cards keep the
+ * back's width and overlap just enough to fit.
+ */
+.hand-open {
+  flex: 1;
+  justify-content: safe center;
+  align-items: flex-start;
+  gap: 0;
+  padding-top: 2px;
+  container-type: inline-size;
+}
+
+.open-hand-card {
+  --row-cw: max(16px, min(var(--back-w), calc((100cqw - 4px) / var(--hand-n, 1))));
+  position: relative;
+  flex: none;
+}
+
+.open-hand-card:hover,
+.open-hand-card:has(:focus-visible) {
+  z-index: 2;
+}
+
+.game-board[data-overlap='yes'] .open-hand-card {
+  --row-cw: var(--back-w);
+}
+
+.game-board[data-overlap='yes'] .open-hand-card + .open-hand-card {
+  margin-left: min(0px, calc((100cqw - 4px - var(--hand-n, 1) * var(--back-w)) / max(1, var(--hand-n, 1) - 1)));
+}
+
+/* ---- the band across the middle ------------------------------------------------------------------------------------------------- */
+
+.center-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(232, 232, 240, 0.72);
+}
+
+.center-line::before,
+.center-line::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--neon-rgb), 0.7));
+}
+
+.center-line::after {
+  background: linear-gradient(90deg, rgba(var(--neon-rgb), 0.7), transparent);
+}
+
+.center-line.is-theirs::before {
+  background: linear-gradient(90deg, transparent, rgba(var(--neon-2-rgb), 0.7));
+}
+
+.center-line.is-theirs::after {
+  background: linear-gradient(90deg, rgba(var(--neon-2-rgb), 0.7), transparent);
+}
+
+.center-step {
+  padding: 1px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--neon-rgb), 0.55);
+  background: rgba(2, 8, 22, 0.85);
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-shadow: 0 0 10px var(--glow);
+  box-shadow: 0 0 16px rgba(var(--neon-rgb), 0.25);
+}
+
+.center-line.is-theirs .center-step {
+  border-color: rgba(var(--neon-2-rgb), 0.6);
+  text-shadow: 0 0 10px var(--glow-2);
+  box-shadow: 0 0 16px rgba(var(--neon-2-rgb), 0.25);
+}
+
+.result-banner {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--accent-2);
+  color: var(--brand-black);
+  font-weight: 800;
+  text-align: center;
+  box-shadow: 0 0 24px var(--glow-2);
+}
+
+/* ---- the side rail -------------------------------------------------------------------------------------------------------------- */
+
+/*
+ * The rail is positioned in its own grid column (out of flow) rather than laid out as a grid item: as an in-flow item, every change of its content (the
+ * stack filling or emptying, a new prompt, a log line) made the grid size its row again and lay out the table beside it, a size container (`.board-main`),
+ * whose whole subtree is then styled again for its container queries: about 20 ms, a dropped frame or two, at every step of the game (measured in
+ * Chrome). Out of flow, a change inside the rail stays inside it (under 1 ms). The column keeps its width (`--rail-w`, grid-template-columns above).
+ */
+.board-side {
+  position: absolute;
+  grid-column: 2;
+  grid-row: 1;
+  inset: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  padding: 8px 8px 8px 10px;
+  overflow: hidden;
+  container-type: inline-size;
+  border-left: 1px solid rgba(var(--neon-rgb), 0.4);
+  background:
+    linear-gradient(180deg, rgba(var(--neon-rgb), 0.06), transparent 30%),
+    linear-gradient(180deg, #050c1e 0%, #030814 100%);
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.05),
+    -14px 0 34px rgba(0, 0, 0, 0.55);
+}
+
+/*
+ * The handles the player sizes the rail with (RailResize.tsx): its left edge, and the edge above the prompt. Thin strips that light up when pointed at or
+ * focused; the one above the prompt takes no room of its own (its margins eat the rail's gaps around it).
+ */
+.rail-resize {
+  flex: none;
+  position: relative;
+  z-index: 3;
+  touch-action: none;
+  outline: none;
+}
+
+.rail-resize::after {
+  content: '';
+  position: absolute;
+  border-radius: 2px;
+  background: transparent;
+  transition: background 120ms ease;
+}
+
+.rail-resize:hover::after,
+.rail-resize:focus-visible::after,
+.rail-resize.is-dragging::after {
+  background: rgba(var(--neon-rgb), 0.7);
+  box-shadow: 0 0 10px rgba(var(--neon-rgb), 0.6);
+}
+
+.rail-resize-x {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 8px;
+  cursor: col-resize;
+}
+
+.rail-resize-x::after {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+}
+
+.rail-resize-y {
+  height: 10px;
+  margin: -9px 0;
+  cursor: row-resize;
+}
+
+.rail-resize-y::after {
+  left: 20%;
+  right: 20%;
+  top: 4px;
+  height: 3px;
+}
+
+.panel-title {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.game-board .muted {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* Stack: a pile of cards whose top object sits in front at the bottom (Arena style) */
+.stack-panel {
+  /* almost twice the size it was */
+  --stack-cw: clamp(96px, 48cqw, 180px);
+  flex: 0 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 100%;
+}
+
+.stack-panel.is-empty {
+  flex: none;
+}
+
+/*
+ * While something is on the stack it takes the room it needs, up to the rail's upper half; in a shorter half it shrinks no further than its top object's
+ * card needs and the older objects scroll inside the list, so the next to resolve is always in view.
+ */
+.stack-panel:not(.is-empty) {
+  flex-shrink: 1;
+  min-height: min(100%, calc(var(--stack-cw) * var(--ratio) + 52px));
+}
+
+/* With the pile on the table showing the cards, the rail's list of details may give up room to the prompt (it scrolls; two rows always show). */
+.game-board[data-overlap='yes'] .stack-panel:not(.is-empty) {
+  flex-shrink: 1;
+  min-height: 132px;
+}
+
+.stack-panel.is-empty .panel-title {
+  margin: 0;
+}
+
+.stack-empty {
+  display: none;
+}
+
+.stack-list {
+  display: flex;
+  flex-direction: column-reverse;
+  min-height: 0;
+  margin: 0;
+  padding: 4px 2px 6px;
+  list-style: none;
+  overflow-y: auto;
+  gap: 6px;
+}
+
+/* Where a newly cast spell or ability appears (the fx layer flies it there). */
+.stack-anchor {
+  height: 0;
+}
+
+.stack-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--stack-cw) minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  flex: none;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(var(--neon-rgb), 0.3);
+  background: linear-gradient(100deg, #0d1d3c 0%, #071228 60%, #050c1e 100%);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  outline-offset: 2px;
+}
+
+.stack-item.is-theirs {
+  border-color: rgba(var(--neon-2-rgb), 0.42);
+  background: linear-gradient(100deg, #2a0b34 0%, #140822 60%, #0a0616 100%);
+}
+
+/* The older objects under the top one: compact rows (a small card beside its details), nothing covered; the pile on the table shows them as cards. */
+.stack-item:not(.is-top) {
+  grid-template-columns: calc(var(--stack-cw) * 0.5) minmax(0, 1fr);
+  padding: 4px 6px;
+}
+
+.stack-item:not(.is-top) .stack-card .board-card-image,
+.stack-item:not(.is-top) .ability-tile {
+  width: calc(var(--stack-cw) * 0.5);
+  height: calc(var(--stack-cw) * 0.5 * var(--ratio));
+}
+
+.stack-by {
+  display: none;
+}
+
+/*
+ * While the pile on the table shows the cards (data-overlap="yes"), the rail is a compact list of the details: one row per object, a small card, its name
+ * and who cast it on one line, then its targets (and an ability's text).
+ */
+.game-board[data-overlap='yes'] .stack-item {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 5px 8px 5px 10px;
+  border-left-width: 3px;
+}
+
+/* the cards themselves are on the table: no thumbnail here */
+.game-board[data-overlap='yes'] .stack-item .stack-card {
+  display: none;
+}
+
+/* one line per object: [Top] name, an arrow to its targets, its automation mark, who cast it (an ability's text on a line of its own) */
+.game-board[data-overlap='yes'] .stack-item .stack-info {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 6px;
+  row-gap: 2px;
+}
+
+.game-board[data-overlap='yes'] .stack-item .stack-head {
+  display: contents;
+}
+
+.game-board[data-overlap='yes'] .stack-item .stack-name {
+  font-weight: 800;
+}
+
+.game-board[data-overlap='yes'] .stack-item .stack-targets {
+  order: 1;
+  font-size: 0;
+}
+
+.game-board[data-overlap='yes'] .stack-item .stack-targets::before {
+  content: '\2192';
+  margin-right: 3px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.game-board[data-overlap='yes'] .stack-item .target-chip {
+  font-size: 11px;
+}
+
+.game-board[data-overlap='yes'] .stack-item .marker-strip {
+  order: 2;
+}
+
+.game-board[data-overlap='yes'] .stack-item .stack-by {
+  order: 3;
+}
+
+.game-board[data-overlap='yes'] .stack-item .stack-text {
+  order: 4;
+  flex-basis: 100%;
+}
+
+.game-board[data-overlap='yes'] .stack-item .ability-kind,
+.game-board[data-overlap='yes'] .stack-item .stack-kind,
+.game-board[data-overlap='yes'] .stack-item .stack-meta {
+  display: none;
+}
+
+/* the storm count (how many copies the trigger makes) stays on the compact list; the rest of the meta line is left out there */
+.game-board[data-overlap='yes'] .stack-item .stack-meta:has(.stack-storm-count) {
+  display: inline;
+  order: 4;
+  font-size: 11px;
+}
+
+.game-board[data-overlap='yes'] .stack-item .stack-meta:has(.stack-storm-count) > :not(.stack-storm-count) {
+  display: none;
+}
+
+.game-board[data-overlap='yes'] .stack-item .ability-emblem {
+  font-size: 13px;
+}
+
+.game-board[data-overlap='yes'] .stack-by {
+  display: inline;
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/*
+ * The stack on the table, Arena style (StackPanel.tsx TableStack): a pile at the table's right edge on its middle line, the next to resolve in
+ * front and each older one a step higher behind it. Lit in its controller's colour (box shadows, outside the pictures). Its cards are twice as wide as the
+ * near side's creatures, never taller than about two fifths of the table; the steps between
+ * them grow with them, so each older one's title bar shows.
+ */
+.table-stack {
+  --ts-cw: min(calc(var(--cw-near) * 2), calc(42cqh / var(--ratio)));
+  --ts-dx: calc(var(--ts-cw) * 0.1);
+  --ts-dy: calc(var(--ts-cw) * 0.15);
+  position: absolute;
+  z-index: 6;
+  /* inboard of the play mats' corner marks */
+  right: calc(max(9%, 76px) + var(--ts-cw) * 0.5);
+  top: var(--midline, 47%);
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.table-stack-anchor,
+.table-stack-item {
+  position: absolute;
+  left: calc(var(--ts-cw) * -0.5 - var(--d, 0) * var(--ts-dx));
+  top: calc(var(--ts-cw) * var(--ratio) * -0.5 - var(--d, 0) * var(--ts-dy));
+  width: var(--ts-cw);
+  height: calc(var(--ts-cw) * var(--ratio));
+}
+
+.table-stack-anchor {
+  visibility: hidden;
+}
+
+.table-stack-item {
+  z-index: calc(10 - var(--d, 0));
+  border-radius: 8px;
+  pointer-events: auto;
+  cursor: zoom-in;
+  transition: translate 160ms ease;
+}
+
+.table-stack-item:hover {
+  translate: 0 -6px;
+}
+
+/* Stepped aside while the player chooses objects off the stack (StackPanel.tsx): the cards under the pile can be seen, pointed at and clicked. */
+.table-stack.is-aside .table-stack-item:not(.hl-selectable, .hl-selected),
+.table-stack.is-aside .table-stack-count {
+  pointer-events: none;
+  opacity: 0.22;
+}
+
+/* The older objects stand a little smaller behind, fanned up and turned (their title bars show above): the next to resolve reads as the one in front. */
+.table-stack-item:not(.is-top) {
+  scale: 0.9;
+  rotate: calc(var(--d, 0) * -3deg);
+  transform-origin: 50% 0;
+}
+
+/* The stack's own place on the table: a glass plate under the pile and its count. */
+.table-stack::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: calc(var(--ts-cw) * -0.5 - (var(--n, 1) - 1) * var(--ts-dx) - 18px);
+  top: calc(var(--ts-cw) * var(--ratio) * -0.5 - (var(--n, 1) - 1) * var(--ts-dy) - 42px);
+  width: calc(var(--ts-cw) + (var(--n, 1) - 1) * var(--ts-dx) + 36px);
+  height: calc(var(--ts-cw) * var(--ratio) + (var(--n, 1) - 1) * var(--ts-dy) + 58px);
+  border-radius: 14px;
+  border: 1px solid rgba(var(--neon-rgb), 0.4);
+  background: linear-gradient(180deg, rgba(10, 24, 52, 0.62), rgba(3, 10, 26, 0.78));
+  box-shadow:
+    0 0 26px rgba(var(--neon-rgb), 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 18px 30px rgba(0, 0, 0, 0.45);
+}
+
+.table-stack.is-empty::before {
+  display: none;
+}
+
+/* How many objects are on the stack, above the pile. */
+.table-stack-count {
+  position: absolute;
+  left: calc((var(--n, 1) - 1) * var(--ts-dx) * -1);
+  top: calc(var(--ts-cw) * var(--ratio) * -0.5 - (var(--n, 1) - 1) * var(--ts-dy) - 28px);
+  translate: -50% 0;
+  padding: 1px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--neon);
+  background: rgba(3, 10, 28, 0.92);
+  color: #eaf7ff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 0 14px rgba(var(--neon-rgb), 0.45);
+}
+
+.table-stack-item.hl-selectable,
+.table-stack-item.hl-selected {
+  cursor: pointer;
+}
+
+.table-stack-item > .board-card-image,
+.table-stack-item > .ability-tile {
+  width: 100%;
+  height: 100%;
+  border-radius: 7px;
+  box-shadow: 0 0 0 2px rgba(var(--neon-rgb), 0.5), var(--card-depth-lift);
+}
+
+/* An ability's tile on the pile is as large as a card: its emblem grows with it, and it names its source and says what it does. */
+.table-stack-item > .ability-tile {
+  --stack-cw: var(--ts-cw);
+  justify-content: flex-start;
+  padding: calc(var(--ts-cw) * 0.1) calc(var(--ts-cw) * 0.07) 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.table-stack-item > .ability-tile .ability-emblem {
+  font-size: calc(var(--ts-cw) * 0.22);
+}
+
+.table-stack-item > .ability-tile .ability-source,
+.table-stack-item > .ability-tile .ability-text {
+  display: block;
+}
+
+.table-stack-item.is-theirs > .board-card-image,
+.table-stack-item.is-theirs > .ability-tile {
+  box-shadow: 0 0 0 2px rgba(var(--neon-2-rgb), 0.5), var(--card-depth-lift);
+}
+
+.table-stack-item.is-top > .board-card-image,
+.table-stack-item.is-top > .ability-tile {
+  box-shadow: 0 0 0 2px var(--neon), 0 0 28px rgba(var(--neon-rgb), 0.6), 0 24px 34px rgba(0, 0, 0, 0.65);
+}
+
+.table-stack-item.is-top.is-theirs > .board-card-image,
+.table-stack-item.is-top.is-theirs > .ability-tile {
+  box-shadow: 0 0 0 2px var(--neon-2), 0 0 28px rgba(var(--neon-2-rgb), 0.6), 0 24px 34px rgba(0, 0, 0, 0.65);
+}
+
+.table-stack-item.hl-selectable > .board-card-image,
+.table-stack-item.hl-selectable > .ability-tile {
+  box-shadow: 0 0 0 3px var(--hl-select), 0 0 20px var(--hl-select), var(--card-depth-lift);
+}
+
+.table-stack-item.hl-selected > .board-card-image,
+.table-stack-item.hl-selected > .ability-tile {
+  box-shadow: 0 0 0 4px var(--hl-select), 0 0 28px var(--hl-select), var(--card-depth-lift);
+}
+
+.stack-item.is-top {
+  border-color: var(--neon);
+  box-shadow:
+    0 0 0 1px var(--neon),
+    0 0 24px rgba(var(--neon-rgb), 0.4),
+    0 14px 30px rgba(0, 0, 0, 0.7);
+}
+
+.stack-item.is-top.is-theirs {
+  border-color: var(--neon-2);
+  box-shadow:
+    0 0 0 1px var(--neon-2),
+    0 0 24px rgba(var(--neon-2-rgb), 0.4),
+    0 14px 30px rgba(0, 0, 0, 0.7);
+}
+
+.stack-item.is-focus {
+  border-color: var(--danger);
+}
+
+/* A spell or ability the prompt lets the player choose (CR 115.1): the whole entry is the button. */
+.stack-item.hl-selectable {
+  box-shadow: 0 0 0 2px var(--hl-select), 0 0 14px var(--hl-select);
+}
+
+.stack-item.hl-selected {
+  box-shadow: 0 0 0 3px var(--hl-select), 0 0 22px var(--hl-select);
+}
+
+.stack-card {
+  line-height: 0;
+}
+
+.stack-card .board-card-image {
+  width: var(--stack-cw);
+  height: calc(var(--stack-cw) * var(--ratio));
+}
+
+.stack-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.stack-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 800;
+}
+
+.stack-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/*
+ * The name of a stack entry is never cut short: beside the "Top" and "Copy" tags in a narrow rail it read "Gra…" or "Impact Trem…", so it wraps
+ * onto a second line instead (and the tags with it).
+ */
+.stack-head {
+  flex-wrap: wrap;
+}
+
+.stack-head .stack-name {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.stack-kind,
+.stack-meta {
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.stack-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stack-text {
+  margin: 2px 0 0;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.stack-targets {
+  font-size: 0.75rem;
+}
+
+.target-chip {
+  display: inline-block;
+  margin: 1px 2px;
+  padding: 0 5px;
+  border-radius: 999px;
+  border: 1px solid var(--danger);
+  background: rgba(255, 107, 107, 0.12);
+}
+
+/* An ability on the stack: a card-like tile of our own (no picture). */
+.ability-tile {
+  /* the animator's glow (an .fx-glow) is laid out on the tile */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: var(--stack-cw);
+  height: calc(var(--stack-cw) * var(--ratio));
+  border-radius: 8px;
+  border: 2px solid rgba(var(--neon-rgb), 0.8);
+  background:
+    radial-gradient(circle at 50% 38%, rgba(127, 220, 255, 0.45), transparent 55%),
+    linear-gradient(170deg, #12305a, #061230 70%);
+  box-shadow: var(--card-depth), inset 0 0 18px rgba(var(--neon-rgb), 0.35);
+  line-height: 1.1;
+  color: #e9f8ff;
+}
+
+.ability-triggered {
+  border-color: rgba(255, 214, 110, 0.9);
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255, 220, 130, 0.5), transparent 55%),
+    linear-gradient(170deg, #4a3410, #1d1206 70%);
+  box-shadow: var(--card-depth), inset 0 0 18px rgba(255, 200, 90, 0.35);
+  color: #fff6dc;
+}
+
+.ability-emblem {
+  font-size: calc(var(--stack-cw) * 0.36);
+  line-height: 1;
+  text-shadow: 0 0 14px currentColor;
+}
+
+.ability-kind {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* An ability drawn as its source's card (StackPanel.tsx AbilityTile): the picture fills the tile, with the band across its top. */
+.ability-tile.has-card {
+  position: relative;
+  display: block;
+  padding: 0;
+  border-width: 2px;
+  background: #000;
+  overflow: hidden;
+}
+
+.ability-tile.has-card > .ability-card-picture {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  --card-w: 100cqw;
+  --card-min-font: 7px;
+}
+
+.ability-tile.has-card > .ability-card-picture > * {
+  width: 100%;
+  height: 100%;
+}
+
+.ability-band {
+  position: absolute;
+  left: 50%;
+  top: 11%;
+  translate: -50% 0;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: rgba(4, 10, 26, 0.92);
+  color: #9fe6ff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.ability-triggered .ability-band {
+  color: #ffd66e;
+}
+
+/* The ability's own text along the bottom of the card, on the table's pile only (the rail shows it beside the small card). */
+.ability-card-text {
+  display: none;
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 5%;
+  max-height: 45%;
+  overflow: hidden;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: rgba(4, 10, 26, 0.9);
+  color: #f2f8ff;
+  font-size: max(10px, calc(var(--stack-cw) * 0.06));
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.table-stack-item > .ability-tile.has-card {
+  padding: 0;
+}
+
+.table-stack-item > .ability-tile .ability-card-text {
+  display: block;
+}
+
+/* The source and the text show on the table's pile only (the rail lists them beside its small tile). */
+.ability-source,
+.ability-text {
+  display: none;
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.ability-source {
+  font-size: max(11px, calc(var(--stack-cw) * 0.075));
+  font-weight: 800;
+}
+
+.ability-text {
+  font-size: max(10px, calc(var(--stack-cw) * 0.06));
+  line-height: 1.3;
+  opacity: 0.92;
+}
+
+/*
+ * Compact utility row under the phase bar (the Log button and reminders): takes only the height it needs so the prompt gets the rest of the rail.
+ */
+.rail-top {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/*
+ * Declaring attackers or blockers, the stack is empty (CR 508.1, 509.1: the declarations are made before anyone gets priority in the step) and the
+ * question holds two lists of creatures; after the game the prompt holds the game-over card: the rail's upper half gives its room to the prompt, so
+ * the lists are not squeezed into boxes one row high and the card's buttons are not cut.
+ */
+.game-board:is([data-decision='declareAttackers'], [data-decision='declareBlockers'], [data-over]) .board-side > .rail-top {
+  flex: 0 1 auto;
+  /* a game can end with objects on the stack: the stack then keeps at most half the rail, never the game-over card's room */
+  max-height: 50%;
+}
+
+.game-board:is([data-decision='chooseTargets'], [data-decision='chooseOption']) .board-side > .rail-top {
+  flex: 0 1 auto;
+  max-height: 42%;
+}
+
+/*
+ * Whenever the upper half shrinks to its content (`flex: 0 1 auto` above), the prompt is the only growing part of the rail: a stored
+ * `railPromptShare` (`0.2` to `0.8`) would leave `flex-grow` under 1 and stop the prompt short with empty rail below it.
+ */
+.game-board:is([data-decision='declareAttackers'], [data-decision='declareBlockers'], [data-decision='chooseTargets'], [data-decision='chooseOption'], [data-over]) > .board-side {
+  --rail-prompt-grow: 1;
+}
+
+/*
+ * Once the game is over, an empty stack box, the stop rows for future steps and the split handle above the prompt give their height to the
+ * end-of-game panel, so it reaches from under the turn strip to the bottom of the rail without scrolling.
+ */
+.game-board[data-over] .stack-panel.is-empty,
+.game-board[data-over] .phase-bar > :is(.stop-row, .stop-caption),
+.game-board[data-over] .phase-bar .full-control,
+.game-board[data-over] .rail-resize-y {
+  display: none;
+}
+
+@media (max-height: 820px) {
+  .game-board:is([data-decision='chooseTargets'], [data-decision='chooseOption']) .stack-panel:not(.is-empty) {
+    min-height: min(100%, 140px);
+  }
+}
+
+.log-toggle {
+  flex: none;
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.log-toggle.is-open {
+  border-color: var(--neon, #1fb8ff);
+  box-shadow: 0 0 10px rgba(var(--neon-rgb), 0.45);
+}
+
+.log-count {
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* Turn structure (in the middle of the rail, between the stack and the prompt) */
+.phase-bar {
+  --phase-cols: 1.6em repeat(12, minmax(0, 1fr));
+  flex: none;
+  display: grid;
+  gap: 3px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(var(--neon-rgb), 0.25);
+  background: rgba(3, 9, 22, 0.85);
+}
+
+.phase-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.phase-row,
+.stop-row {
+  display: grid;
+  grid-template-columns: var(--phase-cols);
+  align-items: center;
+  gap: 2px;
+}
+
+.phase-steps {
+  display: contents;
+  list-style: none;
+}
+
+.phase-turn,
+.stop-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.phase-turn {
+  color: var(--text);
+  font-weight: 700;
+  font-size: 11px;
+}
+
+/* CR 724.1: who controls the turn's player; CR 500.7: extra turns still to come */
+.phase-controlled,
+.phase-extra-turns {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 0 6px;
+  border: 1px solid rgba(var(--neon-rgb), 0.3);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+}
+
+/* the turn head's pills (next turn, extra turns, reversed order) go onto a second line rather than being cut short: the app shows no hover text */
+.phase-head {
+  flex-wrap: wrap;
+  row-gap: 3px;
+}
+
+.phase-head .phase-extra-turns {
+  flex-shrink: 0;
+  max-width: 100%;
+  white-space: normal;
+}
+
+/* CR 732: the game's day/night designation, beside the turn */
+.phase-daynight {
+  flex: none;
+  padding: 0 6px;
+  border: 1px solid rgba(var(--neon-rgb), 0.3);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+/* CR 502.2, 732.2: what the next untap step does to day or night */
+.phase-daynight-next {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-muted);
+}
+
+.phase-step {
+  padding: 3px 0;
+  border: 1px solid rgba(var(--neon-rgb), 0.14);
+  border-radius: 4px;
+  text-align: center;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  background: rgba(232, 232, 240, 0.07);
+  color: var(--text-muted);
+}
+
+.phase-step .step-long {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.phase-step .step-short {
+  display: inline;
+}
+
+.phase-step.is-current {
+  background: linear-gradient(180deg, #8fe2ff, #1fb8ff);
+  color: #00121f;
+  box-shadow: 0 0 12px rgba(var(--neon-rgb), 0.7);
+}
+
+.phase-bar:not(.is-my-turn) .phase-step.is-current {
+  background: linear-gradient(180deg, #ff8cff, #f500f5);
+  color: #1a001a;
+  box-shadow: 0 0 12px rgba(var(--neon-2-rgb), 0.6);
+}
+
+.stop-cell {
+  display: flex;
+  justify-content: center;
+}
+
+/* An off stop is a 2px ring in the muted text colour (about 8:1 against the bar; WCAG 1.4.11 needs 3:1), also when disabled. */
+.game-board .stop-toggle {
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  border-radius: 999px;
+  border: 2px solid var(--text-muted);
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+.game-board .stop-toggle::after {
+  display: none;
+}
+
+.game-board .stop-toggle:hover {
+  border-color: var(--neon);
+  background: rgba(var(--neon-rgb), 0.2);
+  box-shadow: 0 0 8px var(--glow);
+  transform: none;
+}
+
+.game-board .stop-toggle.is-on {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  box-shadow: 0 0 8px var(--glow-2);
+}
+
+.stop-toggle:disabled {
+  cursor: default;
+}
+
+.stop-caption {
+  margin: 0;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.full-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* The prompt: fills the rest of the rail below the phase bar and log button (Arena's Pass button corner). */
+.board-prompt {
+  /* Takes all remaining height in the rail: a long list of choices scrolls in its own box and the row of actions stays whole below it
+     (prompts.css); anything else too tall scrolls here, the actions pinned at the bottom edge. A size container, so what it holds can follow its width
+     (the game-over card, game.css). */
+  container: board-prompt / inline-size;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(var(--neon-rgb), 0.45);
+  background: linear-gradient(180deg, rgba(10, 24, 50, 0.97), rgba(4, 10, 24, 0.98));
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 0 26px rgba(var(--neon-rgb), 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Reminders */
+.reminders {
+  flex: none;
+  max-height: 22%;
+  overflow-y: auto;
+}
+
+.reminders ul {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 12px;
+}
+
+/* Log: a drawer over the table's right edge, opened by the rail's Log button; it never changes the rail's layout. */
+.game-log {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, 46%);
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(var(--neon-rgb), 0.45);
+  background: linear-gradient(180deg, rgba(8, 20, 44, 0.98), rgba(3, 8, 20, 0.98));
+  box-shadow: 0 0 26px rgba(var(--neon-rgb), 0.18), 0 18px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* A decision drawn large over the table (a hand to pick from, the damage assignment) hides an open log until it is answered: the log covered its OK. */
+.decision-stage:not(:empty) ~ .game-log {
+  display: none;
+}
+
+.log-close {
+  padding: 0 8px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.log-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.log-header .panel-title {
+  flex: 1;
+  margin: 0;
+}
+
+.log-filter select {
+  font: inherit;
+  font-size: 11px;
+  padding: 1px 4px;
+  color: var(--text);
+}
+
+.log-list {
+  flex: 1;
+  min-height: 0;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  font-size: 0.71875rem;
+}
+
+.log-entry {
+  padding: 2px 0;
+  border-bottom: 1px solid rgba(var(--neon-rgb), 0.08);
+}
+
+.log-turn {
+  margin-right: 4px;
+  color: var(--text-muted);
+  font-size: 0.625rem;
+}
+
+.log-warning .log-text,
+.log-manual .log-text {
+  color: #f5c76b;
+}
+
+.log-error .log-text {
+  color: var(--danger);
+}
+
+/* Whose line it is: a gold bar at the left of the viewer's own lines, a blue one at another player's; the legend under the header says so. */
+.log-entry.log-by-own,
+.log-entry.log-by-other {
+  padding-left: 6px;
+  border-left: 3px solid transparent;
+}
+
+.log-entry.log-by-own,
+.log-key.log-by-own::before {
+  border-left-color: #f5c76b;
+}
+
+.log-entry.log-by-other,
+.log-key.log-by-other::before {
+  border-left-color: #6fb7ff;
+}
+
+/* The line that starts a turn is a band, so turns stand out when scrolling back. */
+.log-entry.log-turn-start {
+  margin-top: 6px;
+  padding-top: 3px;
+  padding-bottom: 3px;
+  font-weight: 700;
+  background: rgba(var(--neon-rgb), 0.16);
+  border-top: 1px solid rgba(var(--neon-rgb), 0.5);
+}
+
+.log-search {
+  margin-top: 4px;
+  font: inherit;
+  font-size: 0.71875rem;
+  padding: 2px 6px;
+  color: var(--text);
+}
+
+.log-copy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin-top: 4px;
+}
+
+.log-copy {
+  font-size: 11px;
+  padding: 1px 8px;
+}
+
+.log-copy-note {
+  font-size: 10.5px;
+}
+
+.log-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin: 4px 0 0;
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.log-key::before {
+  content: '';
+  display: inline-block;
+  width: 0;
+  height: 0.9em;
+  margin-right: 4px;
+  vertical-align: -1px;
+  border-left: 3px solid transparent;
+}
+
+.log-key-turn {
+  padding: 0 4px;
+  background: rgba(var(--neon-rgb), 0.16);
+  border-top: 1px solid rgba(var(--neon-rgb), 0.5);
+}
+
+.log-matches {
+  margin: 4px 0 0;
+  font-size: 11px;
+}
+
+/* A card name in a log line: hover or focus it to see the card in the zoom. */
+.log-card {
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+  cursor: help;
+}
+
+/*
+ * Zoom: an overlay over the table at the edge away from the pointed card (zoom-left / zoom-right), never over the side rail, so the stack with its
+ * controller and targets stays readable while the player decides (CR 405). Pointing at cards never moves anything; no filter touches the image.
+ */
+.zoom {
+  position: absolute;
+  top: 8px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  --cw-l: clamp(200px, 50cqh, 330px);
+  max-width: calc(100% - 20px);
+  pointer-events: none;
+}
+
+.zoom-left {
+  left: 10px;
+}
+
+.zoom-right {
+  right: 10px;
+}
+
+.zoom-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 100%;
+}
+
+.zoom-right .zoom-body {
+  flex-direction: row-reverse;
+}
+
+.zoom-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: none;
+  width: min(var(--cw-l), calc(58vh / var(--ratio)), 36cqw);
+}
+
+/* Symbol callouts beside the zoomed card: each on-card badge paired with its name and plain-English meaning. */
+.zoom-symbols {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: clamp(180px, 23cqw, 265px);
+  max-height: calc(100cqh - 20px);
+  margin: 0;
+  padding: 8px 10px;
+  list-style: none;
+  overflow-y: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(var(--neon-rgb), 0.45);
+  background: linear-gradient(180deg, rgba(6, 16, 36, 0.96), rgba(3, 8, 20, 0.97));
+  box-shadow: 0 0 24px rgba(var(--neon-rgb), 0.2), 0 14px 32px rgba(0, 0, 0, 0.82);
+}
+
+.zoom-symbol-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.zoom-symbol-badge {
+  flex: none;
+  min-width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  transform: none;
+}
+
+.zoom-symbol-badge.has-num {
+  padding-inline: 5px;
+}
+
+.zoom-symbol-badge .overlay-badge-svg {
+  width: 15px;
+  height: 15px;
+}
+
+.zoom-symbol-badge .overlay-badge-num {
+  font-size: 11px;
+}
+
+.zoom-symbol-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.zoom-symbol-title {
+  color: #f4fbff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.zoom-symbol-desc {
+  color: rgba(214, 232, 252, 0.9);
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+/* The picture is the printed card: a permanent's current P/T, loyalty or defense and its counters are drawn on it as on the battlefield (CardOverlay). */
+.zoom-card {
+  position: relative;
+  container-type: inline-size;
+  --card-w: 100cqw;
+  width: 100%;
+  aspect-ratio: 1 / 1.4;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(var(--neon-rgb), 0.5), 0 0 30px rgba(var(--neon-rgb), 0.3), 0 18px 40px rgba(0, 0, 0, 0.8);
+}
+
+.zoom-card > * {
+  width: 100%;
+  height: 100%;
+}
+
+/* "Face down (only you can see it)": outside the image, above it */
+.zoom-label {
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--accent-2);
+  background: var(--table-bg);
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* Hidden, not removed: the zoom opens and closes at every card the pointer crosses, and taking its box in or out of the table (a size container) cost
+   ~40 ms each time, a visible hitch (measured in Chrome); hidden it costs ~2 ms. */
+.zoom-empty {
+  visibility: hidden;
+}
+
+/* M6-11: what the zoom says about the card, outside the image: a face-down creature's public facts, its layout states, the other face of a double-faced card;
+   a spell's or ability's details on the stack (StackPanel.tsx StackItemDetails) */
+.zoom-note,
+.zoom-stack,
+.zoom-status {
+  margin: 0;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--table-bg);
+  color: var(--text);
+}
+
+.zoom-status {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+
+.zoom-other {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 55%;
+}
+
+.zoom-other-label {
+  padding: 0 8px;
+  border-radius: 6px;
+  background: var(--table-bg);
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* The Scryfall picture's artist under each picture in the zoom (cards/ArtistCredit.tsx), on the table's colour so it reads over the cards beneath. */
+.zoom-credit {
+  align-self: center;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: var(--table-bg);
+}
+
+/* Under a card in a zone viewer: as wide as the card's picture, never wider (it does not widen the card). */
+.board-card-credit {
+  align-self: stretch;
+  width: 0;
+  min-width: 100%;
+  margin: 0;
+  font-size: 0.72rem;
+}
+
+/*
+ * Zone viewer: a modal over a backdrop, in the table's zone layer (GameBoard.tsx), over the whole table: the cards, the hand, the discs, the stage, the
+ * result screen, the log and the fx layer (up to 40), and the top bar at rest. While one is open (`data-zone` on the board) the zoom comes over it, so a
+ * card in it can still be pointed at and read. The top bar's open menu or confirm (45, game.css) stays over both.
+ */
+.zone-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 41;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.zone-viewer {
+  position: fixed;
+  inset: 8vh 10vw;
+  z-index: 42;
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(var(--neon-rgb), 0.45);
+  background: linear-gradient(180deg, #0a1832, #040a18);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 0 40px rgba(var(--neon-rgb), 0.2), 0 20px 60px rgba(0, 0, 0, 0.7);
+}
+
+.game-board[data-zone] .zoom {
+  z-index: 43;
+}
+
+.zone-viewer-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zone-viewer-header h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+}
+
+/* A touch screen wider than a phone (a tablet, a touch laptop): the viewer's Close button is at least a finger's size, as the top bar's buttons are (game.css). */
+@media (pointer: coarse) and (min-width: 701px) {
+  :is(:root, :root[data-ui]) .zone-viewer .zone-close {
+    min-height: 40px;
+  }
+}
+
+.zone-viewer-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  overflow-y: auto;
+}
+
+/* Short windows (900px tall and less): a narrower rail and smaller type in it. */
+@media (max-height: 760px) {
+  .board-side {
+    gap: 6px;
+    padding: 6px 6px 6px 8px;
+  }
+
+  .phase-bar {
+    padding: 4px 6px;
+    gap: 2px;
+  }
+}
+
+/* Narrow windows: the rail narrows; the turn label shortens. */
+@media (max-width: 1199px) {
+  .game-board {
+    --rail-w: clamp(236px, 23.5vw, 272px);
+  }
+
+  .side-bar {
+    gap: 8px;
+  }
+}
+
+/* Every width: the hand gets the room between the compact seat/piles and the action buttons, and the action buttons are never narrower than their longest word. */
+.side-bottom {
+  grid-template-columns: auto minmax(0, 1fr) minmax(min-content, auto);
+}
+
+/*
+ * A big own hand drawn as text strips (Hand.tsx handStrips): a row high each, with the name and mana cost of the far seats' compact face, in as many
+ * columns as fit the hand's column, the hand as tall as its rows (the bottom row grows, up to about a third of the table, then the strips scroll).
+ * `data-strips="wide"`: the column holds fewer than two strips, so the hand takes a row of its own under the piles, beside the action buttons (they
+ * reach down beside it), and no more than about a sixth of the table, so the own battlefield keeps its room on a short table.
+ * No arc, no slide to make room and only a small raise: the strips stay put in their rows; the playable glow is the card's own ring.
+ */
+:is(:root, :root[data-ui]) .side-bottom .hand-own[data-strips],
+.hand-own[data-strips] {
+  --strip-h: 22px;
+  display: grid;
+  /* at least 120px (a name of about a dozen letters and a short cost), at most four columns: wider strips cut fewer names */
+  grid-template-columns: repeat(auto-fill, minmax(max(120px, calc((100% - 12px) / 4)), 1fr));
+  grid-auto-rows: var(--strip-h);
+  align-content: safe end;
+  align-items: stretch;
+  align-self: end;
+  gap: 3px 4px;
+  height: auto;
+  max-height: max(var(--strip-h), 34cqh);
+  padding: 4px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+:is(:root, :root[data-ui]) .side-bottom:not(.table-hud) .hand-own[data-strips='wide'] {
+  grid-column: 1 / 3;
+  grid-row: 3;
+  max-height: max(calc(var(--strip-h) * 2 + 11px), 18cqh);
+}
+
+.side-bottom:not(.table-hud):has(.hand-own[data-strips='wide']) .table-actions {
+  grid-row: 2 / span 2;
+}
+
+.game-board .hand-own[data-strips] .hand-card,
+.game-board .hand-own[data-strips] .hand-card + .hand-card {
+  --hand-cw: 100%;
+  margin-left: 0;
+  min-width: 0;
+  transform: none;
+}
+
+.hand-own[data-strips] .hand-card > .board-card {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.hand-own[data-strips] .board-card-image {
+  width: 100%;
+  height: var(--strip-h);
+}
+
+.hand-own[data-strips] .hand-card:is(:hover, :has(:focus-visible)) .board-card {
+  --lift-y: -2px;
+}
+
+.hand-own[data-strips] .compact-face {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3px;
+  padding: 0 3px 0 5px;
+  border-width: 1px 1px 1px 3px;
+  border-radius: 5px;
+}
+
+.hand-own[data-strips] .cf-name {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: var(--strip-h);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: normal;
+}
+
+.hand-own[data-strips] .compact-face .board-mana-cost {
+  flex: none;
+  gap: 0;
+  font-size: 11px;
+  transform: none;
+}
+
+/* A strip chosen for a question (the cards to discard at cleanup, the cards a spell asks for): filled with the select colour and ticked, so the
+   chosen cards stand out from the other strips, whose rings look alike at this size. */
+.hand-own[data-strips] .board-card.hl-selected .compact-face {
+  padding-left: 19px;
+  background: color-mix(in srgb, var(--hl-select) 42%, #0b0f17);
+}
+
+.hand-own[data-strips] .board-card.hl-selected {
+  --lift-y: -2px;
+}
+
+.hand-own[data-strips] .picked-tag {
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 5;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* the name comes first: the P/T is left to the zoom */
+.hand-own[data-strips] .cf-pt {
+  display: none;
+}
+
+.hand-own[data-strips] .hand-card.is-from-graveyard::before {
+  bottom: auto;
+  top: 50%;
+  left: auto;
+  right: 2px;
+  transform: translateY(-50%);
+  padding: 0 5px;
+  font-size: 9px;
+}
+
+/*
+ * A phone, a narrow window or a tablet held upright: the rail goes under the table, full width, and its left-edge handle goes; along the table's bottom edge
+ * the piles and the disc (left) and the action buttons (right) share a row, and under them the hand gets the whole width (its cards run past the bottom
+ * edge, as at full size). A phone held sideways (under 501px high) keeps the rail beside the table, so the short table does not lose its hand under the
+ * prompt.
+ */
+@media (max-width: 700px) and (min-height: 501px), (max-width: 1024px) and (orientation: portrait) {
+  .game-board {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 40%);
+  }
+  /*
+   * The prompt comes first in the rail here and the rail scrolls as one: the stack list starts with the entry that resolves next, right under the
+   * prompt, and goes down to the oldest, so the next to resolve is never the last row below the screen's edge.
+   */
+  .stack-list {
+    flex-direction: column;
+  }
+
+  .board-side {
+    grid-column: 1;
+    grid-row: 2;
+    border-left: none;
+    border-top: 1px solid rgba(var(--neon-rgb), 0.4);
+  }
+
+  .rail-resize-x {
+    display: none;
+  }
+
+  /*
+   * The rail under the table is short: the prompt comes first in it at its whole height (its question, choices, a refusal and the game-over buttons in
+   * sight under the table, never in a small box of its own), then the stack and the turn structure, and the rail scrolls as one.
+   */
+  .board-side {
+    overflow-y: auto;
+  }
+
+  .board-side > .board-prompt {
+    order: -1;
+    flex: none;
+    overflow: visible;
+  }
+
+  .board-side > .rail-top {
+    flex: none;
+    overflow: visible;
+  }
+
+  .board-side > .phase-bar {
+    order: 1;
+  }
+
+  .rail-resize-y {
+    display: none;
+  }
+
+  /*
+   * Declaring blockers: the viewer's row, taller with its marks, reaches up over the attackers. The far side is drawn over it while the viewer picks
+   * blockers: an attacker takes the tap, the far side's other cards let it through to the blockers under them.
+   */
+  .game-board[data-decision='declareBlockers'] .board-top {
+    z-index: 3;
+  }
+
+  .game-board[data-decision='declareBlockers'] .board-top .battlefield {
+    pointer-events: none;
+  }
+
+  .game-board[data-decision='declareBlockers'] .board-top .battlefield :is(.board-card.is-attacking, .permanent-group.is-attacking .board-card) {
+    pointer-events: auto;
+  }
+
+  /* The log drawer takes the table's whole width (at 46% a phone's log was 179px wide, five entries, its buttons over one another). */
+  .game-log {
+    left: 8px;
+    width: auto;
+  }
+
+  /* The pile on the table stays near a creature's size: at twice it, it covers the middle of a phone's table (the rail lists the stack in full). */
+  .table-stack {
+    --ts-cw: calc(var(--cw-near) * 1.2);
+  }
+
+  /*
+   * The piles' column is never wider than the side (a Commander game's command-zone tile and damage tags made it 434px in a 366px side, and the
+   * battlefield above, spanning it, ran off the screen with its lands, artifacts and the commander): the strip wraps onto a second line instead.
+   */
+  .side-bottom:not(.table-hud) {
+    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+  }
+
+  .side-bottom:not(.table-hud) .seat-cluster {
+    flex-wrap: wrap;
+  }
+
+  .side-bottom:not(.table-hud) .hand {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  /* A phone or a tablet held upright: the hand already has a row of its own under the piles; the strips take three rows of it, or the room the cards had. */
+  :is(:root, :root[data-ui]) .side-bottom:not(.table-hud) .hand-own[data-strips] {
+    max-height: max(calc(var(--strip-h) * 3 + 14px), calc(var(--cw-hand) * var(--ratio) * 0.48 + 10px));
+  }
+
+  .side-bottom:not(.table-hud) .seat-cluster {
+    grid-row: 2;
+  }
+
+  .side-bottom:not(.table-hud) .table-actions {
+    grid-column: 2;
+    grid-row: 2;
+    align-items: flex-end;
+  }
+
+  .zoom-body,
+  .zoom-right .zoom-body {
+    flex-direction: column;
+  }
+
+  .zoom-col {
+    width: min(var(--cw-l), 52vw);
+  }
+
+  .zoom-symbols {
+    width: min(240px, 78vw);
+    max-height: 34vh;
+  }
+
+  /* The table is short here (the rail is under it) and clips what runs past its bottom edge: the picture goes on the left, a little smaller, and every
+     line about the card beside it and under it at the table's full width, so the lines fit and none is cut off or left in a list that can't scroll. */
+  .zoom {
+    left: 8px;
+    right: 8px;
+    top: 6px;
+  }
+
+  .zoom-body,
+  .zoom-right .zoom-body {
+    gap: 6px;
+  }
+
+  .zoom-col {
+    display: grid;
+    grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+    grid-template-rows: repeat(12, auto);
+    column-gap: 8px;
+    row-gap: 0;
+    align-items: start;
+    width: 100%;
+  }
+
+  .zoom-col > * {
+    grid-column: 2;
+    margin-bottom: 4px;
+  }
+
+  .zoom-col > .zoom-card {
+    grid-column: 1;
+    grid-row: 1 / 13;
+  }
+
+  .zoom-symbols {
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 6px 8px;
+    gap: 4px;
+  }
+
+  .zoom-status {
+    font-size: 0.85rem;
+  }
+}
+
+/*
+ * A phone held sideways: the board is the window's height under the top bar (a taller board made the game screen scroll to reach the prompt), and the
+ * short rail beside the table is laid out as under the table on a phone held upright: the prompt first at its whole height, its buttons pinned at the
+ * rail's bottom edge (GameBoard.tsx draws them in the prompt here), then the stack and the turn structure, the rail scrolling as one.
+ */
+@media (max-height: 500px) {
+  /*
+   * The prompt comes first in the rail here and the rail scrolls as one: the stack list starts with the entry that resolves next, right under the
+   * prompt, and goes down to the oldest, so the next to resolve is never the last row below the screen's edge.
+   */
+  .stack-list {
+    flex-direction: column;
+  }
+
+  .game-board {
+    min-height: 0;
+  }
+
+  .board-side {
+    overflow-y: auto;
+  }
+
+  .board-side > .board-prompt {
+    order: -1;
+    flex: none;
+    overflow: visible;
+  }
+
+  .board-side > .rail-top {
+    flex: none;
+    overflow: visible;
+  }
+
+  .board-side > .phase-bar {
+    order: 1;
+  }
+
+  .rail-resize-y {
+    display: none;
+  }
+}
+
+/* A touch screen: the log button and the log's own buttons are at least 40px high (its close button at least as wide). */
+@media (pointer: coarse) {
+  .game-board .log-toggle,
+  .game-log :is(.log-expand, .log-close) {
+    min-height: 40px;
+  }
+
+  .game-log .log-close {
+    min-width: 40px;
+  }
+
+  /* the graveyard, exile and command zone viewer's Close button */
+  .zone-viewer .zone-close {
+    min-height: 40px;
+    min-width: 40px;
+  }
+}
+
+/*
+ * A touch screen with the rail across the whole width (a phone held upright): a stop dot (13px) takes a tap across most of its cell of the turn
+ * structure (the cells are about 27px wide there), never reaching into the next one.
+ */
+@media (pointer: coarse) and (max-width: 700px) and (min-height: 501px), (pointer: coarse) and (max-width: 1024px) and (orientation: portrait) {
+  .game-board .stop-toggle {
+    position: relative;
+  }
+
+  .game-board .stop-toggle::before {
+    content: '';
+    position: absolute;
+    inset: -5px -7px;
+  }
+}
+
+/* A graveyard card with a way to be cast or used from there that waits: the reason under it (ZoneViewer.tsx). */
+.zone-card-wait {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: var(--cw-n, 200px);
+}
+.zone-wait {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--text-muted);
+}
+/* A graveyard card that an effect gave a way to be cast from there (Snapcaster Mage, Past in Flames), or a card in exile the viewer may play for a time
+   (impulse: how long): said under it (ZoneViewer.tsx). */
+.zone-gained,
+.zone-permit {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Rule notes shown as text: the app shows no hover text (app/noHoverText.ts) */
+.zoom-status-rule {
+  display: block;
+  font-size: 0.85em;
+  color: var(--text-muted);
+}
+
+/*
+ * A short window with the rail beside the table (a laptop, a small or narrow desktop window): the action plate never runs past the window's bottom edge
+ * (with five or six buttons it was taller than the table's lower half and the main button was cut off): it scrolls in its own box, the main button pinned
+ * at its bottom. The pile on the table is smaller and stands left of the action column, so it covers neither the top buttons nor the hand, and the hand
+ * stays at the bottom edge when a tall plate makes its row taller (it rode up under the pile).
+ */
+@media (min-width: 701px) and (orientation: landscape) and (max-height: 900px) {
+  .table-actions {
+    max-height: 50cqh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .table-actions .button-primary {
+    position: sticky;
+    bottom: 0;
+  }
+
+  .table-stack {
+    --ts-cw: min(calc(var(--cw-near) * 2), calc(26cqh / var(--ratio)), 16cqw);
+    right: calc(max(9%, 76px, 24%, 150px) + var(--ts-cw) * 0.5);
+  }
+
+  .side-bottom .hand-own {
+    align-self: end;
+  }
+}
+
+/* The arrow after a raised or lowered P/T, loyalty or defense number (CardOverlay `ToneMark`): the change reads without its green or red. */
+.card-pt .pt-mark {
+  margin-left: 0.08em;
+  font-size: 0.55em;
+  vertical-align: 0.35em;
+  line-height: 1;
+}
+.card-pt .pt-mark-up { color: #0a8f36; }
+.card-pt .pt-mark-down { color: #c62828; }
+.card-pt.card-loyalty .pt-mark-up,
+.card-pt.card-defense .pt-mark-up { color: #6dff9e; }
+.card-pt.card-loyalty .pt-mark-down,
+.card-pt.card-defense .pt-mark-down { color: #ff8a80; }
+/* The cards in exile the viewer may play this turn (ExilePlayNotice.tsx): the name is a button that plays the card or opens the exile pile. */
+.game-exile-play .link-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent-2);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+/*
+ * A phone held upright with a short table (an iPhone 13's is about 370px tall): the viewer's battlefield got about 56px for two rows of 40px, and its
+ * creatures ran up over the turn strip in the middle of the table, hiding the step's name (Attack, Blockers) and looking like the far side's cards. The
+ * hand shows a little less of its cards (still the name and the top of the art) and the rows drop their padding, so both rows stand in the viewer's half.
+ */
+@media (max-width: 700px) and (min-height: 501px), (max-width: 1024px) and (orientation: portrait) {
+  @container board-table (max-height: 430px) {
+    :is(:root, :root[data-ui]) .side-bottom:not(.table-hud) .hand-own {
+      height: calc(var(--cw-hand) * var(--ratio) * 0.34 + 4px);
+      padding-top: 4px;
+    }
+
+    .board-bottom .side-bottom > .battlefield .bf-row {
+      padding-block: 0;
+    }
+  }
+}
+
+/*
+ * A phone (the rail under the table, or beside it on a short window): the prompt is never taller than the rail, so its pinned buttons never cover a
+ * choice; what it holds gives up room instead (game.css, prompts.css), and it scrolls only when even that does not fit. The lists of creatures when
+ * attackers or blockers are declared give up their rows too, down to one row each.
+ */
+@media (max-width: 700px), (max-width: 1024px) and (orientation: portrait), (max-height: 500px) {
+  .board-side > .board-prompt {
+    max-height: 100%;
+    overflow-y: auto;
+  }
+
+  .game-board:is([data-decision='declareAttackers'], [data-decision='declareBlockers']) .board-prompt .prompt-chips {
+    flex-shrink: 1;
+  }
+
+  /* "Every Soldier Token (3)": the few buttons above the list of single creatures keep their rows; the long list gives up room instead. */
+  .game-board[data-decision='declareAttackers'] .board-prompt .prompt-chips.prompt-name-groups {
+    flex-shrink: 0;
+  }
+
+  .game-board[data-decision='declareBlockers'] .board-prompt .prompt-chips.prompt-name-groups,
+  .game-board[data-decision='declareAttackers'] .board-prompt .prompt-group-targets {
+    flex-shrink: 0;
+  }
+}
+
+/*
+ * A small phone held sideways (568-667px wide, 320-375px high): with the rail under the table, the table was about 170px high and both battlefields had
+ * no height at all (the cards spilled over the turn strip and the rail covered the hand). The rail stays beside the table, as on a larger phone held
+ * sideways, a little narrower, and the hand shares the bottom row with the piles and the disc (the action buttons are in the prompt here, GameBoard.tsx).
+ */
+@media (max-width: 700px) and (orientation: landscape) and (max-height: 500px) {
+  .game-board {
+    --rail-w: clamp(176px, 31vw, 236px);
+    grid-template-columns: minmax(0, 1fr) var(--rail-w);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .board-side {
+    grid-column: 2;
+    grid-row: 1;
+    border-top: none;
+    border-left: 1px solid rgba(var(--neon-rgb), 0.4);
+  }
+
+  .side-bottom:not(.table-hud) {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .side-bottom:not(.table-hud) .hand {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  /*
+   * The table is about 280px high for two seats, four rows of cards and the band: the piles are a little smaller, the rows drop their padding and the
+   * near side takes a little less of the extra room, so the far side's creatures stay above the band (they stood under it, only their power showing).
+   */
+  .arena-stage {
+    --pile-w: 20px;
+  }
+
+  .pile-art {
+    margin-bottom: 2px;
+  }
+
+  :is(.board-top, .board-bottom) .bf-row {
+    padding-block: 0;
+  }
+
+  .side-bottom .seat-cluster {
+    padding-bottom: 0;
+  }
+
+  .board-bottom {
+    flex-grow: 1.04;
+  }
+
+  /*
+   * A tap on a hand card focuses it, and the browser scrolled the table (overflow hidden is still a scroll box) to bring the whole card into view: the
+   * table slid up by about 64px, the far side's disc, piles and lands out of sight until the next layout. Clipped, the table cannot scroll.
+   */
+  .board-main {
+    overflow: clip;
+  }
+
+  /*
+   * The turn structure's cells are about 11px wide in the narrower rail: the upright phone's wider tap area of a stop dot reached over the next dots (a tap
+   * on one could change its neighbour). Each dot takes only its own taps, as on a larger phone held sideways.
+   */
+  .game-board .stop-toggle::before {
+    content: none;
+  }
+}
+
+/* the dungeon a venture marker is in, before its room, on the player disc */
+.player-stats .stat-dungeon-name {
+  opacity: 0.75;
+}
+
+/* What "the top of the stack" means, under the Stack title (StackPanel.tsx STACK_ORDER_HINT). */
+.stack-order-hint {
+  margin: 2px 2px 4px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
+/* The order line above takes two short lines: the panel keeps room for them on top of the next to resolve's whole card, so its "Resolves next" tag stays in sight. */
+.stack-panel:not(.is-empty) {
+  min-height: min(100%, calc(var(--stack-cw) * var(--ratio) + 52px + 36px));
+}
+
+.pile-library.is-low-library .zone-flag:last-child {
+  background: var(--danger);
+  color: var(--brand-black);
+}
+
+.strip-counts .strip-low-library {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+/* game-wide marks are buttons that open a note saying what they do (markHelp.tsx) */
+button.stat-mark {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  line-height: inherit;
+}
+.player-stats button.stat-mark {
+  font-size: 11px;
+}
+button.stat-mark[aria-expanded='true'] {
+  border-color: rgba(var(--neon-rgb), 0.85);
+  box-shadow: 0 0 6px rgba(var(--neon-rgb), 0.45);
+}
+.mark-note {
+  margin: 4px 0;
+  padding: 4px 8px;
+  /* a narrow disc column (the top player on a phone) still gets a readable note */
+  width: max-content;
+  max-width: min(280px, calc(100vw - 32px));
+  border: 1px solid rgba(var(--neon-rgb), 0.4);
+  border-radius: 6px;
+  background: rgba(4, 10, 26, 0.92);
+  font-size: 11px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.mark-note-close {
+  margin-left: 6px;
+  padding: 0 6px;
+  border: 1px solid rgba(var(--neon-rgb), 0.4);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.phase-head button.phase-daynight {
+  background: transparent;
+  font-size: 10px;
+  font-weight: 700;
+}
+.phase-bar > .mark-note {
+  margin: 2px 6px 4px;
+}
+/* on a phone the disc column is too narrow for the note: it spans the screen under the top bar instead */
+@media (max-width: 600px) {
+  .player-panel .mark-note {
+    position: fixed;
+    top: 52px;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    max-width: none;
+    z-index: 60;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+  }
+}
+
+.seat-cluster:has(.mark-note) {
+  position: relative;
+  z-index: 25;
+}
+
+@media (min-width: 601px) {
+  .player-panel {
+    position: relative;
+  }
+
+  .panel-bottom .mark-note {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 0;
+    z-index: 25;
+    margin: 0;
+  }
+
+  .panel-top .mark-note {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 25;
+    margin: 0;
+  }
+}
+
+/* the companion's where-line is a button that opens a note saying how the companion is put into the hand (CompanionSlot.tsx) */
+.companion-slot button.companion-where {
+  padding: 0 4px;
+  border: 1px dashed rgba(214, 160, 255, 0.55);
+  border-radius: 4px;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.companion-slot button.companion-where[aria-expanded='true'] {
+  border-style: solid;
+}
+.companion-slot .mark-note {
+  width: max-content;
+  max-width: min(22em, 80vw);
+  text-align: left;
+}
+
+/* the mana pool's "?" opens a note: what a "*" unit may be spent on and whether the pool empties as this step ends (ManaPool.tsx) */
+.mana-pool button.pool-help {
+  padding: 0 5px;
+  border: 1px solid rgba(var(--neon-rgb), 0.4);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 10px;
+}
+
+/* the commander's tax is a button that opens a note saying what the tax is (CommandZone.tsx) */
+.commander-slot button.commander-tax {
+  padding: 0 4px;
+  border: 1px solid rgba(var(--neon-rgb), 0.3);
+  border-radius: 4px;
+  background: transparent;
+  font: inherit;
+}
+.commander-slot .mark-note {
+  width: max-content;
+  max-width: min(22em, 80vw);
+  text-align: left;
+}
+
+/* the reminders panel says its reminders are done by hand (GameBoard.tsx) */
+.reminders .reminders-note {
+  margin: 0 0 4px;
+  font-size: 10px;
+}
+
+/* the companion's where-line and the commander's tax keep the slot's small letters: the looks' button plates set a larger, capitalised letter */
+.game-board .commander-slot .commander-info button.companion-where,
+.game-board .commander-slot .commander-info button.commander-tax {
+  height: auto;
+  min-height: 0;
+  font-size: 10px;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+}
+
+/* on a phone a slot's note spans the screen (less the side gutters) where it opens, so it is never cut off at an edge */
+@media (max-width: 700px) {
+  .commander-slot .mark-note {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    z-index: 50;
+    width: auto;
+    max-width: none;
+  }
+}
+
+/*
+ * A tablet held upright (701px to 1024px wide): the rail under the table takes 30% of the height (40% left its last part empty), and the viewer's half of
+ * the table is a little taller than the far half, so the viewer's battlefield is not squeezed to a phone's: with the action plate and the hand in that half,
+ * its cards were about 26px wide (below a finger's size) while the far side's were twice that.
+ */
+@media (min-width: 701px) and (max-width: 1024px) and (orientation: portrait) {
+  .game-board {
+    grid-template-rows: minmax(0, 1fr) minmax(0, 30%);
+  }
+
+  .board-bottom {
+    flex-grow: 1.5;
+  }
+}
+
+/*
+ * A permanent that arrived since the player at this screen last made a choice (arrivals.ts, CardSlot.tsx): a "New" tag in the picture's top left corner and
+ * a solid light outline around the picture, outside the highlight rings, so it shows with any ring, in a pile, with animations off and in every look (a
+ * phased-out card keeps its own dashed outline).
+ */
+.board-card.is-new:not(.is-phased) > .board-card-image {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 2px;
+}
+
+.new-tag {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  z-index: 5;
+  padding: 0 5px;
+  border-radius: 4px;
+  border: 1px solid #fff;
+  background: rgba(2, 5, 12, 0.88);
+  color: #fff;
+  font-size: max(8px, 9cqw);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* A tapped card is turned sideways: its "New" tag sits on the picture's bottom left edge, turned back so it reads upright at the card's top left. */
+.board-card.is-tapped > .board-card-image > .new-tag {
+  top: auto;
+  bottom: 2px;
+  transform-origin: left bottom;
+  transform: rotate(-90deg) translateY(100%);
+}
+
+/* On a small card (a phone, a crowded row) the tag is centered along the top edge, over the card's symbols, so the whole word shows. */
+@container (max-width: 56px) {
+  .board-card-image > .new-tag {
+    left: 50%;
+    top: 0;
+    translate: -50% 0;
+    padding: 0 2px;
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+
+  .board-card.is-tapped > .board-card-image > .new-tag {
+    left: 0;
+    translate: none;
+  }
+}
+
+/* A pile whose top card is new: the count says "New" with the tag's border, and the card's own tag (which the count would cover) is not drawn. */
+.bf-pile-count.is-new {
+  border: 1px solid #fff;
+  text-transform: uppercase;
+}
+
+.bf-slot:has(> .bf-pile-count.is-new) .new-tag {
+  display: none;
+}
+
+/* The command pile with its visible caption (PlayerPanel.tsx commandPileCaption). */
+.command-pile {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+
+.command-pile-caption {
+  font-size: 10px;
+  line-height: 1.2;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* A wide board's count of creatures by kind: may run over several lines rather than past the panel. */
+.player-stats .stat-creature-kinds {
+  white-space: normal;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* A phone held sideways (a short, wide window: the rail beside the table): the log drawer is as wide as on an upright phone, up to 420px, not 46%. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .game-log {
+    width: min(420px, calc(100% - 16px));
+  }
+}
+
+/* The log's header never squeezes its buttons: the turn filter gives way instead. */
+.log-header > button {
+  flex: none;
+}
+
+.log-filter {
+  min-width: 0;
+}
+
+.log-filter select {
+  max-width: 100%;
+}
+
+/* The log's close button says "Close" beside its cross. */
+.log-close {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* The find box of a big pile viewer (ZoneViewer.tsx): a name or type filter, a "usable now" filter and how many cards are shown. */
+.zone-find {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.zone-find-input {
+  flex: 1 1 220px;
+  min-width: 0;
+  max-width: 360px;
+}
+.zone-find-usable[aria-pressed='true'] {
+  outline: 2px solid var(--accent, currentColor);
+}
+.zone-find-count {
+  font-size: 0.85rem;
+}
+
+/* The deck's color identity (CR 903.4c) beside the commanders: a narrow column, so the row of commander cards keeps its width. */
+.commander-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  font-size: 10px;
+  line-height: 1.2;
+  color: var(--text-muted);
+}
+
+.commander-identity .board-mana-cost {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+/* Tap to explain (TapExplain.tsx): a badge's explanation as a small note beside it, over everything but never over a card. */
+.tap-explain-live { position: fixed; inset: 0 auto auto 0; width: 0; height: 0; z-index: 60; }
+.tap-explain {
+  position: fixed;
+  max-width: min(320px, calc(100vw - 12px));
+  padding: 6px 10px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.35));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--table-bg, #101020) 92%, #000000);
+  color: var(--text, #ffffff);
+  font-size: 0.8rem;
+  line-height: 1.3;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+  overflow-wrap: anywhere;
+}
+.player-panel .stat:not(button):not([data-object-id]), .player-panel .badge, .player-panel .mana-pool, .commander-tax, .phase-head > span, .phase-step, .stop-label { cursor: help; }
+
+/*
+ * A small phone held sideways (the block above): the hand's cards were 14-19px wide, as narrow as the hand's cell divided by seven, too small to tell
+ * apart or to hit with a finger. The hand also takes the cell to its right (the action buttons are in the prompt at this height, so that cell is always
+ * empty), the piles (without the buttons' side padding) and the disc stand closer together and the hand drops its side padding: the cards are about 60% wider, still edge to edge, never
+ * covering one another.
+ */
+@media (orientation: landscape) and (max-width: 700px) and (max-height: 500px) {
+  .side-bottom:not(.table-hud) .hand {
+    grid-column: 2 / -1;
+  }
+
+  .side-bottom:not(.table-hud) .seat-cluster {
+    gap: 4px;
+  }
+
+  .side-bottom:not(.table-hud) .piles {
+    gap: 3px;
+  }
+
+  .game-board .side-bottom:not(.table-hud) button.pile {
+    padding-inline: 0;
+  }
+
+  .side-bottom:not(.table-hud) .hand-own {
+    padding-inline: 0;
+  }
+
+  .side-bottom:not(.table-hud) .hand-own .hand-card {
+    --hand-cw: min(var(--cw-hand), calc(100cqw / var(--hand-n, 1)));
+  }
+}
+
+/*
+ * A short window (a laptop at 150% browser zoom is about 911x512, an upright tablet at 200% about 384x512): the board takes the slot's height instead of
+ * its 520px floor, so the hand and the action buttons at its bottom edge stay in the window instead of below it (the slot would scroll the whole table).
+ */
+@media (max-height: 600px) {
+  .game-board {
+    min-height: 0;
+  }
+}
+
+/*
+ * The turn steps follow the text size (11px at the usual 16px). The rail is a named container, so the strip can follow the rail's width: where twelve
+ * steps of that size do not fit on one line, the steps and the stop lights under them go on two lines of six (Untap to Attackers, then Blockers to
+ * Cleanup), each line of lights under its own steps, the "Me" and "Op" labels repeated on the second line. In the narrowest rails the letters
+ * shrink to fit their cell (never below the old 8px at the narrowest rail, 232px), so none is cut.
+ */
+.board-side {
+  container-name: board-rail;
+}
+
+.phase-step {
+  font-size: 0.6875rem;
+  letter-spacing: 0;
+}
+
+@container board-rail (max-width: 28rem) {
+  .board-side > .phase-bar {
+    grid-template-columns: 1.5em repeat(12, minmax(0, 1fr));
+    column-gap: 2px;
+    row-gap: 2px;
+  }
+
+  .board-side > .phase-bar > :is(.phase-head, .stop-caption) {
+    grid-column: 1 / -1;
+  }
+
+  .board-side > .phase-bar > :is(.phase-row, .stop-row) {
+    display: contents;
+  }
+
+  /* Keep all 12 phase steps and Me/Op stop lights on one compact row so the prompt above gets more vertical space. */
+  :is(:root, :root[data-ui]) .phase-bar .phase-step {
+    font-size: clamp(0.47rem, calc((100cqi - 34px) / 38), 0.625rem);
+    padding: 2px 0;
+    min-width: 0;
+  }
+
+  .phase-bar .stop-dot {
+    width: 10px;
+    height: 10px;
+  }
+
+  .phase-bar .stop-label {
+    font-size: 9px;
+  }
+
+  .game-board[data-over] .board-side > .phase-bar > .stop-row {
+    display: none;
+  }
+}
+
+/*
+ * The player's name in the life disc may run a little past the disc's edge, over its rim (still inside the turn ring), so a name such as "Computer"
+ * is not cut at the disc's smallest sizes or in a look with wider letters.
+ */
+.player-id,
+.player-id.is-clickable {
+  left: -10%;
+  right: -10%;
+}
+
+/*
+ * A short window held sideways that is also narrow (a laptop at 200% browser zoom is a 683x384 window): the piles and the disc stand at the left of the
+ * viewer's battlefield instead of on a line of their own above the hand, and the hand takes that room, showing about 60% of its cards instead of the
+ * name strip. Only on a table at least 400px wide: a narrower one (a sideways tablet at 200%) keeps its battlefield's whole width.
+ */
+@media (max-width: 700px) and (max-height: 500px) and (orientation: landscape) {
+  @container board-table (min-width: 400px) {
+    .side-bottom:not(.table-hud) .seat-cluster {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: end;
+    }
+
+    .side-bottom:not(.table-hud) > .battlefield {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    :is(:root, :root[data-ui]) .side-bottom:not(.table-hud) .hand-own {
+      height: calc(var(--cw-hand) * var(--ratio) * 0.6 + 10px);
+      padding-top: 10px;
+    }
+  }
+}
+
+[data-explain-focus]:focus-visible { outline: 2px solid var(--focus, var(--accent-2)); outline-offset: 2px; border-radius: 4px; }
+
+/*
+ * Wide tables:
+ * 1. Top seats stretch `.player-meta` horizontally across the open column under the hand, to the left of the life disc and piles, instead of stacking
+ *    narrow lines under the disc and pushing the battlefield down.
+ * 2. Non-land, non-creature permanents (`.bf-others`: artifacts, enchantments, planeswalkers, battles) stand in their own full-height right-hand wing
+ *    wrapping across two horizontal planes, so lands keep the main column's width and the right side of the mat is used top to bottom.
+ */
+@media (min-width: 701px) and (orientation: landscape), (min-width: 1025px) {
+  .side-top > .side-bar {
+    grid-template-columns: minmax(var(--hand-floor, 0px), 1fr) auto minmax(0, max-content);
+    grid-template-rows: auto auto;
+    column-gap: 10px;
+    row-gap: 3px;
+    align-items: start;
+  }
+
+  .side-top > .side-bar > .hand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .side-top > .side-bar > .seat-cluster,
+  .side-top > .side-bar .player-panel {
+    display: contents;
+  }
+
+  .side-top > .side-bar .player-meta {
+    grid-column: 1;
+    grid-row: 2;
+    justify-content: flex-end;
+    max-width: none;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: right;
+  }
+
+  .side-top > .side-bar .player-deck {
+    -webkit-line-clamp: 1;
+  }
+
+  .side-top > .side-bar .avatar-disc {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
+
+  .side-top > .side-bar .piles {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
+
+  .panel-bottom .player-meta {
+    max-width: min(340px, 30cqw);
+    gap: 3px 8px;
+  }
+
+  /* Keep tall action plates and the replay bar from inflating row 2 and crushing the viewer's battlefield. */
+  .side-bottom:not(.table-hud) .table-actions {
+    grid-row: 1 / -1;
+    align-self: end;
+    z-index: 6;
+  }
+
+  .side-bottom:not(.table-hud) .table-actions:has(> .replay-bar) {
+    grid-row: 1 / -1;
+    max-width: clamp(260px, 28cqw, 360px);
+  }
+
+  /* Wide screens: battlefield markers sit on the card (not below it), so reclaim the old strip margin and give cards larger sizing. */
+  .board-top .side > .battlefield,
+  .board-bottom .side-bottom > .battlefield {
+    --cw-fit: calc((100cqh - 14px) / 2.58);
+  }
+
+  .board-top .side > .battlefield:has(> .bf-creatures.is-empty),
+  .board-bottom .side-bottom > .battlefield:has(> .bf-creatures.is-empty),
+  .board-top .side > .battlefield:has(> .bf-support:not(:has(.bf-slot))),
+  .board-bottom .side-bottom > .battlefield:has(> .bf-support:not(:has(.bf-slot))) {
+    --cw-fit: calc((100cqh - 14px) / 1.45);
+  }
+
+  .bf-row {
+    --cw-min: 56px;
+  }
+
+  .bf-support > .bf-row {
+    --fit-k: 0.84;
+  }
+
+  .board-top .bf-support > .bf-row {
+    --cw-row: calc(var(--cw-far) * 0.84);
+  }
+
+  .board-bottom .side-bottom > .battlefield > .bf-support > .bf-row {
+    --cw-row: max(48px, min(calc(var(--cw-near) * 0.84), calc((100cqh - min(var(--cw-near), var(--cw-fit)) * var(--ratio) - 16px) / var(--ratio))));
+  }
+
+  .board-bottom .side-bottom > .battlefield:has(> .bf-creatures.is-empty) > .bf-support > .bf-row {
+    --cw-row: min(calc(var(--cw-near) * 0.88), calc((100cqh - 16px) / var(--ratio)));
+  }
+
+  .battlefield:has(> .bf-support > .bf-others:not(.is-empty)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: 10px;
+    row-gap: 2px;
+    align-items: center;
+  }
+
+  .battlefield.bf-far:has(> .bf-support > .bf-others:not(.is-empty)) {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .battlefield:has(> .bf-support > .bf-others:not(.is-empty)) > .bf-support {
+    display: contents;
+  }
+
+  .battlefield.bf-far:has(> .bf-support > .bf-others:not(.is-empty)) .bf-lands {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .battlefield.bf-far:has(> .bf-support > .bf-others:not(.is-empty)) > .bf-creatures {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: center;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .battlefield.bf-near:has(> .bf-support > .bf-others:not(.is-empty)) > .bf-creatures {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .battlefield.bf-near:has(> .bf-support > .bf-others:not(.is-empty)) .bf-lands {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .battlefield:has(> .bf-support > .bf-others:not(.is-empty)) .bf-others:not(.is-empty) {
+    --cw-row: min(calc(var(--cw-near) * 0.86), calc((100cqh - 16px) / (var(--planes, 2) * var(--ratio))));
+    --others-cw: max(min(26px, var(--cw-row, var(--cw-near))), var(--cw-eff));
+    --wing-need: calc(var(--plane-u, var(--units, 1)) * var(--others-cw) + (var(--plane-n, var(--n, 1)) - 1) * var(--bf-gap, 6px) + 20px);
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: stretch;
+    flex: none;
+    flex-wrap: wrap;
+    align-content: space-evenly;
+    justify-content: flex-end;
+    row-gap: 6px;
+    width: min(44cqw, var(--wing-need));
+    max-width: min(44cqw, var(--wing-need));
+    min-width: 0;
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    padding: 4px 8px;
+    margin: 0;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .battlefield.bf-far:has(> .bf-support > .bf-others:not(.is-empty)) .bf-others:not(.is-empty) {
+    --cw-row: min(calc(var(--cw-far) * 0.86), calc((100cqh - 16px) / (var(--planes, 2) * var(--ratio))));
+    align-items: flex-start;
+  }
+
+  .battlefield:has(> .bf-creatures.is-empty):has(> .bf-support > .bf-lands.is-empty) .bf-others:not(.is-empty) {
+    width: min(100cqw, var(--wing-need));
+    max-width: min(100cqw, var(--wing-need));
+  }
+
+  :is(.game-board, .game-board[data-layout]) .battlefield .bf-others .bf-slot {
+    --row-cw: max(min(22px, var(--cw-row, var(--cw-near))), min(var(--cw-eff), calc((100cqw - (var(--plane-n, 1) - 1) * var(--bf-gap, 6px) - 4px) / var(--plane-u, 1))));
+  }
+}

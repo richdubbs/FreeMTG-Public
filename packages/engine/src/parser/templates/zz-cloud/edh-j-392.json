@@ -1,0 +1,179 @@
+[
+  {
+    "id": "eff.edhj392.remove.anyNumber.kind",
+    "kind": "effect",
+    "since": 392,
+    "status": "stable",
+    "cr": [
+      "CR 122.1",
+      "CR 608.2d",
+      "CR 107.1c"
+    ],
+    "pattern": "remove any number of {k:CounterKind} counters from {o:Obj}",
+    "build": {
+      "op": "removeCounters",
+      "from": "$o",
+      "kind": "$k",
+      "count": "all",
+      "upTo": true
+    },
+    "subject": "none",
+    "consumes": [
+      "any number"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, you may remove any number of +1/+1 counters from ~. If you do, create that many 1/1 colorless Thopter artifact creature tokens."
+      },
+      {
+        "text": "Remove any number of charge counters from target artifact you control."
+      }
+    ],
+    "counterExamples": [
+      "Remove all +1/+1 counters from target creature you control.",
+      "Remove any number of counters from target creature you control and draw a card for each.",
+      "Remove a +1/+1 counter from target creature you control."
+    ]
+  },
+  {
+    "id": "rst.edhj392.cant.beEnchanted",
+    "kind": "static",
+    "since": 392,
+    "status": "stable",
+    "cr": [
+      "CR 303.4",
+      "CR 604.1",
+      "CR 101.2"
+    ],
+    "pattern": "{o:Obj} can't be enchanted",
+    "build": {
+      "s": "restrict",
+      "subject": "$o",
+      "mode": "cant",
+      "action": "beEnchanted"
+    },
+    "consumes": [
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "Equipped creature can't be enchanted."
+      },
+      {
+        "text": "~ can't be enchanted."
+      }
+    ],
+    "counterExamples": [
+      "Equipped creature can be enchanted.",
+      "Equipped creature can't be enchanted by other Auras.",
+      "Equipped creature can't be equipped."
+    ]
+  },
+  {
+    "id": "eff.edhj392.they.each.have.perm",
+    "kind": "effect",
+    "since": 392,
+    "status": "stable",
+    "cr": [
+      "CR 611.2a",
+      "CR 613.1f",
+      "CR 608.2c"
+    ],
+    "pattern": "{o:They} each have {a:Abilities}",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "permanent"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 6,
+              "add": "$a"
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "Create two 2/2 black Thopter creature tokens. They each have flying."
+      },
+      {
+        "text": "Create two 2/2 black Thopter creature tokens. They each have flying and \"This creature can't attack.\""
+      }
+    ],
+    "counterExamples": [
+      "Create two 2/2 black Thopter creature tokens. They each have flying until end of turn.",
+      "Create two 2/2 black Thopter creature tokens. They each lose flying.",
+      "Create two 2/2 black Thopter creature tokens. They each have flying and get +1/+1."
+    ]
+  },
+  {
+    "id": "eff.edhj392.may.exile.anyNumber.createdWith",
+    "kind": "effect",
+    "since": 392,
+    "status": "stable",
+    "cr": [
+      "CR 607.2a",
+      "CR 111.1",
+      "CR 608.2d",
+      "CR 701.13a"
+    ],
+    "pattern": "exile any number of tokens created with ~",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "linked",
+              "link": "created"
+            }
+          }
+        },
+        "min": 0,
+        "max": "any",
+        "as": "chosen"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "chosen"
+        },
+        "to": {
+          "zone": "exile"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "any number"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, create a 1/1 colorless Thopter artifact creature token.\nAt the beginning of your end step, you may exile any number of tokens created with ~. If you do, put that many +1/+1 counters on ~."
+      },
+      {
+        "text": "{T}: Create a 2/2 black Zombie creature token.\n{1}: Exile any number of tokens created with ~. You gain 1 life."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Create a 2/2 black Zombie creature token.\n{1}: Exile all tokens created with ~.",
+      "{T}: Create a 2/2 black Zombie creature token.\n{1}: Exile any number of tokens.",
+      "{T}: Create a 2/2 black Zombie creature token.\n{1}: Destroy any number of tokens created with ~."
+    ]
+  }
+]

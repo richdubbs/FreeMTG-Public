@@ -1,0 +1,495 @@
+[
+  {
+    "id": "eff.edhe151.becomes.subtype.creature.eachEqual.gains",
+    "kind": "effect",
+    "since": 151,
+    "status": "stable",
+    "cr": [
+      "CR 205.1b",
+      "CR 302.6",
+      "CR 611.2a",
+      "CR 613.1d",
+      "CR 613.1f",
+      "CR 613.4b"
+    ],
+    "pattern": "{d:Dur} , {o:Obj} becomes ( a | an ) {st:Subtypes} creature with power and toughness each equal to {q:Qty} and gains {a:Abilities}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "types": {
+                "set": [
+                  "Creature"
+                ]
+              },
+              "subtypes": {
+                "set": "$st"
+              }
+            },
+            {
+              "layer": 6,
+              "add": "$a"
+            },
+            {
+              "layer": "7b",
+              "power": "$q",
+              "toughness": "$q"
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "each",
+      "until"
+    ],
+    "examples": [
+      {
+        "text": "+1: Until end of turn, ~ becomes a Human Soldier creature with power and toughness each equal to the number of creatures you control and gains indestructible."
+      },
+      {
+        "text": "Until end of turn, target land you control becomes an Elemental creature with power and toughness each equal to the number of lands you control and gains trample."
+      }
+    ],
+    "counterExamples": [
+      "+1: ~ becomes a Human Soldier creature with power and toughness each equal to the number of creatures you control and gains indestructible.",
+      "+1: Until end of turn, ~ becomes a Human Soldier creature with power and toughness each equal to the number of creatures you control."
+    ]
+  },
+  {
+    "id": "eff.edhe151.becomes.legendary.pt.subtype.creature.with.named",
+    "kind": "effect",
+    "since": 151,
+    "status": "stable",
+    "cr": [
+      "CR 201.2",
+      "CR 205.1a",
+      "CR 205.4",
+      "CR 613.1d",
+      "CR 613.1f",
+      "CR 613.4b"
+    ],
+    "pattern": "{o:Obj} becomes a legendary {pt:BasePT} {st:Subtypes} creature with {a:Abilities} named {nm:Name}",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "permanent"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "types": {
+                "set": [
+                  "Creature"
+                ]
+              },
+              "subtypes": {
+                "set": "$st"
+              },
+              "supertypes": {
+                "add": [
+                  "Legendary"
+                ]
+              },
+              "named": "$nm"
+            },
+            {
+              "layer": 6,
+              "add": "$a"
+            },
+            {
+              "layer": "7b",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "examples": [
+      {
+        "text": "Untap target land you control. It becomes a legendary 0/0 Elemental creature with haste named Lantern."
+      },
+      {
+        "text": "Untap target land you control. It becomes a legendary 1/1 Golem creature with trample named Sprout."
+      }
+    ],
+    "counterExamples": [
+      "Untap target land you control. It becomes a 0/0 Elemental creature with haste named Lantern.",
+      "Untap target land you control. It becomes a legendary 0/0 Elemental creature named Lantern."
+    ]
+  },
+  {
+    "id": "rid.edhe151.stillPlaneswalker",
+    "kind": "rider",
+    "since": 151,
+    "status": "stable",
+    "cr": [
+      "CR 205.1b",
+      "CR 613.1d"
+    ],
+    "pattern": "( it's | ~ is ) still a planeswalker",
+    "build": {
+      "$patchPrevious": {
+        "effects": [
+          {
+            "mods": [
+              {
+                "types": {
+                  "add": {
+                    "@concat": [
+                      "@previous.effects.0.mods.0.types.add",
+                      "@previous.effects.0.mods.0.types.set"
+                    ]
+                  },
+                  "set": null
+                },
+                "subtypes": {
+                  "add": {
+                    "@concat": [
+                      "@previous.effects.0.mods.0.subtypes.add",
+                      "@previous.effects.0.mods.0.subtypes.set"
+                    ]
+                  },
+                  "set": null
+                }
+              }
+            ]
+          }
+        ],
+        "@into": true
+      }
+    },
+    "attachTo": "effect",
+    "consumes": [
+      "still"
+    ],
+    "examples": [
+      {
+        "text": "+1: Until end of turn, ~ becomes a Human Soldier creature with power and toughness each equal to the number of creatures you control and gains indestructible. ~ is still a planeswalker."
+      },
+      {
+        "text": "-2: Until end of turn, ~ becomes a Dragon Wizard creature with power and toughness each equal to the number of lands you control and gains flying. ~ is still a planeswalker."
+      }
+    ],
+    "counterExamples": [
+      "+1: Draw a card. ~ is still a planeswalker.",
+      "+1: Until end of turn, ~ becomes a Human Soldier creature with power and toughness each equal to the number of creatures you control and gains indestructible. ~ is still a creature."
+    ]
+  },
+  {
+    "id": "eff.edhe151.becomes.subtype.creature.with.basePT.equalTo.objPowerToughness",
+    "kind": "effect",
+    "since": 151,
+    "status": "stable",
+    "cr": [
+      "CR 205.1b",
+      "CR 608.2h",
+      "CR 611.2a",
+      "CR 613.1d",
+      "CR 613.1f",
+      "CR 613.4b"
+    ],
+    "pattern": "{o:Obj} becomes ( a | an ) {st:Subtypes} creature with {a:Abilities} and base power and toughness equal to {p:Obj} 's power and toughness",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "permanent"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "types": {
+                "set": [
+                  "Creature"
+                ]
+              },
+              "subtypes": {
+                "set": "$st"
+              }
+            },
+            {
+              "layer": 6,
+              "add": "$a"
+            },
+            {
+              "layer": "7b",
+              "power": {
+                "q": "stat",
+                "stat": "power",
+                "of": "$p"
+              },
+              "toughness": {
+                "q": "stat",
+                "stat": "toughness",
+                "of": "$p"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "examples": [
+      {
+        "text": "When ~ enters, untap target land you control. It becomes a Treefolk creature with haste and base power and toughness equal to this creature's power and toughness. It's still a land."
+      },
+      {
+        "text": "When ~ enters, untap target land you control. It becomes an Elk creature with trample and base power and toughness equal to this creature's power and toughness. It's still a land."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, untap target land you control. It becomes a Treefolk creature with haste and base power and toughness equal to this creature's power. It's still a land.",
+      "When ~ enters, untap target land you control. It becomes a Treefolk creature with haste and base power and toughness equal to its power and toughness. It's still a land."
+    ]
+  },
+  {
+    "id": "eff.edhe151.becomes.pt.creature.inAddition",
+    "kind": "effect",
+    "since": 151,
+    "status": "stable",
+    "cr": [
+      "CR 205.1b",
+      "CR 613.1d",
+      "CR 613.4b",
+      "CR 611.2a"
+    ],
+    "pattern": "{o:Obj} becomes ( a | an ) {pt:BasePT} creature in addition to its other types",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "permanent"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "types": {
+                "add": [
+                  "Creature"
+                ]
+              }
+            },
+            {
+              "layer": "7b",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "examples": [
+      {
+        "text": "Untap target land you control. If it isn't a creature, it becomes a 0/0 creature in addition to its other types."
+      },
+      {
+        "text": "Untap target artifact you control. If it isn't a creature, it becomes a 1/1 creature in addition to its other types."
+      }
+    ],
+    "counterExamples": [
+      "Untap target land you control. If it isn't a creature, it becomes a 0/0 creature.",
+      "Untap target land you control. If it isn't a creature, it becomes a 0/0 creature in addition to its other types until end of turn."
+    ],
+    "consumes": [
+      "in addition",
+      "other"
+    ]
+  },
+  {
+    "id": "eff.edhe151.becomes.enchantment.losesAll.dur",
+    "kind": "effect",
+    "since": 151,
+    "status": "stable",
+    "cr": [
+      "CR 205.1a",
+      "CR 611.2a",
+      "CR 613.1d",
+      "CR 613.1f"
+    ],
+    "pattern": "{o:Obj} becomes an enchantment and loses all abilities {d:Dur}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "types": {
+                "set": [
+                  "Enchantment"
+                ]
+              },
+              "subtypes": {
+                "set": []
+              }
+            },
+            {
+              "layer": 6,
+              "removeAll": true
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "all"
+    ],
+    "examples": [
+      {
+        "text": "{2}, {T}: Target creature becomes an enchantment and loses all abilities until end of turn."
+      },
+      {
+        "text": "{3}{U}, {T}: Target creature becomes an enchantment and loses all abilities until a player casts a creature spell."
+      }
+    ],
+    "counterExamples": [
+      "{2}, {T}: Target creature becomes an enchantment and loses all abilities.",
+      "{2}, {T}: Target creature becomes an artifact and loses all abilities until end of turn.",
+      "{2}, {T}: Target creature becomes an enchantment creature and loses all abilities until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhe151.mayHave.become.pt.subtype.artifactCreature.with",
+    "kind": "effect",
+    "since": 151,
+    "status": "stable",
+    "cr": [
+      "CR 205.1b",
+      "CR 613.1d",
+      "CR 613.1f",
+      "CR 613.4b",
+      "CR 611.2a"
+    ],
+    "pattern": "you may have {o:Obj} become ( a | an ) {pt:BasePT} {st:Subtypes} artifact creature with {a:Abilities}",
+    "build": {
+      "op": "may",
+      "who": {
+        "ref": "you"
+      },
+      "do": [
+        {
+          "op": "effect",
+          "duration": {
+            "d": "permanent"
+          },
+          "effects": [
+            {
+              "s": "continuous",
+              "affects": "$o",
+              "mods": [
+                {
+                  "layer": 4,
+                  "types": {
+                    "add": [
+                      "Artifact",
+                      "Creature"
+                    ]
+                  },
+                  "subtypes": {
+                    "add": "$st"
+                  }
+                },
+                {
+                  "layer": 6,
+                  "add": "$a"
+                },
+                {
+                  "layer": "7b",
+                  "power": "$pt.p",
+                  "toughness": "$pt.t"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "You may have target artifact you control become a 2/1 Construct artifact creature with flying and ward {1}."
+      },
+      {
+        "text": "You may have target artifact you control become a 3/3 Golem artifact creature with trample."
+      }
+    ],
+    "counterExamples": [
+      "You may have target artifact you control become a 2/1 Construct artifact creature.",
+      "You may have target artifact you control become a 2/1 Construct artifact creature with flying until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhe151.obj.isntSubtype",
+    "kind": "effect",
+    "since": 151,
+    "status": "stable",
+    "cr": [
+      "CR 205.1b",
+      "CR 205.3",
+      "CR 613.1d",
+      "CR 611.2a"
+    ],
+    "pattern": "{o:Obj} isn't ( a | an ) {st:Subtypes}",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "permanent"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "subtypes": {
+                "remove": "$st"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "examples": [
+      {
+        "text": "You may have target Equipment you control become a 2/1 Construct artifact creature with flying. If you do, it isn't an Equipment."
+      },
+      {
+        "text": "You may have target Equipment you control become a 3/3 Golem artifact creature with trample. If you do, it isn't an Equipment."
+      }
+    ],
+    "counterExamples": [
+      "You may have target Equipment you control become a 2/1 Construct artifact creature with flying. If you do, it isn't a creature.",
+      "You may have target Equipment you control become a 2/1 Construct artifact creature with flying. If you do, it isn't an Equipment until end of turn."
+    ]
+  }
+]

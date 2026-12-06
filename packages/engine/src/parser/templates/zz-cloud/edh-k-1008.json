@@ -1,0 +1,190 @@
+[
+ {
+  "id": "sta.edhk1008.draftOnly.7c2360",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "as you draft a card , you may reveal it , note its name , then turn ~ face down",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "as you draft a card, you may reveal it, note its name, then turn ~ face down"
+  },
+  "consumes": [
+   "may",
+   "then"
+  ],
+  "examples": [
+   {
+    "text": "As you draft a card, you may reveal it, note its name, then turn ~ face down."
+   },
+   {
+    "text": "As you draft a card, you may reveal it, note its name, then turn ~ face down.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "As you draft a card, you may reveal it, note its name, then turn ~ face down twice.",
+   "Flying\nAs you shuffle a card, you may reveal it, note its name, then turn ~ face down."
+  ]
+ },
+ {
+  "id": "sta.edhk1008.draftOnly.1facbf",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "reveal ~ as you draft it and note the player who passed it to you",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "reveal ~ as you draft it and note the player who passed it to you"
+  },
+  "examples": [
+   {
+    "text": "Reveal ~ as you draft it and note the player who passed it to you."
+   },
+   {
+    "text": "Reveal ~ as you draft it and note the player who passed it to you.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "Reveal ~ as you draft it and note the player who passed it to you twice.",
+   "Flying\nReveal ~ as you shuffle it and note the player who passed it to you."
+  ]
+ },
+ {
+  "id": "sta.edhk1008.draftOnly.153b60",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "~ attacks a player you noted for cards named ( ~ | {nm:Name} ) each combat if able",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "~ attacks a player you noted for cards named ~ each combat if able"
+  },
+  "examples": [
+   {
+    "text": "~ attacks a player you noted for cards named ~ each combat if able."
+   },
+   {
+    "text": "~ attacks a player you noted for cards named ~ each combat if able.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "~ attacks a player you noted for cards named ~ each combat if able twice.",
+   "Flying\n~ attacks a player you noted for cards named ~ each combat if able."
+  ],
+  "consumes": [
+   "each",
+   "if",
+   "if able"
+  ]
+ },
+ {
+  "id": "sta.edhk1008.draftOnly.092d64",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "the next time a player drafts a card from this booster pack , guess that card 's name",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "the next time a player drafts a card from this booster pack, guess that card's name"
+  },
+  "examples": [
+   {
+    "text": "The next time a player drafts a card from this booster pack, guess that card's name."
+   },
+   {
+    "text": "The next time a player drafts a card from this booster pack, guess that card's name.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "The next time a player drafts a card from this booster pack, guess that card's name twice.",
+   "Flying\nThe next time a player drafts a card from this booster pack, guess that card's name twice."
+  ],
+  "consumes": [
+   "next"
+  ]
+ },
+ {
+  "id": "sta.edhk1008.draftOnly.48c02a",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "then that player reveals the drafted card",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "then that player reveals the drafted card"
+  },
+  "consumes": [
+   "then"
+  ],
+  "examples": [
+   {
+    "text": "Then that player reveals the drafted card."
+   },
+   {
+    "text": "Then that player reveals the drafted card.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "Then that player reveals the drafted card twice.",
+   "Flying\nThen that player reveals the drafted card twice."
+  ]
+ },
+ {
+  "id": "sta.edhk1008.draftOnly.c0503b",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "the player to your right chooses a color , you choose another color , then the player to your left chooses a third color",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "the player to your right chooses a color, you choose another color, then the player to your left chooses a third color",
+   "link": "draftColors"
+  },
+  "consumes": [
+   "then",
+   "another"
+  ],
+  "examples": [
+   {
+    "text": "The player to your right chooses a color, you choose another color, then the player to your left chooses a third color."
+   },
+   {
+    "text": "The player to your right chooses a color, you choose another color, then the player to your left chooses a third color.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "The player to your right chooses a color, you choose another color, then the player to your left chooses a third color twice.",
+   "Flying\nThe player to your right chooses a color, you choose another color, then the player to your left chooses a third color twice."
+  ]
+ }
+]

@@ -1,0 +1,193 @@
+[
+  {
+    "id": "eff.edhg13.returnSelf.fromGraveyard.attachedTo.sharesTypeWithThat",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 303.4f",
+      "CR 303.4g",
+      "CR 205.3m",
+      "CR 400.7",
+      "CR 608.2d"
+    ],
+    "pattern": "return ~ from your graveyard to the battlefield attached to ( a | an ) {f:Filter} that shares a creature type with that creature",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$f"
+            ],
+            "sharesWith": {
+              "with": {
+                "ref": "event",
+                "role": "subject"
+              },
+              "quality": "creatureType"
+            },
+            "zone": "battlefield"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "host"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "self"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          },
+          "attachedTo": {
+            "ref": "bound",
+            "name": "host"
+          }
+        }
+      }
+    ],
+    "examples": [
+      {
+        "text": "When enchanted Elf dies, you may return ~ from your graveyard to the battlefield attached to a creature that shares a creature type with that creature."
+      },
+      {
+        "text": "When enchanted Dragon dies, you may return ~ from your graveyard to the battlefield attached to a creature that shares a creature type with that creature."
+      }
+    ],
+    "counterExamples": [
+      "When enchanted Elf dies, you may return ~ from your graveyard to the battlefield attached to a creature that shares a color with that creature.",
+      "When enchanted Elf dies, you may return ~ from your graveyard to the battlefield attached to a creature that shares a creature type with it.",
+      "When enchanted Elf dies, you may return ~ from your graveyard to the battlefield tapped attached to a creature that shares a creature type with that creature."
+    ]
+  },
+  {
+    "id": "eff.edhg13.player.chooses.theyControl.andPuts",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "player",
+    "cr": [
+      "CR 122.1",
+      "CR 122.6",
+      "CR 608.2d",
+      "CR 608.2c"
+    ],
+    "pattern": "{p:Player} choose[s] ( a | an ) {f:Filter} they control and put[s] {n:Qty} {k:CounterKind} counter[s] on it",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": "$p",
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$f"
+            ],
+            "controller": "$p"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "countersOn"
+      },
+      {
+        "op": "putCounters",
+        "by": "$p",
+        "on": {
+          "ref": "bound",
+          "name": "countersOn"
+        },
+        "kind": "$k",
+        "count": "$n"
+      }
+    ],
+    "consumes": [
+      "a"
+    ],
+    "examples": [
+      {
+        "text": "When this creature enters, target opponent chooses a land they control and puts two +1/+1 counters on it."
+      },
+      {
+        "text": "Target player chooses an artifact they control and puts a -1/-1 counter on it."
+      }
+    ],
+    "counterExamples": [
+      "Target player chooses a creature they control and puts a +1/+1 counter on each creature they control.",
+      "Target player chooses a creature you control and puts a +1/+1 counter on it.",
+      "Target player chooses two creatures they control and puts a +1/+1 counter on it.",
+      "Target player chooses a creature they control and you put a +1/+1 counter on it."
+    ]
+  },
+  {
+    "id": "eff.edhg13.obj.powerBecomes.thenToughnessBecomes",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 613.4b",
+      "CR 611.2a",
+      "CR 208.1"
+    ],
+    "pattern": "{o:Obj} 's power becomes {q:Qty} {d:Dur} , and its toughness becomes {r:Qty} {e:Dur}",
+    "build": [
+      {
+        "op": "effect",
+        "duration": "$d",
+        "effects": [
+          {
+            "s": "continuous",
+            "affects": "$o",
+            "mods": [
+              {
+                "layer": "7b",
+                "power": "$q"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "effect",
+        "duration": "$e",
+        "effects": [
+          {
+            "s": "continuous",
+            "affects": "$o",
+            "mods": [
+              {
+                "layer": "7b",
+                "toughness": "$r"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "text": "{1}: This creature's power becomes the toughness of target creature minus 1 until end of turn, and its toughness becomes 1 plus the power of that creature until end of turn."
+      },
+      {
+        "text": "{2}: This creature's power becomes the number of cards in your hand until end of turn, and its toughness becomes the number of lands you control until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "{1}: This creature's power becomes the toughness of target creature minus 1 until end of turn, and its toughness becomes 1 plus the power of that creature.",
+      "{1}: This creature's power becomes the toughness of target creature minus 1, and its toughness becomes 1 plus the power of that creature until end of turn.",
+      "{1}: This creature's power becomes 3 until end of turn, and its toughness becomes 2 until your next turn.",
+      "{1}: This creature's power becomes the toughness of target creature minus 1 until end of turn, and target creature's toughness becomes 1 plus the power of that creature until end of turn."
+    ]
+  }
+]

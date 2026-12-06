@@ -1,0 +1,137 @@
+[
+ {
+  "card": "Magnetic Web",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "static",
+      "effects": [
+       {
+        "s": "restrict",
+        "action": "attack",
+        "allIfAny": true,
+        "ifAnyOf": {
+         "ref": "each",
+         "filter": {
+          "counters": {
+           "kind": "magnet"
+          },
+          "types": [
+           "Creature"
+          ]
+         }
+        },
+        "mode": "mustIfAble",
+        "subject": {
+         "ref": "each",
+         "filter": {
+          "counters": {
+           "kind": "magnet"
+          },
+          "types": [
+           "Creature"
+          ]
+         }
+        }
+       }
+      ]
+     },
+     {
+      "kind": "triggered",
+      "effect": {
+       "steps": [
+        {
+         "op": "effect",
+         "duration": {
+          "d": "endOfTurn"
+         },
+         "effects": [
+          {
+           "s": "restrict",
+           "action": "block",
+           "mode": "mustIfAble",
+           "other": {
+            "is": {
+             "ref": "event",
+             "role": "attacker"
+            }
+           },
+           "subject": {
+            "ref": "each",
+            "filter": {
+             "counters": {
+              "kind": "magnet"
+             },
+             "types": [
+              "Creature"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "targets": []
+      },
+      "trigger": {
+       "on": [
+        {
+         "ev": "attacks",
+         "attacker": {
+          "counters": {
+           "kind": "magnet"
+          },
+          "types": [
+           "Creature"
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "kind": "activated",
+      "cost": {
+       "mana": [
+        {
+         "kind": "generic",
+         "amount": 1
+        }
+       ],
+       "tap": true
+      },
+      "effect": {
+       "steps": [
+        {
+         "kind": "magnet",
+         "op": "putCounters",
+         "count": 1,
+         "on": {
+          "ref": "target",
+          "id": "t0"
+         }
+        }
+       ],
+       "targets": [
+        {
+         "kind": "object",
+         "filter": {
+          "types": [
+           "Creature"
+          ]
+         },
+         "id": "t0",
+         "max": 1,
+         "min": 1
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "expect": "full",
+  "verified": "edh-j-358 review, by hand against the Oracle text and CR 508.1d, 506.4, 509.1c, 611.2a (cited from memory, unverified): the attack requirement of each creature with a magnet counter once one attacks (sta.edhj358.ifFilterAttacks.allFilterAttack), and the block requirement on the triggering attacker (eff.edhj358.all.filter.block.obj.dur)"
+ }
+]

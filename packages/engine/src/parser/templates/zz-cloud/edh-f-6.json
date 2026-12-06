@@ -1,0 +1,454 @@
+[
+  {
+    "id": "eff.edhf6.anyPlayerMayPay.ifNoOneDoes",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 118.12",
+      "CR 101.4",
+      "CR 608.2c"
+    ],
+    "pattern": "any player may pay {m:ManaCost} . if no one does , {e:Effects}",
+    "build": {
+      "op": "pay",
+      "who": {
+        "ref": "each",
+        "who": "player"
+      },
+      "cost": {
+        "mana": "$m"
+      },
+      "else": "$e"
+    },
+    "consumes": [
+      "any player",
+      "may",
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "{2}: Any player may pay {1}. If no one does, you gain 3 life."
+      },
+      {
+        "text": "When ~ enters, any player may pay {2}. If no one does, draw two cards."
+      }
+    ],
+    "counterExamples": [
+      "{2}: Any player may pay {1}. If a player does, you gain 3 life.",
+      "{2}: Any player may pay {1}. If no one does, you may gain 3 life.",
+      "{2}: Each player may pay {1}. If no one does, you gain 3 life."
+    ]
+  },
+  {
+    "id": "ch.edhf6.mayExile.aAndB",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 118.12",
+      "CR 608.2d",
+      "CR 406.1"
+    ],
+    "pattern": "you may exile ( a | an ) {a:Filter} and ( a | an ) {b:Filter}",
+    "build": {
+      "op": "pay",
+      "who": {
+        "ref": "you"
+      },
+      "cost": {
+        "other": [
+          {
+            "kind": "exileFrom",
+            "zone": "battlefield",
+            "count": 1,
+            "filter": "$a"
+          },
+          {
+            "kind": "exileFrom",
+            "zone": "battlefield",
+            "count": 1,
+            "filter": "$b"
+          }
+        ]
+      }
+    },
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, you may exile a Goblin you control and an enchantment you control. If you do, draw two cards."
+      },
+      {
+        "text": "At the beginning of your upkeep, you may exile an artifact you control and a land you control. If you do, you gain 5 life."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, exile a Goblin you control and an enchantment you control. If you do, draw two cards.",
+      "When ~ enters, you may exile a Goblin you control or an enchantment you control. If you do, draw two cards.",
+      "When ~ enters, you may sacrifice a Goblin you control and an enchantment you control. If you do, draw two cards."
+    ]
+  },
+  {
+    "id": "eff.edhf6.choose.number",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 107.1"
+    ],
+    "pattern": "choose a number",
+    "build": {
+      "op": "chooseValue",
+      "who": {
+        "ref": "you"
+      },
+      "what": "number",
+      "as": "chosenNumber",
+      "link": "chosenNumber"
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "Choose a number. Destroy all creatures with mana value equal to that number."
+      },
+      {
+        "text": "Choose a number. Exile all artifacts with mana value equal to the number."
+      }
+    ],
+    "counterExamples": [
+      "Choose a card name. Destroy all creatures with mana value equal to that number.",
+      "Destroy all creatures with mana value equal to that number.",
+      "Choose a number. Destroy all creatures with mana value equal to that number of cards."
+    ]
+  },
+  {
+    "id": "rst.edhf6.cast.self.opponentTurn",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 601.3",
+      "CR 101.2",
+      "CR 102.1"
+    ],
+    "pattern": "cast ~ only during an opponent 's turn",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack"
+      ],
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "self"
+          },
+          "mode": "onlyIf",
+          "action": "cast",
+          "when": {
+            "cond": "turnOf",
+            "whose": "opponent"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "only",
+      "during"
+    ],
+    "examples": [
+      {
+        "text": "Cast Example Relic only during an opponent's turn."
+      },
+      {
+        "text": "Cast Example Relic only during an opponent's turn.\nExample Relic can't block."
+      }
+    ],
+    "counterExamples": [
+      "Cast Example Relic only during your turn.",
+      "Cast Example Relic only during an opponent's upkeep.",
+      "Cast Example Relic only during each opponent's turn."
+    ]
+  },
+  {
+    "id": "eff.edhf6.tap.thatPlayersCreature.damagePower.preventCombat",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 102.1",
+      "CR 115.1",
+      "CR 120.3",
+      "CR 615.1",
+      "CR 608.2c"
+    ],
+    "pattern": "tap target creature that player controls . that creature deals damage equal to its power to the player . prevent all combat damage that would be dealt to and dealt by ( the | that ) creature this turn",
+    "build": [
+      {
+        "op": "tap",
+        "what": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "object",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "controller": {
+                "ref": "active"
+              }
+            },
+            "min": 1,
+            "max": 1,
+            "text": "target creature that player controls"
+          }
+        }
+      },
+      {
+        "op": "damage",
+        "source": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "object",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "controller": {
+                "ref": "active"
+              }
+            },
+            "min": 1,
+            "max": 1,
+            "text": "target creature that player controls"
+          }
+        },
+        "to": {
+          "ref": "active"
+        },
+        "amount": {
+          "q": "stat",
+          "stat": "power",
+          "of": {
+            "ref": "target",
+            "id": "",
+            "$target": {
+              "kind": "object",
+              "filter": {
+                "types": [
+                  "Creature"
+                ],
+                "controller": {
+                  "ref": "active"
+                }
+              },
+              "min": 1,
+              "max": 1,
+              "text": "target creature that player controls"
+            }
+          }
+        }
+      },
+      {
+        "op": "effect",
+        "duration": {
+          "d": "endOfTurn"
+        },
+        "effects": [
+          {
+            "s": "replace",
+            "replaces": {
+              "ev": "damage",
+              "combat": true,
+              "recipient": {
+                "object": {
+                  "is": {
+                    "ref": "target",
+                    "id": "",
+                    "$target": {
+                      "kind": "object",
+                      "filter": {
+                        "types": [
+                          "Creature"
+                        ],
+                        "controller": {
+                          "ref": "active"
+                        }
+                      },
+                      "min": 1,
+                      "max": 1,
+                      "text": "target creature that player controls"
+                    }
+                  }
+                }
+              }
+            },
+            "body": {
+              "b": "prevent",
+              "amount": "all"
+            }
+          },
+          {
+            "s": "replace",
+            "replaces": {
+              "ev": "damage",
+              "combat": true,
+              "source": {
+                "is": {
+                  "ref": "target",
+                  "id": "",
+                  "$target": {
+                    "kind": "object",
+                    "filter": {
+                      "types": [
+                        "Creature"
+                      ],
+                      "controller": {
+                        "ref": "active"
+                      }
+                    },
+                    "min": 1,
+                    "max": 1,
+                    "text": "target creature that player controls"
+                  }
+                }
+              }
+            },
+            "body": {
+              "b": "prevent",
+              "amount": "all"
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "all",
+      "would"
+    ],
+    "examples": [
+      {
+        "text": "Cast Example Plan only during an opponent's turn.\nTap target creature that player controls. That creature deals damage equal to its power to the player. Prevent all combat damage that would be dealt to and dealt by that creature this turn."
+      },
+      {
+        "text": "Cast Example Plan only during an opponent's turn.\nTap target creature that player controls. That creature deals damage equal to its power to the player. Prevent all combat damage that would be dealt to and dealt by that creature this turn.\nYou gain 7 life and scry 3."
+      }
+    ],
+    "counterExamples": [
+      "Tap target creature that player controls. That creature deals damage equal to its power to the player. Prevent all combat damage that would be dealt to and dealt by that creature this turn.",
+      "Target opponent loses 2 life. Tap target creature that player controls. That creature deals damage equal to its power to the player. Prevent all combat damage that would be dealt to and dealt by that creature this turn.",
+      "Cast Example Plan only during an opponent's turn.\nTap target creature that player controls. That creature deals damage equal to its toughness to the player. Prevent all combat damage that would be dealt to and dealt by that creature this turn.",
+      "Cast Example Plan only during an opponent's turn.\nUntap target creature that player controls. That creature deals damage equal to its power to the player. Prevent all combat damage that would be dealt to and dealt by that creature this turn."
+    ],
+    "priority": 2
+  },
+  {
+    "id": "ch.edhf6.maySacrificeSelf.andPay",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "priority": 2,
+    "cr": [
+      "CR 118.12",
+      "CR 608.2d",
+      "CR 701.21a"
+    ],
+    "pattern": "you may sacrifice ~ and pay {m:ManaCost}",
+    "build": {
+      "op": "pay",
+      "who": {
+        "ref": "you"
+      },
+      "cost": {
+        "mana": "$m",
+        "other": [
+          {
+            "kind": "sacrifice",
+            "filter": {
+              "self": true
+            },
+            "count": 1,
+            "self": true
+          }
+        ]
+      }
+    },
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, you may sacrifice ~ and pay {2}{G}. If you do, draw two cards."
+      },
+      {
+        "text": "When ~ enters, you may sacrifice ~ and pay {1}. If you do, you gain 4 life."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your upkeep, sacrifice ~ and pay {2}{G}. If you do, draw two cards.",
+      "At the beginning of your upkeep, you may sacrifice ~ or pay {2}{G}. If you do, draw two cards.",
+      "At the beginning of your upkeep, you may sacrifice a creature and pay {2}{G}. If you do, draw two cards."
+    ]
+  },
+  {
+    "id": "eff.edhf6.dig.putBottom.only",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 701.20e",
+      "CR 401.4"
+    ],
+    "pattern": "put {n:Qty} of {g:Seen} on the bottom of your library",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": "$g",
+            "zone": "library"
+          }
+        },
+        "min": "$n",
+        "max": "$n",
+        "as": "chosen"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "chosen"
+        },
+        "to": {
+          "zone": "library",
+          "position": "bottom"
+        }
+      }
+    ],
+    "subject": "none",
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, look at the top two cards of your library. Put one of those cards on the bottom of your library."
+      },
+      {
+        "text": "When ~ enters, look at the top three cards of your library. Put one of them on the bottom of your library."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your upkeep, look at the top two cards of your library. Put one of those cards on top of your library.",
+      "At the beginning of your upkeep, look at the top two cards of your library. Put one of those cards into your graveyard.",
+      "At the beginning of your upkeep, put one of those cards on the bottom of your library."
+    ]
+  }
+]

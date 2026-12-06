@@ -1,0 +1,103 @@
+[
+  {
+    "id": "sta.edhb34.obj.protectionFromCardTypesOfExiledCard",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 702.16a",
+      "CR 205.2a",
+      "CR 607.2a",
+      "CR 613.1f"
+    ],
+    "pattern": "{o:Obj} has protection from each of the exiled card 's card types",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 6,
+              "protectionFromCardTypesOf": {
+                "ref": "linked",
+                "link": "exiled"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "needs": [
+      "feature:layer6.protectionFromCardTypesOf"
+    ],
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, exile target instant card from a graveyard.\nEnchanted creature has protection from each of the exiled card's card types."
+      },
+      {
+        "text": "When ~ enters, you may exile a sorcery card from your hand.\nEquipped creature has protection from each of the exiled card's card types."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, exile target instant card from a graveyard.\nEnchanted creature has protection from each of the exiled card's colors.",
+      "When ~ enters, exile target instant card from a graveyard.\nEnchanted creature has hexproof from each of the exiled card's card types.",
+      "Enchanted creature has protection from each of the exiled card's card types."
+    ]
+  },
+  {
+    "id": "eff.edhb34.each.deals.toTheCreatureItsAttachedTo",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 120.1",
+      "CR 120.3",
+      "CR 303.4",
+      "CR 301.5",
+      "CR 608.2h"
+    ],
+    "pattern": "each {f:Filter} deals {n:Qty} damage to the creature it's attached to",
+    "build": {
+      "op": "damage",
+      "source": {
+        "ref": "each",
+        "filter": "$f"
+      },
+      "to": {
+        "ref": "hostOf",
+        "object": {
+          "ref": "subject"
+        },
+        "filter": {
+          "types": [
+            "Creature"
+          ]
+        }
+      },
+      "amount": "$n",
+      "perSource": true
+    },
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "Each Equipment attached to a creature deals 2 damage to the creature it's attached to."
+      },
+      {
+        "text": "When ~ enters, each Aura you control deals 1 damage to the creature it's attached to."
+      }
+    ],
+    "counterExamples": [
+      "Each Equipment attached to a creature deals 2 damage to the creature it's attached to and its controller.",
+      "Each Equipment attached to a creature deals 2 damage to the permanent it's attached to.",
+      "Target Equipment deals 2 damage to the creature it's attached to."
+    ]
+  }
+]

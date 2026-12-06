@@ -1,0 +1,125 @@
+[
+  {
+    "id": "eff.edhh12.becomes.subtype.artifactcreature.loses.lead",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 613.1d",
+      "CR 613.1f",
+      "CR 613.4b",
+      "CR 205.1a",
+      "CR 611.2a"
+    ],
+    "pattern": "{d:Dur} , {o:Obj} becomes ( a | an ) {pt:BasePT} {st:Subtypes} artifact creature and loses {k:Keyword}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "types": {
+                "set": [
+                  "Artifact",
+                  "Creature"
+                ]
+              },
+              "subtypes": {
+                "set": "$st"
+              }
+            },
+            {
+              "layer": 6,
+              "remove": [
+                "$k.keyword"
+              ]
+            },
+            {
+              "layer": "7b",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "until"
+    ],
+    "examples": [
+      {
+        "text": "{3}: Until end of turn, ~ becomes a 4/1 Golem artifact creature and loses reach."
+      },
+      {
+        "text": "{1}: Until end of turn, target artifact you control becomes a 1/5 Construct artifact creature and loses flying."
+      }
+    ],
+    "counterExamples": [
+      "{3}: Until end of turn, ~ becomes a 4/1 Golem artifact creature.",
+      "{3}: Until end of turn, ~ becomes a 4/1 Golem artifact creature and gains reach.",
+      "{3}: ~ becomes a 4/1 Golem artifact creature and loses reach.",
+      "{3}: Until end of turn, ~ becomes a 4/1 Golem creature and loses reach."
+    ]
+  },
+  {
+    "id": "eff.edhh12.gainLife.thenGainForEach",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 119.1",
+      "CR 119.3",
+      "CR 608.2c",
+      "CR 608.2h"
+    ],
+    "pattern": "{p:Player} gains {n:Qty} life , then gains {m:Qty} life for each {f:Filter}",
+    "build": [
+      {
+        "op": "gainLife",
+        "who": "$p",
+        "amount": "$n"
+      },
+      {
+        "op": "gainLife",
+        "who": "$p",
+        "amount": {
+          "q": "math",
+          "op": "*",
+          "args": [
+            "$m",
+            {
+              "q": "count",
+              "of": {
+                "ref": "each",
+                "filter": "$f"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "subject": "player",
+    "consumes": [
+      "each",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "Target player gains 3 life, then gains 2 life for each artifact you control."
+      },
+      {
+        "text": "Target opponent gains 2 life, then gains 3 life for each creature card in your graveyard."
+      }
+    ],
+    "counterExamples": [
+      "Target player gains 3 life, then loses 2 life for each artifact you control.",
+      "Target player gains 3 life, then you gain 2 life for each artifact you control.",
+      "Target player gains 3 life, then gains 2 life."
+    ]
+  }
+]

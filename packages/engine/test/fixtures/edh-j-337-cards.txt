@@ -1,0 +1,4 @@
+# edh-j-337 (Commander EDHREC top 30,000, replacement worker 337): the mulligan exile static of Serum Powder, the one other creature attacked with this combat, one-of mana and the cumulative upkeep spend restriction. After editing: npm run cards -- fixtures
+Serum Powder
+Creepy Puppeteer
+Adarkar Unicorn

@@ -1,0 +1,42 @@
+[
+ {
+  "id": "trg.edhm4.selfCumulativeUpkeepIsPaid",
+  "kind": "trigger",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 702.24a",
+   "CR 603.2"
+  ],
+  "pattern": "( when | whenever ) ~ 's cumulative upkeep is paid",
+  "build": {
+   "on": [
+    {
+     "ev": "action",
+     "verb": "payCumulativeUpkeep",
+     "actor": "any",
+     "object": {
+      "self": true
+     }
+    }
+   ]
+  },
+  "consumes": [
+   "when",
+   "whenever"
+  ],
+  "examples": [
+   {
+    "text": "Cumulative upkeep {1}\nWhen ~'s cumulative upkeep is paid, draw a card."
+   },
+   {
+    "text": "Cumulative upkeep {G}\nWhenever ~'s cumulative upkeep is paid, you gain 2 life."
+   }
+  ],
+  "counterExamples": [
+   "Cumulative upkeep {1}\nWhen ~'s cumulative upkeep isn't paid, draw a card.",
+   "Cumulative upkeep {1}\nWhen ~'s echo cost is paid, draw a card.",
+   "Cumulative upkeep {1}\nWhen a cumulative upkeep is paid, draw a card."
+  ]
+ }
+]

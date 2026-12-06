@@ -1,0 +1,108 @@
+// Leonardo, the Balance — Turtle Power! Upgraded
+// Format: Commander
+// Cover: Leonardo, the Balance
+// Notes: This upgraded token engine generates creature, clue, treasure, and mutagen tokens across multiple player turns to trigger Leonardo's global +1/+1 counter placement. It then overruns opponents by activating Leonardo's five-color ability to give the entire army menace, trample, and lifelink for lethal unblockable swings.
+
+Commander
+1 Leonardo, the Balance
+
+Main
+1 Adeline, Resplendent Cathar
+1 Bitterblossom
+1 Black Market Connections
+1 Chittering Dispatcher
+1 Donatello, the Brains
+1 Felidar Retreat
+1 Jinnie Fay, Jetmir's Second
+1 Koma, Cosmos Serpent
+1 Marionette Apprentice
+1 Michelangelo, Mutant BFF
+1 Michelangelo, the Heart
+1 Mondrak, Glory Dominus
+1 Ocelot Pride
+1 Professional Face-Breaker
+1 Rat King, Pale Piper
+1 Scute Swarm
+1 Skrelv's Hive
+1 Baylen, the Haymaker
+1 Branching Evolution
+1 Hardened Scales
+1 Kami of Whispered Hopes
+1 Mirkwood Bats
+1 Nadier's Nightblade
+1 Shalai and Hallar
+1 Sovereign Okinec Ahau
+1 The Ooze
+1 Tireless Provisioner
+1 Bennie Bracks, Zoologist
+1 Caretaker's Talent
+1 Enduring Innocence
+1 Faerie Mastermind
+1 Idol of Oblivion
+1 Marneus Calgar
+1 Tocasia's Welcome
+1 Arcane Signet
+1 Birds of Paradise
+1 Bloom Tender
+1 Cultivate
+1 Delighted Halfling
+1 Faeburrow Elder
+1 Farseek
+1 Fellwar Stone
+1 Nature's Lore
+1 Sol Ring
+1 Three Visits
+1 Akroma's Will
+1 Anguished Unmaking
+1 Assassin's Trophy
+1 Beast Within
+1 Blasphemous Act
+1 Boros Charm
+1 Clever Concealment
+1 Dovin's Veto
+1 Generous Gift
+1 Heroic Intervention
+1 Inspiring Call
+1 Path to Exile
+1 Shamanic Revelation
+1 Swords to Plowshares
+1 Vanquish the Horde
+1 Wave Goodbye
+1 Bala Ged Recovery // Bala Ged Sanctuary
+1 Fell the Profane // Fell Mire
+1 Sink into Stupor // Soporific Springs
+1 Witch Enchanter // Witch-Blessed Meadow
+1 Blood Crypt
+1 Bloodstained Mire
+1 Boseiju, Who Endures
+1 Breeding Pool
+1 Cavern of Souls
+1 City of Brass
+1 Command Tower
+1 Exotic Orchard
+1 Fabled Passage
+1 Flooded Strand
+1 Forest
+1 Godless Shrine
+1 Hallowed Fountain
+1 Mana Confluence
+1 Marsh Flats
+1 Misty Rainforest
+1 Otawara, Soaring City
+1 Overgrown Tomb
+1 Path of Ancestry
+1 Plains
+1 Plaza of Heroes
+1 Polluted Delta
+1 Prismatic Vista
+1 Reflecting Pool
+1 Sacred Foundry
+1 Scalding Tarn
+1 Steam Vents
+1 Stomping Ground
+1 Swamp
+1 Temple Garden
+1 Three Tree City
+1 Vault of Champions
+1 Verdant Catacombs
+1 Wooded Foothills

@@ -1,0 +1,117 @@
+[
+  {
+    "id": "rep.edhn9.enters.sacrificeAnyNumber.totalPT",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1c",
+      "CR 614.12a",
+      "CR 701.21a",
+      "CR 613.4b"
+    ],
+    "pattern": "as ~ enters , sacrifice any number of {f:Filter} . ~ 's power becomes the total power of those creatures and its toughness becomes their total toughness",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "devour": {
+              "filter": "$f",
+              "times": 0,
+              "link": "devoured",
+              "total": "powerToughness"
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "any number",
+      "total power",
+      "total toughness"
+    ],
+    "examples": [
+      {
+        "text": "As ~ enters, sacrifice any number of nontoken creatures. ~'s power becomes the total power of those creatures and its toughness becomes their total toughness."
+      },
+      {
+        "text": "As ~ enters, sacrifice any number of green creatures. ~'s power becomes the total power of those creatures and its toughness becomes their total toughness."
+      }
+    ],
+    "counterExamples": [
+      "As ~ enters, sacrifice any number of permanents. ~'s power becomes the total power of those creatures and its toughness becomes their total toughness.",
+      "As ~ enters, you may sacrifice any number of creatures. ~'s power becomes the total power of those creatures and its toughness becomes their total toughness.",
+      "As ~ enters, sacrifice a creature. ~'s power becomes the total power of those creatures and its toughness becomes their total toughness.",
+      "As ~ enters, sacrifice any number of creatures. ~'s power becomes the total power of those creatures and its toughness becomes their total power."
+    ]
+  },
+  {
+    "id": "rep.edhn9.enters.sacrificeAnyNumber.noCounters",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1c",
+      "CR 614.12a",
+      "CR 701.21a"
+    ],
+    "pattern": "as ~ enters , sacrifice any number of {f:Filter}",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "devour": {
+              "filter": "$f",
+              "times": 0,
+              "link": "devoured"
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "any number"
+    ],
+    "examples": [
+      {
+        "text": "As ~ enters, sacrifice any number of untapped lands."
+      },
+      {
+        "text": "As ~ enters, sacrifice any number of tapped Swamps."
+      }
+    ],
+    "counterExamples": [
+      "As ~ enters, you may sacrifice any number of untapped lands.",
+      "As ~ enters, sacrifice a land.",
+      "As ~ enters, sacrifice any number of untapped lands you don't control."
+    ]
+  }
+]

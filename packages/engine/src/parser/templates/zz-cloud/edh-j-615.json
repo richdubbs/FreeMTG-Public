@@ -1,0 +1,130 @@
+[
+  {
+    "id": "eff.edhj615.exileNOfThem.faceDown.withCounter",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.13a",
+      "CR 406.3",
+      "CR 122.1",
+      "CR 608.2c",
+      "CR 608.2d"
+    ],
+    "pattern": "exile {n:Qty} of {g:Seen} face down with a {k:CounterKind} counter on ( it | them )",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": "$g",
+            "zone": "library"
+          }
+        },
+        "min": "$n",
+        "max": "$n",
+        "as": "chosen"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "chosen"
+        },
+        "to": {
+          "zone": "exile",
+          "faceDown": true,
+          "counters": [
+            {
+              "kind": "$k",
+              "count": 1
+            }
+          ]
+        }
+      }
+    ],
+    "subject": "none",
+    "examples": [
+      {
+        "text": "Look at the top three cards of your library. Exile one of them face down with a hatching counter on it, then put the rest on the bottom of your library in any order."
+      },
+      {
+        "text": "Look at the top four cards of your library. Exile one of them face down with a gloom counter on it and put the rest on the bottom of your library in any order."
+      }
+    ],
+    "counterExamples": [
+      "Look at the top three cards of your library. Exile one of them face down with two gloom counters on it and put the rest on the bottom of your library in any order.",
+      "Look at the top three cards of your library. Exile up to one of them face down with a gloom counter on it and put the rest on the bottom of your library in any order."
+    ]
+  },
+  {
+    "id": "eff.edhj615.cast.creatureFromExile.ownedWithCounters.free",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 601.2",
+      "CR 601.3",
+      "CR 118.9",
+      "CR 122.1",
+      "CR 608.2g"
+    ],
+    "pattern": "you may cast a creature spell from among cards you own in exile with {k:CounterKind} counters on them without paying its mana cost",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "owner": "you",
+            "counters": {
+              "kind": "$k"
+            },
+            "zone": "exile"
+          }
+        },
+        "min": 0,
+        "max": 1,
+        "as": "cast"
+      },
+      {
+        "op": "cast",
+        "who": {
+          "ref": "you"
+        },
+        "what": {
+          "ref": "bound",
+          "name": "cast"
+        },
+        "free": true
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, you may cast a creature spell from among cards you own in exile with moon counters on them without paying its mana cost."
+      },
+      {
+        "text": "At the beginning of your end step, you may cast a creature spell from among cards you own in exile with seed counters on them without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, you may cast a creature spell from among cards you own in your graveyard with moon counters on them without paying its mana cost.",
+      "Whenever ~ attacks, you may cast a creature spell from among cards in exile with moon counters on them without paying its mana cost.",
+      "Whenever ~ attacks, you may cast a creature spell from among cards you own in exile with moon counters on them."
+    ]
+  }
+]

@@ -1,0 +1,78 @@
+[
+  {
+    "id": "eff.edhj417.player.adds.thatMuch",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 106.1",
+      "CR 106.4",
+      "CR 608.2h"
+    ],
+    "pattern": "{p:Player} adds {q:Qty} {t:ManaSym}",
+    "build": {
+      "op": "addMana",
+      "who": "$p",
+      "dynamic": {
+        "kind": "ofType",
+        "type": "$t",
+        "count": "$q"
+      }
+    },
+    "subject": "none",
+    "weak": 1,
+    "examples": [
+      {
+        "text": "Remove one or more +1/+1 counters from ~: Target player adds that much {C}."
+      },
+      {
+        "text": "Whenever a player gains life, that player adds that much {W}."
+      }
+    ],
+    "counterExamples": [
+      "Whenever a player gains life, that player adds that much {C}{C}.",
+      "Whenever a player gains life, that player adds that much mana.",
+      "Whenever a player gains life, that player adds that much {C} until end of turn.",
+      "Whenever a player gains life, that player adds three {C} for each creature you control."
+    ]
+  },
+  {
+    "id": "eff.edhj417.changeTarget.onlyIfYou",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 115.7",
+      "CR 115.7a",
+      "CR 115.9c"
+    ],
+    "pattern": "change the target of {o:Obj} if that target is you",
+    "build": {
+      "op": "changeTarget",
+      "who": {
+        "ref": "you"
+      },
+      "what": "$o",
+      "onlyTarget": {
+        "ref": "you"
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "{X}, {T}: Change the target of target spell with a single target if that target is you. X is twice the mana value of that spell."
+      },
+      {
+        "text": "{X}, {T}: Change the target of target spell with a single target if that target is you. X is twice the mana value of that spell. Activate only once each turn."
+      }
+    ],
+    "counterExamples": [
+      "{X}, {T}: Change the target of target spell with a single target if that target is a creature. X is twice the mana value of that spell.",
+      "{X}, {T}: Change the target of target spell with a single target. X is twice the mana value of that spell.",
+      "{X}, {T}: Change the target of target spell with a single target if that target is you and that spell is red. X is twice the mana value of that spell."
+    ]
+  }
+]

@@ -1,0 +1,283 @@
+[
+  {
+    "id": "rep.edhj5.entersOrFaceUp.becomesChoiceOfSizes",
+    "kind": "static",
+    "since": 10,
+    "status": "stable",
+    "cr": [
+      "CR 614.1c",
+      "CR 614.12a",
+      "CR 613.2a",
+      "CR 707.2",
+      "CR 708.8",
+      "CR 702.37e"
+    ],
+    "pattern": "as ~ enters or is turned face up , it becomes your choice of {a:BasePTSaid} or {b:BasePTSaid}",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "becomesOneOf": [
+              {
+                "power": "$a.p",
+                "toughness": "$a.t",
+                "types": []
+              },
+              {
+                "power": "$b.p",
+                "toughness": "$b.t",
+                "types": []
+              }
+            ]
+          }
+        },
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "becomes",
+            "what": "turnedFaceUp",
+            "object": {
+              "self": true
+            }
+          },
+          "body": {
+            "b": "during",
+            "do": [
+              {
+                "op": "chooseValue",
+                "who": {
+                  "ref": "you"
+                },
+                "what": "option",
+                "as": "sizeChoice",
+                "link": "sizeChoice",
+                "options": [
+                  "$a.text",
+                  "$b.text"
+                ]
+              },
+              {
+                "op": "if",
+                "cond": {
+                  "cond": "chosen",
+                  "link": "sizeChoice",
+                  "equals": "$a.text"
+                },
+                "then": [
+                  {
+                    "op": "effect",
+                    "duration": {
+                      "d": "permanent"
+                    },
+                    "asEntry": true,
+                    "effects": [
+                      {
+                        "s": "continuous",
+                        "affects": {
+                          "ref": "self"
+                        },
+                        "mods": [
+                          {
+                            "layer": "7b",
+                            "power": "$a.p",
+                            "toughness": "$a.t"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "if",
+                "cond": {
+                  "cond": "chosen",
+                  "link": "sizeChoice",
+                  "equals": "$b.text"
+                },
+                "then": [
+                  {
+                    "op": "effect",
+                    "duration": {
+                      "d": "permanent"
+                    },
+                    "asEntry": true,
+                    "effects": [
+                      {
+                        "s": "continuous",
+                        "affects": {
+                          "ref": "self"
+                        },
+                        "mods": [
+                          {
+                            "layer": "7b",
+                            "power": "$b.p",
+                            "toughness": "$b.t"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "as",
+      "choice",
+      "or"
+    ],
+    "note": "edhj5 (Aquamorph Entity): the size is chosen as the creature enters (becomesOneOf with no card types, edh-next-146) and again as it is turned face up (the same choice made with the op chooseValue, then a copiable effect: op effect asEntry). Stable on one golden card plus template tests (design 6.9 deviation, owner's).",
+    "examples": [
+      {
+        "text": "Morph {1}{G}\nAs ~ enters or is turned face up, it becomes your choice of 4/2 or 2/4."
+      },
+      {
+        "text": "As ~ enters or is turned face up, it becomes your choice of 6/1 or 1/6."
+      }
+    ],
+    "counterExamples": [
+      "As ~ enters, it becomes your choice of 4/2 or 2/4.",
+      "As ~ enters or is turned face up, it becomes 4/2 or 2/4.",
+      "As ~ enters or is turned face up, it becomes your choice of 4/2, 2/4, or 3/3.",
+      "When ~ enters or is turned face up, it becomes your choice of 4/2 or 2/4."
+    ]
+  },
+  {
+    "id": "eff.edhj5.castASpellFromAmong.paid",
+    "kind": "effect",
+    "since": 10,
+    "status": "stable",
+    "subject": "none",
+    "weak": 1,
+    "cr": [
+      "CR 608.2g",
+      "CR 601.2",
+      "CR 305.9"
+    ],
+    "pattern": "you may cast a spell from among {g:Them}",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "notTypes": [
+              "Land"
+            ],
+            "is": "$g",
+            "zone": "exile"
+          }
+        },
+        "min": 0,
+        "max": 1,
+        "as": "cast"
+      },
+      {
+        "op": "cast",
+        "who": {
+          "ref": "you"
+        },
+        "what": {
+          "ref": "bound",
+          "name": "cast"
+        }
+      }
+    ],
+    "consumes": [
+      "may"
+    ],
+    "note": "edhj5 (Nathan Drake): eff.edhn127.castASpellFromAmong.free without 'without paying its mana cost': the spell is cast during the resolution and its costs are paid. Stable on one golden card plus template tests (design 6.9 deviation, owner's).",
+    "examples": [
+      {
+        "text": "Exile the top two cards of each opponent's library. You may cast a spell from among those cards."
+      },
+      {
+        "text": "Exile the top card of each opponent's library. You may cast a spell from among those cards."
+      }
+    ],
+    "counterExamples": [
+      "You may cast a spell from among them without paying its mana cost.",
+      "You may cast two spells from among them.",
+      "You may play a card from among them."
+    ]
+  },
+  {
+    "id": "sta.edhj5.spendAnyColor.castAndAbilities",
+    "kind": "static",
+    "since": 10,
+    "status": "stable",
+    "cr": [
+      "CR 609.4b",
+      "CR 601.2h",
+      "CR 602.2b",
+      "CR 106.1",
+      "CR 108.3"
+    ],
+    "pattern": "you may spend mana as though it were mana of any color to cast {f:Filter} or to activate abilities of {g:Filter}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "spendMana",
+          "asThough": "any color",
+          "of": "$f"
+        },
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "spendMana",
+          "asThough": "any color",
+          "of": "$g",
+          "abilities": true
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "as though",
+      "or"
+    ],
+    "note": "edhj5 (Nathan Drake): the two permissions of sta.stri.spendAnyColor.toCast and sta.stdrx32.spend.anyColor.abilities said in one sentence. Stable on one golden card plus template tests (design 6.9 deviation, owner's).",
+    "examples": [
+      {
+        "text": "You may spend mana as though it were mana of any color to cast artifact spells or to activate abilities of creatures you control."
+      },
+      {
+        "text": "You may spend mana as though it were mana of any color to cast Dragon spells or to activate abilities of Elves you control."
+      }
+    ],
+    "counterExamples": [
+      "You may spend mana as though it were mana of any type to cast artifact spells or to activate abilities of creatures you control.",
+      "You may spend mana as though it were mana of any color to cast artifact spells and to activate abilities of creatures you control.",
+      "Your opponents may spend mana as though it were mana of any color to cast artifact spells or to activate abilities of creatures they control.",
+      "You may spend mana as though it were mana of any color to cast artifact spells or to activate abilities of creatures you control this turn."
+    ]
+  }
+]

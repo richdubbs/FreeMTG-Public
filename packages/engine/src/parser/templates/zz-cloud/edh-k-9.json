@@ -1,0 +1,168 @@
+[
+  {
+    "id": "eff.edhk9.forEach.chooseCounterOnIt",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 122.1",
+      "CR 701.34a"
+    ],
+    "pattern": "for each {f:Filter} , choose a counter on it",
+    "build": {
+      "op": "forEach",
+      "over": {
+        "ref": "each",
+        "filter": "$f"
+      },
+      "as": "eachOne",
+      "do": [
+        {
+          "op": "chooseValue",
+          "who": {
+            "ref": "you"
+          },
+          "what": "counterKind",
+          "counterOn": {
+            "ref": "bound",
+            "name": "eachOne"
+          },
+          "as": "counterKind",
+          "link": "counterKind"
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "For each creature, choose a counter on it."
+      },
+      {
+        "text": "For each artifact, choose a counter on it."
+      }
+    ],
+    "counterExamples": [
+      "Choose a counter on each creature.",
+      "For each creature, choose a counter.",
+      "For each creature, choose two counters on it."
+    ]
+  },
+  {
+    "id": "rid.edhk9.mayPutAdditionalOfThatKind.onThatPermanent",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 122.1"
+    ],
+    "pattern": "you may put an additional counter of that kind on that permanent",
+    "build": {
+      "$patchPrevious": {
+        "@require": {
+          "op": "forEach",
+          "as": "eachOne"
+        },
+        "do": {
+          "@append": [
+            {
+              "op": "may",
+              "who": {
+                "ref": "you"
+              },
+              "do": [
+                {
+                  "op": "putCounters",
+                  "on": {
+                    "ref": "bound",
+                    "name": "eachOne"
+                  },
+                  "kind": "",
+                  "count": 1,
+                  "kindOfChoice": "counterKind"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "attachTo": "forEach",
+    "consumes": [
+      "may",
+      "additional",
+      "that"
+    ],
+    "examples": [
+      {
+        "text": "For each creature, choose a counter on it. You may put an additional counter of that kind on that permanent."
+      },
+      {
+        "text": "For each artifact, choose a counter on it. You may put an additional counter of that kind on that permanent."
+      }
+    ],
+    "counterExamples": [
+      "You may put an additional counter of that kind on that permanent.",
+      "For each creature, choose a counter on it. Put an additional counter of that kind on that permanent.",
+      "For each creature, choose a counter on it. You may put two additional counters of that kind on that permanent."
+    ]
+  },
+  {
+    "id": "rep.edhk9.others.enter.counterOfEachKindOnSelf",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 122.1",
+      "CR 614.1c",
+      "CR 614.12",
+      "CR 604.1"
+    ],
+    "pattern": "for each kind of counter on ~ , each {f:Filter} enters with a counter of that kind on it",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": "$f",
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "countersOfKinds": {
+              "ref": "self"
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "each other",
+      "each",
+      "other",
+      "kind",
+      "that"
+    ],
+    "examples": [
+      {
+        "text": "For each kind of counter on ~, each other Elf you control enters with a counter of that kind on it."
+      },
+      {
+        "text": "For each kind of counter on ~, each other creature you control enters with a counter of that kind on it."
+      }
+    ],
+    "counterExamples": [
+      "For each kind of counter on ~, each other Dinosaur you control enters with two counters of that kind on it.",
+      "Each other Dinosaur you control enters with a counter of that kind on it.",
+      "For each kind of counter on target creature, each other Dinosaur you control enters with a counter of that kind on it."
+    ]
+  }
+]

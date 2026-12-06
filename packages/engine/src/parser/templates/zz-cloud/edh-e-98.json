@@ -1,0 +1,98 @@
+[
+  {
+    "id": "eff.edhe98.player.mayHave.dealDamageEqual",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 120.1",
+      "CR 120.3",
+      "CR 608.2d",
+      "CR 601.2c"
+    ],
+    "pattern": "{p:Player} may have {src:Obj} deal damage equal to {n:Qty} to {to:Recipient}",
+    "weak": 1,
+    "build": {
+      "op": "may",
+      "who": "$p",
+      "do": [
+        {
+          "op": "damage",
+          "source": "$src",
+          "to": "$to",
+          "amount": "$n"
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "Whenever a creature enters, that creature's controller may have it deal damage equal to its toughness to any target of their choice."
+      },
+      {
+        "text": "Whenever a nontoken creature enters, that creature's controller may have it deal damage equal to its power to target creature of their choice."
+      }
+    ],
+    "counterExamples": [
+      "Whenever a creature enters, that creature's controller may have it deal damage equal to its toughness to each creature.",
+      "Whenever a creature enters, it deals damage equal to its toughness to any target of their choice.",
+      "Whenever a creature enters, you may have it deal damage equal to its toughness to any target of their choice."
+    ]
+  },
+  {
+    "id": "eff.edhe98.player.mayHave.pump",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 611.2a",
+      "CR 613.4c",
+      "CR 608.2d",
+      "CR 601.2c"
+    ],
+    "pattern": "{p:Player} may have {o:Obj} get {pt:PT} {d:Dur}",
+    "weak": 1,
+    "build": {
+      "op": "may",
+      "who": "$p",
+      "do": [
+        {
+          "op": "effect",
+          "effects": [
+            {
+              "s": "continuous",
+              "affects": "$o",
+              "mods": [
+                {
+                  "layer": "7c",
+                  "power": "$pt.p",
+                  "toughness": "$pt.t"
+                }
+              ]
+            }
+          ],
+          "duration": "$d"
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "Whenever a creature enters, that creature's controller may have target creature of their choice get +2/+2 until end of turn."
+      },
+      {
+        "text": "Whenever a nontoken creature enters, that creature's controller may have target creature of their choice get -1/-1 until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "Whenever a creature enters, that creature's controller may have each creature get +2/+2 until end of turn.",
+      "Whenever a creature enters, target creature of their choice gets +2/+2 until end of turn."
+    ]
+  }
+]

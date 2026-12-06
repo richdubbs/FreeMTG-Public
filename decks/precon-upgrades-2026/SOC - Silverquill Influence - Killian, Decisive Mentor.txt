@@ -1,0 +1,100 @@
+// Killian, Decisive Mentor — Silverquill Influence Upgraded
+// Format: Commander
+// Cover: Killian, Decisive Mentor
+// Notes: Exploits low-cost recurring Auras to tap down blockers and goad enemy threats while drawing cards whenever enchanted creatures attack. Wins through an unstoppable volley of evasive Voltron damage, asymmetrical board wipes like Winds of Rath, and a soaring token swarm.
+
+Commander
+1 Killian, Decisive Mentor
+
+Main
+1 Ajani's Chosen
+1 Akroma's Will
+1 All That Glitters
+1 Angelic Destiny
+1 Anguished Unmaking
+1 Arcane Signet
+1 Archon of Sun's Grace
+1 Austere Command
+1 Black Market Connections
+1 Bleachbone Verge
+1 Bojuka Bog
+1 Caves of Koilos
+1 Chains of Custody
+1 Changing Loyalty
+1 City of Brass
+1 Clever Concealment
+1 Coercive Impetus
+1 Command Tower
+1 Danitha Capashen, Paragon
+1 Darksteel Mutation
+1 Dawn's Truce
+1 Demonic Vigor
+1 Despark
+1 Eiganjo, Seat of the Empire
+1 Eldrazi Conscription
+1 Enduring Innocence
+1 Eriette of the Charmed Apple
+1 Ethereal Armor
+1 Exotic Orchard
+1 Fabled Passage
+1 Fell the Profane // Fell Mire
+1 Fellwar Stone
+1 Fetid Heath
+1 Flickering Ward
+1 Generous Gift
+1 Get Lost
+1 Ghoulish Impetus
+1 Gift of Immortality
+1 Godless Shrine
+1 Gryff's Boon
+1 Hall of Heliod's Generosity
+1 Hallowed Haunting
+1 Hateful Eidolon
+1 Isolated Chapel
+1 Kaya's Ghostform
+1 Killian, Ink Duelist
+1 Kor Spiritdancer
+1 Liquimetal Torque
+1 Malakir Rebirth // Malakir Mire
+1 Mana Confluence
+1 Marsh Flats
+1 Martial Impetus
+1 Mesa Enchantress
+1 Mind Stone
+1 Night's Whisper
+1 Orzhov Signet
+1 Path of Ancestry
+1 Pearl-Ear, Imperial Advisor
+6 Plains
+1 Prismatic Vista
+1 Promise of Loyalty
+1 Raffine's Guidance
+1 Redemption Arc
+1 Reflecting Pool
+1 Rogue's Passage
+1 Sage's Reverie
+1 Screams from Within
+1 Sentinel's Eyes
+1 Shadowy Backstreet
+1 Shattered Sanctum
+1 Sheltered by Ghosts
+1 Shielded by Faith
+1 Shineshadow Snarl
+1 Sigil of the Empty Throne
+1 Sol Ring
+1 Spirit Mantle
+1 Sram, Senior Edificer
+1 Starfield Mystic
+4 Swamp
+1 Swords to Plowshares
+1 Takenuma, Abandoned Mire
+1 Talisman of Hierarchy
+1 Thought Vessel
+1 Toxic Deluge
+1 Transcendent Envoy
+1 Vanquish the Horde
+1 Vault of Champions
+1 War Room
+1 Wayfarer's Bauble
+1 Winds of Rath
+1 Witch Enchanter // Witch-Blessed Meadow

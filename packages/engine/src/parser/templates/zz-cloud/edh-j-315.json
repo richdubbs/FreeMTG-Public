@@ -1,0 +1,76 @@
+[
+  {
+    "id": "eff.edhj315.forEach.destroyIt.unlessPayLife.noRegen",
+    "kind": "effect",
+    "since": 10,
+    "status": "stable",
+    "cr": [
+      "CR 118.12",
+      "CR 118.12a",
+      "CR 119.4",
+      "CR 608.2c",
+      "CR 608.2f",
+      "CR 701.8a",
+      "CR 701.19c"
+    ],
+    "pattern": "for each {f:Filter} , destroy that creature unless its controller pays {n:Qty} life . a creature destroyed this way can't be regenerated",
+    "build": {
+      "op": "forEach",
+      "over": {
+        "ref": "each",
+        "filter": "$f"
+      },
+      "as": "eachUnlessPay",
+      "do": [
+        {
+          "op": "pay",
+          "who": {
+            "ref": "controllerOf",
+            "object": {
+              "ref": "bound",
+              "name": "eachUnlessPay"
+            }
+          },
+          "cost": {
+            "other": [
+              {
+                "kind": "payLife",
+                "amount": "$n"
+              }
+            ]
+          },
+          "else": [
+            {
+              "op": "destroy",
+              "regeneration": "cant",
+              "what": {
+                "ref": "bound",
+                "name": "eachUnlessPay"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "unless",
+      "can't",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "For each creature that dealt damage to ~ this turn, destroy that creature unless its controller pays 2 life. A creature destroyed this way can't be regenerated."
+      },
+      {
+        "text": "For each creature, destroy that creature unless its controller pays 3 life. A creature destroyed this way can't be regenerated."
+      }
+    ],
+    "counterExamples": [
+      "For each creature, destroy that creature unless its controller pays 2 life.",
+      "For each creature, destroy that creature unless you pay 2 life. A creature destroyed this way can't be regenerated.",
+      "For each creature, destroy that creature if its controller pays 2 life. A creature destroyed this way can't be regenerated."
+    ]
+  }
+]

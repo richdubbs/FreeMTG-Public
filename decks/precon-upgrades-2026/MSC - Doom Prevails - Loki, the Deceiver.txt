@@ -1,0 +1,106 @@
+// Loki, the Deceiver — Doom Prevails Reimagined
+// Format: Commander
+// Cover: Loki, the Deceiver
+// Notes: Overwhelms opponents by attacking with nonlegendary Illusion copies of devastating Villains like Tri-Sentinel and Ultimo while drawing cards off combat damage. Preserves fleeting clone tokens with Sundial of the Infinite and accelerates the assault with Roaming Throne and kindred synergies.
+
+Commander
+1 Loki, the Deceiver
+
+Main
+1 Abomination, World Ravager
+1 An Offer You Can't Refuse
+1 Arcane Denial
+1 Arcane Signet
+1 Arena of Glory
+1 Ares, God of War
+1 Auton Soldier
+1 Baron Strucker, HYDRA Overlord
+1 Bedevil
+1 Black Cat, Cunning Thief
+1 Black Market Connections
+1 Blasphemous Act
+1 Blood Crypt
+1 Boggart Trawler // Boggart Bog
+1 Bojuka Bog
+1 Cavern of Souls
+1 Chaos Warp
+1 Command Tower
+1 Corrupted Conviction
+1 Counterspell
+1 Cover of Darkness
+1 Deadly Dispute
+1 Dimir Signet
+1 Doctor Doom
+1 Doctor Octopus, Master Planner
+1 Dragonskull Summit
+1 Drowned Catacomb
+1 Exotic Orchard
+1 Fell the Profane // Fell Mire
+1 Fellwar Stone
+1 Gix, Yawgmoth Praetor
+1 Goblin Bombardment
+1 Grim Hireling
+1 Grim Reaper, Lethal Legionnaire
+1 Haunted Ridge
+1 Herald's Horn
+1 Infernal Grasp
+2 Island
+1 Izzet Signet
+1 Killmonger, Ruthless Usurper
+1 Kindred Discovery
+1 Kindred Dominance
+1 Klaw, Master of Sound
+1 Lightning Greaves
+1 Living Laser
+1 Luxury Suite
+1 Madame Hydra
+1 Malakir Rebirth // Malakir Mire
+1 Morbid Opportunist
+1 Morphic Pool
+1 Mountain
+1 Mysterio, Master of Illusion
+1 Night's Whisper
+1 Otawara, Soaring City
+1 Patchwork Banner
+1 Path of Ancestry
+1 Professional Face-Breaker
+1 Prowler, Clawed Thief
+1 Radioactive Man
+1 Rakdos Signet
+1 Red Ghost, Intangible Genius
+1 Rising of the Day
+1 Roaming Throne
+1 Rogue's Passage
+1 Secluded Courtyard
+1 Shipwreck Marsh
+1 Shivan Reef
+1 Sink into Stupor // Soporific Springs
+1 Slip Out the Back
+1 Sokenzan, Crucible of Defiance
+1 Sol Ring
+1 Spark Double
+1 Steam Vents
+1 Stormcarved Coast
+1 Sulfur Falls
+1 Sulfurous Springs
+1 Sundial of the Infinite
+1 Sundering Eruption // Volcanic Fissure
+1 Swan Song
+2 Swamp
+1 Swiftfoot Boots
+1 Talisman of Creativity
+1 Talisman of Dominance
+1 Talisman of Indulgence
+1 The Squadron Sinister
+1 Titan of Littjara
+1 Titania, Proud Pummeler
+1 Toxic Deluge
+1 Training Center
+1 Tri-Sentinel, Act of Vengeance
+1 Ultimo, Civilization's End
+1 Unclaimed Territory
+1 Underground River
+1 Victor Timely, Wily Tycoon
+1 Villainous Hideout
+1 Watery Grave
+1 Withering Torment

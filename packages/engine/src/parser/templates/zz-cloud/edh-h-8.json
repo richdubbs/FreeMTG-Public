@@ -1,0 +1,356 @@
+[
+  {
+    "id": "eff.edhh8.discard.another.random",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "player",
+    "cr": [
+      "CR 701.9a",
+      "CR 701.9b",
+      "CR 608.2c"
+    ],
+    "pattern": "{p:Player} discard[s] another card at random",
+    "build": {
+      "op": "discard",
+      "who": "$p",
+      "count": 1,
+      "mode": "random"
+    },
+    "consumes": [
+      "another",
+      "random"
+    ],
+    "examples": [
+      {
+        "text": "Target opponent discards a card at random. Then that player discards another card at random unless they pay {2}."
+      },
+      {
+        "text": "Target player discards a card at random, then that player discards another card at random."
+      }
+    ],
+    "counterExamples": [
+      "Target opponent discards a card at random. Then that player discards another card unless they pay {2}.",
+      "Target opponent discards a card at random. Then that player discards another land at random unless they pay {2}.",
+      "Target opponent draws a card. Then that player discards another card at random unless they pay {2}."
+    ]
+  },
+  {
+    "id": "wrap.edhh8.unlessYouCost.lead",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "weak": 1,
+    "cr": [
+      "CR 118.12",
+      "CR 118.12a",
+      "CR 608.2c"
+    ],
+    "pattern": "unless you {c:Cost} , {e:Effects}",
+    "build": {
+      "op": "pay",
+      "who": {
+        "ref": "you"
+      },
+      "cost": "$c",
+      "else": "$e"
+    },
+    "consumes": [
+      "unless"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, unless you sacrifice a Forest, sacrifice ~ and it deals 4 damage to you."
+      },
+      {
+        "text": "At the beginning of your end step, unless you discard a card, tap ~ and you lose 2 life."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your upkeep, if you sacrifice a Forest, sacrifice ~ and it deals 4 damage to you.",
+      "At the beginning of your upkeep, unless you sacrifice a Forest sacrifice ~ and it deals 4 damage to you.",
+      "At the beginning of your upkeep, unless you control a Forest, sacrifice ~ and it deals 4 damage to you.",
+      "At the beginning of your upkeep, unless an opponent sacrifices a Forest, sacrifice ~ and it deals 4 damage to you."
+    ]
+  },
+  {
+    "id": "eff.edhh8.untapSelf.andItGets",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.26a",
+      "CR 611.2a",
+      "CR 613.4c",
+      "CR 608.2c"
+    ],
+    "pattern": "untap ~ and it gets {pt:PT} until end of turn",
+    "build": [
+      {
+        "op": "untap",
+        "what": {
+          "ref": "self"
+        }
+      },
+      {
+        "op": "effect",
+        "effects": [
+          {
+            "s": "continuous",
+            "affects": {
+              "ref": "self"
+            },
+            "mods": [
+              {
+                "layer": "7c",
+                "power": "$pt.p",
+                "toughness": "$pt.t"
+              }
+            ]
+          }
+        ],
+        "duration": {
+          "d": "endOfTurn"
+        }
+      }
+    ],
+    "consumes": [
+      "until"
+    ],
+    "examples": [
+      {
+        "text": "{3}: Reveal the top card of your library. If it's a creature card, untap ~ and it gets +2/+2 until end of turn."
+      },
+      {
+        "text": "{1}{G}: Look at the top card of your library. If it's a land card, untap ~ and it gets +1/+0 until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "{3}: Reveal the top card of your library. If it's a creature card, untap ~ and it gets +2/+2.",
+      "{3}: Reveal the top card of your library. If it's a creature card, untap target creature and it gets +2/+2 until end of turn.",
+      "{3}: Reveal the top card of your library. If it's a creature card, tap ~ and it gets +2/+2 until end of turn."
+    ],
+    "priority": 1
+  },
+  {
+    "id": "eff.edhh8.exile.ifExiledCardIsGod.searchSameName.exile",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2c",
+      "CR 608.2h",
+      "CR 400.7",
+      "CR 701.23a",
+      "CR 701.24a",
+      "CR 201.2"
+    ],
+    "pattern": "exile {o:Obj} . if the exiled card is a god card , search its controller 's graveyard , hand , and library for any number of cards with the same name as that card and exile them . then that player shuffles",
+    "build": [
+      {
+        "op": "move",
+        "what": "$o",
+        "to": {
+          "zone": "exile"
+        },
+        "as": "deicided"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "is": {
+                "ref": "bound",
+                "name": "deicided"
+              },
+              "zone": "exile",
+              "subtypes": [
+                "God"
+              ],
+              "isCard": true
+            }
+          }
+        },
+        "then": [
+          {
+            "op": "search",
+            "who": {
+              "ref": "you"
+            },
+            "owner": {
+              "ref": "controllerOf",
+              "object": "$o"
+            },
+            "zone": "graveyard",
+            "alsoZones": [
+              "hand",
+              "library"
+            ],
+            "allZones": true,
+            "filter": {
+              "sharesWith": {
+                "with": {
+                  "ref": "bound",
+                  "name": "deicided"
+                },
+                "quality": "name",
+                "asNow": true
+              }
+            },
+            "min": 0,
+            "max": "any",
+            "as": "deicidedMore"
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "deicidedMore"
+            },
+            "to": {
+              "zone": "exile"
+            }
+          }
+        ]
+      },
+      {
+        "op": "shuffle",
+        "who": {
+          "ref": "controllerOf",
+          "object": "$o"
+        }
+      }
+    ],
+    "consumes": [
+      "if",
+      "then",
+      "any number",
+      "same"
+    ],
+    "examples": [
+      {
+        "text": "Exile target artifact. If the exiled card is a God card, search its controller's graveyard, hand, and library for any number of cards with the same name as that card and exile them. Then that player shuffles."
+      },
+      {
+        "text": "Exile target creature an opponent controls. If the exiled card is a God card, search its controller's graveyard, hand, and library for any number of cards with the same name as that card and exile them. Then that player shuffles."
+      }
+    ],
+    "counterExamples": [
+      "Exile target artifact. If the exiled card is a Golem card, search its controller's graveyard, hand, and library for any number of cards with the same name as that card and exile them. Then that player shuffles.",
+      "Exile target artifact. If the exiled card is a God card, search its controller's graveyard, hand, and library for any number of cards with the same name as that card and exile them.",
+      "Exile target artifact. If the exiled card is a God card, search its owner's graveyard, hand, and library for any number of cards with the same name as that card and exile them. Then that player shuffles.",
+      "Destroy target artifact. If the exiled card is a God card, search its controller's graveyard, hand, and library for any number of cards with the same name as that card and exile them. Then that player shuffles."
+    ],
+    "priority": 1
+  },
+  {
+    "id": "eff.edhh8.revealTop.bottom.ifNamedSelfRevealed.damage",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "priority": 1,
+    "cr": [
+      "CR 701.20a",
+      "CR 608.2c",
+      "CR 201.2",
+      "CR 120.3",
+      "CR 401.4"
+    ],
+    "pattern": "reveal the top {n:Qty} cards of your library , then put those cards on the bottom of your library in any order . if a card named ~ was revealed this way , ~ deals {d:Qty} damage to {to:Recipient}",
+    "build": [
+      {
+        "op": "reveal",
+        "who": {
+          "ref": "you"
+        },
+        "what": {
+          "ref": "topCards",
+          "player": {
+            "ref": "you"
+          },
+          "count": "$n"
+        },
+        "as": "slabs"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "exists",
+          "of": {
+            "ref": "bound",
+            "name": "slabs",
+            "which": {
+              "sharesWith": {
+                "with": {
+                  "ref": "self"
+                },
+                "quality": "name"
+              }
+            }
+          }
+        },
+        "then": [
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "slabs"
+            },
+            "to": {
+              "zone": "library",
+              "position": "bottom",
+              "order": "chosen"
+            }
+          },
+          {
+            "op": "damage",
+            "source": {
+              "ref": "self"
+            },
+            "to": "$to",
+            "amount": "$d"
+          }
+        ],
+        "else": [
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "slabs"
+            },
+            "to": {
+              "zone": "library",
+              "position": "bottom",
+              "order": "chosen"
+            }
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "then",
+      "if",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "Reveal the top five cards of your library, then put those cards on the bottom of your library in any order. If a card named Example Plan was revealed this way, ~ deals 5 damage to any target."
+      },
+      {
+        "text": "Reveal the top three cards of your library, then put those cards on the bottom of your library in any order. If a card named Example Plan was revealed this way, Example Plan deals 2 damage to target creature."
+      }
+    ],
+    "counterExamples": [
+      "Reveal the top five cards of your library, then put those cards on the bottom of your library in any order. If a creature card was revealed this way, ~ deals 5 damage to any target.",
+      "Reveal the top five cards of your library, then put those cards on the bottom of your library in any order. ~ deals 5 damage to any target.",
+      "Reveal the top five cards of your library, then put those cards on top of your library in any order. If a card named Example Plan was revealed this way, ~ deals 5 damage to any target.",
+      "Reveal the top five cards of your library, then put those cards on the bottom of your library in any order. If a card named Granite Example was revealed this way, ~ deals 5 damage to any target."
+    ]
+  }
+]

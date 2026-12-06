@@ -1,0 +1,68 @@
+[
+  {
+    "id": "eff.edhj753.eachOfThose.hasWhileCounter",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 611.2b",
+      "CR 613.1f",
+      "CR 122.1",
+      "CR 608.2c"
+    ],
+    "pattern": "each of {o:Objs} has {a:Abilities} for as long as it has ( a | an ) {k:CounterKind} counter on it",
+    "build": {
+      "op": "forEach",
+      "over": "$o",
+      "as": "each",
+      "do": [
+        {
+          "op": "effect",
+          "duration": {
+            "d": "whileObject",
+            "object": {
+              "ref": "bound",
+              "name": "each"
+            },
+            "as": "counter",
+            "counter": "$k"
+          },
+          "effects": [
+            {
+              "s": "continuous",
+              "affects": {
+                "ref": "bound",
+                "name": "each"
+              },
+              "mods": [
+                {
+                  "layer": 6,
+                  "add": "$a"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "each",
+      "as long as"
+    ],
+    "examples": [
+      {
+        "text": "Choose any number of target creatures. Each of those creatures has \"At the beginning of your upkeep, you lose 2 life\" for as long as it has a blorp counter on it."
+      },
+      {
+        "text": "Choose any number of target creatures. Each of those creatures has flying for as long as it has a blorp counter on it."
+      }
+    ],
+    "counterExamples": [
+      "Choose any number of target creatures. Each of those creatures has flying until end of turn.",
+      "Choose any number of target creatures. Each of those creatures has flying for as long as you control this creature.",
+      "Choose any number of target creatures. Each of those creatures has flying as long as it has a blorp counter on it.",
+      "Choose any number of target creatures. Each of those creatures gets +1/+1 for as long as it has a blorp counter on it."
+    ]
+  }
+]

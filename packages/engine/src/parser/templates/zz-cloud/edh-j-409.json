@@ -1,0 +1,74 @@
+[
+  {
+    "id": "eff.edhj409.redirectAttack.chosenPlayerAndAttackers",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 115.1",
+      "CR 506.3",
+      "CR 508.4a",
+      "CR 601.2c",
+      "CR 608.2b"
+    ],
+    "pattern": "choose target player and any number of target attacking creatures their opponents control . those creatures are now attacking that player",
+    "build": [
+      {
+        "op": "redirectAttack",
+        "whom": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "player",
+            "players": {
+              "who": "any"
+            },
+            "min": 1,
+            "max": 1,
+            "text": "target player"
+          }
+        },
+        "what": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "object",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "attacking": true,
+              "not": {
+                "controller": {
+                  "ref": "target",
+                  "id": "t0"
+                }
+              }
+            },
+            "min": 0,
+            "max": "any",
+            "text": "any number of target attacking creatures their opponents control"
+          }
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "any number"
+    ],
+    "examples": [
+      {
+        "text": "{1}{R}, {T}: Choose target player and any number of target attacking creatures their opponents control. Those creatures are now attacking that player."
+      },
+      {
+        "text": "Whenever ~ attacks, choose target player and any number of target attacking creatures their opponents control. Those creatures are now attacking that player."
+      }
+    ],
+    "counterExamples": [
+      "{1}{R}, {T}: Choose target player and any number of target attacking creatures their opponents control.",
+      "{1}{R}, {T}: Choose target player and any number of target attacking creatures you control. Those creatures are now attacking that player.",
+      "{1}{R}, {T}: Choose target player and target attacking creature their opponents control. That creature is now attacking that player.",
+      "{1}{R}, {T}: Choose target player and any number of target attacking creatures their opponents control. Those creatures are now blocking that player."
+    ]
+  }
+]

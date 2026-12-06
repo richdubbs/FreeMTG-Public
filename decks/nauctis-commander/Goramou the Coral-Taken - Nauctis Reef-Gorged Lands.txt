@@ -1,0 +1,98 @@
+// Goramou the Coral-Taken — Nauctis Reef-Gorged Lands
+// Format: Commander
+// Cover: Goramou the Coral-Taken
+// Notes: Strong Bracket 3 Gruul Land-Discard & Land-Recursion deck built around Nauctis commander Goramou the Coral-Taken, Abyssal Lotus, and Nauctis Commander reprint Crucible of Worlds. Uses Blood tokens, cycling lands, Seismic Assault, Borborygmos Enraged, rummage engines, and looting effects to discard lands on every player's turn—triggering Goramou's end-step land ramp—then replays discarded or sacrificed lands directly from the graveyard.
+
+Commander
+1 Goramou the Coral-Taken
+
+Main
+1 Crucible of Worlds
+1 Abyssal Lotus
+1 Sol Ring
+1 Arcane Signet
+1 Gruul Signet
+1 Talisman of Impulse
+1 Birds of Paradise
+1 Delighted Halfling
+1 Llanowar Elves
+1 Nature's Lore
+1 Three Visits
+1 Farseek
+1 Sakura-Tribe Elder
+1 Harrow
+1 Roiling Regrowth
+1 Entish Restoration
+1 Exploration
+1 Azusa, Lost but Seeking
+1 Dryad of the Ilysian Grove
+1 Oracle of Mul Daya
+1 Case of the Locked Hothouse
+1 Ramunap Excavator
+1 Conduit of Worlds
+1 Icetill Explorer
+1 Walk-In Closet // Forgotten Cellar
+1 Six
+1 Life from the Loam
+1 Inti, Seneschal of the Sun
+1 Fear of Missing Out
+1 Tersa Lightshatter
+1 Containment Construct
+1 Surly Badgersaur
+1 Glint-Horn Buccaneer
+1 Borborygmos Enraged
+1 Magmakin Artillerist
+1 Mina and Denn, Wildborn
+1 Seismic Assault
+1 Molten Vortex
+1 Tectonic Reformation
+1 Ayula's Influence
+1 Greater Good
+1 Faithless Looting
+1 Thrill of Possibility
+1 Big Score
+1 Valakut Exploration
+1 Tireless Tracker
+1 Tireless Provisioner
+1 Lotus Cobra
+1 Nissa, Resurgent Animist
+1 Omnath, Locus of Rage
+1 Rampaging Baloths
+1 Scute Swarm
+1 Avenger of Zendikar
+1 Ancient Greenwarden
+1 Titania, Protector of Argoth
+1 Sylvan Safekeeper
+1 Zuran Orb
+1 Beast Within
+1 Chaos Warp
+1 Blasphemous Act
+1 Heroic Intervention
+1 Bala Ged Recovery // Bala Ged Sanctuary
+1 Sundering Eruption // Volcanic Fissure
+1 Bridgeworks Battle // Tanglespan Bridgeworks
+1 Stump Stomp // Burnwillow Clearing
+1 Disciple of Freyalise // Garden of Freyalise
+1 Shatterskull Smashing // Shatterskull, the Hammer Pass
+1 Wooded Foothills
+1 Stomping Ground
+1 Spire Garden
+1 Rockfall Vale
+1 Thornspire Verge
+1 Karplusan Forest
+1 Commercial District
+1 Cinder Glade
+1 Rootbound Crag
+1 Sheltered Thicket
+1 Forgotten Cave
+1 Tranquil Thicket
+1 Smoldering Crater
+1 Slippery Karst
+1 Capital City
+1 Boseiju, Who Endures
+1 Sokenzan, Crucible of Defiance
+1 Fabled Passage
+1 Prismatic Vista
+1 Command Tower
+7 Forest
+5 Mountain

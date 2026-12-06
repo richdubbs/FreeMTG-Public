@@ -1,0 +1,7 @@
+# edh-e-69 (Commander effort, group E, combat wordings; EDHREC top 30,000). After editing: npm run cards -- fixtures
+Goblin Snowman
+Wall of Vipers
+Gaze of the Gorgon
+Venomous Breath
+Glyph of Doom
+Ride Down

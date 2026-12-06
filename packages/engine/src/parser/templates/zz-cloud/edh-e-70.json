@@ -1,0 +1,459 @@
+[
+  {
+    "id": "sta.edhe70.enchantedLand.colorCreature.stillLandInline",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 303.4",
+      "CR 205.1b",
+      "CR 105.3",
+      "CR 613.1d",
+      "CR 613.1e",
+      "CR 613.1f",
+      "CR 613.4b"
+    ],
+    "pattern": "enchanted land is ( a | an ) {pt:BasePT} {c:Color} {st:Subtypes} creature that's still a land",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "attachedTo"
+          },
+          "mods": [
+            {
+              "layer": 4,
+              "types": {
+                "add": [
+                  "Creature"
+                ]
+              },
+              "subtypes": {
+                "add": "$st"
+              }
+            },
+            {
+              "layer": 5,
+              "colors": {
+                "set": [
+                  "$c"
+                ]
+              }
+            },
+            {
+              "layer": "7b",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "still"
+    ],
+    "examples": [
+      {
+        "text": "Enchanted land is a 5/6 green Treefolk creature that's still a land."
+      },
+      {
+        "text": "Enchanted land is a 2/6 white Wall creature that's still a land."
+      }
+    ],
+    "counterExamples": [
+      "Enchanted land is a 5/6 green Treefolk creature.",
+      "Enchanted creature is a 5/6 green Treefolk creature that's still a land.",
+      "Enchanted land is a 5/6 green Treefolk creature that's still a land until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhe70.damageEqual.unlessTheySacrificeAnother",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 118.12",
+      "CR 701.21a",
+      "CR 120.3",
+      "CR 608.2h",
+      "CR 303.4"
+    ],
+    "pattern": "{src:Obj} deal[s] damage equal to {n:Qty} to {p:Player} unless they sacrifice another {f:Filter} of their choice",
+    "build": {
+      "op": "pay",
+      "who": "$p",
+      "cost": {
+        "other": [
+          {
+            "kind": "sacrifice",
+            "filter": {
+              "anyOf": [
+                "$f"
+              ],
+              "attachedToSource": false
+            },
+            "count": 1
+          }
+        ]
+      },
+      "else": [
+        {
+          "op": "damage",
+          "source": "$src",
+          "to": "$p",
+          "amount": "$n"
+        }
+      ]
+    },
+    "consumes": [
+      "unless",
+      "another"
+    ],
+    "examples": [
+      {
+        "text": "Enchant creature\nAt the beginning of the upkeep of enchanted creature's controller, ~ deals damage equal to that creature's power to that player unless they sacrifice another creature of their choice."
+      },
+      {
+        "text": "Enchant creature\nAt the beginning of the upkeep of enchanted creature's controller, ~ deals damage equal to that creature's toughness to that player unless they sacrifice another artifact of their choice."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of the upkeep of enchanted creature's controller, ~ deals damage equal to that creature's power to that player unless they sacrifice a creature of their choice.",
+      "At the beginning of the upkeep of enchanted creature's controller, ~ deals damage equal to that creature's power to that player unless you sacrifice another creature of their choice.",
+      "At the beginning of the upkeep of enchanted creature's controller, ~ deals damage equal to that creature's power to that player."
+    ]
+  },
+  {
+    "id": "eff.edhe70.becomes.colorOrColorsOfChoice.forGood",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 105.1",
+      "CR 105.3",
+      "CR 608.2d",
+      "CR 611.2a",
+      "CR 613.1e"
+    ],
+    "pattern": "{o:Obj} becomes the color or colors of your choice",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "color",
+        "min": 1,
+        "max": 5,
+        "as": "chosenColors",
+        "link": "chosenColors"
+      },
+      {
+        "op": "effect",
+        "duration": {
+          "d": "permanent"
+        },
+        "effects": [
+          {
+            "s": "continuous",
+            "affects": "$o",
+            "mods": [
+              {
+                "layer": 5,
+                "colors": {
+                  "chosen": "chosenColors"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "or",
+      "colors",
+      "choice"
+    ],
+    "examples": [
+      {
+        "text": "{1}, {T}: Target creature becomes the color or colors of your choice."
+      },
+      {
+        "text": "Whenever ~ attacks, target permanent becomes the color or colors of your choice."
+      }
+    ],
+    "counterExamples": [
+      "{1}, {T}: Target creature becomes the color of your choice.",
+      "{1}, {T}: Target creature becomes the color or colors of its controller's choice.",
+      "{1}, {T}: Target creature becomes colorless."
+    ]
+  },
+  {
+    "id": "sta.edhe70.additionalPump.andHas.aslong",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 611.3a",
+      "CR 613.4c",
+      "CR 613.1f"
+    ],
+    "pattern": "{o:Obj} gets an additional {pt:PT} and has {a:Abilities} as long as {c:Cond}",
+    "build": {
+      "kind": "static",
+      "condition": "$c",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": "7c",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            },
+            {
+              "layer": 6,
+              "add": "$a"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "as long as",
+      "additional"
+    ],
+    "examples": [
+      {
+        "text": "~ gets an additional +0/+2 and has first strike as long as you control five or more lands."
+      },
+      {
+        "text": "~ gets an additional +1/+0 and has deathtouch as long as there are eight or more permanent cards in your graveyard."
+      }
+    ],
+    "counterExamples": [
+      "~ gets an additional +0/+2 and has first strike as long as you control five or more lands until end of turn.",
+      "~ gets +0/+2 and has first strike as long as you control five or more lands unless it is blue.",
+      "~ gets an additional +0/+2 and has first strike unless you control five or more lands."
+    ]
+  },
+  {
+    "id": "eff.edhe70.player.sacrificesObject.thenDraws",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.21a",
+      "CR 121.1",
+      "CR 608.2c"
+    ],
+    "pattern": "{p:Player} sacrifices {o:Obj} , then draws {n:Qty} card[s]",
+    "build": [
+      {
+        "op": "sacrificeChoice",
+        "who": "$p",
+        "filter": {
+          "is": "$o"
+        },
+        "count": 1
+      },
+      {
+        "op": "draw",
+        "who": "$p",
+        "count": "$n"
+      }
+    ],
+    "consumes": [
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "{T}: ~'s controller sacrifices ~, then draws two cards."
+      },
+      {
+        "text": "Discard a card: Target player sacrifices target artifact they control, then draws a card."
+      }
+    ],
+    "counterExamples": [
+      "{T}: ~'s controller sacrifices ~, then discards two cards.",
+      "{T}: ~'s controller sacrifices ~. That player draws two cards.",
+      "{T}: ~'s controller sacrifices ~ and draws two cards."
+    ]
+  },
+  {
+    "id": "sta.edhe70.equipmentNamedThree.have",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 201.2",
+      "CR 613.1f",
+      "CR 702.12"
+    ],
+    "pattern": "equipment named {a:Name} , ~ , and {b:Name} have {k:Abilities}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "each",
+            "filter": {
+              "anyOf": [
+                {
+                  "subtypes": [
+                    "Equipment"
+                  ],
+                  "name": "$a"
+                },
+                {
+                  "self": true
+                },
+                {
+                  "subtypes": [
+                    "Equipment"
+                  ],
+                  "name": "$b"
+                }
+              ]
+            }
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "add": "$k"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "named"
+    ],
+    "examples": [
+      {
+        "text": "Equipment named Sword of Kaldra, ~, and Helm of Kaldra have indestructible."
+      }
+    ],
+    "counterExamples": [
+      "Equipment named Sword of Kaldra, ~, and Helm of Kaldra gain indestructible until end of turn.",
+      "Equipment named Sword of Kaldra, Example Beta, and Helm of Kaldra have indestructible.",
+      "Creatures named Sword of Kaldra, ~, and Helm of Kaldra have indestructible."
+    ]
+  },
+  {
+    "id": "eff.edhe70.player.mayAttachSelf.toChosen",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 303.4",
+      "CR 701.3a",
+      "CR 608.2d"
+    ],
+    "pattern": "{p:Player} may attach ~ to ( a | an ) {f:Filter} of their choice",
+    "build": [
+      {
+        "op": "may",
+        "who": "$p",
+        "do": [
+          {
+            "op": "chooseObjects",
+            "who": "$p",
+            "from": {
+              "ref": "each",
+              "filter": "$f"
+            },
+            "min": 1,
+            "max": 1,
+            "as": "auraHost"
+          },
+          {
+            "op": "attach",
+            "what": {
+              "ref": "self"
+            },
+            "to": {
+              "ref": "bound",
+              "name": "auraHost"
+            }
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "attach",
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "When enchanted land becomes tapped, destroy it. That land's controller may attach ~ to a land of their choice."
+      }
+    ],
+    "counterExamples": [
+      "When enchanted land becomes tapped, destroy it. That land's controller may attach ~ to target land.",
+      "When enchanted land becomes tapped, destroy it. That land's controller may attach ~ to a land.",
+      "When enchanted land becomes tapped, destroy it. You may attach ~ to a land of their choice."
+    ]
+  },
+  {
+    "id": "eff.edhe70.player.attachesSelf.toChosen",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 303.4",
+      "CR 701.3a",
+      "CR 608.2d"
+    ],
+    "pattern": "{p:Player} attach[es] ~ to ( a | an ) {f:Filter} of their choice",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": "$p",
+        "from": {
+          "ref": "each",
+          "filter": "$f"
+        },
+        "min": 1,
+        "max": 1,
+        "as": "auraHost"
+      },
+      {
+        "op": "attach",
+        "what": {
+          "ref": "self"
+        },
+        "to": {
+          "ref": "bound",
+          "name": "auraHost"
+        }
+      }
+    ],
+    "consumes": [
+      "attaches",
+      "attach"
+    ],
+    "examples": [
+      {
+        "text": "When enchanted land becomes tapped, destroy it and ~ deals 1 damage to that land's controller. That player attaches ~ to a land of their choice."
+      }
+    ],
+    "counterExamples": [
+      "When enchanted land becomes tapped, destroy it. That land's controller attaches ~ to target land.",
+      "When enchanted land becomes tapped, destroy it. That land's controller attaches ~ to a land.",
+      "When enchanted land becomes tapped, destroy it. That land's controller attaches ~ to a land of your choice."
+    ]
+  }
+]

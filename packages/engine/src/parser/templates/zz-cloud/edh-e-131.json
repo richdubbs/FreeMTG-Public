@@ -1,0 +1,61 @@
+[
+  {
+    "id": "rep.edhe131.prevent.thenTokensPerDamage",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 615.1",
+      "CR 615.5",
+      "CR 120.3",
+      "CR 111.1"
+    ],
+    "pattern": "if {e:DamageWould} , prevent that damage . create ( a | an ) {t:TokenDesc} for each 1 damage prevented this way",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": "$e",
+          "body": {
+            "b": "prevent",
+            "amount": "all",
+            "then": [
+              {
+                "op": "createToken",
+                "who": {
+                  "ref": "you"
+                },
+                "count": {
+                  "q": "preventedAmount"
+                },
+                "token": "$t"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "would",
+      "prevent",
+      "each",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "If a spell you control would deal damage to an opponent, prevent that damage. Create a 3/1 red Elemental Shaman creature token with haste for each 1 damage prevented this way."
+      },
+      {
+        "text": "If a source an opponent controls would deal damage to you, prevent that damage. Create a 1/1 white Spirit creature token for each 1 damage prevented this way."
+      }
+    ],
+    "counterExamples": [
+      "If a spell you control would deal damage to an opponent, prevent that damage. Create a 3/1 red Elemental Shaman creature token with haste for each 2 damage prevented this way.",
+      "If a spell you control would deal damage to an opponent, prevent half that damage. Create a 3/1 red Elemental Shaman creature token with haste for each 1 damage prevented this way.",
+      "If a spell you control would deal damage to an opponent, prevent that damage. You gain 1 life for each 1 damage prevented this way."
+    ]
+  }
+]

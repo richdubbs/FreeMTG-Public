@@ -1,0 +1,208 @@
+[
+  {
+    "id": "rep.edhe132.enters.choose.number2to4.random",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1c",
+      "CR 614.12",
+      "CR 614.12a",
+      "CR 607.2d",
+      "CR 608.2d"
+    ],
+    "pattern": "as ~ enters , choose 2 , 3 , or 4 at random",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "choose": [
+              {
+                "what": "number",
+                "min": 2,
+                "max": 4,
+                "random": true,
+                "link": "chosenNumber"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "random",
+      "or",
+      "at random"
+    ],
+    "examples": [
+      {
+        "text": "As this creature enters, choose 2, 3, or 4 at random.\nThis creature has protection from each mana value other than the chosen number."
+      },
+      {
+        "text": "As this artifact enters, choose 2, 3, or 4 at random.\nThis artifact has protection from each mana value other than the chosen number."
+      }
+    ],
+    "counterExamples": [
+      "As ~ enters, choose 2, 3, or 5 at random. ~ has protection from each mana value other than the chosen number.",
+      "As ~ enters, choose 2, 3, or 4. ~ has protection from each mana value other than the chosen number.",
+      "As ~ enters, choose 2 or 3 at random. ~ has protection from each mana value other than the chosen number."
+    ]
+  },
+  {
+    "id": "sta.edhe132.group.protectionFromManaValuesAmong",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 702.16a",
+      "CR 202.3",
+      "CR 604.1",
+      "CR 613.1f"
+    ],
+    "pattern": "{f:Filter} have protection from each mana value among {g:Filter}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "each",
+            "filter": "$f"
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "protectionFromManaValuesAmong": {
+                "ref": "each",
+                "filter": "$g"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "needs": [
+      "feature:layer6.protectionFromManaValuesAmong"
+    ],
+    "examples": [
+      {
+        "text": "Creatures you control have protection from each mana value among creatures you control."
+      },
+      {
+        "text": "Equipment you control have protection from each mana value among Equipment you control."
+      }
+    ],
+    "counterExamples": [
+      "Artifacts you control have protection from each color among artifacts you control.",
+      "Artifacts you control have protection from each mana value among artifacts your opponents control and artifacts you control."
+    ],
+    "consumes": [
+      "each",
+      "among"
+    ]
+  },
+  {
+    "id": "eff.edhe132.chooseCardType.reveal.createTokensPerChosen",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 205.2a",
+      "CR 607.2d",
+      "CR 701.20a",
+      "CR 402.3",
+      "CR 111.1",
+      "CR 608.2h"
+    ],
+    "pattern": "choose a card type . {p:Player} reveal[s] their hand . create {n:Qty} {t:TokenDesc} for each card of the chosen type revealed this way",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "cardType",
+        "as": "chosenCardType",
+        "link": "cardType"
+      },
+      {
+        "op": "reveal",
+        "who": "$p",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": "$p"
+          }
+        },
+        "as": "revealedHand"
+      },
+      {
+        "op": "createToken",
+        "who": {
+          "ref": "you"
+        },
+        "count": {
+          "q": "math",
+          "op": "*",
+          "args": [
+            "$n",
+            {
+              "q": "count",
+              "of": {
+                "ref": "each",
+                "filter": {
+                  "is": {
+                    "ref": "bound",
+                    "name": "revealedHand"
+                  },
+                  "zone": "hand",
+                  "chosen": {
+                    "link": "cardType",
+                    "quality": "cardType"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "token": "$t"
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "chosen",
+      "this way",
+      "their"
+    ],
+    "examples": [
+      {
+        "text": "Choose a card type. Target opponent reveals their hand. Create two 1/1 white Spirit creature tokens for each card of the chosen type revealed this way."
+      },
+      {
+        "text": "Choose a card type. Target player reveals their hand. Create three 2/2 black Zombie creature tokens for each card of the chosen type revealed this way."
+      }
+    ],
+    "counterExamples": [
+      "Choose a card type. Target opponent reveals their hand. Create two 1/1 green Saproling creature tokens for each card of the chosen type in their graveyard.",
+      "Choose a creature type. Target opponent reveals their hand. Create two 1/1 green Saproling creature tokens for each card of the chosen type revealed this way.",
+      "Choose a card type. Target opponent reveals their hand. Create a 1/1 green Saproling creature token for each card of the chosen type revealed this way."
+    ]
+  }
+]

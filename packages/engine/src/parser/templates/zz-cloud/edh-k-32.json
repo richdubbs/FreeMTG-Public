@@ -1,0 +1,191 @@
+[
+  {
+    "id": "eff.edhk32.lookHandExileFaceDown.playThisTurn",
+    "kind": "effect",
+    "since": 32,
+    "status": "stable",
+    "cr": [
+      "CR 406.3",
+      "CR 601.2",
+      "CR 305.1",
+      "CR 603.7",
+      "CR 400.3",
+      "CR 609.4b"
+    ],
+    "pattern": "look at {p:Player} 's hand and exile those cards face down . you may play those cards this turn , and mana of any type can be spent to cast them . until end of turn , whenever you play a land or cast a spell this way , its owner draws a card . at the beginning of the next end step , return the exiled cards to their owner 's hand",
+    "build": [
+      {
+        "op": "look",
+        "who": {
+          "ref": "you"
+        },
+        "at": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": "$p"
+          }
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": "$p",
+            "isCard": true
+          }
+        },
+        "to": {
+          "zone": "exile",
+          "faceDown": true
+        },
+        "as": "exiled"
+      },
+      {
+        "op": "effect",
+        "duration": {
+          "d": "endOfTurn"
+        },
+        "effects": [
+          {
+            "s": "permit",
+            "who": {
+              "ref": "you"
+            },
+            "action": "play",
+            "of": {
+              "is": {
+                "ref": "bound",
+                "name": "exiled"
+              }
+            },
+            "anyManaType": true
+          }
+        ]
+      },
+      {
+        "op": "delay",
+        "when": {
+          "at": "event",
+          "event": {
+            "ev": "cast",
+            "player": {
+              "ref": "you"
+            },
+            "spell": {
+              "sameCardAs": {
+                "ref": "bound",
+                "name": "exiled"
+              }
+            }
+          }
+        },
+        "do": [
+          {
+            "op": "draw",
+            "who": {
+              "ref": "ownerOf",
+              "object": {
+                "ref": "event",
+                "role": "spell"
+              }
+            },
+            "count": 1
+          }
+        ],
+        "duration": {
+          "d": "endOfTurn"
+        },
+        "capture": [
+          "exiled"
+        ]
+      },
+      {
+        "op": "delay",
+        "when": {
+          "at": "event",
+          "event": {
+            "ev": "action",
+            "verb": "playLand",
+            "actor": {
+              "ref": "you"
+            },
+            "object": {
+              "sameCardAs": {
+                "ref": "bound",
+                "name": "exiled"
+              }
+            }
+          }
+        },
+        "do": [
+          {
+            "op": "draw",
+            "who": {
+              "ref": "ownerOf",
+              "object": {
+                "ref": "event",
+                "role": "subject"
+              }
+            },
+            "count": 1
+          }
+        ],
+        "duration": {
+          "d": "endOfTurn"
+        },
+        "capture": [
+          "exiled"
+        ]
+      },
+      {
+        "op": "delay",
+        "when": {
+          "at": "step",
+          "step": "end",
+          "next": true
+        },
+        "do": [
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "exiled"
+            },
+            "to": {
+              "zone": "hand"
+            }
+          }
+        ],
+        "capture": [
+          "exiled"
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "may",
+      "until",
+      "whenever",
+      "this way",
+      "next",
+      "spent",
+      "can"
+    ],
+    "examples": [
+      {
+        "text": "{T}: Look at target opponent's hand and exile those cards face down. You may play those cards this turn, and mana of any type can be spent to cast them. Until end of turn, whenever you play a land or cast a spell this way, its owner draws a card. At the beginning of the next end step, return the exiled cards to their owner's hand."
+      },
+      {
+        "text": "{2}, {T}: Look at target player's hand and exile those cards face down. You may play those cards this turn, and mana of any type can be spent to cast them. Until end of turn, whenever you play a land or cast a spell this way, its owner draws a card. At the beginning of the next end step, return the exiled cards to their owner's hand."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Look at target opponent's hand and exile those cards face down. You may play those cards this turn, and mana of any type can be spent to cast them. Until end of turn, whenever you play a land or cast a spell this way, you draw a card. At the beginning of the next end step, return the exiled cards to their owner's hand.",
+      "{T}: Look at target opponent's hand and exile those cards face down. You may play those cards this turn. Until end of turn, whenever you play a land or cast a spell this way, its owner draws a card. At the beginning of the next end step, return the exiled cards to their owner's hand.",
+      "{T}: Look at target opponent's hand and exile those cards face down. You may play those cards this turn, and mana of any type can be spent to cast them. Until end of turn, whenever you play a land or cast a spell this way, its owner draws a card. At the beginning of the next end step, return the exiled cards to your hand."
+    ]
+  }
+]

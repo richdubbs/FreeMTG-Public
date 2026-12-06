@@ -1,0 +1,260 @@
+[
+  {
+    "id": "sta.edhe93.self.cantBlock.filter.unlessPay",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 509.1d",
+      "CR 509.1b",
+      "CR 604.1"
+    ],
+    "pattern": "~ can't block {f:Filter} unless you pay {m:ManaCost}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "blockTax",
+          "of": {
+            "is": {
+              "ref": "self"
+            }
+          },
+          "blocking": "$f",
+          "cost": {
+            "mana": "$m"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "can't",
+      "unless"
+    ],
+    "examples": [
+      {
+        "text": "~ can't block creatures with power 4 or greater unless you pay {2}."
+      },
+      {
+        "text": "~ can't block red creatures unless you pay {1}{G}."
+      }
+    ],
+    "counterExamples": [
+      "~ can't block creatures with power 4 or greater unless you pay {2} life.",
+      "~ can't block creatures with power 4 or greater unless an opponent pays {2}.",
+      "~ can't attack creatures with power 4 or greater unless you pay {2}."
+    ]
+  },
+  {
+    "id": "sta.edhe93.aura.cantBeBlocked.unlessDefenderPays",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 509.1d",
+      "CR 509.1b",
+      "CR 303.4",
+      "CR 604.1"
+    ],
+    "pattern": "( enchanted | equipped ) creature can't be blocked unless defending player pays {m:ManaCost} for each creature they control that's blocking it",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "blockTax",
+          "blocking": {
+            "attachedToSource": true
+          },
+          "cost": {
+            "mana": "$m"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "can't",
+      "unless",
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "Enchanted creature can't be blocked unless defending player pays {2} for each creature they control that's blocking it."
+      },
+      {
+        "text": "Equipped creature can't be blocked unless defending player pays {1}{U} for each creature they control that's blocking it."
+      }
+    ],
+    "counterExamples": [
+      "Enchanted creature can't be blocked unless defending player pays {2}.",
+      "Enchanted creature can't be blocked unless defending player pays {2} for each creature they control.",
+      "Enchanted creature can't be blocked unless its controller pays {2} for each creature they control that's blocking it."
+    ]
+  },
+  {
+    "id": "sta.edhe93.linked.playLands",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 607.2a",
+      "CR 305.1",
+      "CR 400.7"
+    ],
+    "pattern": "you may play lands from among cards exiled with ~",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "play",
+          "of": {
+            "is": {
+              "ref": "linked",
+              "link": "exiled"
+            },
+            "types": [
+              "Land"
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, exile the top three cards of target opponent's library.\nYou may play lands from among cards exiled with this permanent."
+      },
+      {
+        "text": "At the beginning of each opponent's upkeep, exile the top two cards of your library.\nYou may play lands from among cards exiled with this permanent."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, exile the top three cards of target opponent's library.\nYou may play lands from exile.",
+      "When ~ enters, exile the top three cards of target opponent's library.\nYou may play artifacts from among cards exiled with ~."
+    ]
+  },
+  {
+    "id": "sta.edhe93.linked.castSpells.oncePerTurn",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 607.2a",
+      "CR 601.3",
+      "CR 400.7"
+    ],
+    "pattern": "you may cast spells from among cards exiled with ~ . you can't cast more than one spell this way each turn",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "cast",
+          "of": {
+            "is": {
+              "ref": "linked",
+              "link": "exiled"
+            }
+          },
+          "oncePerTurn": true
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "can't",
+      "each",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, exile the top three cards of target opponent's library.\nYou may cast spells from among cards exiled with this permanent. You can't cast more than one spell this way each turn."
+      },
+      {
+        "text": "At the beginning of each opponent's upkeep, exile the top two cards of your library.\nYou may cast spells from among cards exiled with this permanent. You can't cast more than one spell this way each turn."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, exile the top three cards of target opponent's library.\nYou may cast spells from among cards exiled with ~. You can't cast more than two spells this way each turn.",
+      "When ~ enters, exile the top three cards of target opponent's library.\nYou may cast spells from among cards exiled with ~."
+    ]
+  },
+  {
+    "id": "sta.edhe93.attached.pump.grant.blockAsThough",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 509.1b",
+      "CR 609.4",
+      "CR 702.28",
+      "CR 303.4",
+      "CR 604.1"
+    ],
+    "pattern": "( enchanted | equipped ) creature gets {pt:PT} , has {a:Abilities} , and can block creatures with {k:Abilities} as though they didn't have {b:Abilities}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "attachedTo"
+          },
+          "mods": [
+            {
+              "layer": "7c",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            },
+            {
+              "layer": 6,
+              "add": "$a"
+            }
+          ]
+        },
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "blockAsThough",
+          "of": {
+            "attachedToSource": true
+          },
+          "attacker": {
+            "types": [
+              "Creature"
+            ]
+          },
+          "asThough": "$b.0.text"
+        }
+      ]
+    },
+    "consumes": [
+      "as though"
+    ],
+    "examples": [
+      {
+        "text": "Enchanted creature gets +2/+0, has vigilance, and can block creatures with horsemanship as though they didn't have horsemanship."
+      },
+      {
+        "text": "Equipped creature gets +1/+3, has first strike, and can block creatures with fear as though they didn't have fear."
+      }
+    ],
+    "counterExamples": [
+      "Enchanted creature gets +2/+0, has vigilance, and can block creatures with horsemanship as though they had horsemanship.",
+      "Enchanted creature gets +2/+0, has vigilance, and can block creatures with horsemanship as though they didn't have fear.",
+      "Enchanted creature gets +2/+0, has vigilance, and can block creatures with horsemanship."
+    ]
+  }
+]

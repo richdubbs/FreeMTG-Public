@@ -1,0 +1,41 @@
+[
+  {
+    "id": "eff.edhj301.returnSelf.nextUntap",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 502.3",
+      "CR 502.4",
+      "CR 605.3b",
+      "CR 400.7"
+    ],
+    "pattern": "during your next untap step , as you untap your permanents , return ~ to its owner 's hand",
+    "build": [
+      {
+        "op": "returnSelfAtNextUntap"
+      }
+    ],
+    "consumes": [
+      "during",
+      "next"
+    ],
+    "subject": "none",
+    "needs": [
+      "op:returnSelfAtNextUntap"
+    ],
+    "examples": [
+      {
+        "text": "{T}: Add {U}. During your next untap step, as you untap your permanents, return ~ to its owner's hand."
+      },
+      {
+        "text": "{T}: Add {G}. During your next untap step, as you untap your permanents, return ~ to its owner's hand."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Add one mana of any color. During your next untap step, as you untap your permanents, return ~ to your hand.",
+      "{T}: Add one mana of any color. During your next upkeep, as you untap your permanents, return ~ to its owner's hand.",
+      "{T}: Add one mana of any color. During your next untap step, as you untap your permanents, exile ~."
+    ]
+  }
+]

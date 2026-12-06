@@ -1,0 +1,344 @@
+[
+  {
+    "id": "rid.edhe117.instead.twice.damage",
+    "kind": "rider",
+    "since": 117,
+    "status": "stable",
+    "cr": [
+      "CR 614.15",
+      "CR 608.2c",
+      "CR 603.12"
+    ],
+    "pattern": "if {c:Cond} , ( it | ~ ) deals twice that much damage instead",
+    "build": {
+      "$patchPrevious": {
+        "@replace": true,
+        "op": "if",
+        "cond": "$c",
+        "then": [
+          {
+            "op": "damage",
+            "source": "@previous.source",
+            "to": "@previous.to",
+            "amount": {
+              "q": "math",
+              "op": "*",
+              "args": [
+                2,
+                "@previous.amount"
+              ]
+            }
+          }
+        ],
+        "else": [
+          "@previous"
+        ]
+      }
+    },
+    "attachTo": "damage",
+    "consumes": [
+      "if",
+      "twice",
+      "that much",
+      "instead"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, you may sacrifice another creature. When you do, ~ deals damage equal to the sacrificed creature's power to any target. If the sacrificed creature was a Dragon, ~ deals twice that much damage instead."
+      },
+      {
+        "text": "Whenever ~ attacks, you may sacrifice another creature. When you do, ~ deals damage equal to the sacrificed creature's power to target creature. If the sacrificed creature was a Goblin, ~ deals twice that much damage instead."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, you may sacrifice another creature. When you do, ~ deals damage equal to the sacrificed creature's power to any target. If the sacrificed creature was a Dragon, ~ deals three times that much damage instead.",
+      "Whenever ~ attacks, you may sacrifice another creature. When you do, ~ deals damage equal to the sacrificed creature's power to any target. If the sacrificed creature was a Dragon, ~ deals twice that much damage to you instead.",
+      "Whenever ~ attacks, you may sacrifice another creature. When you do, ~ deals damage equal to the sacrificed creature's power to any target. If the sacrificed creature was a Dragon, ~ deals twice that much damage."
+    ],
+    "priority": 1
+  },
+  {
+    "id": "eff.edhe117.becomes.pt.subtype.creature.thatsStillPlaneswalker",
+    "kind": "effect",
+    "since": 117,
+    "status": "stable",
+    "cr": [
+      "CR 205.1b",
+      "CR 302.6",
+      "CR 611.2a",
+      "CR 613.1d",
+      "CR 613.1e",
+      "CR 613.4b"
+    ],
+    "pattern": "{d:Dur} , {o:Obj} becomes ( a | an ) {pt:BasePT} {st:Subtypes} creature that's still a planeswalker",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "types": {
+                "add": [
+                  "Creature"
+                ]
+              },
+              "subtypes": {
+                "add": "$st"
+              }
+            },
+            {
+              "layer": "7b",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "still",
+      "until"
+    ],
+    "examples": [
+      {
+        "text": "+1: Until end of turn, ~ becomes a 5/5 Angel Soldier creature that's still a planeswalker."
+      },
+      {
+        "text": "-1: Until end of turn, ~ becomes a 4/4 Dragon creature that's still a planeswalker."
+      }
+    ],
+    "counterExamples": [
+      "+1: ~ becomes a 5/5 Angel Soldier creature that's still a planeswalker.",
+      "+1: Until end of turn, ~ becomes a 5/5 Angel Soldier creature that's a planeswalker.",
+      "+1: Until end of turn, ~ becomes a 5/5 Angel Soldier creature that's still a land."
+    ]
+  },
+  {
+    "id": "eff.edhe117.duringTheirNextTurn.creaturesAttackSelf",
+    "kind": "effect",
+    "since": 117,
+    "status": "stable",
+    "cr": [
+      "CR 508.1d",
+      "CR 508.1b",
+      "CR 611.2a",
+      "CR 500.1",
+      "CR 306.2"
+    ],
+    "pattern": "during {p:Player} 's next turn , creatures that player controls attack ~ if able",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "duringNextTurn",
+        "whose": "$p"
+      },
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "controller": "$p"
+            }
+          },
+          "mode": "mustIfAble",
+          "action": "attack",
+          "other": {
+            "self": true
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "if",
+      "if able",
+      "during",
+      "next"
+    ],
+    "examples": [
+      {
+        "text": "+1: During target opponent's next turn, creatures that player controls attack ~ if able."
+      },
+      {
+        "text": "-1: During target player's next turn, creatures that player controls attack ~ if able."
+      }
+    ],
+    "counterExamples": [
+      "+1: During target opponent's next turn, creatures that player controls attack you if able.",
+      "+1: Until target opponent's next turn, creatures that player controls attack ~ if able.",
+      "+1: During target opponent's next turn, creatures that player controls block ~ if able."
+    ]
+  },
+  {
+    "id": "eff.edhe117.dig.putOneHand.rest.exile",
+    "kind": "effect",
+    "since": 117,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.20e",
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 406.1"
+    ],
+    "pattern": "put one into your hand and exile {r:Rest}",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "",
+              "$anaphor": {
+                "sort": "set",
+                "number": "plural",
+                "participle": "seen",
+                "text": "them"
+              }
+            },
+            "zone": "library"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "chosen"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "chosen"
+        },
+        "to": {
+          "zone": "hand"
+        }
+      },
+      {
+        "op": "move",
+        "what": "$r",
+        "to": {
+          "zone": "exile"
+        }
+      }
+    ],
+    "consumes": [
+      "and"
+    ],
+    "examples": [
+      {
+        "text": "{T}: Reveal the top four cards of your library. Put one into your hand and exile the rest."
+      },
+      {
+        "text": "{T}: Look at the top five cards of your library. Put one into your hand and exile the rest."
+      }
+    ],
+    "counterExamples": [
+      "Reveal the top three cards of your library. Put one into your hand and exile the rest face down.",
+      "Reveal the top three cards of your library. Put one into your graveyard and exile the rest.",
+      "Reveal the top three cards of your library. Put two into your hand and exile the rest."
+    ]
+  },
+  {
+    "id": "eff.edhe117.reveal.numberOfCards.equalTo",
+    "kind": "effect",
+    "since": 117,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 401.2",
+      "CR 608.2h"
+    ],
+    "pattern": "reveal a number of cards from the top of your library equal to {n:Qty}",
+    "build": {
+      "op": "reveal",
+      "who": {
+        "ref": "you"
+      },
+      "what": {
+        "ref": "topCards",
+        "player": {
+          "ref": "you"
+        },
+        "count": "$n"
+      }
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "{2}, {T}, Sacrifice an artifact: Reveal a number of cards from the top of your library equal to the sacrificed artifact's mana value. Put one into your hand and exile the rest."
+      },
+      {
+        "text": "{T}: Reveal a number of cards from the top of your library equal to the number of lands you control. Put one into your hand and exile the rest."
+      }
+    ],
+    "counterExamples": [
+      "Reveal a number of cards from the bottom of your library equal to the number of creatures you control.",
+      "Reveal a number of cards from the top of target player's library equal to the number of creatures you control.",
+      "Reveal a number of cards from the top of your library."
+    ]
+  },
+  {
+    "id": "eff.edhe117.sacrificeSelf.thenTokensEqualItsPower",
+    "kind": "effect",
+    "since": 117,
+    "status": "stable",
+    "cr": [
+      "CR 701.21a",
+      "CR 111.1",
+      "CR 608.2h",
+      "CR 113.7a"
+    ],
+    "pattern": "sacrifice ( it | ~ ) and create a number of {t:TokenDesc} equal to its power",
+    "build": [
+      {
+        "op": "sacrifice",
+        "what": {
+          "ref": "self"
+        }
+      },
+      {
+        "op": "createToken",
+        "who": {
+          "ref": "you"
+        },
+        "count": {
+          "q": "stat",
+          "stat": "power",
+          "of": {
+            "ref": "self"
+          }
+        },
+        "token": "$t"
+      }
+    ],
+    "subject": "none",
+    "examples": [
+      {
+        "text": "When ~ becomes the target of an ability, sacrifice it and create a number of 1/1 colorless Golem artifact creature tokens equal to its power."
+      },
+      {
+        "text": "When ~ becomes the target of a spell, sacrifice ~ and create a number of 2/2 white Knight creature tokens equal to its power."
+      }
+    ],
+    "counterExamples": [
+      "When ~ becomes the target of a spell, sacrifice it and create a number of 1/1 colorless Construct artifact creature tokens equal to its toughness.",
+      "When ~ becomes the target of a spell, sacrifice another creature and create a number of 1/1 colorless Construct artifact creature tokens equal to its power.",
+      "When ~ becomes the target of a spell, sacrifice it and create a number of 1/1 colorless Construct artifact creature tokens."
+    ],
+    "priority": 1
+  }
+]

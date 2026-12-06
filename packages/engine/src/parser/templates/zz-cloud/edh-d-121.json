@@ -1,0 +1,65 @@
+[
+ {
+  "id": "eff.edhd121.exile.upTo.putIntoGraveyardsThisWay",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "subject": "none",
+  "cr": [
+   "CR 701.17a",
+   "CR 608.2c",
+   "CR 608.2d",
+   "CR 406.1"
+  ],
+  "pattern": "exile up to {n:Qty} {f:Filter} cards put into graveyards this way",
+  "build": [
+   {
+    "op": "chooseObjects",
+    "who": {
+     "ref": "you"
+    },
+    "from": {
+     "ref": "each",
+     "filter": {
+      "types": "$f.types",
+      "is": {
+       "ref": "bound",
+       "name": "milledThisWay"
+      },
+      "zone": "graveyard"
+     }
+    },
+    "min": 0,
+    "max": "$n",
+    "as": "pickedMilled"
+   },
+   {
+    "op": "move",
+    "what": {
+     "ref": "bound",
+     "name": "pickedMilled"
+    },
+    "to": {
+     "zone": "exile"
+    }
+   }
+  ],
+  "consumes": [
+   "up to",
+   "this way"
+  ],
+  "examples": [
+   {
+    "text": "Each player mills three cards. Exile up to two creature cards put into graveyards this way."
+   },
+   {
+    "text": "Each opponent mills four cards. Exile up to three artifact cards put into graveyards this way."
+   }
+  ],
+  "counterExamples": [
+   "Each player mills three cards. Exile up to two creature cards put into graveyards this turn.",
+   "Exile up to two creature cards put into graveyards this way.",
+   "Each player mills three cards. Destroy up to two creature cards put into graveyards this way."
+  ]
+ }
+]

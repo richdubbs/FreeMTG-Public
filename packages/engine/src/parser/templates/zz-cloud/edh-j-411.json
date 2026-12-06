@@ -1,0 +1,69 @@
+[
+ {
+  "id": "sta.edhj411.each.isEquipment.equipMv.pump",
+  "kind": "static",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 301.5",
+   "CR 702.6a",
+   "CR 205.3",
+   "CR 202.3",
+   "CR 604.1",
+   "CR 613.1d",
+   "CR 613.1f"
+  ],
+  "pattern": "each {f:Filter} is an equipment with equip {x} and {q:EquipPumpQuote} , where x is that artifact 's mana value",
+  "build": {
+   "kind": "static",
+   "effects": [
+    {
+     "s": "continuous",
+     "affects": {
+      "ref": "each",
+      "filter": "$f"
+     },
+     "mods": [
+      {
+       "layer": 4,
+       "subtypes": {
+        "add": [
+         "Equipment"
+        ]
+       }
+      },
+      {
+       "layer": 6,
+       "add": [
+        {
+         "kind": "keyword",
+         "keyword": "equip",
+         "text": "equip",
+         "costIsManaValue": true
+        },
+        "$q"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "consumes": [
+   "each",
+   "where"
+  ],
+  "examples": [
+   {
+    "text": "Each noncreature artifact you control is an Equipment with equip {X} and \"Equipped creature gets +X/+0,\" where X is that artifact's mana value."
+   },
+   {
+    "text": "Each non-Equipment artifact an opponent controls is an Equipment with equip {X} and \"Equipped creature gets +X/+0,\" where X is that artifact's mana value."
+   }
+  ],
+  "counterExamples": [
+   "Each noncreature, non-Equipment artifact is an Equipment with equip {X} and \"Equipped creature gets +X/+1,\" where X is that artifact's mana value.",
+   "Each noncreature, non-Equipment artifact is an Equipment with equip {X} and \"Equipped creature gets +X/+0,\" where X is that artifact's power.",
+   "Each noncreature, non-Equipment artifact is an Equipment with equip {2} and \"Equipped creature gets +X/+0,\" where X is that artifact's mana value."
+  ]
+ }
+]

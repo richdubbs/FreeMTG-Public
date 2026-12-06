@@ -1,0 +1,412 @@
+[
+  {
+    "id": "eff.edhe121.player.mayPay.anyAmountOfMana",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 118.12",
+      "CR 608.2d",
+      "CR 106.1",
+      "CR 107.1"
+    ],
+    "pattern": "{p:Player} may pay any amount of mana",
+    "build": {
+      "op": "pay",
+      "who": "$p",
+      "cost": {
+        "mana": [
+          {
+            "kind": "generic",
+            "amount": 1
+          }
+        ]
+      },
+      "anyAmount": true
+    },
+    "subject": "player",
+    "consumes": [
+      "may",
+      "any"
+    ],
+    "examples": [
+      {
+        "text": "Target opponent may pay any amount of mana. You gain 1 life."
+      },
+      {
+        "text": "Target player may pay any amount of mana. You draw a card."
+      }
+    ],
+    "counterExamples": [
+      "Target opponent may pay any amount of life. You gain 1 life.",
+      "Target opponent pays any amount of mana. You gain 1 life.",
+      "Target opponent may pay any amount of mana and blorf. You gain 1 life."
+    ]
+  },
+  {
+    "id": "rid.edhe121.damage.preventXOfThat",
+    "kind": "rider",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 615.1",
+      "CR 615.7",
+      "CR 615.12",
+      "CR 608.2c",
+      "CR 107.3"
+    ],
+    "pattern": "prevent x of that damage , where x is {q:Qty}",
+    "build": {
+      "$patchPrevious": {
+        "@require": {
+          "prevent": null
+        },
+        "prevent": "$q"
+      }
+    },
+    "attachTo": "damage",
+    "consumes": [
+      "prevent",
+      "where"
+    ],
+    "examples": [
+      {
+        "text": "~ deals 2 damage to target player. Prevent X of that damage, where X is the number of cards in your hand."
+      },
+      {
+        "text": "~ deals 3 damage to target opponent. Prevent X of that damage, where X is the number of lands you control."
+      }
+    ],
+    "counterExamples": [
+      "~ deals 2 damage to target player. Prevent X of that damage.",
+      "~ deals 2 damage to target player. Prevent all of that damage, where X is the number of lands you control.",
+      "~ deals 2 damage to target player. You may prevent X of that damage, where X is the number of lands you control."
+    ]
+  },
+  {
+    "id": "eff.edhe121.each.getsPT.dur.forEach.filter",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 613.4c",
+      "CR 611.2a",
+      "CR 506.2",
+      "CR 508.1b",
+      "CR 107.1"
+    ],
+    "pattern": "each {o:Filter} gets {pt:PT} {d:Dur} for each {f:Filter}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "each",
+            "filter": "$o"
+          },
+          "mods": [
+            {
+              "layer": "7c",
+              "power": {
+                "q": "math",
+                "op": "*",
+                "args": [
+                  "$pt.p",
+                  {
+                    "q": "count",
+                    "of": {
+                      "ref": "each",
+                      "filter": "$f"
+                    }
+                  }
+                ]
+              },
+              "toughness": {
+                "q": "math",
+                "op": "*",
+                "args": [
+                  "$pt.t",
+                  {
+                    "q": "count",
+                    "of": {
+                      "ref": "each",
+                      "filter": "$f"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "each"
+    ],
+    "weak": 1,
+    "examples": [
+      {
+        "text": "Each attacking creature gets +1/+0 until end of turn for each land defending player controls."
+      },
+      {
+        "text": "Each creature you control attacking a player gets +1/+0 until end of turn for each creature that player controls."
+      }
+    ],
+    "counterExamples": [
+      "Each attacking creature gets +1/+0 until end of turn for each land defending player controls and blorf.",
+      "Each attacking creature gets +1/+0 for each land defending player controls.",
+      "Each attacking creature gets +1/+0 until end of turn for each."
+    ]
+  },
+  {
+    "id": "sta.edhe121.aslong.prevent.toSelf.bySpellsTargetingIt",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 615.1a",
+      "CR 120.3",
+      "CR 604.1",
+      "CR 611.3a",
+      "CR 115.1"
+    ],
+    "pattern": "as long as {c:Cond} , prevent all damage that would be dealt to ~ by spells that target it",
+    "build": {
+      "kind": "static",
+      "condition": "$c",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "source": {
+              "targets": {
+                "ref": "self"
+              },
+              "stackKind": "spell",
+              "zone": "stack"
+            },
+            "recipient": {
+              "object": {
+                "self": true
+              }
+            }
+          },
+          "body": {
+            "b": "prevent",
+            "amount": "all"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "as long as",
+      "prevent",
+      "all",
+      "would"
+    ],
+    "examples": [
+      {
+        "text": "As long as you control an artifact, prevent all damage that would be dealt to ~ by spells that target it."
+      },
+      {
+        "text": "As long as you have 10 or less life, prevent all damage that would be dealt to ~ by spells that target it."
+      }
+    ],
+    "counterExamples": [
+      "As long as you control another creature, prevent all damage that would be dealt to ~ by spells.",
+      "Prevent all damage that would be dealt to ~ by spells that target it.",
+      "As long as you control another creature, prevent all damage that would be dealt to you by spells that target it."
+    ]
+  },
+  {
+    "id": "sta.edhe121.prevent.creatureByOtherCreature.shareColor",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 615.1a",
+      "CR 120.3",
+      "CR 105.2",
+      "CR 604.1"
+    ],
+    "pattern": "prevent all damage that would be dealt to a creature by {g:Filter} if they share a color",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "source": "$g",
+            "recipient": {
+              "object": {
+                "types": [
+                  "Creature"
+                ]
+              }
+            },
+            "sharesColor": true
+          },
+          "body": {
+            "b": "prevent",
+            "amount": "all"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "prevent",
+      "all",
+      "would",
+      "if",
+      "share"
+    ],
+    "examples": [
+      {
+        "text": "Prevent all damage that would be dealt to a creature by another artifact creature if they share a color."
+      },
+      {
+        "text": "Prevent all damage that would be dealt to a creature by another Human creature if they share a color."
+      }
+    ],
+    "counterExamples": [
+      "Prevent all damage that would be dealt to a creature by another artifact creature.",
+      "Prevent all damage that would be dealt to a creature by another artifact creature if they share a creature type.",
+      "Prevent all damage that would be dealt to a player by another artifact creature if they share a color."
+    ]
+  },
+  {
+    "id": "eff.edhe121.opponentChoosesYourGraveyardCard.payRepeatExceptChosen.toHand",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 118.12",
+      "CR 101.4",
+      "CR 400.3"
+    ],
+    "pattern": "target opponent chooses a card in your graveyard . you may pay {m:ManaCost} . if you do , repeat this process except that opponent can't choose a card already chosen for ~ . then put the last chosen card into your hand",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "player",
+            "min": 1,
+            "max": 1,
+            "text": "target opponent",
+            "players": {
+              "who": "opponent"
+            }
+          }
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "isCard": true,
+            "zone": "graveyard",
+            "owner": "you"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "lore"
+      },
+      {
+        "op": "repeat",
+        "times": 1,
+        "process": true,
+        "optional": true,
+        "payToRepeat": {
+          "mana": "$m"
+        },
+        "gather": {
+          "as": "seen",
+          "of": "lore"
+        },
+        "do": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "target",
+              "id": "",
+              "$target": {
+                "kind": "player",
+                "min": 1,
+                "max": 1,
+                "text": "target opponent",
+                "players": {
+                  "who": "opponent"
+                }
+              }
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "isCard": true,
+                "zone": "graveyard",
+                "owner": "you",
+                "not": {
+                  "is": {
+                    "ref": "bound",
+                    "name": "seen"
+                  }
+                }
+              }
+            },
+            "min": 1,
+            "max": 1,
+            "as": "lore"
+          }
+        ]
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "lore"
+        },
+        "to": {
+          "zone": "hand"
+        }
+      }
+    ],
+    "consumes": [
+      "target",
+      "opponent",
+      "may",
+      "choose",
+      "pay",
+      "repeat",
+      "except",
+      "can't",
+      "already",
+      "chosen",
+      "then",
+      "if",
+      "last"
+    ],
+    "examples": [
+      {
+        "text": "Target opponent chooses a card in your graveyard. You may pay {R}. If you do, repeat this process except that opponent can't choose a card already chosen for ~. Then put the last chosen card into your hand."
+      },
+      {
+        "text": "Target opponent chooses a card in your graveyard. You may pay {W}. If you do, repeat this process except that opponent can't choose a card already chosen for ~. Then put the last chosen card into your hand."
+      }
+    ],
+    "counterExamples": [
+      "Target opponent chooses a card in your graveyard. You may pay {B}. If you do, repeat this process. Then put the last chosen card into your hand.",
+      "Target opponent chooses a card in your hand. You may pay {B}. If you do, repeat this process except that opponent can't choose a card already chosen for ~. Then put the last chosen card into your hand.",
+      "Target opponent chooses a card in your graveyard. You may pay {B}. If you do, repeat this process except that opponent can't choose a card already chosen for ~. Then put the last chosen card onto the battlefield."
+    ]
+  }
+]

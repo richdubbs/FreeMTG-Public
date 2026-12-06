@@ -1,0 +1,99 @@
+[
+  {
+    "id": "sta.edhj358.ifFilterAttacks.allFilterAttack",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 508.1d",
+      "CR 506.4"
+    ],
+    "pattern": "if ( a | an ) {f:Filter} attacks , all {g:Filter} attack if able",
+    "build": {
+      "s": "restrict",
+      "subject": {
+        "ref": "each",
+        "filter": "$g"
+      },
+      "mode": "mustIfAble",
+      "action": "attack",
+      "allIfAny": true,
+      "ifAnyOf": {
+        "ref": "each",
+        "filter": "$f"
+      }
+    },
+    "consumes": [
+      "if",
+      "all",
+      "if able"
+    ],
+    "examples": [
+      {
+        "text": "If a creature with a charge counter on it attacks, all creatures with charge counters on them attack if able."
+      },
+      {
+        "text": "If a Goblin attacks, all Goblins attack if able."
+      }
+    ],
+    "counterExamples": [
+      "If a creature with a charge counter on it attacks, all creatures with charge counters on them block if able.",
+      "If a creature with a charge counter on it attacks, all creatures with charge counters on them attack.",
+      "If a creature with a charge counter on it blocks, all creatures with charge counters on them attack if able.",
+      "If a Goblin attacks, each Elf attacks if able.",
+      "If a creature attacks, all other creatures attack if able.",
+      "If a creature attacks, all tapped creatures attack if able.",
+      "If a permanent attacks, all permanents attack if able."
+    ],
+    "weak": 1
+  },
+  {
+    "id": "eff.edhj358.all.filter.block.obj.dur",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 509.1c",
+      "CR 611.2a"
+    ],
+    "pattern": "all {f:Filter} block {t:Obj} {d:Dur} if able",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "each",
+            "filter": "$f"
+          },
+          "mode": "mustIfAble",
+          "action": "block",
+          "other": {
+            "is": "$t"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "all",
+      "if",
+      "if able"
+    ],
+    "examples": [
+      {
+        "text": "All creatures with magnet counters on them block target creature this turn if able."
+      },
+      {
+        "text": "All Goblins block target creature an opponent controls this turn if able."
+      }
+    ],
+    "counterExamples": [
+      "All creatures with magnet counters on them block target creature this turn.",
+      "All creatures with magnet counters on them attack target creature this turn if able.",
+      "All creatures with magnet counters on them block target creature if able.",
+      "Target creature blocks all creatures this turn if able."
+    ]
+  }
+]

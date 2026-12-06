@@ -1,0 +1,58 @@
+[
+  {
+    "id": "eff.edhg11.player.mayTapOrUntap",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.26a",
+      "CR 608.2d",
+      "CR 608.2c"
+    ],
+    "pattern": "that attacking player may tap or untap {o:Obj}",
+    "build": {
+      "op": "may",
+      "who": {
+        "ref": "active"
+      },
+      "do": [
+        {
+          "op": "tap",
+          "what": "$o"
+        }
+      ],
+      "otherwise": [
+        {
+          "op": "may",
+          "who": {
+            "ref": "active"
+          },
+          "do": [
+            {
+              "op": "untap",
+              "what": "$o"
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "Whenever a player attacks enchanted player with one or more creatures, that attacking player may tap or untap target creature."
+      },
+      {
+        "text": "Whenever a player attacks enchanted player with one or more creatures, that attacking player may tap or untap target land of their choice."
+      }
+    ],
+    "counterExamples": [
+      "Whenever a player attacks enchanted player with one or more creatures, that attacking player may tap target creature.",
+      "Whenever a player attacks enchanted player with one or more creatures, that attacking player taps or untaps target creature.",
+      "Whenever a player attacks enchanted player with one or more creatures, that attacking player may tap or untap target creature unless they pay {1}.",
+      "Whenever a creature an opponent controls enters, its controller may tap or untap it."
+    ]
+  }
+]

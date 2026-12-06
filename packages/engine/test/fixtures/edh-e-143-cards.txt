@@ -1,0 +1,2 @@
+# edh-e-143 (group E, round edh-e-143): the cards the round made fully automated
+Extract Power

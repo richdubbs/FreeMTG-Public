@@ -1,0 +1,4 @@
+# edh-j-166 (Commander worker B/D): see the round record. After editing: npm run cards -- fixtures
+Escaped Shapeshifter
+Mana Cache
+Bribe Taker

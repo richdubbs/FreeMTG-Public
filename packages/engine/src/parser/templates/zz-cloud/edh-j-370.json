@@ -1,0 +1,68 @@
+[
+  {
+    "id": "rep.edhj370.self.dies.insteadExile.withCounters",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 614.6",
+      "CR 122.1",
+      "CR 700.4",
+      "CR 400.7",
+      "CR 113.6m"
+    ],
+    "pattern": "if ~ would die , instead exile it with {n:Qty} {k:CounterKind} counters on it",
+    "build": {
+      "s": "replace",
+      "replaces": {
+        "ev": "zoneChange",
+        "subject": {
+          "self": true
+        },
+        "from": "battlefield",
+        "to": "graveyard"
+      },
+      "body": {
+        "b": "modify",
+        "destination": {
+          "zone": "exile"
+        },
+        "then": {
+          "as": "exiledCard",
+          "do": [
+            {
+              "op": "putCounters",
+              "on": {
+                "ref": "bound",
+                "name": "exiledCard"
+              },
+              "kind": "$k",
+              "count": "$n"
+            }
+          ]
+        }
+      }
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "If this permanent would die, instead exile it with two stun counters on it."
+      },
+      {
+        "text": "If this permanent would die, instead exile it with four bean counters on it."
+      }
+    ],
+    "counterExamples": [
+      "If this permanent would die, exile it with three egg counters on it.",
+      "If this permanent would die, instead exile it and put three egg counters on it.",
+      "If another creature would die, instead exile it with three egg counters on it."
+    ],
+    "consumes": [
+      "if",
+      "would",
+      "instead",
+      "with"
+    ]
+  }
+]

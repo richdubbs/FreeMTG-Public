@@ -1,0 +1,3 @@
+# edh-m-10 (Commander group E, worker K=10, 2026-11-11; not-full Commander cards outside the EDHREC top 30,000): the cards the round made fully automated
+Liquid Fire
+Thick-Skinned Goblin

@@ -1,0 +1,223 @@
+[
+  {
+    "id": "eff.edhj318.dig.putAll.chosenType.revealed.hand.rest.bottomAny",
+    "kind": "effect",
+    "since": 318,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 607.2d",
+      "CR 608.2c",
+      "CR 401.4"
+    ],
+    "pattern": "put all cards {c:Chosen} {g:RevealedThisWay} into your hand and the rest on the bottom of your library in any order",
+    "build": [
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "chosen": "$c",
+            "is": "$g",
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "hand"
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": "$g",
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "library",
+          "position": "bottom",
+          "order": "chosen"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "all"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, choose a card type, then reveal the top three cards of your library. Put all cards of the chosen type revealed this way into your hand and the rest on the bottom of your library in any order."
+      },
+      {
+        "text": "When ~ enters, choose a card type, then reveal the top four cards of your library. Put all cards of the chosen type revealed this way into your hand and the rest on the bottom of your library in any order."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, choose a card type, then reveal the top three cards of your library. Put all cards of the chosen type revealed this way into your hand and the rest on the bottom of your library in a random order.",
+      "Whenever ~ attacks, choose a card type, then reveal the top three cards of your library. Put all cards of the chosen type revealed this way into your graveyard and the rest on the bottom of your library in any order.",
+      "Whenever ~ attacks, choose a card type, then reveal the top three cards of your library. Put a card of the chosen type revealed this way into your hand and the rest on the bottom of your library in any order."
+    ]
+  },
+  {
+    "id": "eff.edhj318.hand.graveyard.choose.exile",
+    "kind": "effect",
+    "since": 318,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 701.20e",
+      "CR 608.2d",
+      "CR 406.3"
+    ],
+    "pattern": "{p:Player} reveal[s] their hand . you choose ( a | an ) {c:HandCard} , then choose ( a | an ) {f:Filter} card from their graveyard . exile the chosen cards",
+    "build": [
+      {
+        "op": "reveal",
+        "who": "$p",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": "$p"
+          }
+        }
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": "$c",
+        "min": 1,
+        "max": 1,
+        "as": "chosenFromHand"
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$f"
+            ],
+            "zone": "graveyard",
+            "owner": "$p"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "chosenFromGraveyard"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "union",
+          "of": [
+            {
+              "ref": "bound",
+              "name": "chosenFromHand"
+            },
+            {
+              "ref": "bound",
+              "name": "chosenFromGraveyard"
+            }
+          ]
+        },
+        "to": {
+          "zone": "exile"
+        }
+      }
+    ],
+    "subject": "player",
+    "consumes": [
+      "choose",
+      "chosen",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "Target player reveals their hand. You choose a land or enchantment card from it, then choose a land or enchantment card from their graveyard. Exile the chosen cards."
+      },
+      {
+        "text": "Target opponent reveals their hand. You choose a planeswalker or battle card from it, then choose a planeswalker or battle card from their graveyard. Exile the chosen cards."
+      }
+    ],
+    "counterExamples": [
+      "Target opponent reveals their hand. You choose a land or enchantment card from it, then choose a land or enchantment card from their graveyard. Return the chosen cards to their owner's hand.",
+      "Target opponent reveals their hand. You choose a land or enchantment card from it, then choose a land or enchantment card from your graveyard. Exile the chosen cards.",
+      "Target opponent reveals their hand. You choose a land or enchantment card from it. Exile the chosen card."
+    ]
+  },
+  {
+    "id": "eff.edhj318.mana.producedType.forEachOtherSameName",
+    "kind": "effect",
+    "since": 318,
+    "status": "stable",
+    "cr": [
+      "CR 106.3",
+      "CR 605.1b",
+      "CR 605.4a",
+      "CR 201.2"
+    ],
+    "pattern": "add an additional one mana of any type that land produced for each other land you control with the same name as it",
+    "build": {
+      "op": "addMana",
+      "who": {
+        "ref": "you"
+      },
+      "dynamic": {
+        "kind": "eventProduced",
+        "count": {
+          "q": "count",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Land"
+              ],
+              "controller": "you",
+              "sharesWith": {
+                "with": {
+                  "ref": "event",
+                  "role": "subject"
+                },
+                "quality": "name",
+                "other": true
+              }
+            }
+          }
+        },
+        "noun": "land"
+      }
+    },
+    "subject": "none",
+    "needs": [
+      "feature:mana.eventProduced"
+    ],
+    "consumes": [
+      "additional",
+      "each other",
+      "other",
+      "each",
+      "same"
+    ],
+    "examples": [
+      {
+        "text": "Whenever you tap a basic land for mana, add an additional one mana of any type that land produced for each other land you control with the same name as it."
+      },
+      {
+        "text": "Whenever you tap a land for mana, add an additional one mana of any type that land produced for each other land you control with the same name as it."
+      }
+    ],
+    "counterExamples": [
+      "Whenever a land you control is tapped for mana, add an additional one mana of any type that land produced for each other land you control.",
+      "Whenever a land you control is tapped for mana, add an additional one mana of any color that land produced for each other land you control with the same name as it.",
+      "Whenever a land you control is tapped for mana, add an additional one mana of any type that land produced for each land you control with the same name as it."
+    ]
+  }
+]

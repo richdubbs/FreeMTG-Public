@@ -1,0 +1,121 @@
+[
+  {
+    "id": "eff.edhj338.choose.landTypeAndBasicLandType",
+    "kind": "effect",
+    "since": 338,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 205.3i",
+      "CR 305.6",
+      "CR 607.2d"
+    ],
+    "pattern": "choose a land type and a basic land type",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "landType",
+        "as": "firstLandType",
+        "link": "firstLandType"
+      },
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "landType",
+        "options": [
+          "Plains",
+          "Island",
+          "Swamp",
+          "Mountain",
+          "Forest"
+        ],
+        "as": "secondLandType",
+        "link": "secondLandType"
+      }
+    ],
+    "subject": "none",
+    "examples": [
+      {
+        "text": "Draw a card. Choose a land type and a basic land type. Each land of the first chosen type becomes the second chosen type until end of turn."
+      },
+      {
+        "text": "Choose a land type and a basic land type. Each land of the first chosen type becomes the second chosen type until end of turn. You gain 1 life."
+      }
+    ],
+    "counterExamples": [
+      "Choose a land type and a creature type. Each land of the first chosen type becomes the second chosen type until end of turn.",
+      "Choose a basic land type and a land type. Each land of the first chosen type becomes the second chosen type until end of turn.",
+      "Choose a land type. Each land of the first chosen type becomes the second chosen type until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhj338.landsOfFirstType.becomeSecondType",
+    "kind": "effect",
+    "since": 338,
+    "status": "stable",
+    "cr": [
+      "CR 613.1d",
+      "CR 305.7",
+      "CR 607.2d",
+      "CR 611.2a"
+    ],
+    "pattern": "each land of the first chosen type becomes the second chosen type until end of turn",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Land"
+              ],
+              "chosen": {
+                "link": "firstLandType",
+                "quality": "landType"
+              }
+            }
+          },
+          "mods": [
+            {
+              "layer": 4,
+              "subtypes": {
+                "chosen": "secondLandType",
+                "chosenSets": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "chosen",
+      "until"
+    ],
+    "examples": [
+      {
+        "text": "Draw a card. Choose a land type and a basic land type. Each land of the first chosen type becomes the second chosen type until end of turn."
+      },
+      {
+        "text": "Choose a land type and a basic land type. Each land of the first chosen type becomes the second chosen type until end of turn. You gain 1 life."
+      }
+    ],
+    "counterExamples": [
+      "Choose a land type and a basic land type. Each land of the first chosen type becomes the second chosen type in addition to its other types until end of turn.",
+      "Choose a land type and a basic land type. Each land of the second chosen type becomes the first chosen type until end of turn.",
+      "Choose a land type and a basic land type. Each creature of the first chosen type becomes the second chosen type until end of turn.",
+      "Choose a land type and a basic land type. Each land of the first chosen type becomes the second chosen type until your next turn."
+    ]
+  }
+]

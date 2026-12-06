@@ -1,0 +1,87 @@
+[
+  {
+    "id": "eff.edhj312.play.landsSpells.onePile",
+    "kind": "effect",
+    "since": 10,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 700.3",
+      "CR 608.2d",
+      "CR 608.2g",
+      "CR 601.2a",
+      "CR 305.1"
+    ],
+    "pattern": "you may play lands and cast spells from one of those piles",
+    "build": {
+      "op": "cast",
+      "who": {
+        "ref": "you"
+      },
+      "what": {
+        "ref": "each",
+        "filter": {
+          "is": {
+            "ref": "bound",
+            "name": "keep"
+          },
+          "zone": "exile"
+        }
+      },
+      "optional": true,
+      "play": true
+    },
+    "consumes": [
+      "may",
+      "one of"
+    ],
+    "examples": [
+      {
+        "text": "Exile the top four cards of your library. An opponent separates those cards into two piles. You may play lands and cast spells from one of those piles. If you cast a spell this way, you cast it without paying its mana cost."
+      },
+      {
+        "text": "Exile the top three cards of your library. An opponent separates those cards into two piles. You may play lands and cast spells from one of those piles. If you cast a spell this way, you cast it without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "Exile the top four cards of your library. An opponent separates those cards into two piles. You may play lands from one of those piles. If you cast a spell this way, you cast it without paying its mana cost.",
+      "Exile the top four cards of your library. An opponent separates those cards into two piles. You may cast spells from one of those piles. If you cast a spell this way, you cast it without paying its mana cost.",
+      "Exile the top four cards of your library. An opponent separates those cards into two piles. You may play lands and cast spells from each of those piles. If you cast a spell this way, you cast it without paying its mana cost."
+    ]
+  },
+  {
+    "id": "rid.edhj312.cast.free.ifCastThisWay",
+    "kind": "rider",
+    "since": 10,
+    "status": "stable",
+    "cr": [
+      "CR 608.2g",
+      "CR 118.9",
+      "CR 601.2"
+    ],
+    "pattern": "if you cast a spell this way , you cast it without paying its mana cost",
+    "build": {
+      "$patchPrevious": {
+        "free": true
+      }
+    },
+    "attachTo": "cast",
+    "consumes": [
+      "if",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "Exile the top four cards of your library. An opponent separates those cards into two piles. You may play lands and cast spells from one of those piles. If you cast a spell this way, you cast it without paying its mana cost."
+      },
+      {
+        "text": "Exile the top three cards of your library. An opponent separates those cards into two piles. You may play lands and cast spells from one of those piles. If you cast a spell this way, you cast it without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "Exile the top four cards of your library. An opponent separates those cards into two piles. You may play lands and cast spells from one of those piles. If you cast a spell this way, you cast it by paying its mana cost.",
+      "Exile the top four cards of your library. An opponent separates those cards into two piles. You may play lands and cast spells from one of those piles. If you cast a land this way, you cast it without paying its mana cost.",
+      "Exile the top four cards of your library. An opponent separates those cards into two piles. You may play lands and cast spells from one of those piles. If you cast two spells this way, you cast them without paying their mana costs."
+    ]
+  }
+]

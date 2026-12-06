@@ -1,0 +1,129 @@
+[
+  {
+    "id": "rep.edhj11.enters.discardCards.keywordCounters",
+    "kind": "static",
+    "cr": [
+      "CR 614.12a",
+      "CR 614.1c",
+      "CR 701.9a",
+      "CR 122.1b"
+    ],
+    "pattern": "as ~ enters , discard any number of {f:CardsDesc} . ( it | ~ ) enters with a flying counter on it if a card discarded this way has flying . the same is true for first strike , double strike , deathtouch , hexproof , haste , indestructible , lifelink , menace , reach , trample , and vigilance",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "discardCards": {
+              "filter": "$f",
+              "counters": [
+                "flying",
+                "first strike",
+                "double strike",
+                "deathtouch",
+                "hexproof",
+                "haste",
+                "indestructible",
+                "lifelink",
+                "menace",
+                "reach",
+                "trample",
+                "vigilance"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "any number",
+      "double",
+      "if",
+      "same",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "As ~ enters, discard any number of artifact cards. It enters with a flying counter on it if a card discarded this way has flying. The same is true for first strike, double strike, deathtouch, hexproof, haste, indestructible, lifelink, menace, reach, trample, and vigilance."
+      },
+      {
+        "text": "As ~ enters, discard any number of Dragon cards. ~ enters with a flying counter on it if a card discarded this way has flying. The same is true for first strike, double strike, deathtouch, hexproof, haste, indestructible, lifelink, menace, reach, trample, and vigilance."
+      }
+    ],
+    "counterExamples": [
+      "As ~ enters, discard a creature card. It enters with a flying counter on it if a card discarded this way has flying. The same is true for first strike, double strike, deathtouch, hexproof, haste, indestructible, lifelink, menace, reach, trample, and vigilance.",
+      "As ~ enters, discard any number of artifact cards. It enters with a flying counter on it if a card discarded this way has flying. The same is true for first strike, double strike, deathtouch, and vigilance.",
+      "As ~ enters, you may discard any number of artifact cards. It enters with a flying counter on it if a card discarded this way has flying. The same is true for first strike, double strike, deathtouch, hexproof, haste, indestructible, lifelink, menace, reach, trample, and vigilance.",
+      "As ~ enters, discard any number of artifact cards. It enters with a flying counter on it if a card discarded this way has flying."
+    ],
+    "status": "stable",
+    "since": 9,
+    "needs": [
+      "body:enters.discardCards"
+    ]
+  },
+  {
+    "id": "eff.edhj11.youAnd.drawThenDiscard",
+    "kind": "effect",
+    "cr": [
+      "CR 121.1",
+      "CR 701.9a",
+      "CR 101.4",
+      "CR 608.2e"
+    ],
+    "pattern": "you and {p:Player} each draw {n:Qty} card[s] , then discard {m:Qty} card[s]",
+    "build": [
+      {
+        "op": "draw",
+        "who": {
+          "ref": "youAnd",
+          "other": "$p"
+        },
+        "count": "$n"
+      },
+      {
+        "op": "discard",
+        "who": {
+          "ref": "youAnd",
+          "other": "$p"
+        },
+        "count": "$m"
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, you and target opponent each draw a card, then discard a card."
+      },
+      {
+        "text": "{2}, {T}: You and target player each draw two cards, then discard two cards."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, you and target opponent each draw a card, then discard a card at random.",
+      "When ~ enters, you and target opponent each draw a card, then you discard a card.",
+      "When ~ enters, you and target opponent each draw three cards.",
+      "When ~ enters, you and target opponent each draw two cards, then discard a card."
+    ],
+    "status": "stable",
+    "since": 9,
+    "priority": 1
+  }
+]

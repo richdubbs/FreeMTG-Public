@@ -1,0 +1,73 @@
+[
+  {
+    "id": "abl.edhh38.kicked.grantAndXCounters.whereXQty",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 702.33d",
+      "CR 702.33e",
+      "CR 614.1c",
+      "CR 613.1f",
+      "CR 400.7d",
+      "CR 608.2h"
+    ],
+    "pattern": "if ~ was kicked , it enters with {a:Abilities} and with X {k:CounterKind} counters on it , where X is {q:Qty}",
+    "build": {
+      "kind": "static",
+      "condition": {
+        "cond": "wasCast",
+        "kicked": true
+      },
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "counters": [
+              {
+                "kind": "$k",
+                "count": "$q"
+              }
+            ]
+          }
+        },
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "self"
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "add": "$a"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "Kicker--{1}{G}, Discard a land card.\nIf ~ was kicked, it enters with trample and with X +1/+1 counters on it, where X is the discarded card's mana value."
+      },
+      {
+        "text": "Kicker--{R}, Discard a card.\nIf ~ was kicked, it enters with haste and with X charge counters on it, where X is the discarded card's mana value."
+      }
+    ],
+    "counterExamples": [
+      "Kicker--{R}, Discard a card.\nIf ~ was kicked, it enters with haste and with X charge counters on it.",
+      "Kicker--{R}, Discard a card.\nIf ~ was kicked, it enters with haste and with two charge counters on it, where X is the discarded card's mana value.",
+      "Kicker {R}\nIf ~ was kicked, it enters with haste and with X charge counters on it, where X is the discarded card's mana value."
+    ]
+  }
+]

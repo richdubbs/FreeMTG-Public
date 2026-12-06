@@ -1,0 +1,1212 @@
+/* Home (branding slot 1) and About (slot 8). Colors only from the theme variables. */
+
+/* ---- Home: a hero in the middle of the neon room ---- */
+.home {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding-top: 12px;
+  padding-bottom: 20px;
+  text-align: center;
+  /* the logo's decorative orbits are wider than a phone: clipped, so the screen never scrolls sideways (clip, not hidden: no scroll box) */
+  overflow-x: clip;
+}
+
+.home-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/*
+ * The living backdrop (HomeBackdrop.tsx): a canvas behind everything on Home that draws the floor grid itself, with its light cycles. While it runs, the
+ * shell's CSS floor is hidden (it keeps animating, so the grid does not jump when you leave Home).
+ */
+.home-backdrop,
+.home-plane-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.app:has(.home-backdrop.is-live)::before {
+  visibility: hidden;
+}
+
+.app:has(.home-plane-scene.is-live)::before,
+.app:has(.home-plane-scene.is-live)::after {
+  display: none;
+}
+
+/* The logo with its rings and the sparks orbiting them. */
+.home-emblem {
+  position: relative;
+  display: flex;
+  margin-bottom: 18px;
+}
+
+/* Two slowly turning rings behind the logo: a dashed blue one and a broken magenta one (decorative, behind everything). */
+.home-logo::before,
+.home-logo::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.home-logo::before {
+  inset: -22%;
+  border: 1px dashed rgba(var(--neon-rgb), 0.45);
+  box-shadow:
+    0 0 18px rgba(var(--neon-rgb), 0.18),
+    inset 0 0 18px rgba(var(--neon-rgb), 0.12);
+  animation: home-ring 60s linear infinite;
+}
+
+.home-logo::after {
+  inset: -34%;
+  border: 2px solid transparent;
+  border-top-color: rgba(var(--neon-2-rgb), 0.55);
+  border-bottom-color: rgba(var(--neon-rgb), 0.4);
+  animation: home-ring 38s linear infinite reverse;
+}
+
+@keyframes home-ring {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* A spark running around each ring with a tail of light behind it: cyan clockwise on the inner ring, magenta the other way on the outer one. */
+.home-orbit {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.home-orbit::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+}
+
+.home-orbit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  -webkit-mask-image: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  mask-image: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+}
+
+.home-orbit-inner {
+  inset: -22%;
+  animation: home-ring 7s linear infinite;
+}
+
+.home-orbit-inner::before {
+  background: #e6faff;
+  box-shadow:
+    0 0 6px 2px rgba(31, 184, 255, 0.95),
+    0 0 18px 5px rgba(31, 184, 255, 0.45);
+}
+
+.home-orbit-inner::after {
+  background: conic-gradient(from 0deg, transparent 0deg 290deg, rgba(31, 184, 255, 0.75) 360deg);
+}
+
+.home-orbit-outer {
+  inset: -34%;
+  animation: home-ring 11s linear infinite reverse;
+}
+
+.home-orbit-outer::before {
+  width: 7px;
+  height: 7px;
+  margin: -2.5px 0 0 -3.5px;
+  background: #ffe6ff;
+  box-shadow:
+    0 0 6px 2px rgba(245, 0, 245, 0.95),
+    0 0 20px 6px rgba(245, 0, 245, 0.4);
+}
+
+.home-orbit-outer::after {
+  background: conic-gradient(from 0deg, rgba(245, 0, 245, 0.8) 0deg, transparent 80deg);
+}
+
+.home-title {
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* The accent rule under the title. */
+.home-title::after {
+  content: '';
+  display: block;
+  width: 180px;
+  height: 3px;
+  margin: 14px auto 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-2), var(--neon), var(--neon-2), transparent);
+  box-shadow: 0 0 14px var(--glow);
+}
+
+/* After a reload: the games that could not be continued (HomeScreen UnfinishedGamesNote). */
+.home-unfinished {
+  position: relative;
+  z-index: 1;
+  max-width: min(560px, calc(100vw - 32px));
+  margin: 18px auto 0;
+  padding: 12px 16px;
+  text-align: center;
+}
+
+.home-unfinished p {
+  margin: 0 0 10px;
+  line-height: 1.4;
+}
+
+/* An online game the local server still runs (OpenGameNote): its words and its button on one centred row that wraps. */
+.home-open-online {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.home-unfinished-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.home-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Recent: the last decks played and the last games, under the menu. Two columns side by side; one above the other on a narrow screen. */
+.home-recent.hud-panel {
+  position: relative;
+  z-index: 1;
+  width: min(760px, calc(100vw - 32px));
+  padding: 12px 16px 14px;
+  text-align: left;
+}
+
+.home-recent h2 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-recent h3 {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.home-recent-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px 20px;
+}
+
+.home-recent ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.home-recent li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.home-recent-name {
+  flex: 1 1 140px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.home-recent-name small,
+.home-recent-why {
+  display: block;
+  font-size: 0.78rem;
+  opacity: 0.8;
+}
+
+.home-recent li button {
+  padding: 5px 12px;
+  min-height: 34px;
+}
+
+.home-recent-empty,
+.home-recent-notice {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.home-recent-all {
+  margin-top: 8px;
+  padding: 5px 12px;
+}
+
+/* The big slab: the one thing to press. */
+.home-play {
+  --btn-depth: 6px;
+  min-width: 300px;
+  padding: 16px 40px;
+  border-radius: 14px;
+  font-size: 1.5rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.home-play svg {
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.7));
+}
+
+.home-play:hover {
+  animation: home-play-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes home-play-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 7px 0 0 var(--btn-side),
+      0 14px 18px rgba(0, 0, 0, 0.6),
+      0 0 22px var(--btn-glow),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+  50% {
+    box-shadow:
+      0 7px 0 0 var(--btn-side),
+      0 14px 18px rgba(0, 0, 0, 0.6),
+      0 0 40px var(--btn-glow),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+}
+
+.home-play:active {
+  animation: none;
+}
+
+/* A glint sweeping across the big slab now and then. (::after is every slab's press flash.) */
+.home-play {
+  overflow: hidden;
+}
+
+.home-play::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 34%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: translateX(-130%) skewX(-20deg);
+  animation: home-play-glint 6s ease-in-out 1.5s infinite;
+}
+
+@keyframes home-play-glint {
+  0% {
+    transform: translateX(-130%) skewX(-20deg);
+  }
+  22%,
+  100% {
+    transform: translateX(420%) skewX(-20deg);
+  }
+}
+
+.home-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.home-secondary button,
+.home-secondary .button {
+  min-width: 140px;
+  padding: 9px 18px;
+}
+
+.home-secondary svg {
+  color: var(--neon);
+}
+
+@media (max-height: 780px) {
+  .home {
+    gap: 18px;
+  }
+
+  .home-logo {
+    --logo-size: 176px !important;
+  }
+
+  .home-emblem {
+    margin-bottom: 10px;
+  }
+
+  .home-title {
+    font-size: 2.1rem;
+  }
+
+  .home-title::after {
+    margin-top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-play:hover,
+  .home-logo::before,
+  .home-logo::after {
+    animation: none;
+  }
+
+  .home-orbit,
+  .home-play::before {
+    display: none;
+  }
+}
+
+/*
+ * ---- Home: the automation panel (HomeProgress.tsx) ----
+ * Pinned to the window's upper-left corner below the top navigation bar; below 1100px it joins the column under the menu.
+ * Each bar fills from empty when Home opens, then locks into a charged state once full.
+ */
+.home-progress.hud-panel {
+  position: fixed;
+  z-index: 1;
+  left: clamp(12px, 1.8vw, 28px);
+  top: 70px;
+  transform: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 256px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  padding: 10px 14px 11px;
+  text-align: left;
+}
+
+.hp-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hp-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hp-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hp-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hp-name {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hp-pct {
+  color: #f2fbff;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  text-shadow:
+    0 0 6px rgba(var(--neon-rgb), 0.9),
+    0 0 18px rgba(var(--neon-rgb), 0.5);
+}
+
+.hp-track {
+  position: relative;
+  overflow: hidden;
+  height: 12px;
+  border: 1px solid rgba(var(--neon-rgb), 0.45);
+  border-radius: 999px;
+  background: rgba(var(--neon-rgb), 0.07);
+  box-shadow:
+    inset 0 0 8px rgba(0, 0, 0, 0.7),
+    0 0 10px rgba(var(--neon-rgb), 0.12);
+}
+
+.hp-fill {
+  position: relative;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--neon-deep), var(--neon) 60%, var(--neon-2));
+  box-shadow:
+    0 0 10px var(--glow),
+    0 0 22px var(--glow-2);
+  animation: hp-fill 1.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* The stripes that keep running while a bar is below 100%. */
+.hp-fill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(-55deg, rgba(255, 255, 255, 0.26) 0 8px, transparent 8px 18px);
+  /* One tile is one stripe spacing across (18px / sin 55deg, about 22px), so the loop lands on the same picture. */
+  background-size: 22px 100%;
+  animation: hp-stripes 0.67s linear infinite;
+  mix-blend-mode: screen;
+}
+
+/* The bright leading edge while filling. */
+.hp-fill::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  right: -1px;
+  bottom: -3px;
+  width: 6px;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow:
+    0 0 8px #fff,
+    0 0 16px rgba(var(--neon-2-rgb), 0.9),
+    0 0 30px rgba(var(--neon-rgb), 0.8);
+  animation: hp-head 1.6s ease-in-out infinite;
+}
+
+/*
+ * A full (100%) bar stops looking like it is still loading: once the initial fill reaches the end, the running stripes give way to a solid,
+ * fully charged bar with a lock-in flash, a breathing perimeter glow and a specular light sheen that sweeps across the full capsule.
+ */
+.hp-bar.is-done .hp-track {
+  border-color: rgba(var(--neon-rgb), 0.78);
+  animation:
+    hp-track-lock 0.75s ease-out calc(var(--hp-delay, 250ms) + 1650ms) 1,
+    hp-track-full 3.4s ease-in-out calc(var(--hp-delay, 250ms) + 2400ms) infinite;
+}
+
+.hp-bar.is-done .hp-fill {
+  background: linear-gradient(
+    90deg,
+    var(--neon-deep) 0%,
+    var(--neon) 42%,
+    var(--neon-2) 82%,
+    color-mix(in srgb, var(--neon-2) 52%, #ffffff) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 0 14px var(--glow),
+    0 0 26px var(--glow-2);
+  animation:
+    hp-fill 1.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--hp-delay, 250ms) both,
+    hp-fill-lock 0.75s ease-out calc(var(--hp-delay, 250ms) + 1650ms) 1;
+}
+
+/* Solid top glass edge plus a bright sheen sweeping across the full bar. */
+.hp-bar.is-done .hp-fill::before {
+  inset: 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.78) 50%, transparent);
+  background-size: auto;
+  mix-blend-mode: screen;
+  transform: translateX(-140%) skewX(-22deg);
+  animation: hp-full-sheen 3.4s cubic-bezier(0.35, 0, 0.25, 1) calc(var(--hp-delay, 250ms) + 1700ms) infinite;
+}
+
+/* Subtle inner full-charge highlight along the top rim instead of a moving leading-edge cursor. */
+.hp-bar.is-done .hp-fill::after {
+  inset: 1px 2px auto;
+  width: auto;
+  height: 36%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), transparent);
+  box-shadow: none;
+  animation: none;
+}
+
+.hp-bar.is-done .hp-pct {
+  animation:
+    hp-pct-lock 0.75s ease-out calc(var(--hp-delay, 250ms) + 1650ms) 1,
+    hp-pct-full 3.4s ease-in-out calc(var(--hp-delay, 250ms) + 2400ms) infinite;
+}
+
+.hp-hero.is-done {
+  border-color: rgba(var(--neon-rgb), 0.55);
+  background: linear-gradient(180deg, rgba(var(--neon-rgb), 0.12), rgba(var(--neon-2-rgb), 0.08));
+  animation: hp-hero-full 3.4s ease-in-out calc(var(--hp-delay, 250ms) + 2400ms) infinite;
+}
+
+@keyframes hp-fill {
+  from {
+    width: 0;
+  }
+}
+
+/* Left to right, the way the bar fills. Moves one tile, so the loop is seamless. */
+@keyframes hp-stripes {
+  to {
+    background-position: 22px 0;
+  }
+}
+
+@keyframes hp-head {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes hp-fill-lock {
+  0% {
+    filter: brightness(1);
+  }
+  30% {
+    filter: brightness(1.55);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+
+@keyframes hp-track-lock {
+  0% {
+    border-color: rgba(var(--neon-rgb), 0.5);
+    box-shadow:
+      inset 0 0 8px rgba(0, 0, 0, 0.7),
+      0 0 10px rgba(var(--neon-rgb), 0.16);
+  }
+  35% {
+    border-color: #ffffff;
+    box-shadow:
+      inset 0 0 8px rgba(255, 255, 255, 0.45),
+      0 0 22px rgba(255, 255, 255, 0.65),
+      0 0 38px rgba(var(--neon-rgb), 0.9),
+      0 0 52px rgba(var(--neon-2-rgb), 0.75);
+  }
+  100% {
+    border-color: rgba(var(--neon-rgb), 0.78);
+    box-shadow:
+      inset 0 0 6px rgba(0, 0, 0, 0.45),
+      0 0 14px rgba(var(--neon-rgb), 0.45),
+      0 0 26px rgba(var(--neon-2-rgb), 0.28);
+  }
+}
+
+@keyframes hp-track-full {
+  0%,
+  100% {
+    border-color: rgba(var(--neon-rgb), 0.72);
+    box-shadow:
+      inset 0 0 6px rgba(0, 0, 0, 0.45),
+      0 0 12px rgba(var(--neon-rgb), 0.36),
+      0 0 22px rgba(var(--neon-2-rgb), 0.22);
+  }
+  50% {
+    border-color: color-mix(in srgb, var(--neon) 55%, #ffffff);
+    box-shadow:
+      inset 0 0 6px rgba(0, 0, 0, 0.3),
+      0 0 20px rgba(var(--neon-rgb), 0.68),
+      0 0 36px rgba(var(--neon-2-rgb), 0.46);
+  }
+}
+
+@keyframes hp-full-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  36%,
+  100% {
+    transform: translateX(390%) skewX(-22deg);
+  }
+}
+
+@keyframes hp-pct-lock {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    color: #ffffff;
+    transform: scale(1.06);
+    text-shadow:
+      0 0 12px #ffffff,
+      0 0 24px rgba(var(--neon-rgb), 1),
+      0 0 40px rgba(var(--neon-2-rgb), 0.85);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes hp-pct-full {
+  0%,
+  100% {
+    text-shadow:
+      0 0 6px rgba(var(--neon-rgb), 0.9),
+      0 0 18px rgba(var(--neon-rgb), 0.5);
+  }
+  50% {
+    text-shadow:
+      0 0 10px #ffffff,
+      0 0 22px rgba(var(--neon-rgb), 0.95),
+      0 0 34px rgba(var(--neon-2-rgb), 0.65);
+  }
+}
+
+@keyframes hp-hero-full {
+  0%,
+  100% {
+    box-shadow:
+      0 0 18px rgba(var(--neon-rgb), 0.16),
+      0 0 26px rgba(var(--neon-2-rgb), 0.12);
+  }
+  50% {
+    box-shadow:
+      0 0 26px rgba(var(--neon-rgb), 0.32),
+      0 0 38px rgba(var(--neon-2-rgb), 0.24);
+  }
+}
+
+.hp-count {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.hp-togo {
+  color: rgba(var(--neon-2-rgb), 0.95);
+}
+
+.hp-complete {
+  color: color-mix(in srgb, var(--neon) 55%, #ffffff);
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(var(--neon-rgb), 0.65);
+}
+
+/* The headline: All cards. */
+.hp-hero {
+  gap: 5px;
+  padding: 8px 10px 9px;
+  border: 1px solid rgba(var(--neon-2-rgb), 0.4);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(var(--neon-2-rgb), 0.08), rgba(var(--neon-rgb), 0.04));
+  box-shadow: 0 0 18px rgba(var(--neon-2-rgb), 0.14);
+}
+
+.hp-hero .hp-name {
+  font-size: 0.86rem;
+}
+
+.hp-hero .hp-pct {
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.hp-hero .hp-track {
+  height: 13px;
+}
+
+.hp-hero .hp-count {
+  font-size: 0.76rem;
+}
+
+.hp-big .hp-pct {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.hp-big .hp-track {
+  height: 15px;
+}
+
+/* The upcoming set (Star Trek): its cards known so far, completed vs not. */
+.hp-spot {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 12px 10px;
+  border: 1px solid rgba(var(--neon-rgb), 0.45);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(var(--neon-rgb), 0.09), rgba(var(--neon-rgb), 0.03));
+  box-shadow: 0 0 16px rgba(var(--neon-rgb), 0.14);
+}
+
+.hp-spot-kicker {
+  color: var(--neon);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-shadow: 0 0 8px var(--glow);
+}
+
+.hp-done {
+  color: #f2fbff;
+}
+
+.hp-group {
+  display: grid;
+  gap: 8px;
+}
+
+.hp-mid .hp-name,
+.hp-mid .hp-pct {
+  font-size: 0.86rem;
+}
+
+.hp-mid .hp-track {
+  height: 9px;
+}
+
+.hp-mid .hp-count {
+  display: none;
+}
+
+.hp-sets {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hp-sub {
+  margin: 2px 0 0;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.hp-sets-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 14px;
+}
+
+.hp-set {
+  gap: 3px;
+}
+
+.hp-set .hp-name,
+.hp-set .hp-pct {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.hp-set .hp-pct {
+  text-shadow: 0 0 6px rgba(var(--neon-rgb), 0.7);
+}
+
+.hp-set .hp-track {
+  height: 6px;
+}
+
+.hp-set .hp-fill::after {
+  width: 3px;
+}
+
+.hp-foot {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+/* ---- Home: the five-color mana plane switcher (HomePlanePicker.tsx) ---- */
+.home-planes.hud-panel {
+  position: fixed;
+  z-index: 1;
+  right: clamp(12px, 1.8vw, 28px);
+  top: 70px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 224px;
+  padding: 8px 10px 9px;
+  text-align: left;
+}
+
+.hpl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.hpl-title {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.home-planes .hpl-cycle {
+  --btn-depth: 2px;
+  min-width: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.home-planes .hpl-cycle[aria-pressed='true'] {
+  color: var(--text);
+  border-color: var(--neon);
+  box-shadow:
+    0 2px 0 0 var(--btn-side),
+    0 0 12px var(--glow);
+}
+
+.hpl-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.home-planes .hpl-chip {
+  --btn-depth: 2px;
+  min-width: 0;
+  width: 100%;
+  height: 34px;
+  padding: 0;
+  border-radius: 9px;
+  color: var(--hpl-color);
+  border-color: color-mix(in srgb, var(--hpl-color) 42%, transparent);
+}
+
+.home-planes .hpl-chip:hover {
+  color: var(--hpl-glow);
+  border-color: var(--hpl-color);
+  box-shadow:
+    0 3px 0 0 var(--btn-side),
+    0 0 14px color-mix(in srgb, var(--hpl-color) 48%, transparent);
+}
+
+.home-planes .hpl-chip.is-active {
+  color: var(--hpl-glow);
+  border-color: var(--hpl-glow);
+  box-shadow:
+    0 2px 0 0 var(--btn-side),
+    0 0 16px color-mix(in srgb, var(--hpl-color) 65%, transparent),
+    inset 0 0 10px color-mix(in srgb, var(--hpl-color) 32%, transparent);
+}
+
+.hpl-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.home-planes .hpl-back {
+  --btn-depth: 2px;
+  min-width: 0;
+  width: 100%;
+  padding: 5px 10px;
+  font-size: 0.74rem;
+}
+
+@media (max-width: 1100px) {
+  .home-progress.hud-panel {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    order: 3;
+    width: min(360px, 100%);
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  .home-planes.hud-panel {
+    position: relative;
+    right: auto;
+    top: auto;
+    order: 4;
+    width: min(360px, 100%);
+  }
+}
+
+@media (max-height: 780px) {
+  .home-progress.hud-panel {
+    gap: 8px;
+    max-height: calc(100vh - 88px);
+  }
+
+  .hp-hero .hp-pct {
+    font-size: 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-fill,
+  .hp-fill::before,
+  .hp-fill::after,
+  .hp-bar.is-done .hp-track,
+  .hp-bar.is-done .hp-fill,
+  .hp-bar.is-done .hp-pct,
+  .hp-hero.is-done {
+    animation: none;
+  }
+
+  .hp-bar.is-done .hp-fill::before {
+    display: none;
+  }
+}
+
+:root[data-motion='off'] .hp-fill,
+:root[data-motion='off'] .hp-fill::before,
+:root[data-motion='off'] .hp-fill::after,
+:root[data-motion='off'] .hp-bar.is-done .hp-track,
+:root[data-motion='off'] .hp-bar.is-done .hp-fill,
+:root[data-motion='off'] .hp-bar.is-done .hp-pct,
+:root[data-motion='off'] .hp-hero.is-done {
+  animation: none;
+}
+
+:root[data-motion='off'] .hp-bar.is-done .hp-fill::before {
+  display: none;
+}
+
+/* ---- About: HUD panels ---- */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-content: start;
+  gap: 18px 20px;
+  max-width: 1120px;
+}
+
+.about > .screen-header,
+.about > .about-credits,
+.about > section[aria-label='Card data'] {
+  grid-column: 1 / -1;
+}
+
+.about > section[aria-label='Fan Content'] {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.about > section[aria-label='Licenses'] {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.about > section[aria-label='Card data'] {
+  grid-row: 4;
+}
+
+.about > .screen-header {
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .about {
+    display: flex;
+    flex-direction: column;
+    max-width: 960px;
+  }
+}
+
+.about section {
+  margin: 0;
+  padding: 18px 22px;
+}
+
+.about h2 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--neon);
+  text-shadow: 0 0 10px var(--glow-soft);
+}
+
+.about p {
+  margin: 8px 0;
+}
+
+.about ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.about dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 20px;
+  margin: 12px 0 0;
+}
+
+.about dt {
+  color: var(--text-muted);
+}
+
+.about dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The credits panel: the 3D logo beside the name and the credit. */
+.about-credits {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.about-credits-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.about-credits-text h2 {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  color: #f2fbff;
+  text-shadow:
+    0 0 6px rgba(var(--neon-rgb), 0.9),
+    0 0 22px rgba(var(--neon-rgb), 0.5);
+}
+
+.about-credits-text p {
+  margin: 4px 0;
+}
+
+/* ---- About: the Update button (UpdatePanel.tsx) ---- */
+.update-panel {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--grid-line);
+}
+
+.update-panel h3 {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--neon);
+}
+
+.update-hint,
+.update-last-line {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.update-pack-off,
+.update-offline,
+.update-error {
+  padding: 8px 12px;
+  border: 1px solid var(--accent-2);
+  border-radius: 8px;
+  background: rgba(var(--neon-2-rgb), 0.08);
+}
+
+.update-progress {
+  margin-top: 12px;
+}
+
+.update-progress progress {
+  width: min(360px, 100%);
+}
+
+.update-result {
+  margin-top: 12px;
+}
+
+.update-log {
+  margin-top: 10px;
+}
+
+.update-log pre {
+  max-height: 220px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ---- Home: Arcane Sanctum music checkbox (top-right, balancing HomeProgress on the top-left) ---- */
+.home-music-toggle {
+  position: fixed;
+  top: 76px;
+  right: 20px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 13px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.home-music-toggle input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.home-music-icon {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+
+@media (max-width: 720px) {
+  .home-music-toggle {
+    position: static;
+  }
+}

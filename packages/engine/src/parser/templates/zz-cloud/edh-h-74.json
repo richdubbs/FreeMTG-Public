@@ -1,0 +1,87 @@
+[
+  {
+    "id": "eff.edhh74.destroyEachArtifact.mvAtMostCounters.cantRegenerate",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.8a",
+      "CR 701.19c",
+      "CR 608.2c",
+      "CR 122.1",
+      "CR 202.3"
+    ],
+    "pattern": "then destroy each artifact with mana value less than or equal to the number of {k:CounterKind} counters on it . artifacts destroyed this way can't be regenerated",
+    "build": [
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Artifact"
+            ]
+          }
+        },
+        "as": "eachArtifact",
+        "do": [
+          {
+            "op": "if",
+            "cond": {
+              "cond": "compare",
+              "left": {
+                "q": "stat",
+                "stat": "manaValue",
+                "of": {
+                  "ref": "bound",
+                  "name": "eachArtifact"
+                }
+              },
+              "op": "<=",
+              "right": {
+                "q": "counters",
+                "on": {
+                  "ref": "bound",
+                  "name": "eachArtifact"
+                },
+                "kind": "$k"
+              }
+            },
+            "then": [
+              {
+                "op": "destroy",
+                "what": {
+                  "ref": "bound",
+                  "name": "eachArtifact"
+                },
+                "regeneration": "cant"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "then",
+      "each",
+      "less",
+      "equal",
+      "this way",
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "Put a rust counter on each artifact. Then destroy each artifact with mana value less than or equal to the number of rust counters on it. Artifacts destroyed this way can't be regenerated."
+      },
+      {
+        "text": "Draw a card. Then destroy each artifact with mana value less than or equal to the number of rust counters on it. Artifacts destroyed this way can't be regenerated."
+      }
+    ],
+    "counterExamples": [
+      "Put a rust counter on each artifact. Then destroy each artifact with mana value less than the number of rust counters on it. Artifacts destroyed this way can't be regenerated.",
+      "Put a rust counter on each artifact. Then destroy each creature with mana value less than or equal to the number of rust counters on it. Artifacts destroyed this way can't be regenerated.",
+      "Put a rust counter on each artifact. Then destroy each artifact with mana value less than or equal to the number of rust counters on it."
+    ]
+  }
+]

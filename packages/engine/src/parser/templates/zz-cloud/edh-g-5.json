@@ -1,0 +1,52 @@
+[
+  {
+    "id": "sta.edhg5.asLongAs.ptEachEqual",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "weak": 1,
+    "cr": [
+      "CR 613.4b",
+      "CR 208.1",
+      "CR 604.1",
+      "CR 604.3"
+    ],
+    "pattern": "as long as {c:Cond} , its power and toughness are each equal to {q:Qty}",
+    "build": {
+      "kind": "static",
+      "condition": "$c",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "self"
+          },
+          "mods": [
+            {
+              "layer": "7b",
+              "power": "$q",
+              "toughness": "$q"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "as long as",
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "As long as ~ isn't attacking, its power and toughness are each equal to the number of Islands you control."
+      },
+      {
+        "text": "As long as ~ is untapped, its power and toughness are each equal to the number of artifacts you control."
+      }
+    ],
+    "counterExamples": [
+      "As long as ~ isn't attacking, its power and toughness are each equal to the number of Islands you control, plus one.",
+      "As long as ~ isn't attacking, its power is equal to the number of Islands you control.",
+      "As long as ~ isn't attacking, its toughness and power are each equal to the number of Islands you control."
+    ]
+  }
+]

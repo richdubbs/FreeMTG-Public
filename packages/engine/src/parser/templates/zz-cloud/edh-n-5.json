@@ -1,0 +1,75 @@
+[
+  {
+    "id": "sta.edhn5.aslong.cantBeEnchantedGrantCantGainControl",
+    "kind": "static",
+    "since": 5,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 611.3a",
+      "CR 303.4",
+      "CR 613.1b",
+      "CR 613.1f",
+      "CR 101.2"
+    ],
+    "pattern": "as long as {c:Cond} , {f:Filter} can't be enchanted , they have {a:Abilities} , and other players can't gain control of them . this effect doesn't remove auras already attached to those artifacts",
+    "build": {
+      "kind": "static",
+      "condition": "$c",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "each",
+            "filter": "$f"
+          },
+          "mode": "cant",
+          "action": "beEnchanted"
+        },
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "each",
+            "filter": "$f"
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "add": "$a"
+            }
+          ]
+        },
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "each",
+            "who": "opponent"
+          },
+          "mode": "cant",
+          "action": "gainControl",
+          "other": "$f"
+        }
+      ]
+    },
+    "consumes": [
+      "as long as",
+      "can't",
+      "doesn't",
+      "they",
+      "them",
+      "other"
+    ],
+    "examples": [
+      {
+        "text": "As long as ~ is attacking, noncreature artifacts you control can't be enchanted, they have hexproof, and other players can't gain control of them. This effect doesn't remove Auras already attached to those artifacts."
+      },
+      {
+        "text": "As long as you control a Goblin, artifacts you control can't be enchanted, they have hexproof, and other players can't gain control of them. This effect doesn't remove Auras already attached to those artifacts."
+      }
+    ],
+    "counterExamples": [
+      "As long as ~ is untapped, artifacts you control can't be enchanted, they have hexproof, and other players can't gain control of them.",
+      "As long as ~ is untapped, artifacts you control can't be enchanted, they have hexproof, and other players can't gain control of them. This effect doesn't remove other Auras."
+    ]
+  }
+]

@@ -1,0 +1,3 @@
+# edh-j-348 (Commander replacement worker; test/cloud/edh-j-348, golden edh-j-348-review.json): choose a card of a kind exiled this way and copy it; exchange of control with 'one of those types' and the 'exchanged this way' rider
+Chandra, Pyromaster
+Gauntlets of Chaos

@@ -1,0 +1,310 @@
+[
+  {
+    "id": "rep.edhe141.self.discardedByOpponent.battlefield.counters",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.9a",
+      "CR 614.1a",
+      "CR 614.6",
+      "CR 400.3",
+      "CR 113.6b",
+      "CR 122.1"
+    ],
+    "pattern": "if a spell or ability an opponent controls causes you to discard ~ , put it onto the battlefield with {n:Qty} +1/+1 counter[s] on it instead of putting it into your graveyard",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "hand"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "from": "hand",
+            "to": "graveyard",
+            "cause": "discard",
+            "byOpponent": true
+          },
+          "body": {
+            "b": "modify",
+            "destination": {
+              "zone": "battlefield",
+              "controller": "owner",
+              "counters": [
+                {
+                  "kind": "+1/+1",
+                  "count": "$n"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "instead"
+    ],
+    "examples": [
+      {
+        "text": "If a spell or ability an opponent controls causes you to discard ~, put it onto the battlefield with three +1/+1 counters on it instead of putting it into your graveyard."
+      },
+      {
+        "text": "If a spell or ability an opponent controls causes you to discard ~, put it onto the battlefield with a +1/+1 counter on it instead of putting it into your graveyard."
+      }
+    ],
+    "counterExamples": [
+      "If a spell or ability you control causes you to discard ~, put it onto the battlefield with two +1/+1 counters on it instead of putting it into your graveyard.",
+      "If a spell or ability an opponent controls causes you to discard ~, put it onto the battlefield tapped with two +1/+1 counters on it instead of putting it into your graveyard.",
+      "If a spell or ability an opponent controls causes you to discard ~, exile it with two +1/+1 counters on it instead of putting it into your graveyard.",
+      "If a spell or ability an opponent controls causes you to discard a card, put it onto the battlefield with two +1/+1 counters on it instead of putting it into your graveyard."
+    ]
+  },
+  {
+    "id": "eff.edhe141.choose.targetOpponent.moreLife",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 115.1",
+      "CR 601.2c",
+      "CR 602.2b",
+      "CR 102.3",
+      "CR 119.1"
+    ],
+    "pattern": "choose target opponent who has more life than you do as you activate this ability",
+    "build": {
+      "lower": "chooseTargets",
+      "what": {
+        "ref": "target",
+        "id": "",
+        "$target": {
+          "kind": "player",
+          "players": {
+            "who": "opponent",
+            "vs": {
+              "against": {
+                "ref": "you"
+              },
+              "op": ">",
+              "of": {
+                "life": true
+              },
+              "atAnnouncement": true
+            }
+          },
+          "min": 1,
+          "max": 1,
+          "text": "target opponent"
+        }
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "as"
+    ],
+    "examples": [
+      {
+        "text": "{R}, {T}: Choose target opponent who has more life than you do as you activate this ability. ~ deals 3 damage to that player."
+      },
+      {
+        "text": "{W}, {T}: Choose target opponent who has more life than you do as you activate this ability. You gain 4 life."
+      }
+    ],
+    "counterExamples": [
+      "{R}, {T}: Choose target opponent who has less life than you do as you activate this ability. ~ deals 3 damage to that player.",
+      "{R}, {T}: Choose target opponent who has more life than you do. ~ deals 3 damage to that player.",
+      "{R}, {T}: Choose target player who has more life than you do as you activate this ability. ~ deals 3 damage to that player."
+    ]
+  },
+  {
+    "id": "eff.edhe141.choose.targetOpponent.moreCreatures",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 115.1",
+      "CR 601.2c",
+      "CR 602.2b",
+      "CR 102.3",
+      "CR 109.4"
+    ],
+    "pattern": "choose target opponent who controls more creatures than you do as you activate this ability",
+    "build": {
+      "lower": "chooseTargets",
+      "what": {
+        "ref": "target",
+        "id": "",
+        "$target": {
+          "kind": "player",
+          "players": {
+            "who": "opponent",
+            "vs": {
+              "against": {
+                "ref": "you"
+              },
+              "op": ">",
+              "of": {
+                "permanents": {
+                  "types": [
+                    "Creature"
+                  ]
+                }
+              },
+              "atAnnouncement": true
+            }
+          },
+          "min": 1,
+          "max": 1,
+          "text": "target opponent"
+        }
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "as"
+    ],
+    "examples": [
+      {
+        "text": "{G}, {T}: Choose target opponent who controls more creatures than you do as you activate this ability. Create a 3/3 green Beast creature token."
+      },
+      {
+        "text": "{G}, {T}: Choose target opponent who controls more creatures than you do as you activate this ability. Draw a card."
+      }
+    ],
+    "counterExamples": [
+      "{G}, {T}: Choose target opponent who controls fewer creatures than you do as you activate this ability. Draw a card.",
+      "{G}, {T}: Choose target opponent who controls more lands than you do as you activate this ability. Draw a card.",
+      "{G}, {T}: Choose target opponent who controls more creatures than you do. Draw a card."
+    ]
+  },
+  {
+    "id": "eff.edhe141.choose.targetOpponent.twoMoreCardsInHand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 115.1",
+      "CR 601.2c",
+      "CR 602.2b",
+      "CR 102.3",
+      "CR 402.1"
+    ],
+    "pattern": "choose target opponent who has at least two more cards in hand than you do as you activate this ability",
+    "build": {
+      "lower": "chooseTargets",
+      "what": {
+        "ref": "target",
+        "id": "",
+        "$target": {
+          "kind": "player",
+          "players": {
+            "who": "opponent",
+            "vs": {
+              "against": {
+                "ref": "you"
+              },
+              "op": ">",
+              "of": {
+                "cards": "hand"
+              },
+              "margin": 2,
+              "atAnnouncement": true
+            }
+          },
+          "min": 1,
+          "max": 1,
+          "text": "target opponent"
+        }
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "as",
+      "at least"
+    ],
+    "examples": [
+      {
+        "text": "{U}, {T}: Choose target opponent who has at least two more cards in hand than you do as you activate this ability. You gain 3 life."
+      },
+      {
+        "text": "{U}, {T}: Choose target opponent who has at least two more cards in hand than you do as you activate this ability. Draw two cards."
+      }
+    ],
+    "counterExamples": [
+      "{U}, {T}: Choose target opponent who has at least three more cards in hand than you do as you activate this ability. Draw a card.",
+      "{U}, {T}: Choose target opponent who has more cards in hand than you do as you activate this ability. Draw a card.",
+      "{U}, {T}: Choose target opponent who has at least two fewer cards in hand than you do as you activate this ability. Draw a card."
+    ]
+  },
+  {
+    "id": "eff.edhe141.choose.targetOpponent.twoFewerCreatureCardsInGraveyard",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 115.1",
+      "CR 601.2c",
+      "CR 602.2b",
+      "CR 102.3",
+      "CR 404.1"
+    ],
+    "pattern": "choose target opponent who has at least two fewer creature cards in their graveyard than you do as you activate this ability",
+    "build": {
+      "lower": "chooseTargets",
+      "what": {
+        "ref": "target",
+        "id": "",
+        "$target": {
+          "kind": "player",
+          "players": {
+            "who": "opponent",
+            "vs": {
+              "against": {
+                "ref": "you"
+              },
+              "op": "<",
+              "of": {
+                "cards": "graveyard",
+                "filter": {
+                  "types": [
+                    "Creature"
+                  ]
+                }
+              },
+              "margin": 2,
+              "atAnnouncement": true
+            }
+          },
+          "min": 1,
+          "max": 1,
+          "text": "target opponent"
+        }
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "as",
+      "at least"
+    ],
+    "examples": [
+      {
+        "text": "{B}, {T}: Choose target opponent who has at least two fewer creature cards in their graveyard than you do as you activate this ability. You gain 3 life."
+      },
+      {
+        "text": "{B}, {T}: Choose target opponent who has at least two fewer creature cards in their graveyard than you do as you activate this ability. Draw a card."
+      }
+    ],
+    "counterExamples": [
+      "{B}, {T}: Choose target opponent who has at least three fewer creature cards in their graveyard than you do as you activate this ability. Draw a card.",
+      "{B}, {T}: Choose target opponent who has at least two fewer creature cards in their hand than you do as you activate this ability. Draw a card.",
+      "{B}, {T}: Choose target opponent who has at least two more creature cards in their graveyard than you do as you activate this ability. Draw a card."
+    ]
+  }
+]

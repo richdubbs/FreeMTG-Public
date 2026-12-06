@@ -1,0 +1,3 @@
+# edh-j-661 (replacement round of group B/D, round 661; test/cloud/edh-j-661, golden edh-j-661-review.json): name stickers counted by their letters, a Aura-to-be returning a creature card and attaching
+Fight the _____ Fight
+Last Voyage of the _____

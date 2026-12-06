@@ -1,0 +1,161 @@
+[
+  {
+    "id": "eff.edhj333.gy.castOne.thatPlayersGraveyard.anyColor",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 601.3",
+      "CR 404.1",
+      "CR 611.2a",
+      "CR 609.4b"
+    ],
+    "pattern": "you may cast ( a | an ) {f:Filter} from that player 's graveyard this turn , and you may spend mana as though it were mana of any color to cast that spell",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "cast",
+          "of": "$f",
+          "from": "graveyard",
+          "single": true,
+          "graveyardOf": {
+            "ref": "event",
+            "role": "recipient"
+          },
+          "anyManaColor": true
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "may",
+      "as though"
+    ],
+    "examples": [
+      {
+        "text": "Whenever this creature deals combat damage to a player, you may cast a creature spell from that player's graveyard this turn, and you may spend mana as though it were mana of any color to cast that spell."
+      },
+      {
+        "text": "Whenever this creature deals combat damage to a player, you may cast an artifact spell from that player's graveyard this turn, and you may spend mana as though it were mana of any color to cast that spell."
+      }
+    ],
+    "counterExamples": [
+      "Whenever this creature deals combat damage to a player, you may cast a creature spell from your graveyard this turn, and you may spend mana as though it were mana of any color to cast that spell.",
+      "Whenever this creature deals combat damage to a player, you may cast a creature spell from that player's hand this turn, and you may spend mana as though it were mana of any color to cast that spell.",
+      "Whenever this creature deals combat damage to a player, you may cast creature spells from that player's graveyard this turn, and you may spend mana as though it were mana of any color to cast that spell."
+    ]
+  },
+  {
+    "id": "eff.edhj333.cast.fromHand.withSuspend",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2g",
+      "CR 601.2",
+      "CR 702.62a"
+    ],
+    "pattern": "you may cast a spell with suspend from your hand",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              {
+                "keyword": "suspend"
+              }
+            ],
+            "notTypes": [
+              "Land"
+            ],
+            "zone": "hand",
+            "owner": "you",
+            "isCard": true
+          }
+        },
+        "min": 0,
+        "max": 1,
+        "as": "cast"
+      },
+      {
+        "op": "cast",
+        "who": {
+          "ref": "you"
+        },
+        "what": {
+          "ref": "bound",
+          "name": "cast"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "may",
+      "suspend"
+    ],
+    "examples": [
+      {
+        "text": "{T}: You may cast a spell with suspend from your hand. If you do, pay its suspend cost rather than its mana cost."
+      },
+      {
+        "text": "When ~ enters, you may cast a spell with suspend from your hand. If you do, pay its suspend cost rather than its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "{T}: You may cast a spell with suspend from your hand.",
+      "{T}: You may cast a spell with flash from your hand. If you do, pay its suspend cost rather than its mana cost.",
+      "{T}: You may cast a spell with suspend from your graveyard. If you do, pay its suspend cost rather than its mana cost."
+    ]
+  },
+  {
+    "id": "rid.edhj333.ifYouDo.payInstead.suspendCost",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 118.9",
+      "CR 702.62a",
+      "CR 608.2c"
+    ],
+    "pattern": "if you do , pay its suspend cost rather than its mana cost",
+    "build": {
+      "$patchPrevious": {
+        "costChange": {
+          "kind": "set",
+          "suspendCost": true
+        }
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "if",
+      "rather than"
+    ],
+    "examples": [
+      {
+        "text": "{T}: You may cast a spell with suspend from your hand. If you do, pay its suspend cost rather than its mana cost."
+      },
+      {
+        "text": "When ~ enters, you may cast a spell with suspend from your hand. If you do, pay its suspend cost rather than its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "{T}: You may cast a spell with suspend from your hand. If you do, pay its suspend cost.",
+      "{T}: You may cast a spell with suspend from your hand. If you do, pay its flashback cost rather than its mana cost.",
+      "{T}: Draw a card. If you do, pay its suspend cost rather than its mana cost."
+    ]
+  }
+]

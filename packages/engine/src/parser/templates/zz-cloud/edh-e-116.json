@@ -1,0 +1,194 @@
+[
+  {
+    "id": "eff.edhe116.eachPlayer.exileTopFaceDown.linked",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.13a",
+      "CR 406.3",
+      "CR 607.2a",
+      "CR 101.4"
+    ],
+    "pattern": "each player exiles the top card of their library face down",
+    "build": {
+      "op": "forEach",
+      "over": {
+        "ref": "each",
+        "who": "player"
+      },
+      "as": "p",
+      "do": [
+        {
+          "op": "move",
+          "what": {
+            "ref": "topCards",
+            "player": {
+              "ref": "iterating"
+            },
+            "count": 1
+          },
+          "to": {
+            "zone": "exile",
+            "faceDown": true
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "each",
+      "face down",
+      "their"
+    ],
+    "examples": [
+      {
+        "text": "{2}, {T}: Each player exiles the top card of their library face down."
+      },
+      {
+        "text": "At the beginning of your upkeep, each player exiles the top card of their library face down."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Each opponent exiles the top card of their library face down.",
+      "{T}: Each player exiles the top card of their library.",
+      "{T}: Each player exiles the top two cards of their library face down."
+    ]
+  },
+  {
+    "id": "eff.edhe116.eachPlayer.turnLinkedFaceUp.putPermanents",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 406.3",
+      "CR 607.2a",
+      "CR 701.40a",
+      "CR 110.2a",
+      "CR 400.7"
+    ],
+    "pattern": "each player turns face up all cards they own exiled with ~ , then puts all permanent cards among them onto the battlefield",
+    "build": [
+      {
+        "op": "changeFace",
+        "what": {
+          "ref": "linked",
+          "link": "exiled"
+        },
+        "to": "faceUp",
+        "inExile": true
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "exile",
+            "is": {
+              "ref": "linked",
+              "link": "exiled"
+            },
+            "types": [
+              "Artifact",
+              "Battle",
+              "Creature",
+              "Enchantment",
+              "Land",
+              "Planeswalker"
+            ],
+            "isCard": true
+          }
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": "owner"
+        }
+      }
+    ],
+    "consumes": [
+      "each",
+      "all",
+      "their",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "{2}, {T}: Each player exiles the top card of their library face down.\n{5}, {T}: Each player turns face up all cards they own exiled with this artifact, then puts all permanent cards among them onto the battlefield."
+      },
+      {
+        "text": "At the beginning of your upkeep, each player exiles the top card of their library face down.\n{4}, {T}: Each player turns face up all cards they own exiled with this artifact, then puts all permanent cards among them onto the battlefield."
+      }
+    ],
+    "counterExamples": [
+      "{7}, {T}, Sacrifice this artifact: Each opponent turns face up all cards they own exiled with this artifact, then puts all permanent cards among them onto the battlefield.",
+      "{7}, {T}, Sacrifice this artifact: Each player turns face up all cards they own exiled with this artifact, then puts all permanent cards among them into their hand."
+    ]
+  },
+  {
+    "id": "eff.edhe116.forEachOpponent.exile.controllerDraws",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 102.3",
+      "CR 115.1",
+      "CR 601.2c",
+      "CR 406.1",
+      "CR 608.2c",
+      "CR 121.1",
+      "CR 400.7"
+    ],
+    "pattern": "for each opponent , exile {o:OppTarget} . for each permanent exiled this way , its controller draws a card",
+    "build": [
+      {
+        "op": "move",
+        "what": "$o",
+        "to": {
+          "zone": "exile"
+        },
+        "as": "exiledThisWay"
+      },
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "bound",
+          "name": "exiledThisWay"
+        },
+        "as": "gone",
+        "do": [
+          {
+            "op": "draw",
+            "who": {
+              "ref": "controllerOf",
+              "object": {
+                "ref": "bound",
+                "name": "gone"
+              }
+            },
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "priority": 2,
+    "consumes": [
+      "each",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, for each opponent, exile up to one target permanent that player controls with mana value 3 or greater. For each permanent exiled this way, its controller draws a card."
+      },
+      {
+        "text": "When ~ enters, for each opponent, exile up to one target nonland permanent that player controls. For each permanent exiled this way, its controller draws a card."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, for each opponent, exile up to one target nonland permanent that player controls. For each permanent exiled this way, you draw a card.",
+      "When ~ enters, for each opponent, exile up to one target nonland permanent that player controls. For each creature exiled this way, its controller draws a card.",
+      "When ~ enters, for each opponent, return up to one target nonland permanent that player controls to its owner's hand. For each permanent exiled this way, its controller draws a card."
+    ]
+  }
+]

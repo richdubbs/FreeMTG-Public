@@ -1,0 +1,301 @@
+[
+  {
+    "id": "sta.edhe100.cantBeBlocked.defenderControlsMost",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 509.1b",
+      "CR 506.2",
+      "CR 604.1",
+      "CR 611.3a"
+    ],
+    "pattern": "~ can't be blocked as long as defending player controls the most {f:Filter} or is tied for the most",
+    "build": {
+      "s": "restrict",
+      "subject": {
+        "ref": "self"
+      },
+      "mode": "cant",
+      "action": "beBlocked",
+      "when": {
+        "cond": "compare",
+        "left": {
+          "q": "count",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "controller": {
+                "ref": "defending"
+              },
+              "anyOf": [
+                "$f"
+              ]
+            }
+          }
+        },
+        "op": ">=",
+        "right": {
+          "q": "mostByController",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "anyOf": [
+                "$f"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "consumes": [
+      "as long as",
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "~ can't be blocked as long as defending player controls the most Goblins or is tied for the most."
+      },
+      {
+        "text": "~ can't be blocked as long as defending player controls the most artifacts or is tied for the most."
+      }
+    ],
+    "counterExamples": [
+      "~ can't be blocked as long as defending player controls the most Goblins.",
+      "~ can't be blocked as long as you control the most Goblins or are tied for the most.",
+      "~ can't block as long as defending player controls the most Goblins or is tied for the most."
+    ]
+  },
+  {
+    "id": "sta.edhe100.cantBeBlocked.unlessDefenderSharesType",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 509.1b",
+      "CR 506.2",
+      "CR 604.1",
+      "CR 205.3m"
+    ],
+    "pattern": "~ can't be blocked unless defending player controls {n:Count} or more creatures that share a creature type",
+    "build": {
+      "s": "restrict",
+      "subject": {
+        "ref": "self"
+      },
+      "mode": "cant",
+      "action": "beBlocked",
+      "when": {
+        "cond": "not",
+        "of": {
+          "cond": "compare",
+          "left": {
+            "q": "mostSharingCreatureType",
+            "among": {
+              "ref": "each",
+              "filter": {
+                "types": [
+                  "Creature"
+                ],
+                "controller": {
+                  "ref": "defending"
+                }
+              }
+            }
+          },
+          "op": ">=",
+          "right": "$n"
+        }
+      }
+    },
+    "consumes": [
+      "unless",
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "~ can't be blocked unless defending player controls four or more creatures that share a creature type."
+      },
+      {
+        "text": "~ can't be blocked unless defending player controls five or more creatures that share a creature type."
+      }
+    ],
+    "counterExamples": [
+      "~ can't be blocked unless you control three or more creatures that share a creature type.",
+      "~ can't block unless defending player controls three or more creatures that share a creature type.",
+      "~ can't be blocked unless defending player controls three or more creatures."
+    ]
+  },
+  {
+    "id": "abl.edhe100.pump.aslong.blockedByN",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 509.1a",
+      "CR 509.3",
+      "CR 604.1",
+      "CR 611.3a",
+      "CR 613.4c"
+    ],
+    "pattern": "~ gets {pt:PT} as long as {n:Count} or more creatures are blocking it",
+    "build": {
+      "kind": "static",
+      "condition": {
+        "cond": "compare",
+        "left": {
+          "q": "count",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "blockingObject": {
+                "ref": "self"
+              }
+            }
+          }
+        },
+        "op": ">=",
+        "right": "$n"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "self"
+          },
+          "mods": [
+            {
+              "layer": "7c",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "as long as"
+    ],
+    "examples": [
+      {
+        "text": "~ gets -1/-0 as long as three or more creatures are blocking it."
+      },
+      {
+        "text": "~ gets +1/+1 as long as four or more creatures are blocking it."
+      }
+    ],
+    "counterExamples": [
+      "~ gets -1/-0 as long as three or more creatures are blocking ~.",
+      "~ gets -1/-0 as long as you control three or more creatures.",
+      "~ gets -1/-0 as long as a creature is blocking it.",
+      "Equipped creature gets -1/-0 as long as three or more creatures are blocking it.",
+      "Enchanted creature gets +3/+0 as long as three or more creatures are blocking it."
+    ]
+  },
+  {
+    "id": "sta.edhe100.prevent.youAndPerms.byFilter",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 615.1a",
+      "CR 120.3",
+      "CR 604.1",
+      "CR 201.2"
+    ],
+    "pattern": "prevent all damage that would be dealt to you and permanents you control by {g:Filter}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "source": "$g",
+            "recipient": {
+              "player": "you",
+              "object": {
+                "controller": "you"
+              }
+            }
+          },
+          "body": {
+            "b": "prevent",
+            "amount": "all"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "prevent",
+      "all",
+      "would"
+    ],
+    "examples": [
+      {
+        "text": "Prevent all damage that would be dealt to you and permanents you control by red sources."
+      },
+      {
+        "text": "Prevent all damage that would be dealt to you and permanents you control by creatures your opponents control."
+      }
+    ],
+    "counterExamples": [
+      "Prevent all damage that would be dealt to you by red sources.",
+      "Prevent all damage that would be dealt to you and permanents you control this turn by red sources.",
+      "Prevent all combat damage that would be dealt to you and permanents you control by red sources."
+    ]
+  },
+  {
+    "id": "sta.edhe100.aslong.cast.self.flash",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 601.3b",
+      "CR 702.8a",
+      "CR 604.1",
+      "CR 611.3a"
+    ],
+    "pattern": "as long as {c:Cond} , you may cast ~ as though it had flash",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "hand"
+      ],
+      "condition": "$c",
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "haveFlash",
+          "of": {
+            "self": true
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "as long as",
+      "may",
+      "as though"
+    ],
+    "examples": [
+      {
+        "text": "As long as you control a Wizard, you may cast ~ as though it had flash."
+      },
+      {
+        "text": "As long as there are four or more instant cards in your graveyard, you may cast ~ as though it had flash."
+      }
+    ],
+    "counterExamples": [
+      "As long as you control a Wizard, you may cast ~ as though it had haste.",
+      "As long as you control a Wizard, you may cast ~.",
+      "As long as you control a Wizard, you may cast ~ as though it had flash if you pay {2} more to cast it."
+    ]
+  }
+]

@@ -1,0 +1,55 @@
+[
+  {
+    "id": "sta.edhj510.cast.self.flash.ifCastUsingTeamwork",
+    "kind": "static",
+    "since": 510,
+    "status": "stable",
+    "cr": [
+      "CR 601.3b",
+      "CR 601.2b",
+      "CR 702.194b",
+      "CR 702.8a",
+      "CR 604.1"
+    ],
+    "pattern": "you may cast ~ as though it had flash if ( it's | it is ) cast using teamwork",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "hand"
+      ],
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "haveFlash",
+          "of": {
+            "self": true
+          },
+          "ifCastUsing": "teamwork"
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "as though",
+      "if",
+      "cast using"
+    ],
+    "examples": [
+      {
+        "text": "You may cast this spell as though it had flash if it is cast using teamwork."
+      },
+      {
+        "text": "You may cast ~ as though it had flash if it is cast using teamwork."
+      }
+    ],
+    "counterExamples": [
+      "You may cast this spell as though it had flash if it is cast using teamwork and X is 3 or less.",
+      "You may cast this spell as though it had haste if it is cast using teamwork.",
+      "You may cast this spell as though it had flash if it targets a creature.",
+      "You may cast this spell as though it had flash if it is cast using kicker."
+    ]
+  }
+]

@@ -1,0 +1,431 @@
+[
+  {
+    "id": "eff.edhf21.lookTop.exileUpToTwoCreatures.opponentMayTakeOne.restYours",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20e",
+      "CR 406.1",
+      "CR 701.24a",
+      "CR 110.2",
+      "CR 608.2d"
+    ],
+    "pattern": "look at the top {n:Qty} cards of your library , exile up to two creature cards from among them , then shuffle . target opponent may choose one of the exiled cards and put it onto the battlefield under their control . put the rest onto the battlefield under your control",
+    "build": [
+      {
+        "op": "look",
+        "who": {
+          "ref": "you"
+        },
+        "at": {
+          "ref": "topCards",
+          "player": {
+            "ref": "you"
+          },
+          "count": "$n"
+        },
+        "as": "looked"
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "looked"
+            },
+            "zone": "library",
+            "types": [
+              "Creature"
+            ]
+          }
+        },
+        "min": 0,
+        "max": 2,
+        "as": "challenged"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "challenged"
+        },
+        "to": {
+          "zone": "exile"
+        }
+      },
+      {
+        "op": "shuffle",
+        "who": {
+          "ref": "you"
+        }
+      },
+      {
+        "op": "may",
+        "who": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "player",
+            "players": {
+              "who": "opponent"
+            },
+            "min": 1,
+            "max": 1,
+            "text": "target opponent"
+          }
+        },
+        "do": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "target",
+              "id": "",
+              "$target": {
+                "kind": "player",
+                "players": {
+                  "who": "opponent"
+                },
+                "min": 1,
+                "max": 1,
+                "text": "target opponent"
+              }
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "is": {
+                  "ref": "bound",
+                  "name": "challenged"
+                },
+                "zone": "exile"
+              }
+            },
+            "min": 1,
+            "max": 1,
+            "as": "taken"
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "taken"
+            },
+            "to": {
+              "zone": "battlefield",
+              "controller": {
+                "ref": "target",
+                "id": "",
+                "$target": {
+                  "kind": "player",
+                  "players": {
+                    "who": "opponent"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "text": "target opponent"
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "challenged"
+            },
+            "zone": "exile"
+          }
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          }
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "up to",
+      "then",
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, look at the top seven cards of your library, exile up to two creature cards from among them, then shuffle. Target opponent may choose one of the exiled cards and put it onto the battlefield under their control. Put the rest onto the battlefield under your control."
+      },
+      {
+        "text": "{5}, {T}: Look at the top four cards of your library, exile up to two creature cards from among them, then shuffle. Target opponent may choose one of the exiled cards and put it onto the battlefield under their control. Put the rest onto the battlefield under your control."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, look at the top seven cards of your library, exile up to two creature cards from among them, then shuffle. Target opponent may choose one of the exiled cards and put it onto the battlefield under their control.",
+      "When ~ enters, look at the top seven cards of your library, exile up to two creature cards from among them, then shuffle. Target opponent may choose one of the exiled cards and put it onto the battlefield under their control. Put the rest into your hand.",
+      "When ~ enters, look at the top seven cards of your library, exile up to two land cards from among them, then shuffle. Target opponent may choose one of the exiled cards and put it onto the battlefield under their control. Put the rest onto the battlefield under your control."
+    ]
+  },
+  {
+    "id": "eff.edhf21.chooseNumberAndColor.opponentReveals.exactCount.draw",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 107.1",
+      "CR 105.1",
+      "CR 701.20a",
+      "CR 608.2c"
+    ],
+    "pattern": "choose a number greater than 0 and a color . target opponent reveals their hand . if that opponent reveals exactly the chosen number of cards of the chosen color , you draw {n:Qty} card[s]",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "number",
+        "min": 1,
+        "as": "chosenNumber",
+        "link": "chosenNumber"
+      },
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "color",
+        "as": "chosenColor",
+        "link": "color"
+      },
+      {
+        "op": "reveal",
+        "who": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "player",
+            "players": {
+              "who": "opponent"
+            },
+            "min": 1,
+            "max": 1,
+            "text": "target opponent"
+          }
+        },
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": {
+              "ref": "target",
+              "id": "",
+              "$target": {
+                "kind": "player",
+                "players": {
+                  "who": "opponent"
+                },
+                "min": 1,
+                "max": 1,
+                "text": "target opponent"
+              }
+            }
+          }
+        }
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "compare",
+          "left": {
+            "q": "count",
+            "of": {
+              "ref": "each",
+              "filter": {
+                "chosen": {
+                  "link": "color",
+                  "quality": "color"
+                },
+                "zone": "hand",
+                "owner": {
+                  "ref": "target",
+                  "id": "",
+                  "$target": {
+                    "kind": "player",
+                    "players": {
+                      "who": "opponent"
+                    },
+                    "min": 1,
+                    "max": 1,
+                    "text": "target opponent"
+                  }
+                },
+                "isCard": true
+              }
+            }
+          },
+          "op": "==",
+          "right": {
+            "q": "chosenNumber",
+            "link": "chosenNumber"
+          }
+        },
+        "then": [
+          {
+            "op": "draw",
+            "who": {
+              "ref": "you"
+            },
+            "count": "$n"
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "chosen",
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "{2}, {T}: Choose a number greater than 0 and a color. Target opponent reveals their hand. If that opponent reveals exactly the chosen number of cards of the chosen color, you draw two cards."
+      },
+      {
+        "text": "When ~ enters, choose a number greater than 0 and a color. Target opponent reveals their hand. If that opponent reveals exactly the chosen number of cards of the chosen color, you draw three cards."
+      }
+    ],
+    "counterExamples": [
+      "{2}, {T}: Choose a number greater than 0 and a color. Target opponent reveals their hand.",
+      "{2}, {T}: Choose a number and a color. Target opponent reveals their hand. If that opponent reveals exactly the chosen number of cards of the chosen color, you draw two cards.",
+      "{2}, {T}: Choose a number greater than 0 and a color. Target opponent reveals their hand. If that opponent reveals at least the chosen number of cards of the chosen color, you draw two cards."
+    ]
+  },
+  {
+    "id": "eff.edhf21.revealTop.opponentExilesNonland.restHand.opponentMayCastFree",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 608.2d",
+      "CR 406.1",
+      "CR 118.9",
+      "CR 601.2"
+    ],
+    "pattern": "reveal the top {n:Qty} cards of your library . an opponent exiles a nonland card from among them , then you put the rest into your hand . that opponent may cast the exiled card without paying its mana cost",
+    "build": [
+      {
+        "op": "reveal",
+        "who": {
+          "ref": "you"
+        },
+        "what": {
+          "ref": "topCards",
+          "player": {
+            "ref": "you"
+          },
+          "count": "$n"
+        },
+        "as": "revealed"
+      },
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "opponent",
+        "as": "chosenPlayer"
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "bound",
+          "name": "chosenPlayer"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "revealed"
+            },
+            "zone": "library",
+            "notTypes": [
+              "Land"
+            ]
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "allured"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "allured"
+        },
+        "to": {
+          "zone": "exile"
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "revealed"
+            },
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "hand"
+        }
+      },
+      {
+        "op": "cast",
+        "who": {
+          "ref": "bound",
+          "name": "chosenPlayer"
+        },
+        "what": {
+          "ref": "bound",
+          "name": "allured"
+        },
+        "free": true,
+        "optional": true
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "then",
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, reveal the top four cards of your library. An opponent exiles a nonland card from among them, then you put the rest into your hand. That opponent may cast the exiled card without paying its mana cost."
+      },
+      {
+        "text": "{4}, {T}: Reveal the top five cards of your library. An opponent exiles a nonland card from among them, then you put the rest into your hand. That opponent may cast the exiled card without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, reveal the top four cards of your library. An opponent exiles a nonland card from among them, then you put the rest into your hand.",
+      "When ~ enters, reveal the top four cards of your library. An opponent exiles a nonland card from among them, then you put the rest into your graveyard. That opponent may cast the exiled card without paying its mana cost.",
+      "When ~ enters, reveal the top four cards of your library. You exile a nonland card from among them, then you put the rest into your hand. That opponent may cast the exiled card without paying its mana cost."
+    ]
+  }
+]

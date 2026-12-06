@@ -1,0 +1,98 @@
+// Dina, Essence Brewer — Witherbloom Pestilence Upgraded
+// Format: Commander
+// Cover: Dina, Essence Brewer
+// Notes: Draws cards on every turn cycle by sacrificing recurring creatures, then feeds undercosted giants like Daemogoth Titan and Yargle and Multani into Dina to gain massive chunks of life and counters. Closes out the game through life-gain drain engines like Vito and Dina, Soul Steeper or an overwhelming trampling overrun with Blossoming Bogbeast and Jarad.
+
+Commander
+1 Dina, Essence Brewer
+
+Main
+1 Abrupt Decay
+1 Agadeem's Awakening // Agadeem, the Undercrypt
+1 Arcane Signet
+1 Assassin's Trophy
+1 Bala Ged Recovery // Bala Ged Sanctuary
+1 Bastion of Remembrance
+1 Beast Within
+1 Beledros Witherbloom
+1 Birds of Paradise
+1 Bitter Triumph
+1 Bitterblossom
+1 Blood Artist
+1 Bloodghast
+1 Blossoming Bogbeast
+1 Bojuka Bog
+1 Boseiju, Who Endures
+1 Carrion Feeder
+1 Command Tower
+1 Corpsejack Menace
+1 Culling Ritual
+1 Daemogoth Titan
+1 Daemogoth Woe-Eater
+1 Deathcap Glade
+1 Defiling Daemogoth
+1 Delighted Halfling
+1 Dina, Soul Steeper
+1 Disciple of Freyalise // Garden of Freyalise
+1 Exotic Orchard
+1 Fabled Passage
+1 Farseek
+1 Fell the Profane // Fell Mire
+6 Forest
+1 Golgari Signet
+1 Greater Good
+1 Heroic Intervention
+1 High Market
+1 Infernal Grasp
+1 Jadar, Ghoulcaller of Nephalia
+1 Jarad, Golgari Lich Lord
+1 Llanowar Wastes
+1 Malakir Rebirth // Malakir Mire
+1 Marauding Blight-Priest
+1 Marionette Apprentice
+1 Moldervine Reclamation
+1 Morbid Opportunist
+1 Nature's Lore
+1 Nether Traitor
+1 Night's Whisper
+1 Ophiomancer
+1 Overgrown Tomb
+1 Path of Ancestry
+1 Phyrexian Tower
+1 Phytotitan
+1 Plumb the Forbidden
+1 Prismatic Vista
+1 Reassembling Skeleton
+1 Rotting Regisaur
+1 Sakura-Tribe Elder
+1 Shakedown Heavy
+1 Shifting Woodland
+1 Skullclamp
+1 Sol Ring
+1 Stensian Sanguinist // Exsanguinate
+6 Swamp
+1 Sylvan Library
+1 Takenuma, Abandoned Mire
+1 Talisman of Resilience
+1 Tamiyo's Safekeeping
+1 Tear Asunder
+1 Tend the Pests
+1 Tendershoot Dryad
+1 The Ozolith
+1 Three Visits
+1 Toxic Deluge
+1 Trudge Garden
+1 Twilight Mire
+1 Umbral Collar Zealot
+1 Underground Mortuary
+1 Undergrowth Stadium
+1 Verdant Catacombs
+1 Viscera Seer
+1 Vito, Thorn of the Dusk Rose
+1 Wastewood Verge
+1 Wight of the Reliquary
+1 Woe Strider
+1 Woodland Cemetery
+1 Yahenni, Undying Partisan
+1 Yargle and Multani
+1 Zulaport Cutthroat

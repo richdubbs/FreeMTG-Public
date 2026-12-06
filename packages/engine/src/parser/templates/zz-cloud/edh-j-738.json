@@ -1,0 +1,21 @@
+[
+  {
+    "id": "eff.edhj738.getTicketsN",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": ["CR 107.17", "CR 122.1"],
+    "pattern": "you get {n:Qty} {tk}",
+    "build": { "op": "putCounters", "on": { "ref": "you" }, "kind": "ticket", "count": "$n" },
+    "examples": [
+      { "text": "When ~ dies, you get seven {TK}." },
+      { "text": "Whenever ~ attacks, you get six {TK}. Draw a card." }
+    ],
+    "counterExamples": [
+      "When ~ dies, you get {TK}{TK}.",
+      "When ~ dies, you get seven {E}.",
+      "When ~ dies, you get seven {TK} for each creature you control."
+    ]
+  }
+]

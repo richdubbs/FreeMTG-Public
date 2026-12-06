@@ -1,0 +1,990 @@
+[
+  {
+    "id": "eff.edhf31.youSearch.anyCard.hand.shuffle",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.23a",
+      "CR 109.5",
+      "CR 701.24a",
+      "CR 700.2e"
+    ],
+    "pattern": "you search your library for a card , put that card into your hand , then shuffle",
+    "build": [
+      {
+        "op": "search",
+        "who": {
+          "ref": "you"
+        },
+        "zone": "library",
+        "filter": {},
+        "max": 1,
+        "as": "search"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "search"
+        },
+        "to": {
+          "zone": "hand"
+        }
+      },
+      {
+        "op": "shuffle",
+        "who": {
+          "ref": "you"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, you search your library for a card, put that card into your hand, then shuffle."
+      },
+      {
+        "text": "{6}, {T}: You search your library for a card, put that card into your hand, then shuffle."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, you search your library for a card, put that card into your hand.",
+      "When ~ enters, you search your library for a card, put that card into your graveyard, then shuffle."
+    ]
+  },
+  {
+    "id": "eff.edhf31.shufflePermanents.revealThatMany.permanentsThenAuras.restBottom",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.24a",
+      "CR 701.20a",
+      "CR 608.2c",
+      "CR 303.4f",
+      "CR 110.4",
+      "CR 400.7"
+    ],
+    "pattern": "shuffle all permanents you own into your library , then reveal that many cards from the top of your library . put all non-aura permanent cards revealed this way onto the battlefield , then do the same for aura cards , then put the rest on the bottom of your library in a random order",
+    "build": [
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "owner": "you"
+          }
+        },
+        "to": {
+          "zone": "library",
+          "owner": {
+            "ref": "you"
+          }
+        },
+        "as": "shuffled"
+      },
+      {
+        "op": "shuffle",
+        "who": {
+          "ref": "you"
+        }
+      },
+      {
+        "op": "reveal",
+        "who": {
+          "ref": "you"
+        },
+        "what": {
+          "ref": "topCards",
+          "player": {
+            "ref": "you"
+          },
+          "count": {
+            "q": "resultCount",
+            "step": "shuffled"
+          }
+        },
+        "as": "glimpsed"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "glimpsed"
+            },
+            "zone": "library",
+            "notSubtypes": [
+              "Aura"
+            ],
+            "types": [
+              "Artifact",
+              "Battle",
+              "Creature",
+              "Enchantment",
+              "Land",
+              "Planeswalker"
+            ]
+          }
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          }
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "glimpsed"
+            },
+            "zone": "library",
+            "subtypes": [
+              "Aura"
+            ]
+          }
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          }
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "glimpsed"
+            },
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "library",
+          "position": "bottom",
+          "order": "random"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "all",
+      "then",
+      "that many",
+      "this way",
+      "same",
+      "random"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, shuffle all permanents you own into your library, then reveal that many cards from the top of your library. Put all non-Aura permanent cards revealed this way onto the battlefield, then do the same for Aura cards, then put the rest on the bottom of your library in a random order."
+      },
+      {
+        "text": "{7}, {T}: Shuffle all permanents you own into your library, then reveal that many cards from the top of your library. Put all non-Aura permanent cards revealed this way onto the battlefield, then do the same for Aura cards, then put the rest on the bottom of your library in a random order."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, shuffle all permanents you own into your library, then reveal that many cards from the top of your library. Put all non-Aura permanent cards revealed this way onto the battlefield, then do the same for Aura cards.",
+      "When ~ enters, shuffle all permanents you own into your library, then reveal that many cards from the top of your library. Put all non-Aura permanent cards revealed this way into your hand, then do the same for Aura cards, then put the rest on the bottom of your library in a random order."
+    ]
+  },
+  {
+    "id": "eff.edhf31.searchBasicLandTypeLands.tapped.lookDomain.upToOneTop.restBottom",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.23a",
+      "CR 305.6",
+      "CR 701.20e",
+      "CR 701.24a",
+      "CR 608.2c"
+    ],
+    "pattern": "search your library for up to two land cards that each have a basic land type , put them onto the battlefield tapped , then shuffle . look at the top x cards of your library , where x is the number of basic land types among lands you control . put up to one of them on top of your library and the rest on the bottom of your library in a random order",
+    "build": [
+      {
+        "op": "search",
+        "who": {
+          "ref": "you"
+        },
+        "zone": "library",
+        "filter": {
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Plains",
+            "Island",
+            "Swamp",
+            "Mountain",
+            "Forest"
+          ]
+        },
+        "min": 0,
+        "max": 2,
+        "as": "surveyed"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "surveyed"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          },
+          "tapped": true
+        }
+      },
+      {
+        "op": "shuffle",
+        "who": {
+          "ref": "you"
+        }
+      },
+      {
+        "op": "look",
+        "who": {
+          "ref": "you"
+        },
+        "at": {
+          "ref": "topCards",
+          "player": {
+            "ref": "you"
+          },
+          "count": {
+            "q": "math",
+            "op": "+",
+            "args": [
+              {
+                "q": "math",
+                "op": "min",
+                "args": [
+                  1,
+                  {
+                    "q": "count",
+                    "of": {
+                      "ref": "each",
+                      "filter": {
+                        "types": [
+                          "Land"
+                        ],
+                        "controller": "you",
+                        "subtypes": [
+                          "Plains"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "math",
+                "op": "min",
+                "args": [
+                  1,
+                  {
+                    "q": "count",
+                    "of": {
+                      "ref": "each",
+                      "filter": {
+                        "types": [
+                          "Land"
+                        ],
+                        "controller": "you",
+                        "subtypes": [
+                          "Island"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "math",
+                "op": "min",
+                "args": [
+                  1,
+                  {
+                    "q": "count",
+                    "of": {
+                      "ref": "each",
+                      "filter": {
+                        "types": [
+                          "Land"
+                        ],
+                        "controller": "you",
+                        "subtypes": [
+                          "Swamp"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "math",
+                "op": "min",
+                "args": [
+                  1,
+                  {
+                    "q": "count",
+                    "of": {
+                      "ref": "each",
+                      "filter": {
+                        "types": [
+                          "Land"
+                        ],
+                        "controller": "you",
+                        "subtypes": [
+                          "Mountain"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "q": "math",
+                "op": "min",
+                "args": [
+                  1,
+                  {
+                    "q": "count",
+                    "of": {
+                      "ref": "each",
+                      "filter": {
+                        "types": [
+                          "Land"
+                        ],
+                        "controller": "you",
+                        "subtypes": [
+                          "Forest"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "as": "looked"
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "looked"
+            },
+            "zone": "library"
+          }
+        },
+        "min": 0,
+        "max": 1,
+        "as": "kept"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "kept"
+        },
+        "to": {
+          "zone": "library",
+          "position": "top",
+          "order": "chosen"
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "looked"
+            },
+            "not": {
+              "is": {
+                "ref": "bound",
+                "name": "kept"
+              }
+            },
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "library",
+          "position": "bottom",
+          "order": "random"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "up to",
+      "each",
+      "then",
+      "random"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, search your library for up to two land cards that each have a basic land type, put them onto the battlefield tapped, then shuffle. Look at the top X cards of your library, where X is the number of basic land types among lands you control. Put up to one of them on top of your library and the rest on the bottom of your library in a random order."
+      },
+      {
+        "text": "{5}, {T}: Search your library for up to two land cards that each have a basic land type, put them onto the battlefield tapped, then shuffle. Look at the top X cards of your library, where X is the number of basic land types among lands you control. Put up to one of them on top of your library and the rest on the bottom of your library in a random order."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, search your library for up to two land cards that each have a basic land type, put them onto the battlefield tapped, then shuffle. Look at the top X cards of your library, where X is the number of basic land types among lands you control.",
+      "When ~ enters, search your library for up to two land cards that each have a basic land type, put them into your hand, then shuffle. Look at the top X cards of your library, where X is the number of basic land types among lands you control. Put up to one of them on top of your library and the rest on the bottom of your library in a random order."
+    ]
+  },
+  {
+    "id": "eff.edhf31.mayLookTop.mayPutCreatureSharingTypeWithEnchanted.restBottom",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20e",
+      "CR 608.2d",
+      "CR 205.3m",
+      "CR 303.4",
+      "CR 400.7"
+    ],
+    "pattern": "you may look at the top {n:Qty} cards of your library . if you do , you may put a creature card that shares a creature type with enchanted creature from among them onto the battlefield , then you put the rest of those cards on the bottom of your library in any order",
+    "build": [
+      {
+        "op": "may",
+        "who": {
+          "ref": "you"
+        },
+        "do": [
+          {
+            "op": "look",
+            "who": {
+              "ref": "you"
+            },
+            "at": {
+              "ref": "topCards",
+              "player": {
+                "ref": "you"
+              },
+              "count": "$n"
+            },
+            "as": "looked"
+          },
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "you"
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "is": {
+                  "ref": "bound",
+                  "name": "looked"
+                },
+                "zone": "library",
+                "types": [
+                  "Creature"
+                ],
+                "sharesWith": {
+                  "with": {
+                    "ref": "attachedTo"
+                  },
+                  "quality": "creatureType"
+                }
+              }
+            },
+            "min": 0,
+            "max": 1,
+            "as": "kin"
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "kin"
+            },
+            "to": {
+              "zone": "battlefield",
+              "controller": {
+                "ref": "you"
+              }
+            }
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "each",
+              "filter": {
+                "is": {
+                  "ref": "bound",
+                  "name": "looked"
+                },
+                "not": {
+                  "is": {
+                    "ref": "bound",
+                    "name": "kin"
+                  }
+                },
+                "zone": "library"
+              }
+            },
+            "to": {
+              "zone": "library",
+              "position": "bottom",
+              "order": "chosen"
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "may",
+      "if",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "Enchant red creature\nAt the beginning of your upkeep, you may look at the top four cards of your library. If you do, you may put a creature card that shares a creature type with enchanted creature from among them onto the battlefield, then you put the rest of those cards on the bottom of your library in any order."
+      },
+      {
+        "text": "Enchant red creature\nWhenever enchanted creature attacks, you may look at the top three cards of your library. If you do, you may put a creature card that shares a creature type with enchanted creature from among them onto the battlefield, then you put the rest of those cards on the bottom of your library in any order."
+      }
+    ],
+    "counterExamples": [
+      "Enchant red creature\nAt the beginning of your upkeep, you may look at the top four cards of your library. If you do, you may put a creature card that shares a creature type with enchanted creature from among them onto the battlefield.",
+      "Enchant red creature\nAt the beginning of your upkeep, you may look at the top four cards of your library. If you do, you may put a creature card that shares a color with enchanted creature from among them onto the battlefield, then you put the rest of those cards on the bottom of your library in any order."
+    ]
+  },
+  {
+    "id": "eff.edhf31.youAndTargetPlayer.exchangeGreatestManaValue.creaturesThenArtifacts",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.12a",
+      "CR 701.12b",
+      "CR 202.3",
+      "CR 608.2d",
+      "CR 608.2c"
+    ],
+    "pattern": "you and target player exchange control of the creature you each control with the greatest mana value . then exchange control of artifacts the same way . if two or more permanents a player controls are tied for greatest , their controller chooses one of them",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "controller": "you",
+            "manaValue": {
+              "op": "==",
+              "value": {
+                "q": "stat",
+                "stat": "manaValue",
+                "of": {
+                  "ref": "each",
+                  "filter": {
+                    "types": [
+                      "Creature"
+                    ],
+                    "controller": "you"
+                  }
+                },
+                "agg": "max"
+              }
+            }
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "yourCreature"
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "player",
+            "players": {
+              "who": "any"
+            },
+            "min": 1,
+            "max": 1,
+            "text": "target player"
+          }
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "controller": {
+              "ref": "target",
+              "id": "",
+              "$target": {
+                "kind": "player",
+                "players": {
+                  "who": "any"
+                },
+                "min": 1,
+                "max": 1,
+                "text": "target player"
+              }
+            },
+            "manaValue": {
+              "op": "==",
+              "value": {
+                "q": "stat",
+                "stat": "manaValue",
+                "of": {
+                  "ref": "each",
+                  "filter": {
+                    "types": [
+                      "Creature"
+                    ],
+                    "controller": {
+                      "ref": "target",
+                      "id": "",
+                      "$target": {
+                        "kind": "player",
+                        "players": {
+                          "who": "any"
+                        },
+                        "min": 1,
+                        "max": 1,
+                        "text": "target player"
+                      }
+                    }
+                  }
+                },
+                "agg": "max"
+              }
+            }
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "theirCreature"
+      },
+      {
+        "op": "exchange",
+        "a": {
+          "ref": "bound",
+          "name": "yourCreature"
+        },
+        "b": {
+          "ref": "bound",
+          "name": "theirCreature"
+        },
+        "what": "control"
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Artifact"
+            ],
+            "controller": "you",
+            "manaValue": {
+              "op": "==",
+              "value": {
+                "q": "stat",
+                "stat": "manaValue",
+                "of": {
+                  "ref": "each",
+                  "filter": {
+                    "types": [
+                      "Artifact"
+                    ],
+                    "controller": "you"
+                  }
+                },
+                "agg": "max"
+              }
+            }
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "yourArtifact"
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "player",
+            "players": {
+              "who": "any"
+            },
+            "min": 1,
+            "max": 1,
+            "text": "target player"
+          }
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Artifact"
+            ],
+            "controller": {
+              "ref": "target",
+              "id": "",
+              "$target": {
+                "kind": "player",
+                "players": {
+                  "who": "any"
+                },
+                "min": 1,
+                "max": 1,
+                "text": "target player"
+              }
+            },
+            "manaValue": {
+              "op": "==",
+              "value": {
+                "q": "stat",
+                "stat": "manaValue",
+                "of": {
+                  "ref": "each",
+                  "filter": {
+                    "types": [
+                      "Artifact"
+                    ],
+                    "controller": {
+                      "ref": "target",
+                      "id": "",
+                      "$target": {
+                        "kind": "player",
+                        "players": {
+                          "who": "any"
+                        },
+                        "min": 1,
+                        "max": 1,
+                        "text": "target player"
+                      }
+                    }
+                  }
+                },
+                "agg": "max"
+              }
+            }
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "theirArtifact"
+      },
+      {
+        "op": "exchange",
+        "a": {
+          "ref": "bound",
+          "name": "yourArtifact"
+        },
+        "b": {
+          "ref": "bound",
+          "name": "theirArtifact"
+        },
+        "what": "control"
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "then",
+      "same",
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, you and target player exchange control of the creature you each control with the greatest mana value. Then exchange control of artifacts the same way. If two or more permanents a player controls are tied for greatest, their controller chooses one of them."
+      },
+      {
+        "text": "{4}, {T}: You and target player exchange control of the creature you each control with the greatest mana value. Then exchange control of artifacts the same way. If two or more permanents a player controls are tied for greatest, their controller chooses one of them."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, you and target player exchange control of the creature you each control with the greatest mana value. Then exchange control of artifacts the same way.",
+      "When ~ enters, you and target player exchange control of the creature you each control with the greatest power. Then exchange control of artifacts the same way. If two or more permanents a player controls are tied for greatest, their controller chooses one of them."
+    ]
+  },
+  {
+    "id": "eff.edhf31.revealUntilCreature.baseTwiceItsPowerToughness.untilYourNextTurn.revealedBottom",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 613.4b",
+      "CR 608.2h",
+      "CR 611.2c",
+      "CR 608.2c"
+    ],
+    "pattern": "reveal cards from the top of your library until you reveal a creature card . until your next turn , ~ 's base power becomes twice that card 's power and its base toughness becomes twice that card 's toughness . put the revealed cards on the bottom of your library in a random order",
+    "build": [
+      {
+        "op": "revealUntil",
+        "who": {
+          "ref": "you"
+        },
+        "filter": {
+          "types": [
+            "Creature"
+          ]
+        },
+        "as": "hit",
+        "revealed": "revealed"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "compare",
+          "left": {
+            "q": "count",
+            "of": {
+              "ref": "bound",
+              "name": "hit"
+            }
+          },
+          "op": ">=",
+          "right": 1
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": {
+              "d": "untilNextTurn",
+              "whose": {
+                "ref": "you"
+              }
+            },
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": {
+                  "ref": "self"
+                },
+                "mods": [
+                  {
+                    "layer": "7b",
+                    "power": {
+                      "q": "math",
+                      "op": "*",
+                      "args": [
+                        2,
+                        {
+                          "q": "stat",
+                          "stat": "power",
+                          "of": {
+                            "ref": "bound",
+                            "name": "hit"
+                          }
+                        }
+                      ]
+                    },
+                    "toughness": {
+                      "q": "math",
+                      "op": "*",
+                      "args": [
+                        2,
+                        {
+                          "q": "stat",
+                          "stat": "toughness",
+                          "of": {
+                            "ref": "bound",
+                            "name": "hit"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "revealed"
+            },
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "library",
+          "position": "bottom",
+          "order": "random"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "until",
+      "next",
+      "twice",
+      "random"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your end step, reveal cards from the top of your library until you reveal a creature card. Until your next turn, ~'s base power becomes twice that card's power and its base toughness becomes twice that card's toughness. Put the revealed cards on the bottom of your library in a random order."
+      },
+      {
+        "text": "Whenever ~ attacks, reveal cards from the top of your library until you reveal a creature card. Until your next turn, ~'s base power becomes twice that card's power and its base toughness becomes twice that card's toughness. Put the revealed cards on the bottom of your library in a random order."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your end step, reveal cards from the top of your library until you reveal a creature card. Until your next turn, ~'s base power becomes twice that card's power and its base toughness becomes twice that card's toughness.",
+      "At the beginning of your end step, reveal cards from the top of your library until you reveal a land card. Until your next turn, ~'s base power becomes twice that card's power and its base toughness becomes twice that card's toughness. Put the revealed cards on the bottom of your library in a random order."
+    ]
+  }
+]

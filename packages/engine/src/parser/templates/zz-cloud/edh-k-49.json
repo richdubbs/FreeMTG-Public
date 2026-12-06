@@ -1,0 +1,54 @@
+[
+  {
+    "id": "eff.edhk49.copy.payEach.chosen",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 707.10c",
+      "CR 118.1",
+      "CR 608.2d",
+      "CR 115.1"
+    ],
+    "pattern": "you may choose any number of other creatures that spell could target and pay {m:ManaCost} for each of those creatures . if you do , for each of those creatures , copy {o:Obj} . the copy targets that creature",
+    "build": {
+      "op": "copy",
+      "what": "$o",
+      "result": "spell",
+      "who": {
+        "ref": "you"
+      },
+      "retargetEach": {
+        "ref": "each",
+        "filter": {
+          "types": [
+            "Creature"
+          ],
+          "other": true
+        }
+      },
+      "different": true,
+      "payEach": "$m"
+    },
+    "subject": "none",
+    "consumes": [
+      "may",
+      "any number",
+      "if",
+      "each",
+      "other"
+    ],
+    "examples": [
+      {
+        "text": "Whenever you cast a noncreature spell that targets only ~, you may choose any number of other creatures that spell could target and pay {2} for each of those creatures. If you do, for each of those creatures, copy that spell. The copy targets that creature."
+      },
+      {
+        "text": "Whenever you cast an instant spell that targets only ~, you may choose any number of other creatures that spell could target and pay {1}{W} for each of those creatures. If you do, for each of those creatures, copy that spell. The copy targets that creature."
+      }
+    ],
+    "counterExamples": [
+      "Whenever you cast a noncreature spell that targets only ~, you may choose any number of other creatures that spell could target and pay {2} for each of those creatures. If you do, for each of those creatures, copy that spell.",
+      "Whenever you cast a noncreature spell that targets only ~, you may choose one other creature that spell could target and pay {2}. If you do, copy that spell. The copy targets that creature."
+    ]
+  }
+]

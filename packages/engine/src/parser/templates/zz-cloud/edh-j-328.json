@@ -1,0 +1,44 @@
+[
+  {
+    "id": "eff.edhj328.add.manaPerColoredSymbolOfCost",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "subject": "none",
+    "consumes": [
+      "each"
+    ],
+    "cr": [
+      "CR 106.1",
+      "CR 106.4",
+      "CR 107.4",
+      "CR 202.1",
+      "CR 605.1a"
+    ],
+    "pattern": "for each colored mana symbol in {o:Obj} 's mana cost , add one mana of that color",
+    "build": {
+      "op": "addMana",
+      "who": {
+        "ref": "you"
+      },
+      "dynamic": {
+        "kind": "manaCostOf",
+        "of": "$o",
+        "coloredOnly": true
+      }
+    },
+    "examples": [
+      {
+        "text": "{3}, {T}, Mill a card: For each colored mana symbol in the milled card's mana cost, add one mana of that color."
+      },
+      {
+        "text": "{1}, {T}, Mill a card: For each colored mana symbol in the milled card's mana cost, add one mana of that color."
+      }
+    ],
+    "counterExamples": [
+      "{T}, Mill a card: For each colored mana symbol in the milled card's mana cost, add one mana of any color.",
+      "{T}, Mill a card: For each colored mana symbol in the milled card's mana cost, add two mana of that color.",
+      "{T}, Mill a card: For each colored mana symbol in the milled card's mana value, add one mana of that color."
+    ]
+  }
+]

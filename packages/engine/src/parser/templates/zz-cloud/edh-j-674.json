@@ -1,0 +1,222 @@
+[
+  {
+    "id": "eff.edhj674.exileAnyOfThem.faceDownPileAndRestFaceUp",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 700.3",
+      "CR 700.3a",
+      "CR 406.3",
+      "CR 701.20e",
+      "CR 608.2d"
+    ],
+    "pattern": "exile any number of {g:Seen} in a face-down pile and {r:Rest} in a face-up pile",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": "$g",
+            "zone": "library"
+          }
+        },
+        "min": 0,
+        "max": "any",
+        "as": "downChoice"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "downChoice"
+        },
+        "to": {
+          "zone": "exile",
+          "faceDown": true
+        },
+        "as": "firstPile"
+      },
+      {
+        "op": "move",
+        "what": "$r",
+        "to": {
+          "zone": "exile"
+        },
+        "as": "secondPile"
+      },
+      {
+        "op": "piles",
+        "cards": {
+          "ref": "bound",
+          "name": "firstPile"
+        },
+        "second": {
+          "ref": "bound",
+          "name": "secondPile"
+        },
+        "separator": {
+          "ref": "you"
+        },
+        "chosen": "chosenPile",
+        "other": "otherPile"
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "any number",
+      "rest"
+    ],
+    "needs": [
+      "feature:piles.given"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, look at the top four cards of your library. Exile any number of them in a face-down pile and the rest in a face-up pile. An opponent chooses one of those piles. Put that pile into your hand."
+      },
+      {
+        "text": "At the beginning of your upkeep, look at the top two cards of your library. Exile any number of them in a face-down pile and the rest in a face-up pile. Defending player chooses one of those piles. Put that pile into your hand."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, look at the top four cards of your library. Exile up to two of them in a face-down pile and the rest in a face-up pile. An opponent chooses one of those piles. Put that pile into your hand.",
+      "When ~ enters, look at the top four cards of your library. Exile any number of them in a face-down pile and the rest in a face-down pile. An opponent chooses one of those piles. Put that pile into your hand.",
+      "When ~ enters, look at the top four cards of your library. Exile any number of them in a face-up pile and the rest in a face-down pile. An opponent chooses one of those piles. Put that pile into your hand."
+    ]
+  },
+  {
+    "id": "rid.edhj674.defendingPlayerChoosesPile",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 700.3",
+      "CR 608.2d",
+      "CR 506.2"
+    ],
+    "pattern": "defending player chooses one of those piles",
+    "build": {
+      "$patchPrevious": {
+        "@require": {
+          "chooser": null,
+          "separator.ref": "you"
+        },
+        "chooser": {
+          "ref": "defending"
+        }
+      }
+    },
+    "attachTo": "piles",
+    "subject": "none",
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, look at the top four cards of your library. Exile any number of them in a face-down pile and the rest in a face-up pile. Defending player chooses one of those piles. Put that pile into your hand."
+      },
+      {
+        "text": "Whenever ~ attacks, look at the top five cards of your library. Exile any number of them in a face-down pile and the rest in a face-up pile. Defending player chooses one of those piles. Put that pile into your hand."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, look at the top three cards of your library. Exile any number of them in a face-down pile and the rest in a face-up pile. Each defending player chooses one of those piles. Put that pile into your hand.",
+      "Whenever ~ attacks, look at the top three cards of your library. Defending player chooses one of those piles. Put that pile into your hand.",
+      "Whenever ~ attacks, look at the top three cards of your library. Exile any number of them in a face-down pile and the rest in a face-up pile. Defending player chooses one of the piles. Put that pile into your hand."
+    ]
+  },
+  {
+    "id": "eff.edhj674.putThatPile.hand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 700.3",
+      "CR 608.2c",
+      "CR 400.3"
+    ],
+    "pattern": "put that pile into your hand",
+    "build": [
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "chosenPile"
+        },
+        "to": {
+          "zone": "hand"
+        }
+      }
+    ],
+    "subject": "none",
+    "examples": [
+      {
+        "text": "When ~ enters, look at the top four cards of your library. Exile any number of them in a face-down pile and the rest in a face-up pile. An opponent chooses one of those piles. Put that pile into your hand."
+      },
+      {
+        "text": "Whenever ~ attacks, look at the top two cards of your library. Exile any number of them in a face-down pile and the rest in a face-up pile. Defending player chooses one of those piles. Put that pile into your hand."
+      }
+    ],
+    "counterExamples": [
+      "Put that pile into your hand.",
+      "When ~ enters, look at the top four cards of your library. Exile any number of them in a face-down pile and the rest in a face-up pile. An opponent chooses one of those piles. Put that pile into your graveyard."
+    ]
+  },
+  {
+    "id": "eff.edhj674.eachOpponent.loseLife.forEachGroupedOrGuessed",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 119.3",
+      "CR 608.2d",
+      "CR 700.3",
+      "CR 608.2h"
+    ],
+    "pattern": "each opponent loses {n:Qty} life for each spell or ability that caused one or more players to guess or to group cards or permanents into a pile this turn",
+    "build": {
+      "op": "forEach",
+      "over": {
+        "ref": "each",
+        "who": "opponent"
+      },
+      "as": "eachOpponent",
+      "do": [
+        {
+          "op": "loseLife",
+          "who": {
+            "ref": "iterating"
+          },
+          "amount": {
+            "q": "math",
+            "op": "*",
+            "args": [
+              "$n",
+              {
+                "q": "groupedOrGuessedThisTurn"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of each end step, each opponent loses 3 life for each spell or ability that caused one or more players to guess or to group cards or permanents into a pile this turn."
+      },
+      {
+        "text": "At the beginning of your end step, each opponent loses 1 life for each spell or ability that caused one or more players to guess or to group cards or permanents into a pile this turn."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of each end step, each player loses 2 life for each spell or ability that caused one or more players to guess or to group cards or permanents into a pile this turn.",
+      "At the beginning of each end step, each opponent loses 2 life for each spell that caused one or more players to guess or to group cards or permanents into a pile this turn.",
+      "At the beginning of each end step, each opponent loses 2 life for each spell or ability that caused one or more players to guess this turn."
+    ]
+  }
+]

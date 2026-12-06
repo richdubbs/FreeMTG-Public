@@ -1,0 +1,353 @@
+[
+  {
+    "id": "eff.edhj368.revealUpTo.fromYourHand",
+    "kind": "effect",
+    "since": 368,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 608.2d",
+      "CR 402.3"
+    ],
+    "pattern": "reveal up to {n:Qty} {f:CardsDesc} from your hand",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$f"
+            ],
+            "zone": "hand",
+            "owner": "you"
+          }
+        },
+        "min": 0,
+        "max": "$n",
+        "as": "chosen"
+      },
+      {
+        "op": "reveal",
+        "who": {
+          "ref": "you"
+        },
+        "what": {
+          "ref": "bound",
+          "name": "chosen"
+        },
+        "as": "revealed"
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "up to"
+    ],
+    "examples": [
+      {
+        "text": "Reveal up to three creature cards from your hand."
+      },
+      {
+        "text": "When ~ enters, reveal up to four nonland cards from your hand. You gain 2 life."
+      }
+    ],
+    "counterExamples": [
+      "Reveal up to three creature cards from your graveyard.",
+      "Reveal three creature cards from your hand.",
+      "Target opponent reveals up to three creature cards from their hand."
+    ]
+  },
+  {
+    "id": "eff.edhj368.forEachSharedManaValue.createToken",
+    "kind": "effect",
+    "since": 368,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 202.3",
+      "CR 111.1",
+      "CR 701.20a"
+    ],
+    "pattern": "for each of those cards that has the same mana value as another card revealed this way , create ( a | an ) {t:TokenDesc}",
+    "build": {
+      "op": "createToken",
+      "who": {
+        "ref": "you"
+      },
+      "count": {
+        "q": "count",
+        "of": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "revealed"
+            },
+            "sharesWith": {
+              "with": {
+                "ref": "bound",
+                "name": "revealed"
+              },
+              "quality": "manaValue",
+              "other": true
+            },
+            "zone": "hand",
+            "owner": {
+              "ref": "you"
+            }
+          }
+        }
+      },
+      "token": "$t"
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "same",
+      "another",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "Reveal up to three creature cards from your hand. For each of those cards that has the same mana value as another card revealed this way, create a 1/1 white Soldier creature token."
+      },
+      {
+        "text": "Reveal up to four nonland cards from your hand. For each of those cards that has the same mana value as another card revealed this way, create a Treasure token."
+      }
+    ],
+    "counterExamples": [
+      "Reveal up to three creature cards from your hand. For each of those cards that has the same power as another card revealed this way, create a 1/1 white Soldier creature token.",
+      "Reveal up to three creature cards from your hand. For each of those cards that has the same mana value as another card revealed this way, each opponent creates a 1/1 white Soldier creature token.",
+      "Reveal up to three creature cards from your hand. For each of those cards that has the same mana value as another card revealed this way, you gain 1 life."
+    ]
+  },
+  {
+    "id": "eff.edhj368.player.activateManaAbilityOfEachLand",
+    "kind": "effect",
+    "since": 368,
+    "status": "stable",
+    "cr": [
+      "CR 605.3b",
+      "CR 106.4",
+      "CR 608.2d"
+    ],
+    "pattern": "{p:Player} activate[s] a mana ability of each land they control",
+    "build": {
+      "op": "activateManaAbilities",
+      "who": "$p",
+      "of": {
+        "types": [
+          "Land"
+        ]
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "Target player activates a mana ability of each land they control."
+      },
+      {
+        "text": "Each opponent activates a mana ability of each land they control."
+      }
+    ],
+    "counterExamples": [
+      "Target player activates a mana ability of each creature they control.",
+      "Target player activates a mana ability of each land you control.",
+      "Target player activates each mana ability of each land they control."
+    ]
+  },
+  {
+    "id": "eff.edhj368.player.loseUnspentMana.youAddIt",
+    "kind": "effect",
+    "since": 368,
+    "status": "stable",
+    "cr": [
+      "CR 106.4",
+      "CR 500.5",
+      "CR 106.3"
+    ],
+    "pattern": "{p:Player} lose[s] all unspent mana and you add the mana lost this way",
+    "build": {
+      "op": "emptyManaPool",
+      "who": "$p",
+      "transferTo": {
+        "ref": "you"
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "all",
+      "and",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "Target player loses all unspent mana and you add the mana lost this way."
+      },
+      {
+        "text": "Each opponent loses all unspent mana and you add the mana lost this way."
+      }
+    ],
+    "counterExamples": [
+      "Target player loses all unspent mana and each opponent adds the mana lost this way.",
+      "Target player loses all unspent mana.",
+      "Target player loses all unspent mana and you add one mana of any color."
+    ]
+  },
+  {
+    "id": "eff.edhj368.mayHavePlayer.activateManaAbilities.loseMana",
+    "kind": "effect",
+    "since": 368,
+    "status": "stable",
+    "cr": [
+      "CR 605.3b",
+      "CR 106.4",
+      "CR 608.2d"
+    ],
+    "pattern": "you may have {p:Player} activate[s] a mana ability of each land they control and lose all unspent mana",
+    "build": {
+      "op": "may",
+      "who": {
+        "ref": "you"
+      },
+      "do": [
+        {
+          "op": "activateManaAbilities",
+          "who": "$p",
+          "of": {
+            "types": [
+              "Land"
+            ]
+          }
+        },
+        {
+          "op": "emptyManaPool",
+          "who": "$p",
+          "as": "lostMana"
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "may",
+      "each",
+      "and",
+      "all"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, you may have defending player activate a mana ability of each land they control and lose all unspent mana. If you do, ~ assigns no combat damage this turn and at the beginning of your next main phase this turn, you add an amount of {C} equal to the amount of mana the defending player lost this way."
+      },
+      {
+        "text": "Whenever ~ attacks and isn't blocked, you may have defending player activate a mana ability of each land they control and lose all unspent mana. If you do, ~ assigns no combat damage this turn and at the beginning of your next main phase this turn, you add an amount of {C} equal to the amount of mana the defending player lost this way."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, you have defending player activate a mana ability of each land they control and lose all unspent mana. If you do, ~ assigns no combat damage this turn and at the beginning of your next main phase this turn, you add an amount of {C} equal to the amount of mana the defending player lost this way.",
+      "Whenever ~ attacks, you may have defending player activate a mana ability of each land they control. If you do, ~ assigns no combat damage this turn and at the beginning of your next main phase this turn, you add an amount of {C} equal to the amount of mana the defending player lost this way.",
+      "Whenever ~ attacks, you may have defending player activate a mana ability of each creature they control and lose all unspent mana. If you do, ~ assigns no combat damage this turn and at the beginning of your next main phase this turn, you add an amount of {C} equal to the amount of mana the defending player lost this way."
+    ]
+  },
+  {
+    "id": "eff.edhj368.ifYouDo.noCombatDamage.delayedMainMana",
+    "kind": "effect",
+    "since": 368,
+    "status": "stable",
+    "cr": [
+      "CR 506.4",
+      "CR 510.1",
+      "CR 603.7",
+      "CR 505.1",
+      "CR 106.4",
+      "CR 608.2c"
+    ],
+    "pattern": "if {c:Cond} , ~ assigns no combat damage this turn and at the beginning of your next main phase this turn , you add an amount of {C} equal to the amount of mana ( that player | the defending player ) lost this way",
+    "build": {
+      "op": "if",
+      "cond": "$c",
+      "then": [
+        {
+          "op": "effect",
+          "duration": {
+            "d": "endOfTurn"
+          },
+          "effects": [
+            {
+              "s": "rule",
+              "rule": "assignsNoCombatDamage",
+              "of": {
+                "is": {
+                  "ref": "self"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "op": "let",
+          "name": "delayedMana",
+          "value": {
+            "q": "resultCount",
+            "step": "lostMana"
+          }
+        },
+        {
+          "op": "delay",
+          "when": {
+            "at": "step",
+            "step": "main1",
+            "whose": "you",
+            "next": true,
+            "anyMain": true
+          },
+          "duration": {
+            "d": "endOfTurn"
+          },
+          "do": [
+            {
+              "op": "addMana",
+              "who": {
+                "ref": "you"
+              },
+              "dynamic": {
+                "kind": "ofType",
+                "type": "C",
+                "count": {
+                  "q": "var",
+                  "name": "delayedMana"
+                }
+              }
+            }
+          ],
+          "once": true
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "if",
+      "this turn",
+      "this way",
+      "next"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, you may have defending player activate a mana ability of each land they control and lose all unspent mana. If you do, ~ assigns no combat damage this turn and at the beginning of your next main phase this turn, you add an amount of {C} equal to the amount of mana the defending player lost this way."
+      },
+      {
+        "text": "Whenever ~ attacks and isn't blocked, you may have defending player activate a mana ability of each land they control and lose all unspent mana. If you do, ~ assigns no combat damage this turn and at the beginning of your next main phase this turn, you add an amount of {C} equal to the amount of mana the defending player lost this way."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, you may have defending player activate a mana ability of each land they control and lose all unspent mana. If you do, ~ assigns no combat damage this turn and at the beginning of your next main phase this turn, you add an amount of {R} equal to the amount of mana the defending player lost this way.",
+      "Whenever ~ attacks, you may have defending player activate a mana ability of each land they control and lose all unspent mana. If you do, ~ assigns no combat damage this turn and at the beginning of your next upkeep, you add an amount of {C} equal to the amount of mana the defending player lost this way.",
+      "Whenever ~ attacks, you may have defending player activate a mana ability of each land they control and lose all unspent mana. If you do, ~ assigns no combat damage this turn and you add an amount of {C} equal to the amount of mana the defending player lost this way."
+    ]
+  }
+]

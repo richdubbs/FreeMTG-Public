@@ -1,0 +1,528 @@
+[
+ {
+  "card": "Cathedral of Serra",
+  "expect": "full",
+  "verified": "edh-e-155 review, by hand against the Oracle text, CR 702.22b-c, 702.22j-k, 613.1f and the reminder text: white legendary creatures you control (colors W, supertype Legendary, types Creature, controller you) get the keyword 'bands with other' whose quality is 'legendary creatures' (supertypes Legendary, types Creature, any controller); played in edh-e-155-scenarios.test.ts (declaring a band of legendary creatures, damage division, negatives). Existing templates sta.grant.each and kw.line; the keyword is keywords/data/bands-with-other.json.",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "static",
+      "effects": [
+       {
+        "s": "continuous",
+        "affects": {
+         "ref": "each",
+         "filter": {
+          "colors": [
+           "W"
+          ],
+          "controller": "you",
+          "supertypes": [
+           "Legendary"
+          ],
+          "types": [
+           "Creature"
+          ]
+         }
+        },
+        "mods": [
+         {
+          "layer": 6,
+          "add": [
+           {
+            "kind": "keyword",
+            "filter": {
+             "supertypes": [
+              "Legendary"
+             ],
+             "types": [
+              "Creature"
+             ]
+            },
+            "keyword": "bands with other"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Adventurers' Guildhouse",
+  "expect": "full",
+  "verified": "edh-e-155 review, by hand against the Oracle text, CR 702.22b-c, 613.1f: green legendary creatures you control get 'bands with other' for legendary creatures (same reading as Cathedral of Serra); played in edh-e-155-scenarios.test.ts.",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "static",
+      "effects": [
+       {
+        "s": "continuous",
+        "affects": {
+         "ref": "each",
+         "filter": {
+          "colors": [
+           "G"
+          ],
+          "controller": "you",
+          "supertypes": [
+           "Legendary"
+          ],
+          "types": [
+           "Creature"
+          ]
+         }
+        },
+        "mods": [
+         {
+          "layer": 6,
+          "add": [
+           {
+            "kind": "keyword",
+            "filter": {
+             "supertypes": [
+              "Legendary"
+             ],
+             "types": [
+              "Creature"
+             ]
+            },
+            "keyword": "bands with other"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Mountain Stronghold",
+  "expect": "full",
+  "verified": "edh-e-155 review, by hand against the Oracle text, CR 702.22b-c, 613.1f: red legendary creatures you control get 'bands with other' for legendary creatures (same reading as Cathedral of Serra); played in edh-e-155-scenarios.test.ts.",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "static",
+      "effects": [
+       {
+        "s": "continuous",
+        "affects": {
+         "ref": "each",
+         "filter": {
+          "colors": [
+           "R"
+          ],
+          "controller": "you",
+          "supertypes": [
+           "Legendary"
+          ],
+          "types": [
+           "Creature"
+          ]
+         }
+        },
+        "mods": [
+         {
+          "layer": 6,
+          "add": [
+           {
+            "kind": "keyword",
+            "filter": {
+             "supertypes": [
+              "Legendary"
+             ],
+             "types": [
+              "Creature"
+             ]
+            },
+            "keyword": "bands with other"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Unholy Citadel",
+  "expect": "full",
+  "verified": "edh-e-155 review, by hand against the Oracle text, CR 702.22b-c, 613.1f: black legendary creatures you control get 'bands with other' for legendary creatures (same reading as Cathedral of Serra); played in edh-e-155-scenarios.test.ts.",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "static",
+      "effects": [
+       {
+        "s": "continuous",
+        "affects": {
+         "ref": "each",
+         "filter": {
+          "colors": [
+           "B"
+          ],
+          "controller": "you",
+          "supertypes": [
+           "Legendary"
+          ],
+          "types": [
+           "Creature"
+          ]
+         }
+        },
+        "mods": [
+         {
+          "layer": 6,
+          "add": [
+           {
+            "kind": "keyword",
+            "filter": {
+             "supertypes": [
+              "Legendary"
+             ],
+             "types": [
+              "Creature"
+             ]
+            },
+            "keyword": "bands with other"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Seafarer's Quay",
+  "expect": "full",
+  "verified": "edh-e-155 review, by hand against the Oracle text, CR 702.22b-c, 613.1f: blue legendary creatures you control get 'bands with other' for legendary creatures (same reading as Cathedral of Serra); played in edh-e-155-scenarios.test.ts.",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "static",
+      "effects": [
+       {
+        "s": "continuous",
+        "affects": {
+         "ref": "each",
+         "filter": {
+          "colors": [
+           "U"
+          ],
+          "controller": "you",
+          "supertypes": [
+           "Legendary"
+          ],
+          "types": [
+           "Creature"
+          ]
+         }
+        },
+        "mods": [
+         {
+          "layer": 6,
+          "add": [
+           {
+            "kind": "keyword",
+            "filter": {
+             "supertypes": [
+              "Legendary"
+             ],
+             "types": [
+              "Creature"
+             ]
+            },
+            "keyword": "bands with other"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Master of the Hunt",
+  "expect": "full",
+  "verified": "edh-e-155 review, by hand against the Oracle text, CR 702.22c, 111.1: {2}{G}{G} creates one 1/1 green Wolf creature token named Wolves of the Hunt that has 'bands with other' for creatures named Wolves of the Hunt (name filter, types Creature, any controller: the quality is the name, so only creatures with that name can band with it). Existing templates for the token and its quoted ability; the keyword is keywords/data/bands-with-other.json.",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "activated",
+      "cost": {
+       "mana": [
+        {
+         "kind": "generic",
+         "amount": 2
+        },
+        {
+         "kind": "colored",
+         "color": "G"
+        },
+        {
+         "kind": "colored",
+         "color": "G"
+        }
+       ]
+      },
+      "effect": {
+       "steps": [
+        {
+         "op": "createToken",
+         "count": 1,
+         "token": {
+          "abilities": [
+           {
+            "kind": "keyword",
+            "filter": {
+             "name": "Wolves of the Hunt",
+             "types": [
+              "Creature"
+             ]
+            },
+            "keyword": "bands with other"
+           }
+          ],
+          "colors": [
+           "G"
+          ],
+          "name": "Wolves of the Hunt",
+          "power": 1,
+          "subtypes": [
+           "Wolf"
+          ],
+          "toughness": 1,
+          "types": [
+           "Creature"
+          ]
+         },
+         "who": {
+          "ref": "you"
+         }
+        }
+       ],
+       "targets": []
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Tolaria",
+  "expect": "full",
+  "verified": "edh-e-155 review, by hand against the Oracle text, CR 702.22b, 611.2a, 613.1f, 602.5b: {T}: add {U}; {T}: target creature loses banding and every 'bands with other' ability until end of turn, activated only during an upkeep step of any player (eff.edhe155.loses.banding.andBandsWithOther, 6.9 narrow wording printed on one card of the EDHREC top 30,000). The remove list names both so the effect reads like the Oracle sentence; rules mods.ts also takes 'bands with other' away whenever banding is removed (CR 702.22b).",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "activated",
+      "cost": {
+       "tap": true
+      },
+      "effect": {
+       "steps": [
+        {
+         "op": "addMana",
+         "units": [
+          [
+           "U"
+          ]
+         ],
+         "who": {
+          "ref": "you"
+         }
+        }
+       ],
+       "targets": []
+      },
+      "isMana": true
+     },
+     {
+      "kind": "activated",
+      "cost": {
+       "tap": true
+      },
+      "effect": {
+       "steps": [
+        {
+         "op": "effect",
+         "duration": {
+          "d": "endOfTurn"
+         },
+         "effects": [
+          {
+           "s": "continuous",
+           "affects": {
+            "ref": "target",
+            "id": "t0"
+           },
+           "mods": [
+            {
+             "layer": 6,
+             "remove": [
+              "banding",
+              "bands with other"
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "targets": [
+        {
+         "kind": "object",
+         "filter": {
+          "types": [
+           "Creature"
+          ]
+         },
+         "id": "t0",
+         "max": 1,
+         "min": 1
+        }
+       ]
+      },
+      "onlyIf": {
+       "cond": "turnOf",
+       "step": "upkeep",
+       "whose": "any"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Dream Leash",
+  "expect": "full",
+  "verified": "edh-e-155 review, by hand against the Oracle text, CR 601.2c, 303.4a, 303.4f, 613.1f and the rulings 2005-10-01 (the tapped restriction is checked only if cast as a spell): Enchant permanent; the static rule castTargetNot of untapped permanents (sta.edhe155.cantChooseAsCastTarget, 6.9 narrow wording printed on two cards of the EDHREC top 30,000) refuses them only as the Aura spell's target is chosen (rules/targets.ts#candidatesFor, never at resolution); you control the enchanted permanent. Played in edh-e-155-scenarios.test.ts.",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "keyword",
+      "filter": {},
+      "keyword": "enchant"
+     },
+     {
+      "kind": "static",
+      "effects": [
+       {
+        "s": "rule",
+        "of": {
+         "tapped": false
+        },
+        "rule": "castTargetNot"
+       }
+      ],
+      "zone": [
+       "stack"
+      ]
+     },
+     {
+      "kind": "static",
+      "effects": [
+       {
+        "s": "continuous",
+        "affects": {
+         "ref": "attachedTo"
+        },
+        "mods": [
+         {
+          "layer": 2,
+          "controller": {
+           "ref": "you"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Enthralling Hold",
+  "expect": "full",
+  "verified": "edh-e-155 review, by hand against the Oracle text, CR 601.2c, 303.4a, 303.4f, 613.1f and the ruling 2020-06-23 (only the choice of target as the spell is cast; if the creature untaps before resolution it still resolves): Enchant creature; the static rule castTargetNot of untapped creatures (sta.edhe155.cantChooseAsCastTarget, 6.9 narrow wording printed on two cards of the EDHREC top 30,000); you control the enchanted creature. Played in edh-e-155-scenarios.test.ts.",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "keyword",
+      "filter": {
+       "types": [
+        "Creature"
+       ]
+      },
+      "keyword": "enchant"
+     },
+     {
+      "kind": "static",
+      "effects": [
+       {
+        "s": "rule",
+        "of": {
+         "tapped": false,
+         "types": [
+          "Creature"
+         ]
+        },
+        "rule": "castTargetNot"
+       }
+      ],
+      "zone": [
+       "stack"
+      ]
+     },
+     {
+      "kind": "static",
+      "effects": [
+       {
+        "s": "continuous",
+        "affects": {
+         "ref": "attachedTo"
+        },
+        "mods": [
+         {
+          "layer": 2,
+          "controller": {
+           "ref": "you"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

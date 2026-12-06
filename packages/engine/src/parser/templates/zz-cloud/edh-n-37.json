@@ -1,0 +1,59 @@
+[
+  {
+    "id": "eff.edhnn37.eachRevealsTop.greatest.mayChangeTargets",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 202.3",
+      "CR 115.7a",
+      "CR 608.2c"
+    ],
+    "pattern": "each player reveals the top card of their library . the player who reveals the card with the greatest mana value may change the target or targets . if two or more cards are tied for greatest , the target or targets remain unchanged . changing targets this way doesn't trigger abilities of permanents named {nm:Name}",
+    "build": [
+      {
+        "op": "exileTopContest",
+        "who": {
+          "ref": "each",
+          "who": "player"
+        },
+        "as": "contestWinner",
+        "reveal": true
+      },
+      {
+        "op": "changeTarget",
+        "who": {
+          "ref": "bound",
+          "name": "contestWinner"
+        },
+        "what": {
+          "ref": "event",
+          "role": "spell"
+        },
+        "all": true
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "may",
+      "if",
+      "named",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "Whenever you choose one or more targets, each player reveals the top card of their library. The player who reveals the card with the greatest mana value may change the target or targets. If two or more cards are tied for greatest, the target or targets remain unchanged. Changing targets this way doesn't trigger abilities of permanents named Example Plan."
+      },
+      {
+        "text": "Whenever an opponent chooses one or more targets, each player reveals the top card of their library. The player who reveals the card with the greatest mana value may change the target or targets. If two or more cards are tied for greatest, the target or targets remain unchanged. Changing targets this way doesn't trigger abilities of permanents named Example Plan."
+      }
+    ],
+    "counterExamples": [
+      "Whenever a player chooses one or more targets, each player reveals the top card of their library. The player who reveals the card with the least mana value may change the target or targets. If two or more cards are tied for least, the target or targets remain unchanged. Changing targets this way doesn't trigger abilities of permanents named Example Plan.",
+      "Whenever a player chooses one or more targets, each player reveals the top card of their library. The player who reveals the card with the greatest mana value may change the target or targets. If two or more cards are tied for greatest, the target or targets remain unchanged.",
+      "Whenever a player chooses one or more targets, each opponent reveals the top card of their library. The player who reveals the card with the greatest mana value may change the target or targets. If two or more cards are tied for greatest, the target or targets remain unchanged. Changing targets this way doesn't trigger abilities of permanents named Example Plan."
+    ]
+  }
+]

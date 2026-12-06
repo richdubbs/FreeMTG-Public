@@ -1,0 +1,2 @@
+# edh-j-402 (Commander effort, replacement worker K12; test/cloud/edh-j-402, golden edh-j-402-review.json): Aura cards that were attached to the creature that died, back from the graveyard
+Cass, Hand of Vengeance

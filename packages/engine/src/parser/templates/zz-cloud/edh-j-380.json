@@ -1,0 +1,43 @@
+[
+  {
+    "id": "eff.edhj380.choose.opponentMostLife",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 119.1",
+      "CR 102.3"
+    ],
+    "pattern": "choose an opponent with the most life among your opponents",
+    "build": {
+      "op": "chooseValue",
+      "who": {
+        "ref": "you"
+      },
+      "what": "opponent",
+      "as": "chosenOpponent",
+      "among": {
+        "ref": "mostLife",
+        "who": "opponent"
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "most"
+    ],
+    "examples": [
+      {
+        "text": "Whenever a nontoken creature you control dies, choose an opponent with the most life among your opponents. That player loses 2 life."
+      },
+      {
+        "text": "At the beginning of your upkeep, choose an opponent with the most life among your opponents. That player discards a card."
+      }
+    ],
+    "counterExamples": [
+      "Whenever a nontoken creature you control dies, choose an opponent with the least life among your opponents. That player loses 2 life.",
+      "Whenever a nontoken creature you control dies, choose an opponent with the most life. That player loses 2 life.",
+      "Whenever a nontoken creature you control dies, choose a player with the most life among your opponents. That player loses 2 life."
+    ]
+  }
+]

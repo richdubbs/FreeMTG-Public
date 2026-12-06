@@ -1,0 +1,193 @@
+[
+  {
+    "id": "eff.edhh3.may.haveSacrifice.theirChoice",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 701.21a",
+      "CR 608.2e"
+    ],
+    "pattern": "you may have {p:Player} sacrifice {n:Qty} {f:Filter} of their choice",
+    "build": {
+      "op": "may",
+      "who": {
+        "ref": "you"
+      },
+      "do": [
+        {
+          "op": "sacrificeChoice",
+          "who": "$p",
+          "filter": "$f",
+          "count": "$n"
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, you may have target opponent sacrifice an artifact of their choice."
+      },
+      {
+        "text": "When ~ dies, you may have target player sacrifice two lands of their choice."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, target opponent may sacrifice an artifact of their choice.",
+      "Whenever ~ attacks, you may have target opponent sacrifice an artifact of your choice.",
+      "Whenever ~ attacks, you may have target opponent discard a card."
+    ]
+  },
+  {
+    "id": "eff.edhh3.durFirst.gains.baseToughness",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 611.2a",
+      "CR 613.1f",
+      "CR 613.4b"
+    ],
+    "pattern": "{d:Dur} , {o:Obj} gains {a:Abilities} and has base toughness {n:Qty}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 6,
+              "add": "$a"
+            },
+            {
+              "layer": "7b",
+              "toughness": "$n"
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "examples": [
+      {
+        "text": "Until end of turn, target creature you control gains reach and has base toughness 2."
+      },
+      {
+        "text": "{1}, {T}: Until end of turn, target Golem gains trample and has base toughness 3."
+      }
+    ],
+    "counterExamples": [
+      "Until end of turn, target creature you control gains reach and has base power 2.",
+      "Target creature you control gains reach and has base toughness 2.",
+      "Until end of turn, target creature you control gains reach and gets +0/+2."
+    ]
+  },
+  {
+    "id": "sta.edhh3.self.cantAttack.unlessAtLeastNOthers",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 508.1c",
+      "CR 506.5",
+      "CR 604.1"
+    ],
+    "pattern": "~ can't attack unless at least {n:Count} other creatures attack",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "self"
+          },
+          "mode": "cant",
+          "action": "attack",
+          "unlessAlso": {
+            "types": [
+              "Creature"
+            ]
+          },
+          "unlessAlsoCount": "$n"
+        }
+      ]
+    },
+    "consumes": [
+      "can't",
+      "unless",
+      "other",
+      "at least"
+    ],
+    "examples": [
+      {
+        "text": "~ can't attack unless at least three other creatures attack."
+      },
+      {
+        "text": "~ can't attack unless at least four other creatures attack.\n~ can't block unless at least five other creatures block."
+      }
+    ],
+    "counterExamples": [
+      "~ can't attack unless at least three other creatures block.",
+      "~ can't attack unless at least three other artifacts attack.",
+      "~ can't attack unless three other creatures attack.",
+      "~ can't attack unless at least one other creature attacks."
+    ]
+  },
+  {
+    "id": "sta.edhh3.self.cantBlock.unlessAtLeastNOthers",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 509.1b",
+      "CR 506.5",
+      "CR 604.1"
+    ],
+    "pattern": "~ can't block unless at least {n:Count} other creatures block",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "self"
+          },
+          "mode": "cant",
+          "action": "block",
+          "unlessAlso": {
+            "types": [
+              "Creature"
+            ]
+          },
+          "unlessAlsoCount": "$n"
+        }
+      ]
+    },
+    "consumes": [
+      "can't",
+      "unless",
+      "other",
+      "at least"
+    ],
+    "examples": [
+      {
+        "text": "~ can't block unless at least three other creatures block."
+      },
+      {
+        "text": "~ can't attack unless at least four other creatures attack.\n~ can't block unless at least five other creatures block."
+      }
+    ],
+    "counterExamples": [
+      "~ can't block unless at least three other creatures attack.",
+      "~ can't block unless at least three other artifacts block.",
+      "~ can't block unless three other creatures block.",
+      "~ can't block unless at least one other creature blocks."
+    ]
+  }
+]

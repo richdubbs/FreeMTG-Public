@@ -1,0 +1,329 @@
+[
+  {
+    "id": "trg.edhj169.play.exiledWithSelf.anyPlayer",
+    "kind": "trigger",
+    "cr": [
+      "CR 603.1",
+      "CR 607.2a",
+      "CR 601.2i",
+      "CR 305.1"
+    ],
+    "pattern": "whenever a player plays a card exiled with ~",
+    "build": {
+      "on": [
+        {
+          "ev": "action",
+          "verb": "playLand",
+          "actor": "any",
+          "exiledWithSelf": true
+        },
+        {
+          "ev": "cast",
+          "player": "any",
+          "exiledWithSelf": true
+        }
+      ]
+    },
+    "consumes": [
+      "whenever",
+      "or"
+    ],
+    "examples": [
+      {
+        "text": "{T}: Exile the top card of your library. You may play that card this turn.\nWhenever a player plays a card exiled with ~, draw a card."
+      },
+      {
+        "text": "{2}: Exile the top card of your library. You may play that card this turn.\nWhenever a player plays a card exiled with ~, you gain 2 life."
+      }
+    ],
+    "counterExamples": [
+      "Whenever a player casts a card exiled with ~, draw a card.",
+      "Whenever an opponent plays a card exiled with ~, draw a card.",
+      "Whenever a player plays a card, draw a card."
+    ],
+    "status": "stable",
+    "since": 9
+  },
+  {
+    "id": "se.edhj169.libraryAndOrGraveyard.upTo.reveal",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.23a",
+      "CR 701.20a",
+      "CR 401.1",
+      "CR 404.1"
+    ],
+    "pattern": "search your library and/or graveyard for up to {n:Qty} {f:Filter} cards , reveal them",
+    "build": {
+      "op": "search",
+      "who": {
+        "ref": "you"
+      },
+      "zone": "library",
+      "alsoZones": [
+        "graveyard"
+      ],
+      "filter": "$f",
+      "min": 0,
+      "max": "$n",
+      "reveal": true,
+      "as": "search"
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "Search your library and/or graveyard for up to three Wizard cards, reveal them, and put them into your hand. If you search your library this way, shuffle."
+      },
+      {
+        "text": "Search your library and/or graveyard for up to two Equipment cards, reveal them, and put them into your hand. If you search your library this way, shuffle."
+      }
+    ],
+    "counterExamples": [
+      "Search your library for up to three Wizard cards, reveal them, and put them into your hand. If you search your library this way, shuffle.",
+      "Search your library and/or graveyard for up to three Wizard cards, reveal them, and put them onto the battlefield. If you search your library this way, shuffle."
+    ],
+    "consumes": [
+      "up to",
+      "and"
+    ]
+  },
+  {
+    "id": "rid.edhj169.putOntoBattlefieldInstead.plural",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 701.20a",
+      "CR 702.33a"
+    ],
+    "pattern": "if {c:Cond} , put those cards onto the battlefield instead of putting them into your hand",
+    "build": {
+      "$patchPrevious": {
+        "@step": -1,
+        "@names": true,
+        "@require": {
+          "to.zone": "hand"
+        },
+        "@replace": true,
+        "op": "if",
+        "cond": "$c",
+        "then": [
+          {
+            "op": "move",
+            "what": "@previous.what",
+            "to": {
+              "zone": "battlefield",
+              "controller": {
+                "ref": "you"
+              }
+            }
+          }
+        ],
+        "else": [
+          "@previous"
+        ],
+        "@unit": -2
+      }
+    },
+    "attachTo": "move",
+    "consumes": [
+      "if",
+      "instead"
+    ],
+    "examples": [
+      {
+        "text": "Kicker {1}{W}{U}{B}{R}{G}\nSearch your library and/or graveyard for up to three Wizard cards, reveal them, and put them into your hand. If you search your library this way, shuffle. If this spell was kicked, put those cards onto the battlefield instead of putting them into your hand."
+      },
+      {
+        "text": "Kicker {7}{W}{U}\nSearch your library and/or graveyard for up to two Equipment cards, reveal them, and put them into your hand. If you search your library this way, shuffle. If this spell was kicked, put those cards onto the battlefield instead of putting them into your hand."
+      }
+    ],
+    "counterExamples": [
+      "Kicker {1}{W}{U}{B}{R}{G}\nSearch your library and/or graveyard for up to three Wizard cards, reveal them, and put them into your hand. If you search your library this way, shuffle. If this spell was kicked, put those cards onto the battlefield tapped instead of putting them into your hand.",
+      "Kicker {1}{W}{U}{B}{R}{G}\nSearch your library and/or graveyard for up to three Wizard cards, reveal them, and put them into your hand. If you search your library this way, shuffle. If this spell was kicked, put those cards into your graveyard instead of putting them into your hand."
+    ]
+  },
+  {
+    "id": "eff.edhj169.may.havePlayerRevealHand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 608.2c",
+      "CR 402.3"
+    ],
+    "pattern": "you may have {p:Player} reveal their hand",
+    "build": {
+      "op": "may",
+      "who": {
+        "ref": "you"
+      },
+      "do": [
+        {
+          "op": "reveal",
+          "who": "$p",
+          "what": {
+            "ref": "each",
+            "filter": {
+              "zone": "hand",
+              "owner": "$p"
+            }
+          },
+          "as": "them"
+        }
+      ],
+      "as": "revealedHand"
+    },
+    "subject": "none",
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, you may have target player reveal their hand."
+      },
+      {
+        "text": "When ~ enters, you may have target opponent reveal their hand."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, you may have target player reveal the top card of their library.",
+      "When ~ enters, you may have target player reveal their hand and discard it."
+    ]
+  },
+  {
+    "id": "eff.edhj169.ifYouDo.chooseFromRevealedHand.exile",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 608.2c",
+      "CR 402.3",
+      "CR 406.1"
+    ],
+    "pattern": "if you do , choose {f:DiscardDesc} from it and exile that card",
+    "build": {
+      "op": "if",
+      "cond": {
+        "cond": "did",
+        "step": "revealedHand"
+      },
+      "then": [
+        {
+          "op": "chooseObjects",
+          "who": {
+            "ref": "you"
+          },
+          "from": {
+            "ref": "each",
+            "filter": {
+              "anyOf": [
+                "$f"
+              ],
+              "is": {
+                "ref": "bound",
+                "name": "them"
+              },
+              "zone": "any"
+            }
+          },
+          "min": 1,
+          "max": 1,
+          "as": "chosen"
+        },
+        {
+          "op": "move",
+          "what": {
+            "ref": "bound",
+            "name": "chosen"
+          },
+          "to": {
+            "zone": "exile"
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "if",
+      "and"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, you may have target player reveal their hand. If you do, choose a nonland card from it and exile that card."
+      },
+      {
+        "text": "When ~ enters, you may have target opponent reveal their hand. If you do, choose a creature card from it and exile that card."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, you may have target player reveal their hand. If you do, choose a nonland card from it and discard that card.",
+      "When ~ enters, you may have target player reveal their hand. If you do, choose two nonland cards from it and exile those cards."
+    ]
+  },
+  {
+    "id": "trg.edhj169.cast.sharesColorOrManaValue",
+    "kind": "trigger",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 603.2",
+      "CR 601.2i",
+      "CR 105.4",
+      "CR 202.3",
+      "CR 607.2a"
+    ],
+    "pattern": "whenever a player casts a spell that shares a color or mana value with the exiled card",
+    "build": {
+      "on": [
+        {
+          "ev": "cast",
+          "player": "any",
+          "spell": {
+            "anyOf": [
+              {
+                "sharesWith": {
+                  "with": {
+                    "ref": "linked",
+                    "link": "exiled"
+                  },
+                  "quality": "color"
+                }
+              },
+              {
+                "sharesWith": {
+                  "with": {
+                    "ref": "linked",
+                    "link": "exiled"
+                  },
+                  "quality": "manaValue"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "whenever",
+      "or"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, you may have target opponent reveal their hand. If you do, choose a noncreature card from it and exile that card.\nWhenever a player casts a spell that shares a color or mana value with the exiled card, ~ deals 3 damage to that player."
+      },
+      {
+        "text": "When ~ enters, you may have target opponent reveal their hand. If you do, choose a noncreature card from it and exile that card.\nWhenever a player casts a spell that shares a color or mana value with the exiled card, you gain 2 life."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, you may have target opponent reveal their hand. If you do, choose a noncreature card from it and exile that card.\nWhenever a player casts a spell that shares a color and mana value with the exiled card, ~ deals 3 damage to that player.",
+      "When ~ enters, you may have target opponent reveal their hand. If you do, choose a noncreature card from it and exile that card.\nWhenever a player casts a spell that shares a color or card type with the exiled card, ~ deals 3 damage to that player."
+    ]
+  }
+]

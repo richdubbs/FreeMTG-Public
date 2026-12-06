@@ -1,0 +1,338 @@
+[
+  {
+    "id": "eff.edhe137.text.colorOrLand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 612.1",
+      "CR 612.2",
+      "CR 608.2d",
+      "CR 613.1c",
+      "CR 305.6",
+      "CR 105.1"
+    ],
+    "pattern": "change the text of {o:Obj} by replacing all instances of one color word with another or one basic land type with another",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "option",
+        "options": [
+          "color word",
+          "basic land type"
+        ],
+        "as": "textKind",
+        "link": "textKind"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "textKind",
+          "equals": "color word"
+        },
+        "then": [
+          {
+            "op": "chooseValue",
+            "who": {
+              "ref": "you"
+            },
+            "what": "color",
+            "as": "textWordFrom",
+            "link": "textWordFrom"
+          },
+          {
+            "op": "chooseValue",
+            "who": {
+              "ref": "you"
+            },
+            "what": "color",
+            "as": "textWordTo",
+            "link": "textWordTo",
+            "exclude": [
+              {
+                "chosen": "textWordFrom"
+              }
+            ]
+          },
+          {
+            "op": "effect",
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": "$o",
+                "mods": [
+                  {
+                    "layer": 3,
+                    "changeWord": {
+                      "kind": "color",
+                      "from": {
+                        "chosen": "textWordFrom"
+                      },
+                      "to": {
+                        "chosen": "textWordTo"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "else": [
+          {
+            "op": "chooseValue",
+            "who": {
+              "ref": "you"
+            },
+            "what": "landType",
+            "as": "textWordFrom",
+            "link": "textWordFrom",
+            "options": [
+              "Plains",
+              "Island",
+              "Swamp",
+              "Mountain",
+              "Forest"
+            ]
+          },
+          {
+            "op": "chooseValue",
+            "who": {
+              "ref": "you"
+            },
+            "what": "landType",
+            "as": "textWordTo",
+            "link": "textWordTo",
+            "exclude": [
+              {
+                "chosen": "textWordFrom"
+              }
+            ],
+            "options": [
+              "Plains",
+              "Island",
+              "Swamp",
+              "Mountain",
+              "Forest"
+            ]
+          },
+          {
+            "op": "effect",
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": "$o",
+                "mods": [
+                  {
+                    "layer": 3,
+                    "changeWord": {
+                      "kind": "landType",
+                      "from": {
+                        "chosen": "textWordFrom"
+                      },
+                      "to": {
+                        "chosen": "textWordTo"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "all",
+      "another",
+      "or"
+    ],
+    "examples": [
+      {
+        "text": "Change the text of target creature by replacing all instances of one color word with another or one basic land type with another."
+      },
+      {
+        "text": "Change the text of target artifact by replacing all instances of one color word with another or one basic land type with another."
+      }
+    ],
+    "counterExamples": [
+      "Change the text of target creature by replacing all instances of one color word with another or one creature type with another.",
+      "Change the text of target creature by replacing all instances of one color word with red or one basic land type with another.",
+      "Change the text of target creature by replacing all instances of one color word with another and one basic land type with another."
+    ]
+  },
+  {
+    "id": "eff.edhe137.text.colorOrLand.dur",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 612.1",
+      "CR 612.2",
+      "CR 608.2d",
+      "CR 613.1c",
+      "CR 305.6",
+      "CR 105.1"
+    ],
+    "pattern": "change the text of {o:Obj} by replacing all instances of one color word with another or one basic land type with another {d:Dur}",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "option",
+        "options": [
+          "color word",
+          "basic land type"
+        ],
+        "as": "textKind",
+        "link": "textKind"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "textKind",
+          "equals": "color word"
+        },
+        "then": [
+          {
+            "op": "chooseValue",
+            "who": {
+              "ref": "you"
+            },
+            "what": "color",
+            "as": "textWordFrom",
+            "link": "textWordFrom"
+          },
+          {
+            "op": "chooseValue",
+            "who": {
+              "ref": "you"
+            },
+            "what": "color",
+            "as": "textWordTo",
+            "link": "textWordTo",
+            "exclude": [
+              {
+                "chosen": "textWordFrom"
+              }
+            ]
+          },
+          {
+            "op": "effect",
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": "$o",
+                "mods": [
+                  {
+                    "layer": 3,
+                    "changeWord": {
+                      "kind": "color",
+                      "from": {
+                        "chosen": "textWordFrom"
+                      },
+                      "to": {
+                        "chosen": "textWordTo"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "duration": "$d"
+          }
+        ],
+        "else": [
+          {
+            "op": "chooseValue",
+            "who": {
+              "ref": "you"
+            },
+            "what": "landType",
+            "as": "textWordFrom",
+            "link": "textWordFrom",
+            "options": [
+              "Plains",
+              "Island",
+              "Swamp",
+              "Mountain",
+              "Forest"
+            ]
+          },
+          {
+            "op": "chooseValue",
+            "who": {
+              "ref": "you"
+            },
+            "what": "landType",
+            "as": "textWordTo",
+            "link": "textWordTo",
+            "exclude": [
+              {
+                "chosen": "textWordFrom"
+              }
+            ],
+            "options": [
+              "Plains",
+              "Island",
+              "Swamp",
+              "Mountain",
+              "Forest"
+            ]
+          },
+          {
+            "op": "effect",
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": "$o",
+                "mods": [
+                  {
+                    "layer": 3,
+                    "changeWord": {
+                      "kind": "landType",
+                      "from": {
+                        "chosen": "textWordFrom"
+                      },
+                      "to": {
+                        "chosen": "textWordTo"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "duration": "$d"
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "all",
+      "another",
+      "or"
+    ],
+    "examples": [
+      {
+        "text": "Change the text of target creature by replacing all instances of one color word with another or one basic land type with another until end of turn."
+      },
+      {
+        "text": "Change the text of target artifact by replacing all instances of one color word with another or one basic land type with another until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "Change the text of target creature by replacing all instances of one color word with another or one creature type with another until end of turn.",
+      "Change the text of target creature by replacing all instances of one color word with red or one basic land type with another until end of turn.",
+      "Change the text of target creature by replacing all instances of one color word with another and one basic land type with another until end of turn."
+    ]
+  }
+]

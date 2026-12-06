@@ -1,0 +1,3 @@
+# edh-j-324 (Commander replacement worker 324; test/cloud/edh-j-324, golden edh-j-324-review.json): the cards an opponent makes you discard come back this turn; tapping lands you do not control for mana
+Pure Intentions
+Piracy

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "sta.edhj410.creatureSpells.payAnyManaCounters",
+    "kind": "static",
+    "since": 410,
+    "status": "stable",
+    "cr": [
+      "CR 601.2b",
+      "CR 601.2f",
+      "CR 118.8",
+      "CR 614.1c",
+      "CR 122.1"
+    ],
+    "pattern": "as an additional cost to cast creature spells , you may pay any amount of mana . if you do , that creature enters with that many additional +1/+1 counters on it",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "payAnyManaForCounters",
+          "of": {
+            "types": [
+              "Creature"
+            ],
+            "zone": "stack"
+          },
+          "counter": "+1/+1"
+        }
+      ]
+    },
+    "consumes": [
+      "as",
+      "additional",
+      "cost",
+      "any amount of",
+      "may",
+      "if",
+      "if you do",
+      "that many"
+    ],
+    "examples": [
+      {
+        "text": "as an additional cost to cast creature spells, you may pay any amount of mana. if you do, that creature enters with that many additional +1/+1 counters on it."
+      },
+      {
+        "text": "flying\nas an additional cost to cast creature spells, you may pay any amount of mana. if you do, that creature enters with that many additional +1/+1 counters on it."
+      }
+    ],
+    "counterExamples": [
+      "As an additional cost to cast creature spells, you may pay any amount of mana. If you do, that creature enters with that many additional -1/-1 counters on it.",
+      "As an additional cost to cast noncreature spells, you may pay any amount of mana. If you do, that creature enters with that many additional +1/+1 counters on it.",
+      "As an additional cost to cast creature spells, you may pay {2}. If you do, that creature enters with two additional +1/+1 counters on it.",
+      "As an additional cost to cast creature spells, you may pay any amount of mana. If you do, that creature enters with that many additional +1/+1 counters on it and gains haste."
+    ]
+  }
+]

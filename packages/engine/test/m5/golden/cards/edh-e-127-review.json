@@ -1,0 +1,231 @@
+[
+  {
+    "card": "Ashen Ghoul",
+    "expect": "full",
+    "verified": "edh-e-127 review (EDHREC rank 25483, in the top 30,000, held-out), by hand against the Oracle text, the Scryfall rulings and the Comprehensive Rules (cites from memory, unverified): the activation restriction \"during your upkeep and only if three or more creature cards are above this card\" is two restrictions (turnOf you upkeep, graveyardPos above 3 creature cards), the position read in this card's owner's graveyard as the ability is activated (CR 404.2, 602.5b, 113.6m); the return (CR 400.7) puts it onto the battlefield under its owner's control. Played in edh-e-127-scenarios (Test Grave Hound / Test Grave Hag).",
+    "faces": [
+      {
+        "abilities": [
+          {
+            "keyword": "haste",
+            "kind": "keyword"
+          },
+          {
+            "cost": {
+              "mana": [
+                {
+                  "color": "B",
+                  "kind": "colored"
+                }
+              ]
+            },
+            "effect": {
+              "steps": [
+                {
+                  "op": "move",
+                  "to": {
+                    "controller": {
+                      "ref": "you"
+                    },
+                    "zone": "battlefield"
+                  },
+                  "what": {
+                    "ref": "self"
+                  }
+                }
+              ],
+              "targets": []
+            },
+            "kind": "activated",
+            "onlyIf": {
+              "cond": "all",
+              "of": [
+                {
+                  "atLeast": 3,
+                  "cond": "graveyardPos",
+                  "filter": {
+                    "isCard": true,
+                    "types": [
+                      "Creature"
+                    ]
+                  },
+                  "mode": "above"
+                },
+                {
+                  "cond": "turnOf",
+                  "step": "upkeep",
+                  "whose": "you"
+                }
+              ]
+            },
+            "zone": [
+              "graveyard"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "card": "Kitesail Skirmisher",
+    "expect": "full",
+    "verified": "edh-e-127 review (EDHREC rank 21552, in the top 30,000, held-out), by hand: \"another target creature attacking the same player or planeswalker gains flying until end of turn\": the filter attackingSameAs compares what each creature attacks (a player or a planeswalker, CR 506.3, 508.5) with what the trigger source attacks; another creature than the source (CR 115.1). Played in edh-e-127-scenarios (Test Kite Scout), 4 players.",
+    "faces": [
+      {
+        "abilities": [
+          {
+            "keyword": "flying",
+            "kind": "keyword"
+          },
+          {
+            "effect": {
+              "steps": [
+                {
+                  "duration": {
+                    "d": "endOfTurn"
+                  },
+                  "effects": [
+                    {
+                      "affects": {
+                        "id": "t0",
+                        "ref": "target"
+                      },
+                      "mods": [
+                        {
+                          "add": [
+                            {
+                              "keyword": "flying",
+                              "kind": "keyword"
+                            }
+                          ],
+                          "layer": 6
+                        }
+                      ],
+                      "s": "continuous"
+                    }
+                  ],
+                  "op": "effect"
+                }
+              ],
+              "targets": [
+                {
+                  "filter": {
+                    "attackingSameAs": true,
+                    "other": true,
+                    "types": [
+                      "Creature"
+                    ]
+                  },
+                  "id": "t0",
+                  "kind": "object",
+                  "max": 1,
+                  "min": 1
+                }
+              ]
+            },
+            "kind": "triggered",
+            "trigger": {
+              "on": [
+                {
+                  "attacker": {
+                    "self": true
+                  },
+                  "ev": "attacks"
+                }
+              ]
+            }
+          },
+          {
+            "cost": {
+              "mana": [
+                {
+                  "amount": 4,
+                  "kind": "generic"
+                },
+                {
+                  "color": "U",
+                  "kind": "colored"
+                }
+              ]
+            },
+            "keyword": "encore",
+            "kind": "keyword"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "card": "Tallowisp",
+    "expect": "full",
+    "verified": "edh-e-127 review (EDHREC rank 25638, in the top 30,000, held-out), by hand: \"an Aura card with enchant creature\": the filter enchantsType reads the card's enchant ability, exactly the card type creature (not \"enchant creature you control\", not another type; CR 303.4a, 702.5a); the search is the existing library search (CR 701.23). Played in edh-e-127-scenarios (Test Aura Wisp).",
+    "faces": [
+      {
+        "abilities": [
+          {
+            "effect": {
+              "steps": [
+                {
+                  "do": [
+                    {
+                      "as": "b0",
+                      "filter": {
+                        "enchantsType": "Creature",
+                        "subtypes": [
+                          "Aura"
+                        ]
+                      },
+                      "max": 1,
+                      "op": "search",
+                      "reveal": true,
+                      "who": {
+                        "ref": "you"
+                      },
+                      "zone": "library"
+                    },
+                    {
+                      "op": "move",
+                      "to": {
+                        "zone": "hand"
+                      },
+                      "what": {
+                        "name": "b0",
+                        "ref": "bound"
+                      }
+                    },
+                    {
+                      "op": "shuffle",
+                      "who": {
+                        "ref": "you"
+                      }
+                    }
+                  ],
+                  "op": "may",
+                  "who": {
+                    "ref": "you"
+                  }
+                }
+              ],
+              "targets": []
+            },
+            "kind": "triggered",
+            "trigger": {
+              "on": [
+                {
+                  "ev": "cast",
+                  "player": "you",
+                  "spell": {
+                    "subtypes": [
+                      "Arcane",
+                      "Spirit"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

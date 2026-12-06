@@ -1,0 +1,505 @@
+[
+  {
+    "id": "eff.edhf27.ownerShufflesIn.exilesTop.landOrMayCast",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2c",
+      "CR 701.24a",
+      "CR 406.1",
+      "CR 601.2",
+      "CR 118.9",
+      "CR 108.3"
+    ],
+    "pattern": "the owner of {o:Obj} shuffles it into their library , then exiles the top card of their library . if it's a land card , they put it onto the battlefield . otherwise , they may cast it without paying its mana cost",
+    "build": [
+      {
+        "op": "move",
+        "what": "$o",
+        "to": {
+          "zone": "library",
+          "owner": {
+            "ref": "ownerOf",
+            "object": "$o"
+          }
+        }
+      },
+      {
+        "op": "shuffle",
+        "who": {
+          "ref": "ownerOf",
+          "object": "$o"
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "topCards",
+          "player": {
+            "ref": "ownerOf",
+            "object": "$o"
+          },
+          "count": 1
+        },
+        "to": {
+          "zone": "exile"
+        },
+        "as": "swapped"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "matches",
+          "object": {
+            "ref": "bound",
+            "name": "swapped"
+          },
+          "filter": {
+            "types": [
+              "Land"
+            ],
+            "isCard": true
+          }
+        },
+        "then": [
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "swapped"
+            },
+            "to": {
+              "zone": "battlefield",
+              "controller": {
+                "ref": "ownerOf",
+                "object": "$o"
+              }
+            }
+          }
+        ],
+        "else": [
+          {
+            "op": "cast",
+            "who": {
+              "ref": "ownerOf",
+              "object": "$o"
+            },
+            "what": {
+              "ref": "bound",
+              "name": "swapped"
+            },
+            "free": true,
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "then",
+      "if",
+      "otherwise",
+      "may",
+      "their"
+    ],
+    "examples": [
+      {
+        "text": "The owner of target creature shuffles it into their library, then exiles the top card of their library. If it's a land card, they put it onto the battlefield. Otherwise, they may cast it without paying its mana cost."
+      },
+      {
+        "text": "The owner of target artifact or enchantment shuffles it into their library, then exiles the top card of their library. If it's a land card, they put it onto the battlefield. Otherwise, they may cast it without paying its mana cost. Draw a card."
+      }
+    ],
+    "counterExamples": [
+      "The owner of target creature shuffles it into their library, then exiles the top card of their library. If it's a land card, they put it onto the battlefield.",
+      "The owner of target creature shuffles it into their library, then exiles the top card of their library. If it's a creature card, they put it onto the battlefield. Otherwise, they may cast it without paying its mana cost.",
+      "The owner of target creature shuffles it into their library."
+    ]
+  },
+  {
+    "id": "eff.edhf27.handOnTop.searchThatMany.theyPutIntoHand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 401.4",
+      "CR 701.23a",
+      "CR 701.23d",
+      "CR 608.2c",
+      "CR 701.24a"
+    ],
+    "pattern": "{p:Player} puts the cards from their hand on top of their library . search that player 's library for that many cards . that player puts those cards into their hand , then shuffles",
+    "build": [
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": "$p"
+          }
+        },
+        "to": {
+          "zone": "library",
+          "position": "top",
+          "order": "chosen",
+          "arrangedBy": "$p"
+        },
+        "as": "masked"
+      },
+      {
+        "op": "search",
+        "who": {
+          "ref": "you"
+        },
+        "zone": "library",
+        "owner": "$p",
+        "filter": {},
+        "min": {
+          "q": "resultCount",
+          "step": "masked"
+        },
+        "max": {
+          "q": "resultCount",
+          "step": "masked"
+        },
+        "as": "jest"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "jest"
+        },
+        "to": {
+          "zone": "hand"
+        }
+      },
+      {
+        "op": "shuffle",
+        "who": "$p"
+      }
+    ],
+    "consumes": [
+      "that many",
+      "that",
+      "those",
+      "their",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "{1}, {T}: Target opponent puts the cards from their hand on top of their library. Search that player's library for that many cards. That player puts those cards into their hand, then shuffles."
+      },
+      {
+        "text": "When ~ enters, target opponent puts the cards from their hand on top of their library. Search that player's library for that many cards. That player puts those cards into their hand, then shuffles."
+      }
+    ],
+    "counterExamples": [
+      "{1}, {T}: Target opponent puts the cards from their hand on top of their library.",
+      "{1}, {T}: Target opponent puts the cards from their hand on top of their library. Search that player's library for that many cards. That player puts those cards into their graveyard, then shuffles.",
+      "{1}, {T}: Target opponent puts the cards from their hand on the bottom of their library. Search that player's library for that many cards. That player puts those cards into their hand, then shuffles."
+    ]
+  },
+  {
+    "id": "eff.edhf27.exileIt.ifYouDo.exileTop.playOneOfThose",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2c",
+      "CR 406.1",
+      "CR 611.2a",
+      "CR 601.2",
+      "CR 305.1",
+      "CR 400.7"
+    ],
+    "pattern": "exile it . if you do , exile the top card of your library . until the end of your next turn , you may play one of those cards",
+    "build": [
+      {
+        "op": "move",
+        "what": {
+          "ref": "event",
+          "role": "subject"
+        },
+        "to": {
+          "zone": "exile"
+        },
+        "as": "skull"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "did",
+          "step": "skull"
+        },
+        "then": [
+          {
+            "op": "move",
+            "what": {
+              "ref": "topCards",
+              "player": {
+                "ref": "you"
+              },
+              "count": 1
+            },
+            "to": {
+              "zone": "exile"
+            },
+            "as": "skullTop"
+          },
+          {
+            "op": "effect",
+            "duration": {
+              "d": "endOfNextTurn",
+              "whose": {
+                "ref": "you"
+              }
+            },
+            "effects": [
+              {
+                "s": "permit",
+                "who": {
+                  "ref": "you"
+                },
+                "action": "play",
+                "of": {
+                  "is": {
+                    "ref": "each",
+                    "filter": {
+                      "anyOf": [
+                        {
+                          "is": {
+                            "ref": "bound",
+                            "name": "skull"
+                          }
+                        },
+                        {
+                          "is": {
+                            "ref": "bound",
+                            "name": "skullTop"
+                          }
+                        }
+                      ],
+                      "zone": "exile"
+                    }
+                  }
+                },
+                "single": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "if",
+      "until",
+      "may",
+      "those",
+      "next"
+    ],
+    "examples": [
+      {
+        "text": "When ~ dies, exile it. If you do, exile the top card of your library. Until the end of your next turn, you may play one of those cards."
+      },
+      {
+        "text": "Flying\nWhen ~ dies, exile it. If you do, exile the top card of your library. Until the end of your next turn, you may play one of those cards."
+      }
+    ],
+    "counterExamples": [
+      "When ~ dies, exile it. If you do, exile the top card of your library.",
+      "When ~ dies, exile it. If you do, exile the top card of your library. Until the end of your next turn, you may play those cards.",
+      "When ~ dies, exile it. If you do, exile the top card of your library. Until end of turn, you may play one of those cards."
+    ],
+    "priority": 1
+  },
+  {
+    "id": "eff.edhf27.exiledUncastInstantsSorceries.toHand.restBottomRandom",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2c",
+      "CR 406.1",
+      "CR 401.4",
+      "CR 601.2"
+    ],
+    "pattern": "then put the exiled instant and sorcery cards that weren't cast this way into your hand and the rest on the bottom of your library in a random order",
+    "build": [
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "them"
+            },
+            "types": [
+              "Instant",
+              "Sorcery"
+            ],
+            "zone": "exile"
+          }
+        },
+        "to": {
+          "zone": "hand"
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "them"
+            },
+            "zone": "exile"
+          }
+        },
+        "to": {
+          "zone": "library",
+          "position": "bottom",
+          "order": "random"
+        }
+      }
+    ],
+    "consumes": [
+      "then",
+      "random",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "Exile the top four cards of your library. You may cast an instant or sorcery spell from among them without paying its mana cost. Then put the exiled instant and sorcery cards that weren't cast this way into your hand and the rest on the bottom of your library in a random order."
+      },
+      {
+        "text": "Exile the top six cards of your library. You may cast an instant or sorcery spell with mana value 3 or less from among them without paying its mana cost. Then put the exiled instant and sorcery cards that weren't cast this way into your hand and the rest on the bottom of your library in a random order."
+      }
+    ],
+    "counterExamples": [
+      "Exile the top four cards of your library. You may cast an instant or sorcery spell from among them without paying its mana cost.",
+      "Exile the top four cards of your library. You may cast an instant or sorcery spell from among them without paying its mana cost. Then put the exiled instant and sorcery cards that weren't cast this way into your graveyard and the rest on the bottom of your library in a random order.",
+      "Exile the top four cards of your library. Then put the exiled instant and sorcery cards that weren't cast this way into your hand and the rest on the bottom of your library in a random order."
+    ]
+  },
+  {
+    "id": "eff.edhf27.searchAuraCouldEnchantSelf.attachedIfStillHere.elseHand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.23a",
+      "CR 701.23b",
+      "CR 303.4f",
+      "CR 608.2c",
+      "CR 701.20a",
+      "CR 400.7"
+    ],
+    "pattern": "search your library for an aura card that could enchant it . if ~ is still on the battlefield , put that aura card onto the battlefield attached to it . otherwise , reveal the aura card and put it into your hand . then shuffle",
+    "build": [
+      {
+        "op": "search",
+        "who": {
+          "ref": "you"
+        },
+        "zone": "library",
+        "filter": {
+          "subtypes": [
+            "Aura"
+          ],
+          "couldEnchant": {
+            "ref": "self"
+          }
+        },
+        "max": 1,
+        "as": "touched"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "exists",
+          "of": {
+            "ref": "self"
+          }
+        },
+        "then": [
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "touched"
+            },
+            "to": {
+              "zone": "battlefield",
+              "controller": {
+                "ref": "you"
+              },
+              "attachedTo": {
+                "ref": "self"
+              }
+            }
+          }
+        ],
+        "else": [
+          {
+            "op": "reveal",
+            "who": {
+              "ref": "you"
+            },
+            "what": {
+              "ref": "bound",
+              "name": "touched"
+            }
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "touched"
+            },
+            "to": {
+              "zone": "hand"
+            }
+          }
+        ]
+      },
+      {
+        "op": "shuffle",
+        "who": {
+          "ref": "you"
+        }
+      }
+    ],
+    "needs": [
+      "filter:couldEnchant"
+    ],
+    "consumes": [
+      "if",
+      "otherwise",
+      "then",
+      "still",
+      "that"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, search your library for an Aura card that could enchant it. If ~ is still on the battlefield, put that Aura card onto the battlefield attached to it. Otherwise, reveal the Aura card and put it into your hand. Then shuffle."
+      },
+      {
+        "text": "Whenever ~ attacks, search your library for an Aura card that could enchant it. If ~ is still on the battlefield, put that Aura card onto the battlefield attached to it. Otherwise, reveal the Aura card and put it into your hand. Then shuffle."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, search your library for an Aura card that could enchant it. If ~ is still on the battlefield, put that Aura card onto the battlefield attached to it. Then shuffle.",
+      "When ~ enters, search your library for an Aura card that could enchant it. If ~ is still on the battlefield, put that Aura card into your hand. Otherwise, reveal the Aura card and put it into your hand. Then shuffle.",
+      "When ~ enters, search your library for an Aura card. If ~ is still on the battlefield, put that Aura card onto the battlefield attached to it. Otherwise, reveal the Aura card and put it into your hand. Then shuffle."
+    ]
+  }
+]

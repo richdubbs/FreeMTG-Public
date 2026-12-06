@@ -1,0 +1,119 @@
+[
+  {
+    "id": "eff.edhj609.may.thatPlayer.returnTarget.theirHand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 701.9a",
+      "CR 400.3",
+      "CR 404.1",
+      "CR 115.1"
+    ],
+    "pattern": "you may have {p:Player} return[s] {o:Obj} to their hand",
+    "build": {
+      "op": "may",
+      "who": {
+        "ref": "you"
+      },
+      "do": [
+        {
+          "op": "move",
+          "what": "$o",
+          "to": {
+            "zone": "hand",
+            "owner": "$p"
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ deals combat damage to a player, you may have that player return target creature card from their graveyard to their hand."
+      },
+      {
+        "text": "Whenever ~ deals combat damage to a player, you may have that player return target artifact card from their graveyard to their hand."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ deals combat damage to a player, you may have that player return target creature card from your graveyard to their hand.",
+      "Whenever ~ deals combat damage to a player, you may have that player return target creature card from their graveyard to the battlefield.",
+      "Whenever ~ deals combat damage to a player, that player may return target creature card from their graveyard to their hand."
+    ]
+  },
+  {
+    "id": "eff.edhj609.player.chooses.cardInYourGraveyard.thenYouPutIt.battlefield",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 608.2c",
+      "CR 400.3",
+      "CR 110.2a",
+      "CR 701.20a"
+    ],
+    "pattern": "{p:Player} chooses a {f:Filter} card in your graveyard , then you put it onto the battlefield under your control",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": "$p",
+        "from": {
+          "ref": "each",
+          "filter": {
+            "$merge": [
+              "$f",
+              {
+                "isCard": true,
+                "owner": "you",
+                "zone": "graveyard"
+              }
+            ]
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "chosen"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "chosen"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          }
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "chooses",
+      "then",
+      "under",
+      "control"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, defending player chooses a creature card in your graveyard, then you put it onto the battlefield under your control."
+      },
+      {
+        "text": "Whenever ~ deals combat damage to a player, that player chooses a nonlegendary creature card in your graveyard, then you put it onto the battlefield under your control."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, defending player chooses a creature card in their graveyard, then you put it onto the battlefield under your control.",
+      "Whenever ~ attacks, defending player chooses a creature card in your graveyard, then you put it onto the battlefield under their control.",
+      "Whenever ~ attacks, defending player chooses a creature card in your graveyard, then you put it onto the battlefield tapped under your control.",
+      "Whenever ~ attacks, defending player chooses two creature cards in your graveyard, then you put them onto the battlefield under your control."
+    ]
+  }
+]

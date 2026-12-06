@@ -1,0 +1,273 @@
+[
+  {
+    "id": "sta.naudune.asLongAs.playTop",
+    "kind": "static",
+    "since": 10,
+    "status": "stable",
+    "weak": 1,
+    "cr": [
+      "CR 601.3",
+      "CR 305.1",
+      "CR 401.5",
+      "CR 611.3a"
+    ],
+    "pattern": "as long as {c:Cond} , you may play the top card of your library",
+    "build": {
+      "kind": "static",
+      "condition": "$c",
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "play",
+          "fromTop": true
+        }
+      ]
+    },
+    "consumes": [
+      "as long as",
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "As long as there are four or more card types among cards in your graveyard, you may play the top card of your library."
+      },
+      {
+        "text": "As long as you control three or more artifacts, you may play the top card of your library."
+      }
+    ],
+    "counterExamples": [
+      "As long as you control three or more artifacts, you may play lands from the top of your library.",
+      "As long as you control three or more artifacts, your opponents may play the top card of their libraries.",
+      "As long as you control three or more artifacts, you may cast creature spells from the top of your library."
+    ]
+  },
+  {
+    "id": "eff.naudune.forEachOpponent.tapAndGoad",
+    "kind": "effect",
+    "since": 10,
+    "status": "stable",
+    "priority": 2,
+    "cr": [
+      "CR 115.1",
+      "CR 601.2c",
+      "CR 608.2f",
+      "CR 701.26a",
+      "CR 701.15a"
+    ],
+    "pattern": "for each opponent , tap {o:OppTarget} and goad it",
+    "build": [
+      {
+        "op": "tap",
+        "what": "$o"
+      },
+      {
+        "op": "action",
+        "action": "goad",
+        "who": {
+          "ref": "you"
+        },
+        "subject": "$o"
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each"
+    ],
+    "needs": [
+      "action:goad"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, for each opponent, tap up to one target creature that player controls and goad it."
+      },
+      {
+        "text": "When ~ enters, for each opponent, tap up to one target creature that player controls with power 3 or less and goad it."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, for each opponent, tap up to one target creature that player controls.",
+      "Whenever ~ attacks, for each opponent, untap up to one target creature that player controls and goad it.",
+      "Whenever ~ attacks, tap target creature an opponent controls and goad it."
+    ]
+  },
+  {
+    "id": "eff.naudune.forEachPlayerControlledDestroyed.searchLandOrSubtype",
+    "kind": "effect",
+    "since": 10,
+    "status": "stable",
+    "cr": [
+      "CR 701.8a",
+      "CR 608.2c",
+      "CR 608.2h",
+      "CR 701.23a",
+      "CR 701.24a"
+    ],
+    "pattern": "for each player who controlled {n:DestroyedPlayerCount} , search your library for a basic land card or ( a | an ) {st:Subtypes} card . put those cards onto the battlefield tapped , then shuffle",
+    "build": [
+      {
+        "op": "search",
+        "who": {
+          "ref": "you"
+        },
+        "zone": "library",
+        "filter": {
+          "anyOf": [
+            {
+              "supertypes": [
+                "Basic"
+              ],
+              "types": [
+                "Land"
+              ]
+            },
+            {
+              "subtypes": "$st"
+            }
+          ]
+        },
+        "max": "$n",
+        "as": "found"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "found"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          },
+          "tapped": true
+        }
+      },
+      {
+        "op": "shuffle",
+        "who": {
+          "ref": "you"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "this way",
+      "then"
+    ],
+    "needs": [
+      "feature:resultCount.distinctControllers"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, destroy all artifacts and enchantments. For each player who controlled a permanent destroyed this way, search your library for a basic land card or a Desert card. Put those cards onto the battlefield tapped, then shuffle."
+      },
+      {
+        "text": "Destroy all creatures. For each player who controlled a permanent destroyed this way, search your library for a basic land card or a Cave card. Put those cards onto the battlefield tapped, then shuffle."
+      }
+    ],
+    "counterExamples": [
+      "Destroy all artifacts and enchantments. For each opponent who controlled a permanent destroyed this way, search your library for a basic land card or a Desert card. Put those cards onto the battlefield tapped, then shuffle.",
+      "Destroy all artifacts and enchantments. For each player who controlled a permanent destroyed this way, search your library for a basic land card or a Desert card. Put those cards into your hand, then shuffle.",
+      "Exile all artifacts and enchantments. For each player who controlled a permanent exiled this way, search your library for a basic land card or a Desert card. Put those cards onto the battlefield tapped, then shuffle."
+    ]
+  },
+  {
+    "id": "eff.naudune.exileTop.players.forEachNonland.loseLifeAndPlot",
+    "kind": "effect",
+    "since": 10,
+    "status": "stable",
+    "cr": [
+      "CR 406.1",
+      "CR 608.2c",
+      "CR 119.3",
+      "CR 702.170c",
+      "CR 702.170d"
+    ],
+    "pattern": "exile the top card of {p:Player} libraries . for each nonland card exiled this way , its owner loses life equal to its mana value and it becomes plotted",
+    "build": [
+      {
+        "op": "move",
+        "what": {
+          "ref": "topCards",
+          "player": "$p",
+          "count": 1
+        },
+        "to": {
+          "zone": "exile"
+        },
+        "as": "exiledTop"
+      },
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "exiledTop"
+            },
+            "zone": "exile",
+            "notTypes": [
+              "Land"
+            ],
+            "isCard": true
+          }
+        },
+        "as": "plottedCard",
+        "do": [
+          {
+            "op": "loseLife",
+            "who": {
+              "ref": "ownerOf",
+              "object": {
+                "ref": "bound",
+                "name": "plottedCard"
+              }
+            },
+            "amount": {
+              "q": "stat",
+              "stat": "manaValue",
+              "of": {
+                "ref": "bound",
+                "name": "plottedCard"
+              }
+            }
+          },
+          {
+            "op": "designateObject",
+            "what": {
+              "ref": "bound",
+              "name": "plottedCard"
+            },
+            "designation": "plotted"
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "this way"
+    ],
+    "needs": [
+      "op:designateObject.plotted"
+    ],
+    "examples": [
+      {
+        "text": "Exile the top card of two target players' libraries. For each nonland card exiled this way, its owner loses life equal to its mana value and it becomes plotted."
+      },
+      {
+        "text": "When ~ enters, exile the top card of up to three target opponents' libraries. For each nonland card exiled this way, its owner loses life equal to its mana value and it becomes plotted."
+      }
+    ],
+    "counterExamples": [
+      "Exile the top card of two target players' libraries. For each nonland card exiled this way, you lose life equal to its mana value and it becomes plotted.",
+      "Exile the top card of two target players' libraries. For each creature card exiled this way, its owner loses life equal to its mana value and it becomes plotted.",
+      "Exile the top two cards of two target players' libraries. For each nonland card exiled this way, its owner loses life equal to its mana value and it becomes plotted."
+    ]
+  }
+]

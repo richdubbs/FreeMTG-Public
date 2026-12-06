@@ -1,0 +1,124 @@
+[
+  {
+    "id": "rid.edhk30.excess.instead.controller.andConvert",
+    "kind": "rider",
+    "attachTo": "damage",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 120.10",
+      "CR 614.1a",
+      "CR 608.2c",
+      "CR 701.28a",
+      "CR 712.9"
+    ],
+    "pattern": "if excess damage would be dealt to that creature this way , instead that damage is dealt to that creature 's controller and you convert {o:Obj}",
+    "build": {
+      "$patchPrevious": {
+        "@require": {
+          "to.ref": "target"
+        },
+        "excessToController": true,
+        "@after": [
+          {
+            "op": "if",
+            "cond": {
+              "cond": "compare",
+              "left": {
+                "q": "excessDamage",
+                "step": "excessK30"
+              },
+              "op": ">",
+              "right": 0
+            },
+            "then": [
+              {
+                "op": "changeFace",
+                "what": "$o",
+                "to": "convert"
+              }
+            ]
+          }
+        ],
+        "as": "excessK30"
+      }
+    },
+    "consumes": [
+      "would",
+      "this way",
+      "if",
+      "excess",
+      "instead",
+      "convert"
+    ],
+    "examples": [
+      {
+        "text": "~ deals 3 damage to target creature. If excess damage would be dealt to that creature this way, instead that damage is dealt to that creature's controller and you convert ~."
+      }
+    ],
+    "counterExamples": [
+      "~ deals 3 damage to target creature. If excess damage would be dealt to that creature this way, instead that damage is dealt to you and you convert ~.",
+      "~ deals 3 damage to target creature. If excess damage would be dealt to that creature this way, instead that damage is dealt to that creature's controller and you transform ~."
+    ]
+  },
+  {
+    "id": "sta.edhk30.oncePerTurn.play.exile.counter.byAbility.anyColor",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 601.3",
+      "CR 305.1",
+      "CR 609.4b",
+      "CR 107.4c",
+      "CR 122.1",
+      "CR 406.3",
+      "CR 113.1"
+    ],
+    "pattern": "once each turn , you may play a card from exile with a {k:CounterKind} counter on it if it was exiled by an ability you controlled , and you may spend mana as though it were mana of any color to cast it",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "play",
+          "from": "exile",
+          "of": {
+            "isCard": true,
+            "counters": {
+              "kind": "$k"
+            },
+            "exiledByAbility": "you"
+          },
+          "oncePerTurn": true,
+          "anyManaColor": true
+        }
+      ]
+    },
+    "consumes": [
+      "once",
+      "each",
+      "may",
+      "as though",
+      "were",
+      "any color",
+      "spend",
+      "if",
+      "exiled",
+      "controlled"
+    ],
+    "examples": [
+      {
+        "text": "Once each turn, you may play a card from exile with a collection counter on it if it was exiled by an ability you controlled, and you may spend mana as though it were mana of any color to cast it."
+      }
+    ],
+    "counterExamples": [
+      "Once each turn, you may play a card from exile with a collection counter on it if it was exiled by an ability an opponent controlled, and you may spend mana as though it were mana of any color to cast it.",
+      "You may play a card from exile with a collection counter on it if it was exiled by an ability you controlled, and you may spend mana as though it were mana of any color to cast it.",
+      "Once each turn, you may play a card from exile with a collection counter on it if it was exiled by an ability you controlled."
+    ]
+  }
+]

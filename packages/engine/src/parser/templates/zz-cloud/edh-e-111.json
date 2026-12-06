@@ -1,0 +1,215 @@
+[
+  {
+    "id": "eff.edhe111.sacrificeSelf.unlessPay.perCounter",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "priority": 1,
+    "subject": "none",
+    "cr": [
+      "CR 118.12a",
+      "CR 118.12",
+      "CR 122.1",
+      "CR 608.2h"
+    ],
+    "pattern": "sacrifice ~ unless you pay {m:ManaCost} for each {k:CounterKind} counter on it",
+    "build": {
+      "op": "pay",
+      "who": {
+        "ref": "you"
+      },
+      "cost": {
+        "mana": "$m"
+      },
+      "times": {
+        "q": "counters",
+        "on": {
+          "ref": "self"
+        },
+        "kind": "$k"
+      },
+      "else": [
+        {
+          "op": "sacrifice",
+          "what": {
+            "ref": "self"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "unless",
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, sacrifice ~ unless you pay {2} for each +1/+1 counter on it."
+      },
+      {
+        "text": "At the beginning of each end step, put a +1/+1 counter on ~, then sacrifice ~ unless you pay {1} for each +1/+1 counter on it."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your upkeep, sacrifice ~ unless you pay {2} and discard a card.",
+      "At the beginning of your upkeep, sacrifice ~ if you pay {2} for each +1/+1 counter on it.",
+      "At the beginning of your upkeep, sacrifice ~ unless you pay {2} for each time it attacked."
+    ]
+  },
+  {
+    "id": "eff.edhe111.player.loses.andPutsHandCardOnTop",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 119.3",
+      "CR 401.4",
+      "CR 400.3",
+      "CR 608.2d"
+    ],
+    "pattern": "{p:Player} loses {n:Qty} life and puts ( a | one ) card from their hand on top of their library",
+    "build": [
+      {
+        "op": "loseLife",
+        "who": "$p",
+        "amount": "$n"
+      },
+      {
+        "op": "chooseObjects",
+        "who": "$p",
+        "from": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": "$p"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "back"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "back"
+        },
+        "to": {
+          "zone": "library",
+          "position": "top",
+          "owner": "$p"
+        }
+      }
+    ],
+    "subject": "player",
+    "examples": [
+      {
+        "text": "Target opponent loses 2 life and puts a card from their hand on top of their library."
+      },
+      {
+        "text": "When ~ enters, target player loses 4 life and puts a card from their hand on top of their library."
+      }
+    ],
+    "counterExamples": [
+      "Target opponent loses 2 life and puts two cards from their hand on top of their library.",
+      "Target opponent loses 2 life and puts a card from their graveyard on top of their library.",
+      "Target opponent loses 2 life and puts a card from their hand on the bottom of their library."
+    ]
+  },
+  {
+    "id": "eff.edhe111.gains.andLoses.keyword",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 611.2a",
+      "CR 611.2c",
+      "CR 613.1f",
+      "CR 702.1"
+    ],
+    "pattern": "{o:Obj} gains {a:Abilities} and loses {k:Keyword} {d:Dur}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 6,
+              "remove": [
+                "$k.keyword"
+              ],
+              "add": "$a"
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "until"
+    ],
+    "examples": [
+      {
+        "text": "{2}: ~ gains flying and loses trample until end of turn."
+      },
+      {
+        "text": "{1}{R}: Target creature gains haste and loses flying until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "{2}: ~ gains flying and loses trample.",
+      "{2}: ~ gains flying and loses trample until your next turn.",
+      "{2}: ~ gains flying and loses all abilities until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhe111.loses.forestwalk",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "object",
+    "cr": [
+      "CR 702.14a",
+      "CR 702.14c",
+      "CR 613.1f",
+      "CR 611.2a"
+    ],
+    "pattern": "{o:Obj} loses forestwalk {d:Dur}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 6,
+              "remove": [
+                "landwalk:forest"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "until"
+    ],
+    "examples": [
+      {
+        "text": "{2}: Target creature loses forestwalk until end of turn."
+      },
+      {
+        "text": "{1}, {T}: Target creature an opponent controls loses forestwalk until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "{2}: Target creature loses forestwalk.",
+      "{2}: Target creature gains forestwalk until end of turn.",
+      "{2}: Target creature loses flying until end of turn."
+    ]
+  }
+]

@@ -1,0 +1,264 @@
+[
+  {
+    "id": "eff.edhh14.extraBlock.upTo",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 509.1a",
+      "CR 611.2a",
+      "CR 611.2c"
+    ],
+    "pattern": "{o:Obj} can block up to {n:Qty} additional creatures this turn",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "extraBlockers",
+          "value": "$n",
+          "of": {
+            "is": "$o"
+          }
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "additional",
+      "up to"
+    ],
+    "examples": [
+      {
+        "text": "Target creature gets +1/+1 until end of turn. That creature can block up to three additional creatures this turn."
+      },
+      {
+        "text": "Untap target creature. It can block up to two additional creatures this turn."
+      }
+    ],
+    "counterExamples": [
+      "Untap target creature. It can block up to two additional creatures each combat.",
+      "Untap target creature. It can't block up to two additional creatures this turn.",
+      "Untap target creature. It can be blocked by up to two additional creatures this turn."
+    ]
+  },
+  {
+    "id": "sta.edhh14.must.lure.filtered",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 509.1c"
+    ],
+    "pattern": "all creatures with {k:Keyword} able to block {o:Obj} do so",
+    "build": {
+      "s": "restrict",
+      "subject": {
+        "ref": "each",
+        "filter": {
+          "types": [
+            "Creature"
+          ],
+          "keyword": "$k.keyword"
+        }
+      },
+      "mode": "mustIfAble",
+      "action": "block",
+      "other": {
+        "is": "$o"
+      }
+    },
+    "consumes": [
+      "all",
+      "able",
+      "do so"
+    ],
+    "examples": [
+      {
+        "text": "All creatures with reach able to block ~ do so."
+      },
+      {
+        "text": "All creatures with trample able to block enchanted creature do so."
+      }
+    ],
+    "counterExamples": [
+      "All creatures with reach able to block ~ can do so.",
+      "All creatures with reach able to attack ~ do so.",
+      "Creatures with reach able to block ~ don't do so.",
+      "All Goblins able to block ~ do so.",
+      "All creatures with power 2 or less able to block ~ do so."
+    ]
+  },
+  {
+    "id": "rst.edhh14.cast.self.beforeBlockers",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 601.3",
+      "CR 101.2",
+      "CR 506.1",
+      "CR 508.1",
+      "CR 509.1"
+    ],
+    "pattern": "cast ~ only before blockers are declared",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack"
+      ],
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "self"
+          },
+          "mode": "onlyIf",
+          "action": "cast",
+          "when": {
+            "cond": "turnOf",
+            "whose": "any",
+            "step": [
+              "untap",
+              "upkeep",
+              "draw",
+              "main1",
+              "beginCombat",
+              "declareAttackers"
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "only",
+      "before"
+    ],
+    "examples": [
+      {
+        "text": "Cast Example Subject only before blockers are declared.\nTarget creature gets +2/+1 until end of turn. You gain 1 life."
+      },
+      {
+        "text": "Cast Example Subject only before blockers are declared.\nDraw two cards. You lose 3 life."
+      }
+    ],
+    "counterExamples": [
+      "Cast Example Subject only after blockers are declared.\nDraw two cards. You lose 3 life.",
+      "Cast Example Subject only before attackers are declared.\nDraw two cards. You lose 3 life.",
+      "Cast Example Subject only during your turn before blockers are declared.\nDraw two cards. You lose 3 life.",
+      "Cast Example Subject only during combat before blockers are declared.\nDraw two cards. You lose 3 life."
+    ]
+  },
+  {
+    "id": "eff.edhh14.selfDamagesYou.andAttacks",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 120.3",
+      "CR 508.1d",
+      "CR 611.2a"
+    ],
+    "pattern": "~ deals {n:Qty} damage to you and attacks this turn if able",
+    "build": [
+      {
+        "op": "damage",
+        "source": {
+          "ref": "self"
+        },
+        "to": {
+          "ref": "you"
+        },
+        "amount": "$n"
+      },
+      {
+        "op": "effect",
+        "duration": {
+          "d": "endOfTurn"
+        },
+        "effects": [
+          {
+            "s": "restrict",
+            "subject": {
+              "ref": "self"
+            },
+            "mode": "mustIfAble",
+            "action": "attack"
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "if",
+      "if able"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, ~ deals 2 damage to you and attacks this turn if able."
+      },
+      {
+        "text": "{R}: ~ deals 1 damage to you and attacks this turn if able."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your upkeep, ~ deals 2 damage to you and blocks this turn if able.",
+      "At the beginning of your upkeep, ~ deals 2 damage to you and attacks each combat if able.",
+      "At the beginning of your upkeep, ~ deals 2 damage to target opponent and attacks this turn if able."
+    ]
+  },
+  {
+    "id": "sta.edhh14.group.noLongerSnow",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 205.4a",
+      "CR 613.1d",
+      "CR 604.1"
+    ],
+    "pattern": "all {f:Filter} are no longer snow",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "each",
+            "filter": "$f"
+          },
+          "mods": [
+            {
+              "layer": 4,
+              "supertypes": {
+                "remove": [
+                  "Snow"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "all"
+    ],
+    "examples": [
+      {
+        "text": "All creatures are no longer snow."
+      },
+      {
+        "text": "All permanents your opponents control are no longer snow.\n{5}: ~ gets +3/+4 until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "All creatures are no longer legendary.",
+      "All creatures are snow.",
+      "All creatures are no longer snow until end of turn."
+    ]
+  }
+]

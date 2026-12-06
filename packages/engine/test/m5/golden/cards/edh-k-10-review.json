@@ -1,0 +1,105 @@
+[
+ {
+  "card": "Blade of Shared Souls",
+  "expect": "full",
+  "verified": "edh-k-10 review, by hand against the Oracle text and CR 301.5, 603.2, 707.2, 613.1a, 611.2a, 109.2, 115.3: For Mirrodin! (a 2/2 red Rebel creature token attached); whenever the Equipment becomes attached to a creature, for as long as it stays attached to it, you may have that creature become a copy of another target creature you control (another: not the creature it became attached to); equip {2}; templates kw.t35.forMirrodin, trg.when, eff.edhk10.dur.mayHaveBecomeCopy, kw.equip",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "keyword": "for mirrodin!",
+      "kind": "keyword"
+     },
+     {
+      "effect": {
+       "steps": [
+        {
+         "do": [
+          {
+           "duration": {
+            "as": "b0",
+            "d": "whileSource"
+           },
+           "effects": [
+            {
+             "affects": {
+              "ref": "event",
+              "role": "object"
+             },
+             "mods": [
+              {
+               "copyOf": {
+                "id": "t0",
+                "ref": "target"
+               },
+               "layer": "1a"
+              }
+             ],
+             "s": "continuous"
+            }
+           ],
+           "op": "effect"
+          }
+         ],
+         "op": "may",
+         "who": {
+          "ref": "you"
+         }
+        }
+       ],
+       "targets": [
+        {
+         "filter": {
+          "controller": "you",
+          "not": {
+           "is": {
+            "ref": "event",
+            "role": "object"
+           }
+          },
+          "types": [
+           "Creature"
+          ]
+         },
+         "id": "t0",
+         "kind": "object",
+         "max": 1,
+         "min": 1
+        }
+       ]
+      },
+      "kind": "triggered",
+      "trigger": {
+       "on": [
+        {
+         "by": {
+          "types": [
+           "Creature"
+          ]
+         },
+         "ev": "becomes",
+         "object": {
+          "self": true
+         },
+         "what": "attached"
+        }
+       ]
+      }
+     },
+     {
+      "cost": {
+       "mana": [
+        {
+         "amount": 2,
+         "kind": "generic"
+        }
+       ]
+      },
+      "keyword": "equip",
+      "kind": "keyword"
+     }
+    ]
+   }
+  ]
+ }
+]

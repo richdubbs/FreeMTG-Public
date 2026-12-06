@@ -1,0 +1,101 @@
+[
+  {
+    "id": "eff.edhj602.untilEot.whenUnblocked.mayChooseDealPower.noCombatDamage",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 603.7",
+      "CR 603.7c",
+      "CR 506.4",
+      "CR 120.3",
+      "CR 510.1"
+    ],
+    "pattern": "until end of turn , whenever {e:Event} , you may choose to have it deal damage equal to its power to ( a | ) {to:Recipient} . if you do , it assigns no combat damage this turn",
+    "build": {
+      "op": "delay",
+      "when": {
+        "at": "event",
+        "event": "$e.0"
+      },
+      "do": [
+        {
+          "op": "may",
+          "who": {
+            "ref": "you"
+          },
+          "do": [
+            {
+              "op": "damage",
+              "source": {
+                "ref": "event",
+                "role": "attacker"
+              },
+              "to": "$to",
+              "amount": {
+                "q": "stat",
+                "stat": "power",
+                "of": {
+                  "ref": "event",
+                  "role": "attacker"
+                }
+              }
+            }
+          ],
+          "as": "dealt"
+        },
+        {
+          "op": "if",
+          "cond": {
+            "cond": "did",
+            "step": "dealt"
+          },
+          "then": [
+            {
+              "op": "effect",
+              "duration": {
+                "d": "endOfTurn"
+              },
+              "effects": [
+                {
+                  "s": "rule",
+                  "rule": "assignsNoCombatDamage",
+                  "of": {
+                    "is": {
+                      "ref": "event",
+                      "role": "attacker"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "duration": {
+        "d": "endOfTurn"
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "until",
+      "whenever",
+      "may",
+      "if",
+      "isn't"
+    ],
+    "examples": [
+      {
+        "text": "Until end of turn, whenever a creature you control attacks and isn't blocked, you may choose to have it deal damage equal to its power to target creature. If you do, it assigns no combat damage this turn."
+      },
+      {
+        "text": "Until end of turn, whenever an Elf you control attacks and isn't blocked, you may choose to have it deal damage equal to its power to target creature or planeswalker. If you do, it assigns no combat damage this turn."
+      }
+    ],
+    "counterExamples": [
+      "Until end of turn, whenever a creature you control attacks, you may choose to have it deal damage equal to its power to target creature. If you do, it assigns no combat damage this turn.",
+      "Until end of turn, whenever a creature you control attacks and isn't blocked, you may choose to have it deal damage equal to its toughness to target creature. If you do, it assigns no combat damage this turn.",
+      "Until end of turn, whenever a creature you control attacks and isn't blocked, you may choose to have it deal damage equal to its power to target creature. If you do, it assigns no combat damage next turn."
+    ]
+  }
+]

@@ -1,0 +1,175 @@
+[
+ {
+  "id": "eff.edhe104.group.become.sized.creatures.with.thatAreStillLands",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 205.1b",
+   "CR 611.2a",
+   "CR 613.1d",
+   "CR 613.1f",
+   "CR 613.4b"
+  ],
+  "pattern": "{o:Objs} become {pt:BasePT} {st:Subtypes} creatures with {a:Abilities} that are still lands",
+  "build": {
+   "op": "effect",
+   "duration": {
+    "d": "permanent"
+   },
+   "effects": [
+    {
+     "s": "continuous",
+     "affects": "$o",
+     "mods": [
+      {
+       "layer": 4,
+       "types": {
+        "add": [
+         "Creature"
+        ]
+       },
+       "subtypes": {
+        "add": "$st"
+       }
+      },
+      {
+       "layer": 6,
+       "add": "$a"
+      },
+      {
+       "layer": "7b",
+       "power": "$pt.p",
+       "toughness": "$pt.t"
+      }
+     ]
+    }
+   ]
+  },
+  "subject": "object",
+  "consumes": [
+   "still"
+  ],
+  "examples": [
+   {
+    "text": "Up to two target lands you control become 3/3 Wolf creatures with haste that are still lands."
+   },
+   {
+    "text": "Up to three target lands you control become 2/2 Elemental creatures with trample that are still lands."
+   }
+  ],
+  "counterExamples": [
+   "Up to two target lands you control become 3/3 Wolf creatures with haste.",
+   "Up to two target lands you control become 3/3 Wolf creatures with haste that are still artifacts.",
+   "Up to two target lands you control become 3/3 Wolf creatures with haste that are lands."
+  ]
+ },
+ {
+  "id": "rid.edhe104.if.instead.damage.thatPermanentOrPlayer.unpreventable",
+  "kind": "rider",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 608.2c",
+   "CR 614.1a",
+   "CR 615.12",
+   "CR 120.3"
+  ],
+  "pattern": "if {c:Cond} , instead ( it | ~ ) deals {n:Qty} damage to that permanent or player and the damage can't be prevented",
+  "build": {
+   "$patchPrevious": {
+    "@replace": true,
+    "@require": {
+     "to.ref": "target"
+    },
+    "op": "if",
+    "cond": "$c",
+    "then": [
+     {
+      "op": "damage",
+      "source": "@previous.source",
+      "to": "@previous.to",
+      "amount": "$n",
+      "unpreventable": true
+     }
+    ],
+    "else": [
+     "@previous"
+    ]
+   }
+  },
+  "consumes": [
+   "if",
+   "instead",
+   "can't"
+  ],
+  "examples": [
+   {
+    "text": "~ deals 4 damage to any target. If ~ was kicked, instead it deals 9 damage to that permanent or player and the damage can't be prevented."
+   },
+   {
+    "text": "~ deals 2 damage to any target. If ~ was bargained, instead ~ deals 6 damage to that permanent or player and the damage can't be prevented."
+   }
+  ],
+  "counterExamples": [
+   "~ deals 4 damage to any target. If ~ was kicked, instead it deals 9 damage to that permanent or player.",
+   "~ deals 4 damage to any target. If ~ was kicked, it deals 9 damage to that permanent or player and the damage can't be prevented.",
+   "~ deals 4 damage to any target. If ~ was kicked, instead it deals 9 damage to any target and the damage can't be prevented."
+  ],
+  "attachTo": "damage",
+  "priority": 1
+ },
+ {
+  "id": "rid.edhe104.if.instead.damage.eachOfThoseTargets",
+  "kind": "rider",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 608.2c",
+   "CR 614.1a",
+   "CR 601.2d",
+   "CR 120.3"
+  ],
+  "pattern": "if {c:Cond} , instead ( it | ~ ) deals {n:Qty} damage to each of those permanents and/or players",
+  "build": {
+   "$patchPrevious": {
+    "@replace": true,
+    "@require": {
+     "divided": "announced"
+    },
+    "op": "if",
+    "cond": "$c",
+    "then": [
+     {
+      "op": "damage",
+      "source": "@previous.source",
+      "to": "@previous.to",
+      "amount": "$n"
+     }
+    ],
+    "else": [
+     "@previous"
+    ]
+   }
+  },
+  "attachTo": "damage",
+  "consumes": [
+   "if",
+   "instead",
+   "each"
+  ],
+  "priority": 1,
+  "examples": [
+   {
+    "text": "~ deals 5 damage divided as you choose among one, two, or three targets. If at least five blue mana was spent to cast ~, instead ~ deals 5 damage to each of those permanents and/or players."
+   },
+   {
+    "text": "~ deals 4 damage divided as you choose among one, two, or three targets. If ~ was kicked, instead ~ deals 4 damage to each of those permanents and/or players."
+   }
+  ],
+  "counterExamples": [
+   "~ deals 5 damage divided as you choose among one, two, or three targets. If ~ was kicked, ~ deals 5 damage to each of those permanents and/or players.",
+   "~ deals 5 damage to any target. If ~ was kicked, instead ~ deals 5 damage to each of those permanents and/or players."
+  ]
+ }
+]

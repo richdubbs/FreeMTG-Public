@@ -1,0 +1,401 @@
+[
+  {
+    "id": "eff.edhk18.piles.eachPlayer.separateThreeRandom",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 700.3",
+      "CR 700.3a",
+      "CR 700.3d",
+      "CR 701.21a",
+      "CR 608.2d",
+      "CR 101.4"
+    ],
+    "pattern": "starting with you , each player separates all permanents they control into ( three | 3 ) piles",
+    "build": [
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "each",
+          "who": "player"
+        },
+        "as": "sep",
+        "startingWith": {
+          "ref": "you"
+        },
+        "do": [
+          {
+            "op": "piles",
+            "cards": {
+              "ref": "each",
+              "filter": {
+                "zone": "battlefield",
+                "controller": {
+                  "ref": "iterating"
+                }
+              }
+            },
+            "separator": {
+              "ref": "iterating"
+            },
+            "chooser": {
+              "ref": "you"
+            },
+            "chosen": "sepNone",
+            "other": "sepRest",
+            "many": {
+              "key": "w",
+              "phase": "separate",
+              "piles": 3
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "all",
+      "each",
+      "starting"
+    ],
+    "examples": [
+      {
+        "text": "Starting with you, each player separates all permanents they control into 3 piles. Then each player chooses one of their piles at random and sacrifices those permanents."
+      },
+      {
+        "text": "Draw a card. Starting with you, each player separates all permanents they control into 3 piles. Then each player chooses one of their piles at random and sacrifices those permanents."
+      }
+    ],
+    "counterExamples": [
+      "Starting with you, each player separates all creatures they control into 3 piles.",
+      "Starting with you, each player separates all permanents they control into 2 piles.",
+      "Each player separates all permanents they control into 3 piles."
+    ]
+  },
+  {
+    "id": "eff.edhk18.piles.eachPlayer.randomSacrificeChosen",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 700.3",
+      "CR 700.3a",
+      "CR 700.3d",
+      "CR 701.21a",
+      "CR 608.2d",
+      "CR 101.4"
+    ],
+    "pattern": "each player chooses one of their piles at random and sacrifices those permanents",
+    "build": [
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "each",
+          "who": "player"
+        },
+        "as": "sep",
+        "startingWith": {
+          "ref": "you"
+        },
+        "gather": "chosenPiles",
+        "do": [
+          {
+            "op": "piles",
+            "cards": {
+              "ref": "each",
+              "filter": {
+                "zone": "battlefield",
+                "controller": {
+                  "ref": "iterating"
+                }
+              }
+            },
+            "separator": {
+              "ref": "iterating"
+            },
+            "chooser": {
+              "ref": "you"
+            },
+            "chosen": "chosenPiles",
+            "other": "otherPile",
+            "many": {
+              "key": "w",
+              "phase": "pick",
+              "pick": "random"
+            }
+          }
+        ]
+      },
+      {
+        "op": "sacrifice",
+        "what": {
+          "ref": "bound",
+          "name": "chosenPiles"
+        },
+        "byControllers": true
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "random"
+    ],
+    "examples": [
+      {
+        "text": "Starting with you, each player separates all permanents they control into 3 piles. Then each player chooses one of their piles at random and sacrifices those permanents."
+      },
+      {
+        "text": "Draw a card. Starting with you, each player separates all permanents they control into 3 piles. Then each player chooses one of their piles at random and sacrifices those permanents."
+      }
+    ],
+    "counterExamples": [
+      "Each player chooses one of their piles and sacrifices those permanents.",
+      "Each player chooses one of their piles at random and exiles those permanents."
+    ]
+  },
+  {
+    "id": "eff.edhk18.piles.eachPlayer.separateLandsTwo",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 700.3",
+      "CR 700.3a",
+      "CR 700.3d",
+      "CR 701.8a",
+      "CR 701.26a",
+      "CR 608.2d"
+    ],
+    "pattern": "each player separates all nontoken lands they control into ( two | 2 ) piles",
+    "build": [
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "each",
+          "who": "player"
+        },
+        "as": "sep",
+        "do": [
+          {
+            "op": "piles",
+            "cards": {
+              "ref": "each",
+              "filter": {
+                "zone": "battlefield",
+                "token": false,
+                "types": [
+                  "Land"
+                ],
+                "controller": {
+                  "ref": "iterating"
+                }
+              }
+            },
+            "separator": {
+              "ref": "iterating"
+            },
+            "chooser": {
+              "ref": "you"
+            },
+            "chosen": "sepNone",
+            "other": "sepRest",
+            "many": {
+              "key": "b",
+              "phase": "separate",
+              "piles": 2
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "all",
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "Each player separates all nontoken lands they control into 2 piles. For each player, one of their piles is chosen by one of their opponents of their choice. Destroy all lands in the chosen piles. Tap all lands in the other piles."
+      },
+      {
+        "text": "Draw a card. Each player separates all nontoken lands they control into 2 piles. For each player, one of their piles is chosen by one of their opponents of their choice. Destroy all lands in the chosen piles. Tap all lands in the other piles."
+      }
+    ],
+    "counterExamples": [
+      "Each player separates all lands they control into 2 piles.",
+      "Each player separates all nontoken lands they control into 3 piles.",
+      "Each opponent separates all nontoken lands they control into 2 piles."
+    ]
+  },
+  {
+    "id": "eff.edhk18.piles.eachPlayer.opponentChoosesPile",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 700.3",
+      "CR 700.3a",
+      "CR 700.3d",
+      "CR 701.8a",
+      "CR 701.26a",
+      "CR 608.2d"
+    ],
+    "pattern": "for each player , one of their piles is chosen by one of their opponents of their choice",
+    "build": [
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "each",
+          "who": "player"
+        },
+        "as": "sep",
+        "gather": "chosenPiles",
+        "do": [
+          {
+            "op": "piles",
+            "cards": {
+              "ref": "each",
+              "filter": {
+                "zone": "battlefield",
+                "token": false,
+                "types": [
+                  "Land"
+                ],
+                "controller": {
+                  "ref": "iterating"
+                }
+              }
+            },
+            "separator": {
+              "ref": "iterating"
+            },
+            "chooser": {
+              "ref": "you"
+            },
+            "chosen": "chosenPiles",
+            "other": "otherPile",
+            "many": {
+              "key": "b",
+              "phase": "pick",
+              "pick": "opponent"
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "for",
+      "chosen",
+      "choice"
+    ],
+    "examples": [
+      {
+        "text": "Each player separates all nontoken lands they control into 2 piles. For each player, one of their piles is chosen by one of their opponents of their choice. Destroy all lands in the chosen piles. Tap all lands in the other piles."
+      },
+      {
+        "text": "Draw a card. Each player separates all nontoken lands they control into 2 piles. For each player, one of their piles is chosen by one of their opponents of their choice. Destroy all lands in the chosen piles. Tap all lands in the other piles."
+      }
+    ],
+    "counterExamples": [
+      "For each player, one of their piles is chosen by you.",
+      "Draw a card. For each player, one of their piles is chosen by one of their opponents of their choice."
+    ]
+  },
+  {
+    "id": "eff.edhk18.destroy.landsInChosenPiles",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 700.3",
+      "CR 700.3a",
+      "CR 700.3d",
+      "CR 701.8a",
+      "CR 701.26a",
+      "CR 608.2d"
+    ],
+    "pattern": "destroy all lands in the chosen piles",
+    "build": [
+      {
+        "op": "destroy",
+        "what": {
+          "ref": "bound",
+          "name": "chosenPiles"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "all",
+      "chosen"
+    ],
+    "examples": [
+      {
+        "text": "Each player separates all nontoken lands they control into 2 piles. For each player, one of their piles is chosen by one of their opponents of their choice. Destroy all lands in the chosen piles. Tap all lands in the other piles."
+      },
+      {
+        "text": "Draw a card. Each player separates all nontoken lands they control into 2 piles. For each player, one of their piles is chosen by one of their opponents of their choice. Destroy all lands in the chosen piles. Tap all lands in the other piles."
+      }
+    ],
+    "counterExamples": [
+      "Destroy all lands in the other piles.",
+      "Destroy all creatures in the chosen piles."
+    ]
+  },
+  {
+    "id": "eff.edhk18.tap.landsInOtherPiles",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 700.3",
+      "CR 700.3a",
+      "CR 700.3d",
+      "CR 701.8a",
+      "CR 701.26a",
+      "CR 608.2d"
+    ],
+    "pattern": "tap all lands in the other piles",
+    "build": [
+      {
+        "op": "tap",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "battlefield",
+            "token": false,
+            "types": [
+              "Land"
+            ],
+            "not": {
+              "is": {
+                "ref": "bound",
+                "name": "chosenPiles"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "all",
+      "other"
+    ],
+    "examples": [
+      {
+        "text": "Each player separates all nontoken lands they control into 2 piles. For each player, one of their piles is chosen by one of their opponents of their choice. Destroy all lands in the chosen piles. Tap all lands in the other piles."
+      },
+      {
+        "text": "Draw a card. Each player separates all nontoken lands they control into 2 piles. For each player, one of their piles is chosen by one of their opponents of their choice. Destroy all lands in the chosen piles. Tap all lands in the other piles."
+      }
+    ],
+    "counterExamples": [
+      "Tap all lands in the chosen piles.",
+      "Untap all lands in the other piles."
+    ]
+  }
+]

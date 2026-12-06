@@ -1,0 +1,85 @@
+[
+  {
+    "id": "eff.edhj364.removeFromCombat.andCantBlock",
+    "kind": "effect",
+    "cr": [
+      "CR 506.4",
+      "CR 509.1b",
+      "CR 611.2a"
+    ],
+    "pattern": "remove {o:Obj} from combat and it can't block {d:Dur}",
+    "build": [
+      {
+        "op": "removeFromCombat",
+        "what": "$o"
+      },
+      {
+        "op": "effect",
+        "duration": "$d",
+        "effects": [
+          {
+            "s": "restrict",
+            "subject": "$o",
+            "mode": "cant",
+            "action": "block"
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ blocks, remove it from combat and it can't block this turn."
+      },
+      {
+        "text": "Whenever ~ attacks, remove this creature from combat and it can't block until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ blocks, remove it from combat and it can't attack this turn.",
+      "Whenever ~ blocks, remove it from combat and that creature can't block this turn.",
+      "Whenever ~ blocks, remove it from combat and it can block this turn."
+    ],
+    "status": "stable",
+    "since": 8,
+    "priority": 1
+  },
+  {
+    "id": "eff.edhj364.becomeUnblocked.onlyBlockedBySelf",
+    "kind": "effect",
+    "cr": [
+      "CR 509.1h",
+      "CR 506.4"
+    ],
+    "pattern": "creatures it was blocking that had become blocked by only ~ this combat become unblocked",
+    "build": {
+      "op": "becomeUnblocked",
+      "blockedOnlyBy": {
+        "ref": "self"
+      }
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "Whenever ~ blocks, flip a coin. If you lose the flip, remove ~ from combat. Creatures it was blocking that had become blocked by only this creature this combat become unblocked."
+      },
+      {
+        "text": "When ~ dies, creatures it was blocking that had become blocked by only this creature this combat become unblocked."
+      }
+    ],
+    "counterExamples": [
+      "When ~ dies, creatures it was blocking that had become blocked by only this creature this combat become blocked.",
+      "When ~ dies, creatures it was blocking that had become blocked by two creatures this combat become unblocked.",
+      "When ~ dies, creatures it was blocking that had become blocked by only this creature this combat get +1/+1 until end of turn."
+    ],
+    "status": "stable",
+    "since": 8,
+    "consumes": [
+      "only",
+      "it"
+    ]
+  }
+]

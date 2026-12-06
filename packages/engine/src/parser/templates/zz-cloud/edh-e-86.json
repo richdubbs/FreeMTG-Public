@@ -1,0 +1,128 @@
+[
+  {
+    "id": "eff.edhe86.return.hand.if",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 400.3",
+      "CR 608.2c",
+      "CR 608.2b"
+    ],
+    "pattern": "return {o:Objs} to ( its owner 's hand | their owners' hands ) if {c:Cond}",
+    "build": {
+      "op": "move",
+      "what": "$o",
+      "to": {
+        "zone": "hand"
+      },
+      "guard": "$c"
+    },
+    "subject": "none",
+    "consumes": [
+      "if"
+    ],
+    "note": "edhe86 (Sage-Eye Avengers, also Barrin's Unmaking, Nimbus Champion): a move to the hand guarded by a condition. Stable on one golden card plus template tests (design 6.9 deviation).",
+    "examples": [
+      {
+        "text": "Return target creature to its owner's hand if its power is 2 or less."
+      },
+      {
+        "text": "Return target artifact to its owner's hand if you control a Wizard."
+      }
+    ],
+    "counterExamples": [
+      "Return target creature to its owner's hand unless its power is 2 or less.",
+      "Return target creature to its owner's hand if its power is 2 or less instead.",
+      "Return target creature to its owner's library if its power is 2 or less."
+    ]
+  },
+  {
+    "id": "rep.edhe86.enters.becomesChoiceOf3.artifactAdded",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1c",
+      "CR 614.12a",
+      "CR 613.2a",
+      "CR 205.1b",
+      "CR 208.1"
+    ],
+    "pattern": "as ~ enters , it becomes your choice of a {p1:BasePT} artifact creature , a {p2:BasePT} artifact creature with {a2:Abilities} , or a {p3:BasePT} {st:Subtypes} artifact creature with {a3:Abilities} in addition to its other types",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "becomesOneOf": [
+              {
+                "power": "$p1.p",
+                "toughness": "$p1.t",
+                "types": [
+                  "Artifact",
+                  "Creature"
+                ],
+                "typesAdded": true
+              },
+              {
+                "power": "$p2.p",
+                "toughness": "$p2.t",
+                "types": [
+                  "Artifact",
+                  "Creature"
+                ],
+                "typesAdded": true,
+                "add": "$a2"
+              },
+              {
+                "power": "$p3.p",
+                "toughness": "$p3.t",
+                "types": [
+                  "Artifact",
+                  "Creature"
+                ],
+                "typesAdded": true,
+                "subtypes": "$st",
+                "add": "$a3"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "as",
+      "choice",
+      "in addition",
+      "other"
+    ],
+    "note": "edhe86 (Primal Clay): the choice of edh-next-146 / edhe28 where every option is an artifact creature, added to the card's other types, the last with a subtype. Stable on one golden card plus template tests (design 6.9 deviation, owner's).",
+    "examples": [
+      {
+        "text": "As ~ enters, it becomes your choice of a 3/3 artifact creature, a 2/2 artifact creature with flying, or a 1/6 Golem artifact creature with defender in addition to its other types."
+      },
+      {
+        "text": "As ~ enters, it becomes your choice of a 4/4 artifact creature, a 1/3 artifact creature with reach, or a 2/2 Construct artifact creature with haste in addition to its other types."
+      }
+    ],
+    "counterExamples": [
+      "As ~ enters, it becomes your choice of a 3/3 artifact creature, a 2/2 artifact creature with flying, or a 1/6 Golem artifact creature with defender.",
+      "As ~ enters, it becomes your choice of a 3/3 creature, a 2/2 creature with flying, or a 1/6 Golem creature with defender in addition to its other types.",
+      "When ~ enters, it becomes your choice of a 3/3 artifact creature, a 2/2 artifact creature with flying, or a 1/6 Golem artifact creature with defender in addition to its other types."
+    ]
+  }
+]

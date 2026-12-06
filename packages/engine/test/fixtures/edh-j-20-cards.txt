@@ -1,0 +1,2 @@
+# edh-j-20 (Commander, group B/D, part 20): "if kicked, it deals N damage divided as you choose among ... instead". After editing: npm run cards -- fixtures
+Fight with Fire

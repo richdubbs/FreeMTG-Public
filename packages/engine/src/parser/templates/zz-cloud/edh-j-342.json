@@ -1,0 +1,121 @@
+[
+  {
+    "id": "eff.edhj342.ifDiscarded.exileIt",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.9a",
+      "CR 608.2c",
+      "CR 608.2h",
+      "CR 400.7"
+    ],
+    "pattern": "if the discarded card was {f:CardDescNoZone} , exile it from your graveyard",
+    "build": {
+      "op": "if",
+      "cond": {
+        "cond": "matches",
+        "object": {
+          "ref": "bound",
+          "name": "",
+          "$anaphor": {
+            "sort": "object",
+            "number": "singular",
+            "head": "card",
+            "text": "the discarded card",
+            "participle": "discarded"
+          }
+        },
+        "filter": {
+          "$merge": [
+            "$f",
+            {
+              "isCard": true
+            }
+          ]
+        }
+      },
+      "then": [
+        {
+          "op": "move",
+          "what": {
+            "ref": "bound",
+            "name": "",
+            "$anaphor": {
+              "sort": "object",
+              "number": "singular",
+              "head": "card",
+              "text": "the discarded card",
+              "participle": "discarded"
+            }
+          },
+          "to": {
+            "zone": "exile"
+          },
+          "as": "exiledDiscard"
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "if",
+      "it",
+      "discarded"
+    ],
+    "examples": [
+      {
+        "text": "{T}: Discard a card. If the discarded card was a land card, exile it from your graveyard."
+      },
+      {
+        "text": "{T}: Draw a card, then discard a card. If the discarded card was a creature card, exile it from your graveyard."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Discard a card. If the discarded card was a land card, exile it from the graveyard.",
+      "{T}: Discard a card. If the discarded card was a land card, exile it from your hand."
+    ]
+  },
+  {
+    "id": "eff.edhj342.copyToken.itExiledDiscard.except",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 111.10",
+      "CR 707.2",
+      "CR 707.9b",
+      "CR 608.2c"
+    ],
+    "pattern": "create a token that's a copy of it , except {x:CopyExceptToken}",
+    "build": {
+      "op": "copy",
+      "what": {
+        "ref": "bound",
+        "name": "exiledDiscard"
+      },
+      "result": "token",
+      "who": {
+        "ref": "you"
+      },
+      "except": "$x"
+    },
+    "subject": "none",
+    "consumes": [
+      "except",
+      "it"
+    ],
+    "examples": [
+      {
+        "text": "{T}: Discard a card. If the discarded card was a creature card, exile it from your graveyard. If you do, create a token that's a copy of it, except it's a 1/1 Insect artifact creature with flying in addition to its other types."
+      },
+      {
+        "text": "{T}: Discard a card. If the discarded card was an artifact card, exile it from your graveyard. If you do, create a token that's a copy of it, except it's a 0/1 Golem artifact creature with haste in addition to its other types."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Discard a card. If the discarded card was a creature card, exile it from your graveyard. If you do, create a token that's a copy of it, except it's a 1/1 Insect artifact creature with flying.",
+      "{T}: Exile a creature card from your graveyard. If you do, create a token that's a copy of it, except it's a 1/1 Insect artifact creature with flying in addition to its other types."
+    ],
+    "priority": 1
+  }
+]

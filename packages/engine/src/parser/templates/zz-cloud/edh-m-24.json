@@ -1,0 +1,175 @@
+[
+  {
+    "id": "eff.edhm24.mayPay.anyTimeThisTurn",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 117.1",
+      "CR 117.3",
+      "CR 602.2",
+      "CR 611.2b",
+      "CR 118.12"
+    ],
+    "pattern": "until end of turn, you may pay {c:Cost} any time you could cast an instant",
+    "build": {
+      "op": "pay",
+      "who": {
+        "ref": "you"
+      },
+      "cost": "$c",
+      "anyTimeThisTurn": true
+    },
+    "consumes": [
+      "may",
+      "until"
+    ],
+    "priority": 1,
+    "examples": [
+      {
+        "text": "Until end of turn, you may pay {2} any time you could cast an instant."
+      },
+      {
+        "text": "Until end of turn, you may pay {R}{R} any time you could cast an instant."
+      }
+    ],
+    "counterExamples": [
+      "Until end of turn, you may pay {2}.",
+      "You may pay {2} any time you could cast an instant.",
+      "Until end of turn, you may pay {2} any time you could cast a sorcery.",
+      "Until end of turn, target opponent may pay {2} any time you could cast an instant."
+    ]
+  },
+  {
+    "id": "eff.edhm24.linked.putOneSameName.ownersHand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 607.2a",
+      "CR 201.2",
+      "CR 608.2d",
+      "CR 400.3"
+    ],
+    "pattern": "put one of those cards with that name into its owner 's hand",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "linked",
+              "link": "exiled"
+            },
+            "zone": "exile",
+            "isCard": true,
+            "sharesWith": {
+              "with": {
+                "ref": "event",
+                "role": "subject"
+              },
+              "quality": "name"
+            }
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "linkedReturned"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "linkedReturned"
+        },
+        "to": {
+          "zone": "hand"
+        }
+      }
+    ],
+    "consumes": [
+      "those",
+      "that"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, exile the top three cards of your library.\nWhenever you play a card with the same name as one of the exiled cards, put one of those cards with that name into its owner's hand."
+      },
+      {
+        "text": "When ~ enters, exile the top four cards of your library.\nWhenever you play a card with the same name as one of the exiled cards, you may put one of those cards with that name into its owner's hand."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, exile the top three cards of your library.\nWhenever you play a card with the same name as one of the exiled cards, put one of those cards with that name into your hand.",
+      "When ~ enters, exile the top three cards of your library.\nWhenever you play a card with the same name as one of the exiled cards, put all of those cards with that name into its owner's hand.",
+      "When ~ enters, exile the top three cards of your library.\nWhenever you play a card, put one of those cards with that name into its owner's hand."
+    ]
+  },
+  {
+    "id": "eff.edhm24.thenIfNoneExiled.sacrificeIt",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "priority": 2,
+    "cr": [
+      "CR 607.2a",
+      "CR 608.2c",
+      "CR 701.21a",
+      "CR 400.7"
+    ],
+    "pattern": "then if there are no cards exiled with ~ , sacrifice it",
+    "build": {
+      "op": "if",
+      "cond": {
+        "cond": "not",
+        "of": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "zone": "exile",
+              "is": {
+                "ref": "linked",
+                "link": "exiled"
+              },
+              "isCard": true
+            }
+          }
+        }
+      },
+      "then": [
+        {
+          "op": "sacrifice",
+          "what": {
+            "ref": "self"
+          },
+          "as": "did"
+        }
+      ]
+    },
+    "consumes": [
+      "then",
+      "if",
+      "it"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, exile the top three cards of your library.\nWhenever ~ attacks, draw a card. Then if there are no cards exiled with ~, sacrifice it."
+      },
+      {
+        "text": "When ~ enters, exile the top two cards of your library.\nWhenever ~ deals combat damage to a player, you gain 1 life. Then if there are no cards exiled with ~, sacrifice it."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, exile the top three cards of your library.\nWhenever ~ attacks, draw a card. Then if there are no cards exiled with ~, sacrifice a land.",
+      "When ~ enters, exile the top three cards of your library.\nWhenever ~ attacks, draw a card. Then if there is a card exiled with ~, sacrifice it.",
+      "Whenever ~ attacks, draw a card. Then if there are no cards exiled with ~, sacrifice it."
+    ]
+  }
+]

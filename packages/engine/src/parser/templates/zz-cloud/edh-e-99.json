@@ -1,0 +1,149 @@
+[
+  {
+    "id": "eff.edhe99.ifFewerLands.tokensDifference",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 305.1",
+      "CR 111.1",
+      "CR 608.2c",
+      "CR 107.1"
+    ],
+    "pattern": "if {p:Player} control[s] fewer lands than you , create a number of {t:TokenDesc} equal to the difference",
+    "build": [
+      {
+        "op": "if",
+        "cond": {
+          "cond": "compare",
+          "left": {
+            "q": "count",
+            "of": {
+              "ref": "each",
+              "filter": {
+                "types": [
+                  "Land"
+                ],
+                "controller": "$p"
+              }
+            }
+          },
+          "op": "<",
+          "right": {
+            "q": "count",
+            "of": {
+              "ref": "each",
+              "filter": {
+                "types": [
+                  "Land"
+                ],
+                "controller": "you"
+              }
+            }
+          }
+        },
+        "then": [
+          {
+            "op": "createToken",
+            "who": {
+              "ref": "you"
+            },
+            "count": {
+              "q": "math",
+              "op": "-",
+              "args": [
+                {
+                  "q": "count",
+                  "of": {
+                    "ref": "each",
+                    "filter": {
+                      "types": [
+                        "Land"
+                      ],
+                      "controller": "you"
+                    }
+                  }
+                },
+                {
+                  "q": "count",
+                  "of": {
+                    "ref": "each",
+                    "filter": {
+                      "types": [
+                        "Land"
+                      ],
+                      "controller": "$p"
+                    }
+                  }
+                }
+              ]
+            },
+            "token": "$t"
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "Choose target opponent. If they control fewer lands than you, create a number of 4/4 green Troll Warrior creature tokens with trample equal to the difference."
+      },
+      {
+        "text": "Choose target opponent. If that player controls fewer lands than you, create a number of 1/1 white Soldier creature tokens equal to the difference."
+      }
+    ],
+    "counterExamples": [
+      "Choose target opponent. If they control more lands than you, create a number of 1/1 white Soldier creature tokens equal to the difference.",
+      "Choose target opponent. If they control fewer creatures than you, create a number of 1/1 white Soldier creature tokens equal to the difference.",
+      "Choose target opponent. If they control fewer lands than you, create a 1/1 white Soldier creature token."
+    ]
+  },
+  {
+    "id": "trg.edhe99.opponentCastsYourTurn.andWhen",
+    "kind": "trigger",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 603.1",
+      "CR 603.2",
+      "CR 700.4"
+    ],
+    "pattern": "whenever an opponent casts a spell during your turn and when {f:Event}",
+    "build": {
+      "on": {
+        "$concat": [
+          [
+            {
+              "ev": "cast",
+              "player": "opponent",
+              "duringYourTurn": true
+            }
+          ],
+          "$f"
+        ]
+      }
+    },
+    "consumes": [
+      "whenever",
+      "when",
+      "and",
+      "during"
+    ],
+    "examples": [
+      {
+        "text": "Whenever an opponent casts a spell during your turn and when ~ dies, you gain 2 life."
+      },
+      {
+        "text": "Whenever an opponent casts a spell during your turn and when ~ dies, create a 1/1 white Soldier creature token."
+      }
+    ],
+    "counterExamples": [
+      "Whenever an opponent casts a spell during your turn and when ~ dies, you gain 2 life unless you pay {1}.",
+      "Whenever an opponent casts a spell during your turn and whenever ~ dies, you gain 2 life.",
+      "Whenever an opponent casts a spell during an opponent's turn and when ~ dies, you gain 2 life."
+    ]
+  }
+]

@@ -1,0 +1,254 @@
+[
+ {
+  "card": "Explosion of Riches",
+  "expect": "full",
+  "verified": "edh-j-323 review, by hand against the Oracle text and CR 121.1, 603.7, 603.2, 603.3d, 608.2d (cites from memory, unverified): you draw a card, each other player may draw a card (eff.edhj323.eachOtherPlayerMayDraw, one yes or no for each of them, each drawing only themselves), and a delayed trigger of the resolution (eff.edhj323.whenever.cardDrawnThisWay.thenEffects) puts one 5-damage trigger on the stack for every card drawn this way, each aimed at an opponent of the controller chosen at random as it goes on the stack; a card drawn by any later effect makes nothing. Played in edh-j-323-scenarios.test.ts.",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "spell",
+      "text": "Draw a card, then each other player may draw a card. Whenever a card is drawn this way, ~ deals 5 damage to target opponent chosen at random from among your opponents.",
+      "effect": {
+       "targets": [],
+       "steps": [
+        {
+         "op": "draw",
+         "who": {
+          "ref": "you"
+         },
+         "count": 1
+        },
+        {
+         "op": "may",
+         "who": {
+          "ref": "each",
+          "who": "otherPlayer"
+         },
+         "do": [
+          {
+           "op": "draw",
+           "who": {
+            "ref": "iterating"
+           },
+           "count": 1
+          }
+         ]
+        },
+        {
+         "op": "delay",
+         "when": {
+          "at": "event",
+          "event": {
+           "ev": "draw"
+          }
+         },
+         "targets": [
+          {
+           "id": "t0",
+           "kind": "player",
+           "min": 1,
+           "max": 1,
+           "text": "target opponent chosen at random from among your opponents",
+           "players": {
+            "who": "opponent"
+           },
+           "random": true
+          }
+         ],
+         "do": [
+          {
+           "op": "damage",
+           "source": {
+            "ref": "self"
+           },
+           "to": {
+            "ref": "target",
+            "id": "t0"
+           },
+           "amount": 5
+          }
+         ],
+         "thisResolution": true
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Fatal Lore",
+  "expect": "full",
+  "verified": "edh-j-323 review, by hand against the Oracle text and CR 700.2e, 601.2b, 601.2c, 608.2c, 701.8 (unverified cites): an opponent of the controller's choice chooses the mode; in the second mode the controller destroys up to two target creatures that player (the chooser) controls (eff.edhj323.you.destroy.objs, regeneration impossible by rid.noregen), then that player draws up to three cards (eff.edhj323.player.draws.upTo); only the chooser's creatures are offered as targets. Played in edh-j-323-scenarios.test.ts.",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "spell",
+      "text": "An opponent chooses one --\n• You draw three cards.\n• You destroy up to two target creatures that player controls. They can't be regenerated. That player draws up to three cards.",
+      "effect": {
+       "targets": [],
+       "steps": [],
+       "modes": {
+        "min": 1,
+        "max": 1,
+        "options": [
+         {
+          "text": "You draw three cards.",
+          "program": {
+           "targets": [],
+           "steps": [
+            {
+             "op": "draw",
+             "who": {
+              "ref": "you"
+             },
+             "count": 3
+            }
+           ]
+          }
+         },
+         {
+          "text": "You destroy up to two target creatures that player controls. They can't be regenerated. That player draws up to three cards.",
+          "program": {
+           "targets": [
+            {
+             "id": "t0",
+             "kind": "object",
+             "min": 0,
+             "max": 2,
+             "text": "up to two target creatures that player controls",
+             "filter": {
+              "types": [
+               "Creature"
+              ],
+              "controller": {
+               "ref": "anOpponent"
+              }
+             }
+            }
+           ],
+           "steps": [
+            {
+             "op": "destroy",
+             "what": {
+              "ref": "target",
+              "id": "t0"
+             },
+             "saidYou": true,
+             "regeneration": "cant"
+            },
+            {
+             "op": "draw",
+             "who": {
+              "ref": "anOpponent"
+             },
+             "count": 3,
+             "upTo": true
+            }
+           ]
+          }
+         }
+        ],
+        "chooser": {
+         "ref": "anOpponent"
+        }
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Manifold Insights",
+  "expect": "full",
+  "verified": "edh-j-323 review, by hand against the Oracle text and CR 101.4, 701.20a, 608.2d, 401.4 (unverified cites): reveal the top ten cards of your library, each opponent in turn order from the next one chooses a different nonland card of them, the chosen cards go to your hand and the rest to the bottom in a random order (eff.edhj323.revealTop.startingNextOpp.eachChoosesDifferentNonland.toHand.restBottomRandom). Played in edh-j-323-scenarios.test.ts.",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "spell",
+      "text": "Reveal the top ten cards of your library. Starting with the next opponent in turn order, each opponent chooses a different nonland card from among them. Put the chosen cards into your hand and the rest on the bottom of your library in a random order.",
+      "effect": {
+       "targets": [],
+       "steps": [
+        {
+         "op": "reveal",
+         "who": {
+          "ref": "you"
+         },
+         "what": {
+          "ref": "topCards",
+          "player": {
+           "ref": "you"
+          },
+          "count": 10
+         },
+         "as": "edhj323Seen"
+        },
+        {
+         "op": "chooseObjects",
+         "who": {
+          "ref": "each",
+          "who": "opponent"
+         },
+         "startingWith": {
+          "ref": "you"
+         },
+         "from": {
+          "ref": "each",
+          "filter": {
+           "is": {
+            "ref": "bound",
+            "name": "edhj323Seen"
+           },
+           "zone": "library",
+           "notTypes": [
+            "Land"
+           ]
+          }
+         },
+         "min": 1,
+         "max": 1,
+         "unchosen": true,
+         "as": "edhj323Chosen"
+        },
+        {
+         "op": "move",
+         "what": {
+          "ref": "bound",
+          "name": "edhj323Chosen"
+         },
+         "to": {
+          "zone": "hand"
+         }
+        },
+        {
+         "op": "move",
+         "what": {
+          "ref": "each",
+          "filter": {
+           "is": {
+            "ref": "bound",
+            "name": "edhj323Seen"
+           },
+           "zone": "library"
+          }
+         },
+         "to": {
+          "zone": "library",
+          "position": "bottom",
+          "order": "random"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

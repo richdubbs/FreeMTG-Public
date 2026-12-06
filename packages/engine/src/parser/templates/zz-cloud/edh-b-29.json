@@ -1,0 +1,362 @@
+[
+  {
+    "id": "eff.edhb29.pump.forEachSupertypeCardTypeSubtype",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "object",
+    "cr": [
+      "CR 205.2a",
+      "CR 205.3",
+      "CR 205.4a",
+      "CR 608.2h",
+      "CR 611.2a",
+      "CR 613.4c"
+    ],
+    "pattern": "until end of turn , {o:Obj} gets {pt:PT} for each supertype , card type , and subtype it has",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": "7c",
+              "power": {
+                "q": "math",
+                "op": "*",
+                "args": [
+                  "$pt.p",
+                  {
+                    "q": "distinct",
+                    "what": "typeWords",
+                    "among": "$o"
+                  }
+                ]
+              },
+              "toughness": {
+                "q": "math",
+                "op": "*",
+                "args": [
+                  "$pt.t",
+                  {
+                    "q": "distinct",
+                    "what": "typeWords",
+                    "among": "$o"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "until",
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "Until end of turn, target creature gets +1/+1 for each supertype, card type, and subtype it has."
+      },
+      {
+        "text": "Until end of turn, target artifact creature gets +2/+0 for each supertype, card type, and subtype it has."
+      }
+    ],
+    "counterExamples": [
+      "Until end of turn, target creature gets +1/+1 for each card type it has.",
+      "Until end of turn, target creature gets +1/+1 for each supertype, card type, and subtype you control.",
+      "Target creature gets +1/+1 for each supertype, card type, and subtype it has."
+    ]
+  },
+  {
+    "id": "sta.edhb29.controlsMore.cantCast.sameIsTrueForArtifactsAndEnchantments",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 109.4",
+      "CR 102.2",
+      "CR 101.2",
+      "CR 604.1",
+      "CR 601.2"
+    ],
+    "pattern": "each opponent who controls more {f:Filter} than you can't cast {g:Filter} . the same is true for artifacts and enchantments",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "controlsMore",
+            "who": "opponent",
+            "filter": "$f"
+          },
+          "mode": "cant",
+          "action": "cast",
+          "other": "$g"
+        },
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "controlsMore",
+            "who": "opponent",
+            "filter": {
+              "types": [
+                "Artifact"
+              ]
+            }
+          },
+          "mode": "cant",
+          "action": "cast",
+          "other": {
+            "types": [
+              "Artifact"
+            ],
+            "stackKind": "spell",
+            "zone": "stack"
+          }
+        },
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "controlsMore",
+            "who": "opponent",
+            "filter": {
+              "types": [
+                "Enchantment"
+              ]
+            }
+          },
+          "mode": "cant",
+          "action": "cast",
+          "other": {
+            "types": [
+              "Enchantment"
+            ],
+            "stackKind": "spell",
+            "zone": "stack"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "each",
+      "can't",
+      "same"
+    ],
+    "examples": [
+      {
+        "text": "Each opponent who controls more planeswalkers than you can't cast planeswalker spells. The same is true for artifacts and enchantments."
+      },
+      {
+        "text": "Each opponent who controls more planeswalkers than you can't cast planeswalker spells. The same is true for artifacts and enchantments."
+      }
+    ],
+    "counterExamples": [
+      "Each opponent who controls more planeswalkers than you can't cast planeswalker spells.",
+      "Each opponent who controls more planeswalkers than you can't cast planeswalker spells. The same is true for artifacts and lands.",
+      "Each opponent who controls fewer planeswalkers than you can't cast planeswalker spells. The same is true for artifacts and enchantments."
+    ]
+  },
+  {
+    "id": "sta.edhb29.controlsMore.cantPlayLands",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 109.4",
+      "CR 102.2",
+      "CR 101.2",
+      "CR 604.1",
+      "CR 305.1"
+    ],
+    "pattern": "each opponent who controls more {f:Filter} than you can't play lands",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "controlsMore",
+            "who": "opponent",
+            "filter": "$f"
+          },
+          "mode": "cant",
+          "action": "playLand"
+        }
+      ]
+    },
+    "consumes": [
+      "each",
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "Each opponent who controls more artifacts than you can't play lands."
+      },
+      {
+        "text": "Each opponent who controls more Forests than you can't play lands."
+      }
+    ],
+    "counterExamples": [
+      "Each opponent who controls more artifacts than you can't play lands this turn.",
+      "Each opponent who controls fewer artifacts than you can't play lands.",
+      "Each player who controls more artifacts than you can't play lands."
+    ]
+  },
+  {
+    "id": "sta.edhb29.each.pump.forEachPointOfBushido",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 702.45a",
+      "CR 702.45b",
+      "CR 604.1",
+      "CR 613.4c"
+    ],
+    "pattern": "each {f:Filter} gets {pt:PT} for each point of bushido it has",
+    "build": {
+      "s": "continuous",
+      "affects": {
+        "ref": "each",
+        "filter": "$f"
+      },
+      "mods": [
+        {
+          "layer": "7c",
+          "power": {
+            "q": "math",
+            "op": "*",
+            "args": [
+              "$pt.p",
+              {
+                "q": "keywordAmount",
+                "of": {
+                  "ref": "subject"
+                },
+                "keyword": "bushido"
+              }
+            ]
+          },
+          "toughness": {
+            "q": "math",
+            "op": "*",
+            "args": [
+              "$pt.t",
+              {
+                "q": "keywordAmount",
+                "of": {
+                  "ref": "subject"
+                },
+                "keyword": "bushido"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "each",
+      "each other"
+    ],
+    "examples": [
+      {
+        "text": "Each other Fox creature you control gets +1/+1 for each point of bushido it has."
+      },
+      {
+        "text": "Each creature you control gets +2/+0 for each point of bushido it has."
+      }
+    ],
+    "counterExamples": [
+      "Each other Fox creature you control gets +1/+1 for each point of bushido ~ has.",
+      "Each other Fox creature you control gets +1/+1 for each point of flanking it has.",
+      "Each other Fox creature you control gets +1/+1 for each point of bushido it has until end of turn."
+    ]
+  },
+  {
+    "id": "sta.edhb29.players.cantCast.filter",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 101.2",
+      "CR 601.2",
+      "CR 604.1",
+      "CR 201.2"
+    ],
+    "pattern": "players can't cast {f:Filter}",
+    "build": {
+      "s": "restrict",
+      "subject": {
+        "ref": "each",
+        "who": "player"
+      },
+      "mode": "cant",
+      "action": "cast",
+      "other": "$f"
+    },
+    "consumes": [
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "Players can't cast spells with the same name as a nontoken creature."
+      },
+      {
+        "text": "Players can't cast blue Wizard spells."
+      }
+    ],
+    "counterExamples": [
+      "Players can't cast spells with the same name as a nontoken creature this turn.",
+      "Players can cast spells with the same name as a nontoken creature.",
+      "Players can't copy spells with the same name as a nontoken creature."
+    ],
+    "weak": 1
+  },
+  {
+    "id": "sta.edhb29.players.cantPlay.lands.filter",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 101.2",
+      "CR 305.1",
+      "CR 604.1",
+      "CR 201.2"
+    ],
+    "pattern": "players can't play {f:Filter}",
+    "build": {
+      "s": "restrict",
+      "subject": {
+        "ref": "each",
+        "who": "player"
+      },
+      "mode": "cant",
+      "action": "playLand",
+      "other": "$f"
+    },
+    "consumes": [
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "Players can't play nonbasic lands with the same name as a nontoken artifact."
+      },
+      {
+        "text": "Players can't play legendary lands."
+      }
+    ],
+    "counterExamples": [
+      "Players can't play nonbasic lands with the same name as a nontoken artifact this turn.",
+      "Players can play nonbasic lands with the same name as a nontoken artifact.",
+      "Players can't play cards with the same name as a nontoken artifact."
+    ],
+    "weak": 1
+  }
+]

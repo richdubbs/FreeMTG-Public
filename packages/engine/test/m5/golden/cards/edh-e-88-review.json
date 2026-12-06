@@ -1,0 +1,303 @@
+[
+ {
+  "card": "Myrkul, Lord of Bones",
+  "expect": "full",
+  "verified": "edh-e-88 review, by hand against the Oracle text and CR 2026-09-25 (checked): the first ability grants indestructible while life <= half the starting life (floor of half: CR 119.1 starting life 40 -> 20 is exact); the trigger is another nontoken creature you control dying (CR 700.4); \"you may exile it\" moves the dying card (event subject) from the graveyard to exile, and only \"if you do\" (cond did) a token copy of that card is made as the CARD (ruling 2022-06-10: the copy is of the card as it last existed in the graveyard, here in exile; CR 707.2, so no lastOnBattlefield) with its card type SET to Enchantment (layer 4 types.set: it loses all other card types, CR 205.1a, and the subtypes the new type does not allow, CR 205.3d) (eff.edhe88.copyToken.thatCard.typesSet).",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "condition": {
+       "cond": "compare",
+       "left": {
+        "of": {
+         "ref": "you"
+        },
+        "q": "life"
+       },
+       "op": "<=",
+       "right": {
+        "args": [
+         {
+          "q": "startingLife"
+         },
+         2
+        ],
+        "op": "floorDiv",
+        "q": "math"
+       }
+      },
+      "effects": [
+       {
+        "affects": {
+         "ref": "self"
+        },
+        "mods": [
+         {
+          "add": [
+           {
+            "keyword": "indestructible",
+            "kind": "keyword"
+           }
+          ],
+          "layer": 6
+         }
+        ],
+        "s": "continuous"
+       }
+      ],
+      "kind": "static"
+     },
+     {
+      "effect": {
+       "steps": [
+        {
+         "as": "b0",
+         "do": [
+          {
+           "as": "b1",
+           "op": "move",
+           "to": {
+            "zone": "exile"
+           },
+           "what": {
+            "ref": "event",
+            "role": "subject"
+           }
+          }
+         ],
+         "op": "may",
+         "who": {
+          "ref": "you"
+         }
+        },
+        {
+         "cond": {
+          "cond": "did",
+          "step": "b0"
+         },
+         "op": "if",
+         "then": [
+          {
+           "except": [
+            {
+             "layer": 4,
+             "types": {
+              "set": [
+               "Enchantment"
+              ]
+             }
+            }
+           ],
+           "op": "copy",
+           "result": "token",
+           "what": {
+            "name": "b1",
+            "ref": "bound"
+           },
+           "who": {
+            "ref": "you"
+           }
+          }
+         ]
+        }
+       ],
+       "targets": []
+      },
+      "kind": "triggered",
+      "trigger": {
+       "on": [
+        {
+         "ev": "zoneChange",
+         "from": "battlefield",
+         "subject": {
+          "controller": "you",
+          "other": true,
+          "token": false,
+          "types": [
+           "Creature"
+          ]
+         },
+         "to": "graveyard"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Zethi, Arcane Blademaster",
+  "expect": "full",
+  "verified": "edh-e-88 review, by hand against the Oracle text and CR 2026-09-25 (checked): multikicker {W/U}; the enters trigger exiles up to X target instant cards from your graveyard (X = times kicked, targets min 0) and puts a kick counter on each of them (CR 122.1); the attack trigger creates a copy in exile of each exiled card you own with a kick counter on it and lets you cast the copies, each its own choice, paying their costs (CR 707.12, 608.2g) (eff.edhe88.copyEachExiledOwnedWithCounter, rid.edhe88.mayCastCopies.each).",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "cost": {
+       "mana": [
+        {
+         "colors": [
+          "W",
+          "U"
+         ],
+         "kind": "hybrid"
+        }
+       ]
+      },
+      "keyword": "multikicker",
+      "kind": "keyword"
+     },
+     {
+      "effect": {
+       "steps": [
+        {
+         "as": "b0",
+         "op": "move",
+         "to": {
+          "zone": "exile"
+         },
+         "what": {
+          "id": "t0",
+          "ref": "target"
+         }
+        },
+        {
+         "count": 1,
+         "kind": "kick",
+         "on": {
+          "name": "b0",
+          "ref": "bound"
+         },
+         "op": "putCounters"
+        }
+       ],
+       "targets": [
+        {
+         "filter": {
+          "isCard": true,
+          "owner": "you",
+          "types": [
+           "Instant"
+          ],
+          "zone": "graveyard"
+         },
+         "id": "t0",
+         "kind": "object",
+         "max": {
+          "q": "kickCount"
+         },
+         "min": 0
+        }
+       ]
+      },
+      "kind": "triggered",
+      "trigger": {
+       "on": [
+        {
+         "ev": "zoneChange",
+         "subject": {
+          "self": true
+         },
+         "to": "battlefield"
+        }
+       ]
+      }
+     },
+     {
+      "effect": {
+       "steps": [
+        {
+         "copyIn": "exile",
+         "op": "cast",
+         "optional": true,
+         "what": {
+          "filter": {
+           "counters": {
+            "kind": "kick"
+           },
+           "isCard": true,
+           "owner": "you",
+           "zone": "exile"
+          },
+          "ref": "each"
+         },
+         "who": {
+          "ref": "you"
+         }
+        }
+       ],
+       "targets": []
+      },
+      "kind": "triggered",
+      "trigger": {
+       "on": [
+        {
+         "attacker": {
+          "self": true
+         },
+         "ev": "attacks"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Supplant Form",
+  "expect": "full",
+  "verified": "edh-e-88 review, by hand against the Oracle text, the rulings of 2014-11-24 and CR 2026-09-25 (checked): the target creature is returned to its owner's hand (CR 400.6), then YOU create a token that's a copy of it, exactly what was printed (no counters, no non-copy effects) as it last existed on the battlefield (CR 707.2, 608.2h): a creature that was a copy gives a token of what it copied, a face-down one a face-up nameless 2/2 (the engine's last known information, checked by the Opus reviewer); a token target, or an object that went to a hand or library from another zone, is left to the player by hand (fail closed). A token copy of a binding moved into a hidden zone is made from its last known information (lastOnBattlefield, lowering rewrite of parser/lower/normalize.ts#copiesHiddenMove).",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "effect": {
+       "steps": [
+        {
+         "as": "b0",
+         "op": "move",
+         "to": {
+          "zone": "hand"
+         },
+         "what": {
+          "id": "t0",
+          "ref": "target"
+         }
+        },
+        {
+         "lastOnBattlefield": true,
+         "op": "copy",
+         "result": "token",
+         "what": {
+          "name": "b0",
+          "ref": "bound"
+         },
+         "who": {
+          "ref": "you"
+         }
+        }
+       ],
+       "targets": [
+        {
+         "filter": {
+          "types": [
+           "Creature"
+          ]
+         },
+         "id": "t0",
+         "kind": "object",
+         "max": 1,
+         "min": 1
+        }
+       ]
+      },
+      "kind": "spell"
+     }
+    ]
+   }
+  ]
+ }
+]

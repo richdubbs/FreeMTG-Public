@@ -1,0 +1,258 @@
+[
+  {
+    "id": "sta.edhj406.landsYouControl.arePlains",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 305.7",
+      "CR 613.1d",
+      "CR 205.1a",
+      "CR 305.6"
+    ],
+    "pattern": "lands you control are plains",
+    "build": {
+      "s": "continuous",
+      "affects": {
+        "ref": "each",
+        "filter": {
+          "types": [
+            "Land"
+          ],
+          "controller": "you"
+        }
+      },
+      "mods": [
+        {
+          "layer": 4,
+          "subtypes": {
+            "set": [
+              "Plains"
+            ]
+          }
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "Lands you control are Plains.\nFlash"
+      },
+      {
+        "text": "Flying\nLands you control are Plains."
+      }
+    ],
+    "counterExamples": [
+      "Lands you control are Plains in addition to their other land types.",
+      "Nonbasic lands you control are Plains.",
+      "Lands your opponents control are Plains.",
+      "Lands you control are Islands."
+    ]
+  },
+  {
+    "id": "sta.edhj406.nonlandPermanents.spells.cardsYouOwn.areColor",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 105.2",
+      "CR 108.2",
+      "CR 109.4",
+      "CR 613.1e",
+      "CR 611.3a"
+    ],
+    "pattern": "nonland permanents you control are {c:Color} . the same is true for spells you control and nonland cards you own that aren't on the battlefield",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "union",
+            "of": [
+              {
+                "ref": "each",
+                "filter": {
+                  "notTypes": [
+                    "Land"
+                  ],
+                  "controller": "you"
+                }
+              },
+              {
+                "ref": "each",
+                "filter": {
+                  "types": [
+                    "Artifact",
+                    "Battle",
+                    "Creature",
+                    "Enchantment",
+                    "Instant",
+                    "Kindred",
+                    "Planeswalker",
+                    "Sorcery"
+                  ],
+                  "controller": "you",
+                  "zone": [
+                    "stack"
+                  ]
+                }
+              },
+              {
+                "ref": "each",
+                "filter": {
+                  "types": [
+                    "Artifact",
+                    "Battle",
+                    "Creature",
+                    "Enchantment",
+                    "Instant",
+                    "Kindred",
+                    "Planeswalker",
+                    "Sorcery"
+                  ],
+                  "owner": "you",
+                  "isCard": true,
+                  "zone": [
+                    "hand",
+                    "graveyard",
+                    "library",
+                    "exile",
+                    "command",
+                    "stack"
+                  ]
+                }
+              }
+            ]
+          },
+          "mods": [
+            {
+              "layer": 5,
+              "colors": {
+                "set": [
+                  "$c"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "same",
+      "aren't"
+    ],
+    "examples": [
+      {
+        "text": "Nonland permanents you control are blue. The same is true for spells you control and nonland cards you own that aren't on the battlefield.\n{4}: You gain 3 life."
+      },
+      {
+        "text": "{1}: Draw a card.\nNonland permanents you control are red. The same is true for spells you control and nonland cards you own that aren't on the battlefield."
+      }
+    ],
+    "counterExamples": [
+      "Nonland permanents you control are blue. The same is true for spells you control.",
+      "Nonland permanents you control are blue in addition to their other colors. The same is true for spells you control and nonland cards you own that aren't on the battlefield.",
+      "Nonland permanents you control are blue. The same is true for creature spells you control and nonland cards you own that aren't on the battlefield."
+    ]
+  },
+  {
+    "id": "sta.edhj406.spendColorAsAny.otherAsColorless",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 609.4b",
+      "CR 106.1",
+      "CR 601.2h",
+      "CR 107.4"
+    ],
+    "pattern": "you may spend {m:Color} mana as though it were mana of any color . you may spend other mana only as though it were colorless mana",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "spendMana",
+          "asThough": "any color",
+          "spentType": "$m"
+        },
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "spendMana",
+          "asThough": "colorless",
+          "exceptType": "$m"
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "other",
+      "only",
+      "as though"
+    ],
+    "examples": [
+      {
+        "text": "You may spend blue mana as though it were mana of any color. You may spend other mana only as though it were colorless mana.\n{2}: You gain 1 life."
+      },
+      {
+        "text": "{T}: Scry 1.\nYou may spend green mana as though it were mana of any color. You may spend other mana only as though it were colorless mana."
+      }
+    ],
+    "counterExamples": [
+      "You may spend blue mana as though it were mana of any color.",
+      "You may spend other mana only as though it were colorless mana.",
+      "You may spend blue mana as though it were mana of any color. You may spend other mana only as though it were red mana.",
+      "You may spend blue mana as though it were mana of any color to cast creature spells. You may spend other mana only as though it were colorless mana."
+    ]
+  },
+  {
+    "id": "eff.edhj406.player.mayAddAdditionalMana",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 106.4",
+      "CR 605.1b",
+      "CR 605.4a",
+      "CR 608.2d"
+    ],
+    "pattern": "{p:Player} may add an additional {u:ManaUnits}",
+    "build": {
+      "op": "may",
+      "who": "$p",
+      "do": [
+        {
+          "op": "addMana",
+          "who": "$p",
+          "units": "$u"
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "may",
+      "additional"
+    ],
+    "examples": [
+      {
+        "text": "Whenever an Island is tapped for mana, its controller may add an additional {U}."
+      },
+      {
+        "text": "Whenever a player taps a land for mana, that player may add an additional {G}{G}."
+      }
+    ],
+    "counterExamples": [
+      "Whenever an Island is tapped for mana, its controller adds an additional {U}.",
+      "Whenever an Island is tapped for mana, its controller may add an additional {U} at random.",
+      "Whenever an Island is tapped for mana, its controller may add an additional {2}.",
+      "Whenever a player taps a land for mana, each opponent may add an additional {G}."
+    ],
+    "weak": 1
+  }
+]

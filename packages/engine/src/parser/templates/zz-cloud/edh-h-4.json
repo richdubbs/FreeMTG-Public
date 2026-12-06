@@ -1,0 +1,175 @@
+[
+  {
+    "id": "eff.edhh4.move.allExiledWithIt.ownersGraveyard",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "priority": 1,
+    "cr": [
+      "CR 607.2a",
+      "CR 400.3",
+      "CR 404.1",
+      "CR 603.10a"
+    ],
+    "pattern": "put all cards exiled with it into their owner 's graveyard",
+    "build": {
+      "op": "move",
+      "what": {
+        "ref": "each",
+        "filter": {
+          "is": {
+            "ref": "linked",
+            "link": "exiled"
+          },
+          "zone": "exile"
+        }
+      },
+      "to": {
+        "zone": "graveyard"
+      }
+    },
+    "consumes": [
+      "all"
+    ],
+    "examples": [
+      {
+        "text": "{T}: Exile a card from your hand face down.\nWhen ~ leaves the battlefield, put all cards exiled with it into their owner's graveyard, then draw a card."
+      },
+      {
+        "text": "Whenever ~ becomes tapped, exile the top card of your library face down.\nWhen ~ dies, put all cards exiled with it into their owner's graveyard."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Exile a card from your hand face down.\nWhen ~ leaves the battlefield, put all cards exiled with it into their owner's hand.",
+      "{T}: Exile a card from your hand face down.\nWhen ~ leaves the battlefield, put all cards exiled with it into your graveyard.",
+      "When ~ dies, put all cards exiled with it into their owner's graveyard."
+    ]
+  },
+  {
+    "id": "eff.edhh4.ifKicked.itDeals.anyTarget",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "priority": 1,
+    "cr": [
+      "CR 702.33a",
+      "CR 608.2c",
+      "CR 120.3",
+      "CR 115.3",
+      "CR 115.4"
+    ],
+    "pattern": "if ~ was kicked , it deals {n:Qty} damage to {to:AnyTarget}",
+    "build": {
+      "op": "if",
+      "cond": {
+        "cond": "wasCast",
+        "kicked": true
+      },
+      "then": [
+        {
+          "op": "damage",
+          "source": {
+            "ref": "self"
+          },
+          "to": "$to",
+          "amount": "$n"
+        }
+      ]
+    },
+    "consumes": [
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "Kicker {7}\n~ deals 2 damage to any target. If ~ was kicked, it deals 2 damage to another target."
+      },
+      {
+        "text": "Kicker {1}{R}\nTap target creature. If ~ was kicked, it deals 4 damage to any target."
+      }
+    ],
+    "counterExamples": [
+      "Kicker {7}\n~ deals 2 damage to any target. If ~ wasn't kicked, it deals 2 damage to another target.",
+      "Kicker {7}\n~ deals 2 damage to any target. If ~ was kicked, it deals 2 damage to another target instead.",
+      "Kicker {7}\n~ deals 2 damage to any target. If ~ was kicked, that creature deals 2 damage to another target."
+    ]
+  },
+  {
+    "id": "eff.edhh4.prevent.next.thatPermanentOrPlayer",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 615.1a",
+      "CR 615.7",
+      "CR 611.2c",
+      "CR 115.4",
+      "CR 608.2c"
+    ],
+    "pattern": "prevent the next {n:Qty} damage that would be dealt to that permanent or player {d:Dur}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "recipient": {
+              "object": {
+                "is": {
+                  "ref": "bound",
+                  "name": "",
+                  "$anaphor": {
+                    "sort": "object",
+                    "number": "singular",
+                    "head": "permanent",
+                    "orHead": "player",
+                    "text": "that permanent or player"
+                  }
+                }
+              },
+              "player": {
+                "ref": "bound",
+                "name": "",
+                "$anaphor": {
+                  "sort": "object",
+                  "number": "singular",
+                  "head": "permanent",
+                  "orHead": "player",
+                  "text": "that permanent or player"
+                }
+              }
+            }
+          },
+          "body": {
+            "b": "prevent",
+            "amount": "$n"
+          },
+          "shield": {
+            "uses": "all"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "would",
+      "next"
+    ],
+    "examples": [
+      {
+        "text": "Kicker {7}\nPrevent the next 1 damage that would be dealt to any target this turn. If ~ was kicked, prevent the next 5 damage that would be dealt to that permanent or player this turn instead."
+      },
+      {
+        "text": "Kicker {W}\nPrevent the next 3 damage that would be dealt to any target this turn. If ~ was kicked, prevent the next 7 damage that would be dealt to that permanent or player this turn instead."
+      }
+    ],
+    "counterExamples": [
+      "Kicker {7}\nPrevent the next 1 damage that would be dealt to any target this turn. If ~ was kicked, prevent the next 5 damage that would be dealt to that permanent or player instead.",
+      "Kicker {7}\nPrevent the next 1 damage that would be dealt to target creature this turn. If ~ was kicked, prevent the next 5 damage that would be dealt to that permanent or player this turn instead.",
+      "Kicker {7}\nPrevent the next 5 damage that would be dealt to that permanent or player this turn."
+    ]
+  }
+]

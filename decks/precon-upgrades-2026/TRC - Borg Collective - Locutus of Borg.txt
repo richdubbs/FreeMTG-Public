@@ -1,0 +1,106 @@
+// Locutus of Borg — Borg Collective Upgraded
+// Format: Commander
+// Cover: Locutus of Borg
+// Notes: This deck deploys an aggressive nanite swarm of low-curve, evasive artifact creatures that trigger Locutus on combat damage to spawn an exponential army of Borg tokens. Combat damage card engines like Bident of Thassa and Reconnaissance Mission refill our hand while Mirkwood Bats, Marionette Apprentice, and Cyberdrive Awakener turn the token wave into lethal game-ending damage.
+
+Commander
+1 Locutus of Borg
+
+Main
+1 Akroma's Will
+1 Anguished Unmaking
+1 Antagonist Incorporator
+1 Arcane Signet
+1 Assembly Specialist
+1 Azorius Signet
+1 Baleful Strix
+1 Bennie Bracks, Zoologist
+1 Bident of Thassa
+1 Bio-Asset Allocator
+1 Bronze Guardian
+1 Caretaker's Talent
+1 Clever Concealment
+1 Coastal Piracy
+1 Collation Trimatrix
+1 Collective Drone
+1 Command Subadjunct
+1 Counterspell
+1 Cyberdrive Awakener
+1 Cyberman Patrol
+1 Dimir Signet
+1 Dovin's Veto
+1 Extraction Integrant
+1 Fell the Profane // Fell Mire
+1 Generous Gift
+1 Gingerbrute
+1 Hive Mind Coprocessor
+1 Hope of Ghirapur
+1 Idol of Oblivion
+1 Jurati, Cordial Queen
+1 Locutus, the One Who Speaks
+1 Marionette Apprentice
+1 Master of Etherium
+1 Mirkwood Bats
+1 Mondrak, Glory Dominus
+1 Nadier's Nightblade
+1 Negate
+1 One, Borg Evolved
+1 Organic Extinction
+1 Ornithopter of Paradise
+1 Orzhov Signet
+1 Patchwork Banner
+1 Path to Exile
+1 Reconnaissance Mission
+1 Sai, Master Thopterist
+1 Sharding Sphinx
+1 Sink into Stupor // Soporific Springs
+1 Skullclamp
+1 Sol Ring
+1 Spymaster's Vault
+1 Steel Overseer
+1 Stroke of Midnight
+1 Supplementation Node
+1 Supreme Verdict
+1 Swords to Plowshares
+1 Talisman of Dominance
+1 Talisman of Hierarchy
+1 Talisman of Progress
+1 Tenacious Drone
+1 Tetsuko Umezawa, Fugitive
+1 Thousand Moons Smithy // Barracks of the Thousand
+1 Tocasia's Welcome
+1 Vault Skirge
+1 Void Rend
+1 Whirler Rogue
+1 Witch Enchanter // Witch-Blessed Meadow
+1 Adarkar Wastes
+1 Bojuka Bog
+1 Caves of Koilos
+1 City of Brass
+1 Command Tower
+1 Deserted Beach
+1 Eiganjo, Seat of the Empire
+1 Exotic Orchard
+1 Flooded Strand
+1 Godless Shrine
+1 Hallowed Fountain
+2 Island
+1 Mana Confluence
+1 Marsh Flats
+1 Morphic Pool
+1 Otawara, Soaring City
+1 Path of Ancestry
+2 Plains
+1 Plaza of Heroes
+1 Polluted Delta
+1 Raffine's Tower
+1 Reflecting Pool
+1 Reliquary Tower
+1 Sea of Clouds
+1 Shattered Sanctum
+1 Shipwreck Marsh
+1 Swamp
+1 Takenuma, Abandoned Mire
+1 Underground River
+1 Vault of Champions
+1 Watery Grave

@@ -1,0 +1,321 @@
+[
+  {
+    "id": "eff.edhe105.becomes.subtype.creature.eachEqual.permanent",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 205.1a",
+      "CR 205.1b",
+      "CR 613.1d",
+      "CR 613.4b",
+      "CR 611.2a"
+    ],
+    "pattern": "{o:Obj} becomes ( a | an ) {st:Subtypes} creature with power and toughness each equal to {q:Qty}",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "permanent"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "types": {
+                "set": [
+                  "Creature"
+                ]
+              },
+              "subtypes": {
+                "set": "$st"
+              }
+            },
+            {
+              "layer": "7b",
+              "power": "$q",
+              "toughness": "$q"
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "When an opponent casts a spell, if this permanent is an enchantment, it becomes a Specter creature with power and toughness each equal to that spell's mana value."
+      },
+      {
+        "text": "Whenever you cast a spell, ~ becomes a Construct creature with power and toughness each equal to the number of artifacts you control."
+      }
+    ],
+    "counterExamples": [
+      "When an opponent casts a spell, if this permanent is an enchantment, it becomes an Specter creature in addition to its other types with power and toughness each equal to that spell's mana value.",
+      "When an opponent casts a spell, if this permanent is an enchantment, it becomes an Specter creature with power and toughness each equal to that spell's mana value until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhe105.player.discard.forEach.domain",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.9a",
+      "CR 608.2c",
+      "CR 107.1"
+    ],
+    "pattern": "{p:Player} discard[s] a card for each basic land type among lands you control",
+    "build": {
+      "op": "discard",
+      "who": "$p",
+      "count": {
+        "q": "math",
+        "op": "+",
+        "args": [
+          {
+            "q": "math",
+            "op": "min",
+            "args": [
+              1,
+              {
+                "q": "count",
+                "of": {
+                  "ref": "each",
+                  "filter": {
+                    "types": [
+                      "Land"
+                    ],
+                    "controller": "you",
+                    "subtypes": [
+                      "Plains"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "q": "math",
+            "op": "min",
+            "args": [
+              1,
+              {
+                "q": "count",
+                "of": {
+                  "ref": "each",
+                  "filter": {
+                    "types": [
+                      "Land"
+                    ],
+                    "controller": "you",
+                    "subtypes": [
+                      "Island"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "q": "math",
+            "op": "min",
+            "args": [
+              1,
+              {
+                "q": "count",
+                "of": {
+                  "ref": "each",
+                  "filter": {
+                    "types": [
+                      "Land"
+                    ],
+                    "controller": "you",
+                    "subtypes": [
+                      "Swamp"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "q": "math",
+            "op": "min",
+            "args": [
+              1,
+              {
+                "q": "count",
+                "of": {
+                  "ref": "each",
+                  "filter": {
+                    "types": [
+                      "Land"
+                    ],
+                    "controller": "you",
+                    "subtypes": [
+                      "Mountain"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "q": "math",
+            "op": "min",
+            "args": [
+              1,
+              {
+                "q": "count",
+                "of": {
+                  "ref": "each",
+                  "filter": {
+                    "types": [
+                      "Land"
+                    ],
+                    "controller": "you",
+                    "subtypes": [
+                      "Forest"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "subject": "player",
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "Target opponent discards a card for each basic land type among lands you control."
+      },
+      {
+        "text": "At the beginning of your upkeep, each opponent discards a card for each basic land type among lands you control."
+      }
+    ],
+    "counterExamples": [
+      "Target opponent discards a card for each land type among lands you control.",
+      "Target opponent discards two cards for each basic land type among lands you control.",
+      "Target opponent discards a card for each basic land type among lands they control."
+    ]
+  },
+  {
+    "id": "eff.edhe105.damage.forEach.qty",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "weak": 1,
+    "cr": [
+      "CR 120.3",
+      "CR 608.2c",
+      "CR 107.1"
+    ],
+    "pattern": "{src:Obj} deal[s] {a:Qty} damage to {to:Recipient} for each {n:Qty}",
+    "build": {
+      "op": "damage",
+      "source": "$src",
+      "to": "$to",
+      "amount": {
+        "q": "math",
+        "op": "*",
+        "args": [
+          "$a",
+          "$n"
+        ]
+      }
+    },
+    "subject": "object",
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "~ deals 2 damage to target tapped creature for each card you've drawn this turn."
+      },
+      {
+        "text": "When ~ enters, it deals 3 damage to target creature for each spell you've cast this turn."
+      }
+    ],
+    "counterExamples": [
+      "~ deals 2 damage to target tapped creature for each card you've drawn this turn unless that creature's controller pays {1}.",
+      "~ deals 2 damage divided as you choose among any number of target creatures for each card you've drawn this turn.",
+      "~ deals damage to target creature for each card you've drawn this turn."
+    ]
+  },
+  {
+    "id": "eff.edhe105.put.aura.fromHand.attached",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "weak": 1,
+    "cr": [
+      "CR 608.2d",
+      "CR 303.4f",
+      "CR 301.5c",
+      "CR 110.2"
+    ],
+    "pattern": "you may put ( an | a ) aura card from your hand onto the battlefield attached to {g:Obj}",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "subtypes": [
+              "Aura"
+            ],
+            "zone": "hand",
+            "owner": "you",
+            "isCard": true
+          }
+        },
+        "min": 0,
+        "max": 1,
+        "as": "put"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "put"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          },
+          "attachedTo": "$g"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "Whenever equipped creature attacks, you may put an Aura card from your hand onto the battlefield attached to it."
+      },
+      {
+        "text": "Whenever enchanted creature dies, you may put an Aura card from your hand onto the battlefield attached to target creature you control."
+      }
+    ],
+    "counterExamples": [
+      "Whenever equipped creature attacks, put an Aura card from your hand onto the battlefield attached to it.",
+      "Whenever equipped creature attacks, you may put an Aura card from your hand onto the battlefield tapped attached to it.",
+      "Whenever equipped creature attacks, you may put an Aura card from your graveyard onto the battlefield attached to it."
+    ]
+  }
+]

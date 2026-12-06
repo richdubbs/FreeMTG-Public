@@ -1,0 +1,89 @@
+[
+  {
+    "id": "eff.edhf30.return.bf.underTheirControl",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 110.2",
+      "CR 400.7",
+      "CR 404.1"
+    ],
+    "pattern": "return {o:Obj} to the battlefield under their control",
+    "build": {
+      "op": "move",
+      "what": "$o",
+      "to": {
+        "zone": "battlefield",
+        "controller": "owner"
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "their"
+    ],
+    "examples": [
+      {
+        "text": "Return target creature card in an opponent's graveyard to the battlefield under their control."
+      },
+      {
+        "text": "Return target artifact card from an opponent's graveyard to the battlefield under their control."
+      },
+      {
+        "text": "Whenever ~ attacks, return target land card from an opponent's graveyard to the battlefield under their control."
+      }
+    ],
+    "counterExamples": [
+      "Return target creature card from your graveyard to the battlefield under their control.",
+      "Return target creature card from a graveyard to the battlefield under their control.",
+      "Return up to two target creature cards from an opponent's graveyard to the battlefield under their control."
+    ]
+  },
+  {
+    "id": "eff.edhf30.token.withPowerEqualTo.andToughnessEqualTo",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 111.1",
+      "CR 111.4",
+      "CR 208.3",
+      "CR 608.2h"
+    ],
+    "pattern": "create {n:Qty} {t:TokenDesc} with power equal to {p:Qty} and toughness equal to {q:Qty}",
+    "build": {
+      "op": "createToken",
+      "who": {
+        "ref": "you"
+      },
+      "count": "$n",
+      "token": {
+        "$merge": [
+          "$t",
+          {
+            "power": "$p",
+            "toughness": "$q"
+          }
+        ]
+      }
+    },
+    "subject": "none",
+    "consumes": [],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, create a white Spirit creature token with power equal to ~'s power and toughness equal to ~'s toughness."
+      },
+      {
+        "text": "Exile target Goblin card from your graveyard. Create a black Zombie creature token with power equal to that card's power and toughness equal to that card's toughness."
+      },
+      {
+        "text": "Whenever ~ attacks, create a green Elemental creature token with power equal to the number of creatures you control and toughness equal to the number of lands you control."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, create a white Spirit creature token with power equal to ~'s power.",
+      "Whenever ~ attacks, create two white Spirit creature tokens with power equal to ~'s power and toughness equal to ~'s toughness.",
+      "Whenever ~ attacks, create a 1/1 white Spirit creature token with power equal to ~'s power and toughness equal to ~'s toughness."
+    ]
+  }
+]

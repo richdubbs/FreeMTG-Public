@@ -1,0 +1,154 @@
+[
+  {
+    "id": "eff.edhf20.player.returnTypedCard.graveyardToBattlefield",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 404.1",
+      "CR 110.2"
+    ],
+    "pattern": "{p:Player} return[s] ( a | an ) {f:Filter} card from their graveyard to the battlefield",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": "$p",
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$f"
+            ],
+            "zone": "graveyard",
+            "owner": "$p",
+            "isCard": true
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "revived"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "revived"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": "owner"
+        }
+      }
+    ],
+    "subject": "player",
+    "examples": [
+      {
+        "text": "Target player returns a creature card from their graveyard to the battlefield."
+      },
+      {
+        "text": "Target opponent returns an artifact card from their graveyard to the battlefield."
+      }
+    ],
+    "counterExamples": [
+      "Target player returns a creature card from their graveyard to their hand.",
+      "Target player returns two creature cards from their graveyard to the battlefield.",
+      "Target player returns a creature card from your graveyard to the battlefield."
+    ]
+  },
+  {
+    "id": "eff.edhf20.youAndPlayer.eachSacrifice.whoSacrificedDraws",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.21a",
+      "CR 608.2c",
+      "CR 101.4",
+      "CR 121.1"
+    ],
+    "pattern": "you and {p:Player} each sacrifice a creature . each player who sacrificed a creature this way draws {n:Count} cards",
+    "build": [
+      {
+        "op": "sacrificeChoice",
+        "who": {
+          "ref": "youAnd",
+          "other": "$p"
+        },
+        "filter": {
+          "types": [
+            "Creature"
+          ]
+        },
+        "count": 1,
+        "as": "offered"
+      },
+      {
+        "op": "draw",
+        "who": {
+          "ref": "controllerOf",
+          "object": {
+            "ref": "bound",
+            "name": "offered"
+          }
+        },
+        "count": "$n"
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "each player",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "Choose an opponent. You and that player each sacrifice a creature. Each player who sacrificed a creature this way draws three cards."
+      },
+      {
+        "text": "You and target opponent each sacrifice a creature. Each player who sacrificed a creature this way draws two cards."
+      }
+    ],
+    "counterExamples": [
+      "Choose an opponent. You and that player each sacrifice a creature.",
+      "Choose an opponent. You and that player each sacrifice a creature. Each player who sacrificed a creature this way discards two cards.",
+      "Choose an opponent. You and that player each sacrifice an artifact. Each player who sacrificed a creature this way draws two cards."
+    ]
+  },
+  {
+    "id": "rid.edhf20.token.thoseCreaturesHave",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 111.3",
+      "CR 111.4",
+      "CR 608.2c"
+    ],
+    "pattern": "those creatures have {a:Abilities}",
+    "build": {
+      "$patchPrevious": {
+        "@into": true,
+        "token": {
+          "abilities": {
+            "@new": "$a"
+          }
+        }
+      }
+    },
+    "attachTo": "createToken",
+    "examples": [
+      {
+        "text": "Each player creates a 1/1 green Elephant creature token. Those creatures have \"This creature can't block.\""
+      },
+      {
+        "text": "When ~ dies, each player creates a 0/1 green Plant creature token. Those creatures have \"When this creature dies, you gain 2 life.\""
+      }
+    ],
+    "counterExamples": [
+      "Each player creates a 1/1 green Elephant creature token. Those creatures gain \"This creature can't block.\" until end of turn.",
+      "Destroy all artifacts. Those creatures have \"This creature can't block.\"",
+      "Each player creates a 1/1 green Elephant creature token. Those lands have \"This creature can't block.\""
+    ]
+  }
+]

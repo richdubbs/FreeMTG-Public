@@ -1,0 +1,87 @@
+[
+ {
+  "id": "eff.edhj665.visitCopyExiledMayCast",
+  "kind": "effect",
+  "since": 665,
+  "status": "stable",
+  "subject": "none",
+  "cr": [
+   "CR 701.52a",
+   "CR 603.7",
+   "CR 611.2b",
+   "CR 707.12",
+   "CR 607.2a",
+   "CR 118.9",
+   "CR 601.2"
+  ],
+  "pattern": "for as long as {o:Obj} is on the battlefield , whenever you visit {p:Obj} , copy {c:Obj} . you may cast the copy without paying {q:Obj} 's mana cost",
+  "build": {
+   "op": "delay",
+   "when": {
+    "at": "event",
+    "event": {
+     "ev": "action",
+     "verb": "visit",
+     "actor": "you",
+     "object": {
+      "is": {
+       "ref": "bound",
+       "name": "chosen"
+      }
+     }
+    }
+   },
+   "duration": {
+    "d": "until",
+    "event": {
+     "ev": "zoneChange",
+     "subject": {
+      "is": {
+       "ref": "bound",
+       "name": "chosen"
+      }
+     },
+     "from": "battlefield"
+    }
+   },
+   "capture": [
+    "chosen"
+   ],
+   "do": [
+    {
+     "op": "cast",
+     "what": "$c",
+     "copyIn": "exile",
+     "optional": true,
+     "free": true,
+     "who": {
+      "ref": "you"
+     }
+    }
+   ],
+   "requireBound": [
+    "chosen"
+   ]
+  },
+  "consumes": [
+   "aslongas",
+   "whenever",
+   "may"
+  ],
+  "examples": [
+   {
+    "text": "{2}, {T}: Exile target sorcery card from your graveyard. Choose an Attraction you control. For as long as that Attraction is on the battlefield, whenever you visit it, copy the exiled card. You may cast the copy without paying its mana cost."
+   },
+   {
+    "text": "{T}: Exile target instant card from your graveyard. Choose an Attraction you control. Put a midway counter on it. For as long as that Attraction is on the battlefield, whenever you visit it, copy the exiled card. You may cast the copy without paying its mana cost."
+   }
+  ],
+  "counterExamples": [
+   "{2}, {T}: Exile target sorcery card from your graveyard. Choose an Attraction you control. For as long as that Attraction is on the battlefield, whenever you visit it, copy the exiled card.",
+   "{2}, {T}: Exile target sorcery card from your graveyard. Choose an Attraction you control. For as long as that Attraction is on the battlefield, whenever you visit it, copy the exiled cards. You may cast the copy without paying its mana cost.",
+   "{2}, {T}: Exile target sorcery card from your graveyard. Choose an Attraction you control. For as long as that Attraction is on the battlefield, whenever you visit it, draw a card. You may cast the copy without paying its mana cost.",
+   "{2}, {T}: Exile target sorcery card from your graveyard. Choose an Attraction you control. Until end of turn, whenever you visit it, copy the exiled card. You may cast the copy without paying its mana cost."
+  ],
+  "needs": null
+ }
+]

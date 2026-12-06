@@ -1,0 +1,194 @@
+[
+  {
+    "id": "kw.edhj163.devour.xDevoured",
+    "kind": "ability",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 702.82a",
+      "CR 702.82b",
+      "CR 107.3",
+      "CR 614.12"
+    ],
+    "pattern": "devour x , where x is the number of creatures devoured this way",
+    "consumes": [
+      "this way"
+    ],
+    "build": {
+      "kind": "keyword",
+      "keyword": "devour",
+      "amount": {
+        "q": "chosenNumber",
+        "link": "devoured"
+      }
+    },
+    "examples": [
+      {
+        "text": "Devour X, where X is the number of creatures devoured this way"
+      },
+      {
+        "text": "Trample\nDevour X, where X is the number of creatures devoured this way"
+      }
+    ],
+    "counterExamples": [
+      "Devour X.",
+      "Devour X, where X is the number of creatures you control",
+      "Devour X, where X is the number of creatures devoured this way. Flying",
+      "Devour X, where X is the number of creatures devoured this way. Flying"
+    ]
+  },
+  {
+    "id": "rep.edhj163.enters.exileX.elseGraveyard.chooseCounters",
+    "kind": "static",
+    "cr": [
+      "CR 614.1c",
+      "CR 614.12a",
+      "CR 609.3",
+      "CR 122.1a"
+    ],
+    "pattern": "as ~ enters , exile {n:Qty} {f:Filter} . if you can't , put ~ into its owner 's graveyard instead of onto the battlefield . for each ( card | creature card ) exiled this way , ~ enters with a +2/+0 , +1/+1 , or +0/+2 counter on it",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "exileCards": {
+              "filter": "$f",
+              "max": "$n",
+              "exact": true,
+              "counters": {
+                "kind": "+2/+0",
+                "per": 1,
+                "choose": [
+                  "+2/+0",
+                  "+1/+1",
+                  "+0/+2"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "instead",
+      "each",
+      "this way",
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "As ~ enters, exile X creature cards from your graveyard. If you can't, put ~ into its owner 's graveyard instead of onto the battlefield. For each creature card exiled this way, ~ enters with a +2/+0, +1/+1, or +0/+2 counter on it."
+      },
+      {
+        "text": "As ~ enters, exile two cards from your graveyard. If you can't, put ~ into its owner 's graveyard instead of onto the battlefield. For each card exiled this way, ~ enters with a +2/+0, +1/+1, or +0/+2 counter on it."
+      }
+    ],
+    "counterExamples": [
+      "As ~ enters, exile up to X creature cards from your graveyard. If you can't, put ~ into its owner 's graveyard instead of onto the battlefield. For each creature card exiled this way, ~ enters with a +2/+0, +1/+1, or +0/+2 counter on it.",
+      "As ~ enters, exile X creature cards from a graveyard. If you can't, put ~ into its owner 's graveyard instead of onto the battlefield. For each creature card exiled this way, ~ enters with a +2/+0, +1/+1, or +0/+2 counter on it.",
+      "As ~ enters, exile X creature cards from your graveyard. If you can't, put ~ into its owner 's graveyard instead of onto the battlefield. For each creature card exiled this way, ~ enters with a +2/+0, +1/+1, or +0/+2 counter on it. Draw a card."
+    ],
+    "status": "stable",
+    "since": 9
+  },
+  {
+    "id": "sta.edhj163.assignAttackersDamage.youAttacked",
+    "kind": "static",
+    "cr": [
+      "CR 510.1c",
+      "CR 506.3",
+      "CR 604.1"
+    ],
+    "pattern": "rather than the attacking player , you assign the combat damage of each creature attacking you . you can divide that creature 's combat damage as you choose among any of the creatures blocking it",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "assignAttackersDamage"
+        }
+      ]
+    },
+    "consumes": [
+      "rather than",
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "Rather than the attacking player, you assign the combat damage of each creature attacking you. You can divide that creature's combat damage as you choose among any of the creatures blocking it."
+      },
+      {
+        "text": "Rather than the attacking player, you assign the combat damage of each creature attacking you. You can divide that creature's combat damage as you choose among any of the creatures blocking it.\nFlash"
+      }
+    ],
+    "counterExamples": [
+      "Rather than the attacking player, you assign the combat damage of each creature attacking target player. You can divide that creature's combat damage as you choose among any of the creatures blocking it.",
+      "Rather than the attacking player, you assign the combat damage of each creature attacking you. You can divide that creature's combat damage as you choose among any of the creatures blocking it this turn.",
+      "Rather than the attacking player, you assign the combat damage of each creature attacking you."
+    ],
+    "status": "stable",
+    "since": 9
+  },
+  {
+    "id": "eff.edhj163.chooseName.opponentGuessesInHand.mayRevealIfWrong",
+    "kind": "effect",
+    "cr": [
+      "CR 608.2d",
+      "CR 201.2",
+      "CR 701.20a",
+      "CR 608.2c"
+    ],
+    "pattern": "choose a card name . {p:Player} guesses whether a card with that name is in your hand . you may reveal your hand . if you do and your opponent guessed wrong , {e:Effects}",
+    "build": [
+      {
+        "op": "guessNameInHand",
+        "chooser": {
+          "ref": "you"
+        },
+        "guesser": "$p",
+        "ifWrong": "$e"
+      }
+    ],
+    "subject": "none",
+    "needs": [
+      "op:guessNameInHand"
+    ],
+    "consumes": [
+      "if",
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "{2}, {T}: Choose a card name. Target opponent guesses whether a card with that name is in your hand. You may reveal your hand. If you do and your opponent guessed wrong, draw a card."
+      },
+      {
+        "text": "{1}, {T}: Choose a card name. Target opponent guesses whether a card with that name is in your hand. You may reveal your hand. If you do and your opponent guessed wrong, you gain 2 life."
+      }
+    ],
+    "counterExamples": [
+      "{2}, {T}: Choose a card name. Target opponent guesses whether a card with that name is in your hand. You may reveal your hand. If you do and your opponent guessed right, draw a card.",
+      "{2}, {T}: Choose a card name. Target opponent guesses whether a card with that name is in your graveyard. You may reveal your hand. If you do and your opponent guessed wrong, draw a card.",
+      "{2}, {T}: Choose a card name. Target opponent guesses whether a card with that name is in your hand. You may reveal your hand. If your opponent guessed wrong, draw a card."
+    ],
+    "status": "stable",
+    "since": 9
+  }
+]

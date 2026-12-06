@@ -1,0 +1,142 @@
+[
+  {
+    "id": "eff.edhj347.putSticker.powerToughness.youOwn",
+    "kind": "effect",
+    "since": 347,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 123.3",
+      "CR 123.3b",
+      "CR 123.3c",
+      "CR 608.2d"
+    ],
+    "pattern": "put a power and toughness sticker on ( a | an ) {f:Filter} you own",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$f"
+            ],
+            "owner": "you"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "stickerOn"
+      },
+      {
+        "op": "putSticker",
+        "who": {
+          "ref": "you"
+        },
+        "on": {
+          "ref": "bound",
+          "name": "stickerOn"
+        },
+        "sticker": "powerToughness"
+      }
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, you may put a power and toughness sticker on a creature you own."
+      },
+      {
+        "text": "When ~ enters, you may put a power and toughness sticker on a nonland permanent you own. Draw a card."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, you may put a power and toughness sticker on a creature you control.",
+      "When ~ enters, you may put a power and toughness sticker on target creature you own.",
+      "When ~ enters, you may put two power and toughness stickers on a creature you own."
+    ]
+  },
+  {
+    "id": "sta.edhj347.controlsMoreThanEach.cantPlayLandsOrCast.sacrificeIgnores",
+    "kind": "static",
+    "since": 347,
+    "status": "stable",
+    "cr": [
+      "CR 109.4",
+      "CR 102.2",
+      "CR 101.2",
+      "CR 116.2d",
+      "CR 604.1",
+      "CR 305.1",
+      "CR 601.2"
+    ],
+    "pattern": "a player who controls more {f:Filter} than each other player can't play lands or cast {g:Filter} . that player may sacrifice a permanent of their choice for that player to ignore this effect until end of turn",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "controlsMoreThanEach",
+            "filter": "$f"
+          },
+          "mode": "cant",
+          "action": "playLand",
+          "ignoreFor": {
+            "other": [
+              {
+                "kind": "sacrifice",
+                "filter": {},
+                "count": 1
+              }
+            ]
+          },
+          "ignoreBy": "affected"
+        },
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "controlsMoreThanEach",
+            "filter": "$f"
+          },
+          "mode": "cant",
+          "action": "cast",
+          "other": "$g",
+          "ignoreFor": {
+            "other": [
+              {
+                "kind": "sacrifice",
+                "filter": {},
+                "count": 1
+              }
+            ]
+          },
+          "ignoreBy": "affected"
+        }
+      ]
+    },
+    "consumes": [
+      "each",
+      "other",
+      "each other",
+      "can't",
+      "may",
+      "until"
+    ],
+    "examples": [
+      {
+        "text": "A player who controls more permanents than each other player can't play lands or cast artifact or creature spells. That player may sacrifice a permanent of their choice for that player to ignore this effect until end of turn."
+      },
+      {
+        "text": "A player who controls more creatures than each other player can't play lands or cast creature spells. That player may sacrifice a permanent of their choice for that player to ignore this effect until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "A player who controls more permanents than each other player can't play lands or cast artifact, creature, or enchantment spells.",
+      "A player who controls more permanents than each other player can't play lands or cast artifact, creature, or enchantment spells. Any player may sacrifice a permanent of their choice for that player to ignore this effect until end of turn.",
+      "A player who controls more permanents than each other player can't play lands or cast artifact, creature, or enchantment spells. That player may sacrifice a permanent of their choice for that player to ignore this effect until your next turn.",
+      "A player who controls fewer permanents than each other player can't play lands or cast artifact, creature, or enchantment spells. That player may sacrifice a permanent of their choice for that player to ignore this effect until end of turn."
+    ]
+  }
+]

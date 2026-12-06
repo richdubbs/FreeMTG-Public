@@ -1,0 +1,213 @@
+[
+  {
+    "id": "eff.edhe153.destroyAllArtifacts.noRegen.controllerGainsManaValue",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.8a",
+      "CR 701.8c",
+      "CR 608.2c",
+      "CR 608.2h",
+      "CR 202.3",
+      "CR 119.1"
+    ],
+    "pattern": "destroy all artifacts . they can't be regenerated . the controller of each of those artifacts gains life equal to its mana value",
+    "build": [
+      {
+        "op": "destroy",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Artifact"
+            ]
+          }
+        },
+        "regeneration": "cant",
+        "as": "destroyedThisWay"
+      },
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "bound",
+          "name": "destroyedThisWay"
+        },
+        "as": "artifactDestroyed",
+        "do": [
+          {
+            "op": "gainLife",
+            "who": {
+              "ref": "controllerOf",
+              "object": {
+                "ref": "bound",
+                "name": "artifactDestroyed"
+              }
+            },
+            "amount": {
+              "q": "stat",
+              "stat": "manaValue",
+              "of": {
+                "ref": "bound",
+                "name": "artifactDestroyed"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "all",
+      "each",
+      "those",
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, destroy all artifacts. They can't be regenerated. The controller of each of those artifacts gains life equal to its mana value."
+      },
+      {
+        "text": "When ~ enters, destroy all artifacts. They can't be regenerated. The controller of each of those artifacts gains life equal to its mana value."
+      }
+    ],
+    "counterExamples": [
+      "Destroy all creatures. They can't be regenerated. The controller of each of those creatures gains life equal to its mana value.",
+      "Destroy all artifacts. The controller of each of those artifacts gains life equal to its mana value.",
+      "Destroy all artifacts. They can't be regenerated. The controller of each of those artifacts loses life equal to its mana value.",
+      "Destroy all artifacts. They can't be regenerated. The owner of each of those artifacts gains life equal to its mana value."
+    ]
+  },
+  {
+    "id": "eff.edhe153.draw.forEachDrawn.discardUnlessSacrifice",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 121.1",
+      "CR 701.9a",
+      "CR 701.21a",
+      "CR 118.12",
+      "CR 608.2c"
+    ],
+    "pattern": "draw {n:Qty} card[s] . for each card drawn this way , discard a card unless you sacrifice a permanent",
+    "build": [
+      {
+        "op": "draw",
+        "who": {
+          "ref": "you"
+        },
+        "count": "$n",
+        "as": "draw"
+      },
+      {
+        "op": "repeat",
+        "times": {
+          "q": "resultCount",
+          "step": "draw"
+        },
+        "do": [
+          {
+            "op": "pay",
+            "who": {
+              "ref": "you"
+            },
+            "cost": {
+              "other": [
+                {
+                  "kind": "sacrifice",
+                  "filter": {},
+                  "count": 1
+                }
+              ]
+            },
+            "else": [
+              {
+                "op": "discard",
+                "who": {
+                  "ref": "you"
+                },
+                "count": 1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "each",
+      "unless",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "Draw three cards. For each card drawn this way, discard a card unless you sacrifice a permanent."
+      },
+      {
+        "text": "When ~ enters, draw two cards. For each card drawn this way, discard a card unless you sacrifice a permanent."
+      }
+    ],
+    "counterExamples": [
+      "Draw three cards. For each card drawn this way, discard a card unless you pay {1}.",
+      "Draw three cards. For each card drawn this way, discard two cards unless you sacrifice a permanent.",
+      "Draw three cards. Discard a card unless you sacrifice a permanent.",
+      "Draw three cards. For each card drawn this way, discard a card unless you sacrifice a creature."
+    ],
+    "priority": 1
+  },
+  {
+    "id": "eff.edhe153.search.playerLibrary.xWhere.exile",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.23a",
+      "CR 701.23d",
+      "CR 107.3",
+      "CR 406.3",
+      "CR 608.2c"
+    ],
+    "pattern": "search {p:Player} 's library for x cards , where x is {q:Qty} , and exile them",
+    "build": [
+      {
+        "op": "search",
+        "who": {
+          "ref": "you"
+        },
+        "zone": "library",
+        "owner": "$p",
+        "filter": {},
+        "min": "$q",
+        "max": "$q",
+        "as": "search"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "search"
+        },
+        "to": {
+          "zone": "exile"
+        }
+      }
+    ],
+    "consumes": [],
+    "examples": [
+      {
+        "text": "Search target player's library for x cards, where x is the number of cards in your hand, and exile them. Then that player shuffles."
+      },
+      {
+        "text": "Search target opponent's library for x cards, where x is the number of creatures you control, and exile them. Then that player shuffles."
+      }
+    ],
+    "counterExamples": [
+      "Search target player's library for up to x cards, where x is the number of cards in your hand, and exile them. Then that player shuffles.",
+      "Search target player's library for x cards, where x is the number of cards in your hand, and put them into your hand. Then that player shuffles.",
+      "Search your library for x cards, where x is the number of cards in your hand, and exile them. Then shuffle.",
+      "Search target player's library for x cards, where x is the number of cards in your hand. Then that player shuffles."
+    ]
+  }
+]

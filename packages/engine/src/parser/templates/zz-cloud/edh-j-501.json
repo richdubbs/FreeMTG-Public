@@ -1,0 +1,221 @@
+[
+  {
+    "id": "sta.edhj501.self.hasAllAbilitiesOfExiled.pump",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 613.1f",
+      "CR 613.4c",
+      "CR 607.2a",
+      "CR 604.1"
+    ],
+    "pattern": "~ has all activated and triggered abilities of the exiled card and gets +x/+x , where x is the exiled card 's mana value",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "self"
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "addActivatedOf": {
+                "ref": "linked",
+                "link": "exiled"
+              },
+              "alsoTriggered": true
+            },
+            {
+              "layer": "7c",
+              "power": {
+                "q": "stat",
+                "stat": "manaValue",
+                "of": {
+                  "ref": "linked",
+                  "link": "exiled"
+                }
+              },
+              "toughness": {
+                "q": "stat",
+                "stat": "manaValue",
+                "of": {
+                  "ref": "linked",
+                  "link": "exiled"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "all"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, exile another artifact you control until ~ leaves the battlefield.\n~ has all activated and triggered abilities of the exiled card and gets +X/+X, where X is the exiled card's mana value."
+      },
+      {
+        "text": "When ~ enters, exile another creature you control until ~ leaves the battlefield.\n~ has all activated and triggered abilities of the exiled card and gets +X/+X, where X is the exiled card's mana value."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, exile another artifact you control until ~ leaves the battlefield.\n~ has all activated abilities of the exiled card and gets +X/+X, where X is the exiled card's mana value.",
+      "When ~ enters, exile another artifact you control until ~ leaves the battlefield.\n~ has all activated and triggered abilities of the exiled card and gets +X/+0, where X is the exiled card's mana value.",
+      "When ~ enters, exile another artifact you control until ~ leaves the battlefield.\n~ has all activated and triggered abilities of the exiled card and gets +X/+X until end of turn, where X is the exiled card's mana value."
+    ]
+  },
+  {
+    "id": "eff.edhj501.eachPlayer.chooses.exileThemUntilSelfLeaves",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 101.4",
+      "CR 608.2d",
+      "CR 610.3",
+      "CR 607.2a"
+    ],
+    "pattern": "each player chooses {n:Qty} {f:Filter} they control . exile them until ~ leaves the battlefield",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "iterating"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$f"
+            ],
+            "controller": {
+              "ref": "iterating"
+            }
+          }
+        },
+        "min": "$n",
+        "max": "$n",
+        "perPlayer": {
+          "ref": "each",
+          "who": "player"
+        },
+        "as": "chosen"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "chosen"
+        },
+        "to": {
+          "zone": "exile"
+        },
+        "until": {
+          "d": "until",
+          "event": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "from": "battlefield"
+          }
+        }
+      }
+    ],
+    "consumes": [
+      "each",
+      "until"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, each player chooses two nontoken, non-Vehicle creatures they control. Exile them until ~ leaves the battlefield."
+      },
+      {
+        "text": "When ~ enters, each player chooses three artifacts they control. Exile them until ~ leaves the battlefield."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, each player chooses two creatures they control. Exile them.",
+      "When ~ enters, each player chooses two creatures you control. Exile them until ~ leaves the battlefield.",
+      "When ~ enters, each opponent chooses two creatures they control. Exile them until ~ leaves the battlefield.",
+      "When ~ enters, each player chooses two creatures they control. Exile them until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhj501.linked.putGraveyard.ifYouDo",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 607.2a",
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 400.3"
+    ],
+    "pattern": "put a card exiled with ( it | ~ ) into its owner 's graveyard . if you do , {e:Effects}",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "linked",
+              "link": "exiled"
+            },
+            "zone": "any",
+            "isCard": true
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "linkedReturned"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "linkedReturned"
+        },
+        "to": {
+          "zone": "graveyard"
+        },
+        "as": "moved"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "did",
+          "step": "moved"
+        },
+        "then": "$e"
+      }
+    ],
+    "consumes": [
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, exile up to two target cards from graveyards.\nWhenever ~ attacks, put a card exiled with it into its owner's graveyard. If you do, investigate."
+      },
+      {
+        "text": "When ~ enters, exile the top three cards of your library.\nWhenever ~ attacks, put a card exiled with ~ into its owner's graveyard. If you do, draw a card."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, exile up to two target cards from graveyards.\nWhenever ~ attacks, put a card exiled with it into its owner's hand. If you do, investigate.",
+      "When ~ enters, exile up to two target cards from graveyards.\nWhenever ~ attacks, put each card exiled with it into its owner's graveyard. If you do, investigate.",
+      "When ~ enters, exile up to two target cards from graveyards.\nWhenever ~ attacks, put a card exiled with it into your graveyard. If you do, investigate."
+    ],
+    "priority": 2
+  }
+]

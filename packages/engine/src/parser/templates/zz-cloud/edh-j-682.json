@@ -1,0 +1,53 @@
+[
+  {
+    "id": "eff.edhj682.discard.keepEachColor",
+    "kind": "effect",
+    "since": 682,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 701.9a",
+      "CR 105.2",
+      "CR 608.2d"
+    ],
+    "pattern": "each player reveals their hand , chooses one card of each color from it , then discards all other nonland cards",
+    "build": [
+      {
+        "op": "discard",
+        "who": {
+          "ref": "each",
+          "who": "player"
+        },
+        "count": "hand",
+        "mode": "keepEachColor",
+        "filter": {
+          "notTypes": [
+            "Land"
+          ]
+        }
+      }
+    ],
+    "consumes": [
+      "each",
+      "other",
+      "then",
+      "all",
+      "their",
+      "it"
+    ],
+    "examples": [
+      {
+        "text": "Each player reveals their hand, chooses one card of each color from it, then discards all other nonland cards. You gain 1 life."
+      },
+      {
+        "text": "Draw a card. Each player reveals their hand, chooses one card of each color from it, then discards all other nonland cards."
+      }
+    ],
+    "counterExamples": [
+      "Each player reveals their hand, chooses one card of each color from it, then discards all other cards.",
+      "Each player reveals their hand, chooses two cards of each color from it, then discards all other nonland cards.",
+      "Each opponent reveals their hand, chooses one card of each color from it, then discards all other nonland cards.",
+      "Each player reveals their hand, chooses one card of each type from it, then discards all other nonland cards."
+    ]
+  }
+]

@@ -1,0 +1,49 @@
+[
+  {
+    "id": "rid.edhj55.ifYouDo.entersTapped.playPermit",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1c",
+      "CR 305.1",
+      "CR 601.3",
+      "CR 611.2a"
+    ],
+    "pattern": "if you do , it enters tapped",
+    "build": {
+      "$patchPrevious": {
+        "@require": {
+          "effects.0.s": "permit",
+          "effects.0.action": "play",
+          "effects.0.playedEntersTapped": null,
+          "effects.1": null
+        },
+        "effects": [
+          {
+            "playedEntersTapped": {
+              "@new": true
+            }
+          }
+        ]
+      }
+    },
+    "attachTo": "effect",
+    "consumes": [
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "{T}: You may play target snow land card from your graveyard this turn. If you do, it enters tapped."
+      },
+      {
+        "text": "{2}, {T}: You may play target artifact card from your graveyard this turn. If you do, it enters tapped."
+      }
+    ],
+    "counterExamples": [
+      "{T}: You may play target snow land card from your graveyard this turn. If you do, it enters untapped.",
+      "{T}: You may cast target creature card from your graveyard this turn. If you do, it enters tapped.",
+      "{T}: Draw a card. If you do, it enters tapped."
+    ]
+  }
+]

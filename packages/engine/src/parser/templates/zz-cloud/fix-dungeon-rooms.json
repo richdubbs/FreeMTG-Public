@@ -1,0 +1,294 @@
+[
+  {
+    "id": "eff.fixdr.discard.sacrificeOneOfEach.creatureArtifactLand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.9a",
+      "CR 701.21a",
+      "CR 110.4",
+      "CR 205.2a",
+      "CR 608.2c",
+      "CR 608.2d"
+    ],
+    "note": "fix-dungeon-rooms (Tomb of Annihilation, Oubliette): 'Discard a card and sacrifice a creature, an artifact, and a land.' The discard, then one permanent of each of the three types, a permanent filling one place only (op sacrificeChoice mode oneOfEach). Stable on a narrow wording (the room is its one printed text), with its template and scenario tests.",
+    "pattern": "discard a card and sacrifice a creature , an artifact , and a land",
+    "build": [
+      {
+        "op": "discard",
+        "who": {
+          "ref": "you"
+        },
+        "count": 1
+      },
+      {
+        "op": "sacrificeChoice",
+        "who": {
+          "ref": "you"
+        },
+        "filter": {},
+        "count": 1,
+        "mode": "oneOfEach",
+        "keepTypes": [
+          "Creature",
+          "Artifact",
+          "Land"
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "and"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, discard a card and sacrifice a creature, an artifact, and a land."
+      },
+      {
+        "text": "{T}: Discard a card and sacrifice a creature, an artifact, and a land. Draw four cards."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, discard a card and sacrifice a creature, an artifact, and an enchantment.",
+      "When ~ enters, discard two cards and sacrifice a creature, an artifact, and a land.",
+      "When ~ enters, each player discards a card and sacrifices a creature, an artifact, and a land."
+    ]
+  },
+  {
+    "id": "eff.fixdr.permit.play.impulses.remainsExiled",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 406.1",
+      "CR 611.2a",
+      "CR 611.2c",
+      "CR 601.3",
+      "CR 305.1",
+      "CR 400.7"
+    ],
+    "note": "fix-dungeon-rooms (Dungeon of the Mad Mage, Runestone Caverns): 'Exile the top two cards of your library. You may play them.' (\"them\": the cards the instruction right before exiled, face up, hole Impulses: from the top of a library or several target cards) With no duration stated, the permission lasts for the rest of the game (CR 611.2a), and a card that leaves exile is a new object it no longer applies to (CR 400.7): the permission lasts for as long as the cards remain exiled. The playing follows the normal timing and costs (CR 601.3, 305.1). Stable on a narrow wording (the room is its one printed text), with its template and scenario tests.",
+    "pattern": "you may play {o:Impulses}",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "remainsExiled"
+      },
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "play",
+          "of": {
+            "is": "$o"
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, exile the top two cards of your library. You may play them."
+      },
+      {
+        "text": "{4}, {T}: Exile the top three cards of your library. You may play them."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, exile the top two cards of your library. You may cast them.",
+      "When ~ enters, exile the top two cards of your library. You may play them this turn.",
+      "When ~ enters, exile the top two cards of your library face down. You may play them."
+    ]
+  },
+  {
+    "id": "eff.fixdr.dig.put.creature.battlefield.withCounters",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 122.6",
+      "CR 400.7"
+    ],
+    "note": "fix-dungeon-rooms (Undercity, Throne of the Dead Three): 'Put a creature card from among them onto the battlefield with three +1/+1 counters on it.' after cards were revealed or looked at: one card of the description chosen from among them (none when there is none, CR 608.2d), put onto the battlefield under your control with the counters (it enters with them, CR 122.6). Stable on a narrow wording (the room is its one printed text), with its template and scenario tests.",
+    "pattern": "put ( a | an ) {f:Filter} card from among {g:Seen} onto the battlefield with {n:Qty} {k:CounterKind} counters on it",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$f"
+            ],
+            "is": "$g",
+            "zone": "library"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "chosen"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "chosen"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          },
+          "counters": [
+            {
+              "kind": "$k",
+              "count": "$n"
+            }
+          ]
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [],
+    "examples": [
+      {
+        "text": "When ~ enters, reveal the top six cards of your library. Put a creature card from among them onto the battlefield with two +1/+1 counters on it. It gains haste until your next turn. Then shuffle."
+      },
+      {
+        "text": "{5}, {T}: Reveal the top eight cards of your library. Put an artifact card from among them onto the battlefield with three charge counters on it. It gains hexproof until your next turn. Then shuffle."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, reveal the top six cards of your library. Put a creature card from among them onto the battlefield with a +1/+1 counter on it. It gains haste until your next turn. Then shuffle.",
+      "When ~ enters, reveal the top six cards of your library. Put a creature card from among them into your hand with two +1/+1 counters on it. It gains haste until your next turn. Then shuffle."
+    ]
+  },
+  {
+    "id": "eff.fixdr.draw.n.revealThem",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 121.1",
+      "CR 121.2",
+      "CR 701.20a"
+    ],
+    "note": "fix-dungeon-rooms (Dungeon of the Mad Mage, Mad Wizard's Lair): 'Draw three cards and reveal them.': you draw the cards, then reveal the cards you drew this way (a draw a replacement effect replaced drew no card and reveals nothing, CR 614.11). Stable on a narrow wording (the room is its one printed text), with its template and scenario tests.",
+    "pattern": "draw {n:Qty} cards and reveal them",
+    "build": [
+      {
+        "op": "draw",
+        "who": {
+          "ref": "you"
+        },
+        "count": "$n",
+        "as": "drawn"
+      },
+      {
+        "op": "reveal",
+        "who": {
+          "ref": "you"
+        },
+        "what": {
+          "ref": "bound",
+          "name": "drawn"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "and"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, draw two cards and reveal them. You may cast one of them without paying its mana cost."
+      },
+      {
+        "text": "{6}, {T}: Draw three cards and reveal them. You may cast one of them without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, draw two cards and reveal one of them.",
+      "When ~ enters, target player draws two cards and reveals them."
+    ]
+  },
+  {
+    "id": "eff.fixdr.mayCast.oneOfDrawn.free",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2g",
+      "CR 601.2",
+      "CR 118.9",
+      "CR 608.2d",
+      "CR 305.9"
+    ],
+    "note": "fix-dungeon-rooms (Mad Wizard's Lair): 'You may cast one of them without paying its mana cost.' after the cards were drawn and revealed: you choose at most one of them still in your hand that is not a land card (a land can't be cast, CR 305.9) and cast it during the resolution, ignoring timing (CR 608.2g), without paying its mana cost (CR 118.9). Stable on a narrow wording, with its template and scenario tests.",
+    "pattern": "you may cast one of {g:Group} without paying its mana cost",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": "$g",
+            "zone": "hand",
+            "not": {
+              "types": [
+                "Land"
+              ]
+            }
+          }
+        },
+        "min": 0,
+        "max": 1,
+        "as": "chosen"
+      },
+      {
+        "op": "cast",
+        "who": {
+          "ref": "you"
+        },
+        "what": {
+          "ref": "bound",
+          "name": "chosen"
+        },
+        "free": true,
+        "optional": false
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "may",
+      "without"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, draw two cards and reveal them. You may cast one of them without paying its mana cost."
+      },
+      {
+        "text": "{6}, {T}: Draw three cards and reveal them. You may cast one of them without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, draw two cards and reveal them. You may cast them without paying their mana costs.",
+      "When ~ enters, draw two cards and reveal them. You may cast one of them."
+    ]
+  }
+]

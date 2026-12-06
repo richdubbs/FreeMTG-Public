@@ -1,0 +1,304 @@
+[
+  {
+    "id": "eff.edhe59.bite.itAndThatCreatureDealsPowerToSelf",
+    "kind": "effect",
+    "cr": [
+      "CR 120.3",
+      "CR 120.1",
+      "CR 608.2c",
+      "CR 608.2h"
+    ],
+    "pattern": "it deals damage equal to its power to {o:Obj} and that creature deals damage equal to its power to ~",
+    "build": [
+      {
+        "op": "damage",
+        "source": {
+          "ref": "self"
+        },
+        "to": "$o",
+        "amount": {
+          "q": "stat",
+          "stat": "power",
+          "of": {
+            "ref": "self"
+          }
+        }
+      },
+      {
+        "op": "damage",
+        "source": "$o",
+        "to": {
+          "ref": "self"
+        },
+        "amount": {
+          "q": "stat",
+          "stat": "power",
+          "of": "$o"
+        }
+      }
+    ],
+    "subject": "none",
+    "examples": [
+      {
+        "text": "When ~ enters, it deals damage equal to its power to target creature an opponent controls and that creature deals damage equal to its power to ~."
+      },
+      {
+        "text": "When ~ enters, it deals damage equal to its power to target creature and that creature deals damage equal to its power to ~."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, it deals damage equal to its power to target creature an opponent controls and that creature deals damage equal to its toughness to ~.",
+      "When ~ enters, it deals damage equal to its power to target creature an opponent controls and that creature deals damage equal to its power to you.",
+      "When ~ enters, it deals damage equal to its toughness to target creature an opponent controls and that creature deals damage equal to its power to ~."
+    ],
+    "status": "stable",
+    "since": 9,
+    "priority": 1
+  },
+  {
+    "id": "eff.edhe59.obj.becomesSnow.dur",
+    "kind": "effect",
+    "cr": [
+      "CR 205.4a",
+      "CR 613.1d",
+      "CR 611.2a",
+      "CR 611.2b"
+    ],
+    "pattern": "{o:Obj} becomes snow {d:Dur}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "supertypes": {
+                "add": [
+                  "Snow"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "examples": [
+      {
+        "text": "Target nonsnow permanent becomes snow until end of turn."
+      },
+      {
+        "text": "Target land becomes snow until your next turn."
+      }
+    ],
+    "counterExamples": [
+      "Target nonsnow permanent becomes legendary until end of turn.",
+      "Target nonsnow permanent becomes snow in addition to its other colors until end of turn.",
+      "Target nonsnow permanent becomes a snow land until end of turn."
+    ],
+    "status": "stable",
+    "since": 9
+  },
+  {
+    "id": "eff.edhe59.obj.becomesSnow",
+    "kind": "effect",
+    "cr": [
+      "CR 205.4a",
+      "CR 613.1d",
+      "CR 611.2a",
+      "CR 611.2b"
+    ],
+    "pattern": "{o:Obj} becomes snow",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "permanent"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "supertypes": {
+                "add": [
+                  "Snow"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "examples": [
+      {
+        "text": "{3}, {T}: Target nonsnow basic land becomes snow."
+      },
+      {
+        "text": "{T}: Target nonsnow land becomes snow."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Target nonsnow land becomes legendary.",
+      "{T}: Target nonsnow land becomes a snow Forest."
+    ],
+    "status": "stable",
+    "since": 9
+  },
+  {
+    "id": "eff.edhe59.obj.isntSnow.dur",
+    "kind": "effect",
+    "cr": [
+      "CR 205.4a",
+      "CR 613.1d",
+      "CR 611.2a",
+      "CR 611.2b"
+    ],
+    "pattern": "{o:Obj} isn't snow {d:Dur}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "supertypes": {
+                "remove": [
+                  "Snow"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "examples": [
+      {
+        "text": "Target snow permanent isn't snow until end of turn."
+      },
+      {
+        "text": "Target snow land isn't snow until your next turn."
+      }
+    ],
+    "counterExamples": [
+      "Target snow permanent isn't legendary until end of turn.",
+      "Target snow permanent isn't a land until end of turn.",
+      "Target snow permanent isn't snow."
+    ],
+    "status": "stable",
+    "since": 9
+  },
+  {
+    "id": "eff.edhe59.obj.noLongerSnow",
+    "kind": "effect",
+    "cr": [
+      "CR 205.4a",
+      "CR 613.1d",
+      "CR 611.2a",
+      "CR 611.2b"
+    ],
+    "pattern": "{o:Obj} is no longer snow",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "permanent"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "supertypes": {
+                "remove": [
+                  "Snow"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "examples": [
+      {
+        "text": "{3}, {T}: Target snow land is no longer snow."
+      },
+      {
+        "text": "{T}: Target snow permanent is no longer snow."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Target snow land is no longer legendary.",
+      "{T}: Target snow land is no longer a land."
+    ],
+    "status": "stable",
+    "since": 9
+  },
+  {
+    "id": "eff.edhe59.untap.all.typeOfYourChoice",
+    "kind": "effect",
+    "cr": [
+      "CR 205.3m",
+      "CR 608.2c",
+      "CR 701.26b"
+    ],
+    "pattern": "untap all creatures of the creature type of your choice",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "creatureType",
+        "as": "chosenCreatureType",
+        "link": "chosenCreatureType"
+      },
+      {
+        "op": "untap",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "chosen": {
+              "link": "chosenCreatureType",
+              "quality": "creatureType"
+            }
+          }
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "all",
+      "of your choice"
+    ],
+    "examples": [
+      {
+        "text": "Scry 1. Untap all creatures of the creature type of your choice."
+      },
+      {
+        "text": "Draw a card. Untap all creatures of the creature type of your choice."
+      }
+    ],
+    "counterExamples": [
+      "Untap all creatures of the color of your choice.",
+      "Untap all lands of the creature type of your choice.",
+      "Untap target creature of the creature type of your choice."
+    ],
+    "since": 9,
+    "status": "stable"
+  }
+]

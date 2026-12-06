@@ -1,0 +1,142 @@
+[
+  {
+    "id": "eff.edhf10.chooseOne.copy.targetsChosen",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 707.10c",
+      "CR 115.1",
+      "CR 608.2d"
+    ],
+    "pattern": "choose one of those ( creatures | permanents ) . copy that spell . the copy targets the chosen ( creature | permanent )",
+    "build": {
+      "op": "copy",
+      "what": {
+        "ref": "event",
+        "role": "spell"
+      },
+      "result": "spell",
+      "who": {
+        "ref": "you"
+      },
+      "retargetOne": {
+        "ifAmong": true
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "chosen"
+    ],
+    "examples": [
+      {
+        "text": "Whenever you cast an instant spell that targets only ~, if you control one or more other creatures that spell could target, choose one of those creatures. Copy that spell. The copy targets the chosen creature."
+      },
+      {
+        "text": "Whenever you cast a sorcery spell that targets only a single artifact an opponent controls, if another opponent controls one or more artifacts that spell could target, choose one of those permanents. Copy that spell. The copy targets the chosen permanent."
+      }
+    ],
+    "counterExamples": [
+      "Whenever you cast an instant spell that targets only ~, choose one of those creatures. Copy that spell. The copy targets the chosen creature.",
+      "Whenever you cast an instant spell that targets only ~, if you control one or more other creatures that spell could target, choose one of those creatures. Copy that spell.",
+      "Whenever you cast an instant spell that targets only ~, if you control another creature, choose one of those creatures. Copy that spell. The copy targets the chosen creature."
+    ]
+  },
+  {
+    "id": "eff.edhf10.search.libraryAndGraveyard.twoOfEach",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.23a",
+      "CR 701.23b",
+      "CR 701.23d"
+    ],
+    "pattern": "search your library and graveyard for {f:DiscardDesc} and {g:DiscardDesc}",
+    "build": {
+      "op": "search",
+      "who": {
+        "ref": "you"
+      },
+      "zone": "library",
+      "alsoZones": [
+        "graveyard"
+      ],
+      "filter": "$f",
+      "max": 1,
+      "and": [
+        "$g"
+      ],
+      "as": "searchBoth",
+      "allZones": true
+    },
+    "subject": "none",
+    "needs": [
+      "op:search.alsoZones",
+      "op:search.allZones",
+      "op:search.and"
+    ],
+    "examples": [
+      {
+        "text": "Search your library and graveyard for a basic land card and a card named Gleam Adept, reveal them, put them into your hand, then shuffle."
+      },
+      {
+        "text": "When ~ enters, search your library and graveyard for an Elf card and an Equipment card, reveal them, put them into your hand, then shuffle."
+      }
+    ],
+    "counterExamples": [
+      "Search your library and graveyard for a basic land card or a card named Gleam Adept, reveal it, put it into your hand, then shuffle.",
+      "Search your library and graveyard for a basic land card and two Elf cards, reveal them, put them into your hand, then shuffle.",
+      "Search target player's library and graveyard for a basic land card and an Elf card, reveal them, put them into your hand, then shuffle."
+    ]
+  },
+  {
+    "id": "eff.edhf10.search.libraryAndGraveyard.threeOfEach",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.23a",
+      "CR 701.23b",
+      "CR 701.23d"
+    ],
+    "pattern": "search your library and graveyard for {f:DiscardDesc} , {g:DiscardDesc} , and {h:DiscardDesc}",
+    "build": {
+      "op": "search",
+      "who": {
+        "ref": "you"
+      },
+      "zone": "library",
+      "alsoZones": [
+        "graveyard"
+      ],
+      "filter": "$f",
+      "max": 1,
+      "and": [
+        "$g",
+        "$h"
+      ],
+      "as": "searchBoth",
+      "allZones": true
+    },
+    "subject": "none",
+    "needs": [
+      "op:search.alsoZones",
+      "op:search.allZones",
+      "op:search.and"
+    ],
+    "examples": [
+      {
+        "text": "Search your library and graveyard for a card named Gleam Adept, a card named Hollow Sentry, and an Elf card. Reveal those cards, put them into your hand, then shuffle."
+      },
+      {
+        "text": "When ~ enters, search your library and graveyard for a basic land card, an Elf card, and an Equipment card. Reveal those cards, put them into your hand, then shuffle."
+      }
+    ],
+    "counterExamples": [
+      "Search your library and graveyard for a card named Gleam Adept, a card named Hollow Sentry, or an Elf card. Reveal that card, put it into your hand, then shuffle.",
+      "Search your library and graveyard for a card named Gleam Adept, two Elf cards, and an Equipment card. Reveal those cards, put them into your hand, then shuffle.",
+      "Search your library for a card named Gleam Adept, a card named Hollow Sentry, and an Elf card. Reveal those cards, put them into your hand, then shuffle."
+    ]
+  }
+]

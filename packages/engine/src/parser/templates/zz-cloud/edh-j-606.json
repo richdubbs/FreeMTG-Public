@@ -1,0 +1,69 @@
+[
+  {
+    "id": "eff.edhj606.forEach.copyOfSacrificedAttached",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 707.2",
+      "CR 111.1",
+      "CR 303.4f",
+      "CR 608.2c",
+      "CR 608.2h",
+      "CR 701.21a"
+    ],
+    "pattern": "for each other attacking creature you control , create a token that's a copy of {o:Obj} attached to that creature",
+    "build": {
+      "op": "forEach",
+      "over": {
+        "ref": "each",
+        "filter": {
+          "types": [
+            "Creature"
+          ],
+          "attacking": true,
+          "controller": "you",
+          "other": true
+        }
+      },
+      "as": "attachedTo606",
+      "do": [
+        {
+          "op": "copy",
+          "what": "$o",
+          "result": "token",
+          "who": {
+            "ref": "you"
+          },
+          "lastOnBattlefield": true,
+          "attachTo": {
+            "ref": "bound",
+            "name": "",
+            "$anaphor": {
+              "sort": "object",
+              "number": "singular",
+              "text": "that creature",
+              "head": "creature"
+            }
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "each other",
+      "other",
+      "attached"
+    ],
+    "examples": [
+      {
+        "text": "Whenever you attack, you may pay {2} and sacrifice an Aura attached to ~. When you sacrifice an Aura this way, for each other attacking creature you control, create a token that's a copy of that Aura attached to that creature."
+      }
+    ],
+    "counterExamples": [
+      "For each other attacking creature you control, create a token that's a copy of that Aura attached to that creature.",
+      "Whenever you attack, you may pay {2} and sacrifice an Aura attached to ~. When you sacrifice an Aura this way, for each other attacking creature you control, create a token that's a copy of that Aura."
+    ]
+  }
+]

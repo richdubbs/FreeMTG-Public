@@ -1,0 +1,2 @@
+# edh-j-112 (Commander worker J112; test/cloud/edh-j-112, golden edh-j-112-review.json): a sacrifice paying for a spell cast with emerge, removing a counter from a permanent or an opponent
+Foul Emissary

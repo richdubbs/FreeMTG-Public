@@ -1,0 +1,121 @@
+[
+  {
+    "id": "rid.edhj314.permit.unlessTargets.costsMore",
+    "kind": "rider",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 601.2c",
+      "CR 601.2f",
+      "CR 611.2a",
+      "CR 115.1"
+    ],
+    "pattern": "if that spell doesn't target ( a | an ) {f:Filter} , it costs {m:ManaCost} more to cast this way",
+    "build": {
+      "$patchPrevious": {
+        "@require": {
+          "effects.0.s": "permit",
+          "effects.0.action": "cast",
+          "effects.1": null,
+          "effects.0.costChange": null
+        },
+        "effects": [
+          {
+            "costChange": {
+              "@new": {
+                "kind": "increase",
+                "mana": "$m"
+              }
+            },
+            "increaseUnlessTargets": {
+              "@new": "$f"
+            }
+          }
+        ]
+      }
+    },
+    "attachTo": "effect",
+    "consumes": [
+      "if",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "{T}: You may cast target creature card from your graveyard this turn. If that spell doesn't target an artifact you control, it costs {3} more to cast this way."
+      },
+      {
+        "text": "{1}: You may cast target sorcery card from your graveyard this turn. If that spell doesn't target a creature, it costs {2} more to cast this way."
+      }
+    ],
+    "counterExamples": [
+      "{T}: You may cast target creature card from your graveyard this turn. If that spell targets an artifact you control, it costs {3} more to cast this way.",
+      "{T}: You may cast target creature card from your graveyard this turn. If that spell doesn't target an artifact you control, it costs {3} less to cast this way.",
+      "{T}: You may cast target creature card from your graveyard this turn. If that spell doesn't target an artifact you control, it costs {3} more to cast.",
+      "{T}: You may cast target creature card from your graveyard this turn. If that spell doesn't target two artifacts you control, it costs {3} more to cast this way."
+    ]
+  },
+  {
+    "id": "sta.edhj314.anyPlayer.altCost.cost",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 118.9",
+      "CR 601.2b",
+      "CR 601.2f",
+      "CR 604.1",
+      "CR 702.78a"
+    ],
+    "pattern": "rather than pay the mana cost for a spell , its controller may discard a card that shares a color with that spell",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "each",
+            "who": "player"
+          },
+          "action": "cast",
+          "costChange": {
+            "kind": "set",
+            "cost": {
+              "other": [
+                {
+                  "kind": "discard",
+                  "count": 1,
+                  "filter": {
+                    "sharesWith": {
+                      "with": {
+                        "ref": "self"
+                      },
+                      "quality": "color"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "rather than"
+    ],
+    "examples": [
+      {
+        "text": "Rather than pay the mana cost for a spell, its controller may discard a card that shares a color with that spell."
+      },
+      {
+        "text": "Rather than pay the mana cost for a spell, its controller may discard a card that shares a color with that spell."
+      }
+    ],
+    "counterExamples": [
+      "Rather than pay the mana cost for a spell, you may discard a card that shares a color with that spell.",
+      "Rather than pay the mana cost for a spell, its controller may discard a card that shares a creature type with that spell.",
+      "In addition to paying the mana cost for a spell, its controller may discard a card that shares a color with that spell.",
+      "Rather than pay the mana cost for a spell, its controller may discard two cards that share a color with that spell."
+    ]
+  }
+]

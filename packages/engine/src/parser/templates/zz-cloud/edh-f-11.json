@@ -1,0 +1,458 @@
+[
+  {
+    "id": "eff.edhf11.player.exilesHandFaceDown.returnsNextEndStep",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 406.3",
+      "CR 603.7a",
+      "CR 513.1",
+      "CR 400.3"
+    ],
+    "pattern": "{p:Player} exile[s] all cards from their hand face down . at the beginning of the end step of that player 's next turn , that player returns those cards to their hand",
+    "build": [
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": "$p",
+            "isCard": true
+          }
+        },
+        "to": {
+          "zone": "exile",
+          "faceDown": true
+        },
+        "as": "suppressed"
+      },
+      {
+        "op": "delay",
+        "when": {
+          "at": "step",
+          "step": "end",
+          "whose": "$p",
+          "turn": "later"
+        },
+        "do": [
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "suppressed"
+            },
+            "to": {
+              "zone": "hand"
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "player",
+    "consumes": [
+      "all",
+      "next"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, target opponent exiles all cards from their hand face down. At the beginning of the end step of that player's next turn, that player returns those cards to their hand."
+      },
+      {
+        "text": "{3}, {T}: Target player exiles all cards from their hand face down. At the beginning of the end step of that player's next turn, that player returns those cards to their hand."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, target opponent exiles all cards from their hand face down. At the beginning of the upkeep of that player's next turn, that player returns those cards to their hand.",
+      "When ~ enters, target opponent exiles all cards from their hand face down.",
+      "When ~ enters, target opponent exiles all cards from their hand face down. At the beginning of the end step of that player's next turn, that player returns those cards to the battlefield.",
+      "When ~ enters, each opponent exiles all cards from their hand face down. At the beginning of the end step of that player's next turn, that player returns those cards to their hand."
+    ]
+  },
+  {
+    "id": "eff.edhf11.anyNumberTargetPlayers.mayEachSearch.bfTheirControl",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 115.1",
+      "CR 701.23a",
+      "CR 701.23b",
+      "CR 608.2d",
+      "CR 110.2"
+    ],
+    "pattern": "any number of target players may each search their library for ( a | an ) {f:Filter} card , put it onto the battlefield under their control , then shuffle",
+    "build": {
+      "op": "forEach",
+      "over": {
+        "ref": "target",
+        "id": "",
+        "$target": {
+          "kind": "player",
+          "players": {
+            "who": "any"
+          },
+          "min": 0,
+          "max": "any",
+          "text": "any number of target players"
+        }
+      },
+      "as": "searcher",
+      "do": [
+        {
+          "op": "may",
+          "who": {
+            "ref": "iterating"
+          },
+          "do": [
+            {
+              "op": "search",
+              "who": {
+                "ref": "iterating"
+              },
+              "zone": "library",
+              "filter": "$f",
+              "max": 1,
+              "as": "search"
+            },
+            {
+              "op": "move",
+              "what": {
+                "ref": "bound",
+                "name": "search"
+              },
+              "to": {
+                "zone": "battlefield",
+                "controller": {
+                  "ref": "iterating"
+                }
+              }
+            },
+            {
+              "op": "shuffle",
+              "who": {
+                "ref": "iterating"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "any number",
+      "may",
+      "each",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "Any number of target players may each search their library for a creature card, put it onto the battlefield under their control, then shuffle."
+      },
+      {
+        "text": "Any number of target players may each search their library for an artifact card, put it onto the battlefield under their control, then shuffle."
+      }
+    ],
+    "counterExamples": [
+      "Any number of target players each search their library for a creature card, put it onto the battlefield under their control, then shuffle.",
+      "Any number of target players may each search their library for a creature card, put it into their hand, then shuffle.",
+      "Any number of target players may each search their library for a creature card, put it onto the battlefield under your control, then shuffle."
+    ]
+  },
+  {
+    "id": "eff.edhf11.eachPlayer.revealsTop.landsTapped.exilesRest",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 101.4",
+      "CR 110.2",
+      "CR 406.1",
+      "CR 608.2c"
+    ],
+    "pattern": "each player reveals the top {n:Qty} cards of their library , puts all land cards revealed this way onto the battlefield tapped , and exiles the rest",
+    "build": {
+      "op": "forEach",
+      "over": {
+        "ref": "each",
+        "who": "player"
+      },
+      "as": "revealer",
+      "do": [
+        {
+          "op": "reveal",
+          "who": {
+            "ref": "iterating"
+          },
+          "what": {
+            "ref": "topCards",
+            "player": {
+              "ref": "iterating"
+            },
+            "count": "$n"
+          },
+          "as": "revealed"
+        },
+        {
+          "op": "move",
+          "what": {
+            "ref": "each",
+            "filter": {
+              "is": {
+                "ref": "bound",
+                "name": "revealed"
+              },
+              "types": [
+                "Land"
+              ],
+              "zone": "library"
+            }
+          },
+          "to": {
+            "zone": "battlefield",
+            "controller": {
+              "ref": "iterating"
+            },
+            "tapped": true
+          }
+        },
+        {
+          "op": "move",
+          "what": {
+            "ref": "each",
+            "filter": {
+              "is": {
+                "ref": "bound",
+                "name": "revealed"
+              },
+              "zone": "library"
+            }
+          },
+          "to": {
+            "zone": "exile"
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "all",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "Each player reveals the top three cards of their library, puts all land cards revealed this way onto the battlefield tapped, and exiles the rest."
+      },
+      {
+        "text": "When ~ enters, each player reveals the top four cards of their library, puts all land cards revealed this way onto the battlefield tapped, and exiles the rest."
+      }
+    ],
+    "counterExamples": [
+      "Each player reveals the top three cards of their library, puts all land cards revealed this way onto the battlefield, and exiles the rest.",
+      "Each player reveals the top three cards of their library, puts all creature cards revealed this way onto the battlefield tapped, and exiles the rest.",
+      "Each player reveals the top three cards of their library, puts all land cards revealed this way onto the battlefield tapped, and discards the rest."
+    ]
+  },
+  {
+    "id": "eff.edhf11.eachPlayer.mayRevealAnyNumber.thenTokenForEach",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 101.4",
+      "CR 111.1",
+      "CR 608.2c",
+      "CR 608.2d"
+    ],
+    "pattern": "each player may reveal any number of creature cards from their hand . then each player creates ( a | an ) {t:TokenDesc} for each card they revealed this way",
+    "build": [
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "each",
+          "who": "player"
+        },
+        "as": "revealer",
+        "gather": "shown",
+        "do": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "iterating"
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "zone": "hand",
+                "owner": {
+                  "ref": "iterating"
+                },
+                "types": [
+                  "Creature"
+                ],
+                "isCard": true
+              }
+            },
+            "min": 0,
+            "max": "any",
+            "as": "shown"
+          },
+          {
+            "op": "reveal",
+            "who": {
+              "ref": "iterating"
+            },
+            "what": {
+              "ref": "bound",
+              "name": "shown"
+            }
+          }
+        ]
+      },
+      {
+        "op": "createToken",
+        "who": {
+          "ref": "each",
+          "who": "player"
+        },
+        "count": {
+          "q": "count",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "is": {
+                "ref": "bound",
+                "name": "shown"
+              },
+              "owner": {
+                "ref": "iterating"
+              },
+              "zone": "hand"
+            }
+          }
+        },
+        "token": "$t"
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "may",
+      "any number",
+      "then",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "Each player may reveal any number of creature cards from their hand. Then each player creates a 1/1 white Soldier creature token for each card they revealed this way."
+      },
+      {
+        "text": "When ~ enters, each player may reveal any number of creature cards from their hand. Then each player creates a 3/3 green Beast creature token for each card they revealed this way."
+      }
+    ],
+    "counterExamples": [
+      "Each player may reveal any number of creature cards from their hand. Then each player creates a 1/1 white Soldier creature token.",
+      "Each player may reveal any number of land cards from their hand. Then each player creates a 1/1 white Soldier creature token for each card they revealed this way.",
+      "Each player may reveal a creature card from their hand. Then each player creates a 1/1 white Soldier creature token for each card they revealed this way."
+    ]
+  },
+  {
+    "id": "eff.edhf11.chooseTargetPermanent.draw.anotherPlayerMayGainControl",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 115.1",
+      "CR 121.1",
+      "CR 608.2d",
+      "CR 613.1b",
+      "CR 102.1"
+    ],
+    "pattern": "choose target permanent you control . draw {n:Qty} card[s] , then another player of your choice may gain control of that permanent",
+    "build": [
+      {
+        "op": "draw",
+        "who": {
+          "ref": "you"
+        },
+        "count": "$n"
+      },
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "player",
+        "exclude": [
+          "you"
+        ],
+        "as": "chosenPlayer"
+      },
+      {
+        "op": "may",
+        "who": {
+          "ref": "bound",
+          "name": "chosenPlayer"
+        },
+        "do": [
+          {
+            "op": "effect",
+            "duration": {
+              "d": "permanent"
+            },
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": {
+                  "ref": "target",
+                  "id": "",
+                  "$target": {
+                    "kind": "object",
+                    "filter": {
+                      "controller": "you"
+                    },
+                    "min": 1,
+                    "max": 1,
+                    "text": "target permanent you control"
+                  }
+                },
+                "mods": [
+                  {
+                    "layer": 2,
+                    "controller": {
+                      "ref": "bound",
+                      "name": "chosenPlayer"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "another",
+      "may",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "{1}, {T}: Choose target permanent you control. Draw two cards, then another player of your choice may gain control of that permanent."
+      },
+      {
+        "text": "When ~ enters, choose target permanent you control. Draw three cards, then another player of your choice may gain control of that permanent."
+      }
+    ],
+    "counterExamples": [
+      "{1}, {T}: Choose target permanent you control. Draw two cards, then another player of your choice gains control of that permanent.",
+      "{1}, {T}: Choose target permanent you control. Draw two cards.",
+      "{1}, {T}: Choose target permanent an opponent controls. Draw two cards, then another player of your choice may gain control of that permanent."
+    ]
+  }
+]

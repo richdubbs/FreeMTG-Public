@@ -1,0 +1,91 @@
+{
+  "name": "sticker kicker",
+  "rule": "reminder",
+  "params": [
+    {
+      "name": "cost",
+      "type": "cost"
+    }
+  ],
+  "mechanisms": [
+    "castOption",
+    "expands"
+  ],
+  "reminder": "You may pay an additional {cost} as you cast this spell. If you do, you get {TK}, then you may put a sticker on it.",
+  "multiple": "independent",
+  "status": "implemented",
+  "expand": [
+    {
+      "kind": "static",
+      "text": "Sticker kicker {cost}",
+      "zone": [
+        "stack"
+      ],
+      "effects": [
+        {
+          "s": "additionalCost",
+          "cost": "$cost",
+          "optional": true,
+          "name": {
+            "$ordinal": "sticker kicker"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "triggered",
+      "text": "When you cast this spell, if its sticker kicker cost was paid, you get {TK}, then you may put a sticker on it.",
+      "zone": [
+        "stack"
+      ],
+      "trigger": {
+        "on": [
+          {
+            "ev": "cast",
+            "player": "you",
+            "spell": {
+              "self": true
+            }
+          }
+        ]
+      },
+      "interveningIf": {
+        "cond": "wasCast",
+        "kicked": {
+          "$ordinal": "sticker kicker"
+        }
+      },
+      "effect": {
+        "targets": [],
+        "steps": [
+          {
+            "op": "putCounters",
+            "on": {
+              "ref": "you"
+            },
+            "kind": "ticket",
+            "count": 1
+          },
+          {
+            "op": "may",
+            "who": {
+              "ref": "you"
+            },
+            "do": [
+              {
+                "op": "putSticker",
+                "who": {
+                  "ref": "you"
+                },
+                "on": {
+                  "ref": "self"
+                },
+                "sticker": "any"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

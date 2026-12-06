@@ -1,0 +1,120 @@
+[
+  {
+    "id": "eff.edhj179.exile.theLinkedToken",
+    "kind": "effect",
+    "since": 10,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 607.2a",
+      "CR 707.2",
+      "CR 111.1",
+      "CR 406.2"
+    ],
+    "pattern": "exile {o:CreatedToken}",
+    "build": {
+      "op": "move",
+      "what": "$o",
+      "to": {
+        "zone": "exile"
+      }
+    },
+    "consumes": [],
+    "examples": [
+      {
+        "text": "When this creature enters, create a token that's a copy of target nontoken creature.\nWhen this creature leaves the battlefield, exile the token."
+      },
+      {
+        "text": "When this creature enters, create a token that's a copy of target nontoken creature.\nWhen this creature leaves the battlefield, exile the token."
+      }
+    ],
+    "counterExamples": [
+      "When this creature leaves the battlefield, exile the token.",
+      "When this creature enters, create a token that's a copy of target nontoken creature.\nWhen this creature leaves the battlefield, exile the tokens."
+    ]
+  },
+  {
+    "id": "trg.edhj179.linkedToken.leaves",
+    "kind": "trigger",
+    "since": 10,
+    "status": "stable",
+    "cr": [
+      "CR 603.6c",
+      "CR 603.10a",
+      "CR 607.2a",
+      "CR 400.7"
+    ],
+    "pattern": "when {o:CreatedToken} leaves the battlefield",
+    "build": {
+      "on": [
+        {
+          "ev": "zoneChange",
+          "subject": {
+            "is": "$o"
+          },
+          "from": "battlefield"
+        }
+      ]
+    },
+    "consumes": [
+      "when"
+    ],
+    "examples": [
+      {
+        "text": "When this creature enters, create a token that's a copy of target nontoken creature.\nWhen the token leaves the battlefield, sacrifice this creature."
+      },
+      {
+        "text": "When this creature enters, create a token that's a copy of target nontoken creature.\nWhen the token leaves the battlefield, you draw a card."
+      }
+    ],
+    "counterExamples": [
+      "When this creature enters, create a token that's a copy of target nontoken creature.\nWhenever the token leaves the battlefield, sacrifice this creature.",
+      "When this creature enters, create a token that's a copy of target nontoken creature.\nWhen the token dies, sacrifice this creature.",
+      "When the token leaves the battlefield, sacrifice this creature."
+    ]
+  },
+  {
+    "id": "trg.edhj179.activate.sacrificedToActivate",
+    "kind": "trigger",
+    "since": 10,
+    "status": "stable",
+    "cr": [
+      "CR 602.2",
+      "CR 602.2b",
+      "CR 605.1a",
+      "CR 603.4",
+      "CR 118.3",
+      "CR 701.21a"
+    ],
+    "pattern": "whenever you activate an ability of {f:Filter} that isn't a mana ability , if one or more permanents were sacrificed to activate it",
+    "build": {
+      "on": [
+        {
+          "ev": "activate",
+          "player": "you",
+          "source": "$f",
+          "manaAbility": false,
+          "sacrificed": true
+        }
+      ]
+    },
+    "consumes": [
+      "whenever",
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "Whenever you activate an ability of a Goblin you control that isn't a mana ability, if one or more permanents were sacrificed to activate it, draw a card."
+      },
+      {
+        "text": "Whenever you activate an ability of an artifact or creature that isn't a mana ability, if one or more permanents were sacrificed to activate it, you gain 1 life."
+      }
+    ],
+    "counterExamples": [
+      "Whenever you activate an ability of a Goblin you control that isn't a mana ability, draw a card.",
+      "Whenever an opponent activates an ability of a Goblin you control that isn't a mana ability, if one or more permanents were sacrificed to activate it, draw a card.",
+      "Whenever you activate an ability of a Goblin you control that isn't a mana ability, if a permanent was sacrificed to activate it, draw a card.",
+      "Whenever you activate an ability of a Goblin you control, if one or more permanents were sacrificed to activate it, draw a card."
+    ]
+  }
+]

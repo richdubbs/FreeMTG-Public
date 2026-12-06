@@ -1,0 +1,266 @@
+[
+ {
+  "card": "Don't Blink",
+  "expect": "full",
+  "verified": "edh-j-164 review (Commander worker of B/D; tuning half), by hand against the Oracle text (eff.edhj164.creaturesFromExile.thisTurn.shuffleIntoLibrary): two replacement effects until end of turn, one for a creature that would enter the battlefield from exile and one for a creature spell cast from exile that would enter (wasCast from exile), each putting the creature into its OWNER's library and shuffling that library (played: exile return, opponent-owned, graveyard and hand negatives, impulse cast). Cycling {2} is kw.line. CR 614.1a, 614.6, 701.24a, 400.3, 611.2a (from memory, unverified).",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "spell",
+      "text": "Until end of turn, if one or more creatures would enter from exile or after being cast from exile, their owners shuffle them into their libraries instead.",
+      "src": [
+       0
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "effect": {
+       "targets": [],
+       "steps": [
+        {
+         "op": "effect",
+         "duration": {
+          "d": "endOfTurn"
+         },
+         "effects": [
+          {
+           "s": "replace",
+           "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+             "types": [
+              "Creature"
+             ]
+            },
+            "from": "exile",
+            "to": "battlefield"
+           },
+           "body": {
+            "b": "modify",
+            "destination": {
+             "zone": "library"
+            },
+            "then": {
+             "as": "moved",
+             "do": [
+              {
+               "op": "shuffle",
+               "who": {
+                "ref": "ownerOf",
+                "object": {
+                 "ref": "bound",
+                 "name": "moved"
+                }
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "s": "replace",
+           "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+             "types": [
+              "Creature"
+             ]
+            },
+            "from": "stack",
+            "to": "battlefield"
+           },
+           "condition": {
+            "cond": "wasCast",
+            "from": "exile",
+            "object": {
+             "ref": "event",
+             "role": "subject"
+            }
+           },
+           "body": {
+            "b": "modify",
+            "destination": {
+             "zone": "library"
+            },
+            "then": {
+             "as": "moved",
+             "do": [
+              {
+               "op": "shuffle",
+               "who": {
+                "ref": "ownerOf",
+                "object": {
+                 "ref": "bound",
+                 "name": "moved"
+                }
+               }
+              }
+             ]
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "kind": "keyword",
+      "keyword": "cycling",
+      "cost": {
+       "mana": [
+        {
+         "kind": "generic",
+         "amount": 2
+        }
+       ]
+      },
+      "text": "Cycling {2}",
+      "src": [
+       1
+      ],
+      "prov": {
+       "by": "keyword",
+       "id": "cycling"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Rory Williams",
+  "expect": "full",
+  "verified": "edh-j-164 review (Commander worker of B/D; tuning half), by hand against the Oracle text (trg.when with the cast event of the spell itself from anywhere other than exile, `spell: {self, not: {castFrom: exile}}`; eff.p2cs1.exile.withCounters, eff.t76.gain.perm, eff.stdfra.then.effects, eff.action.investigate): the spell on the stack is moved to exile with three time counters, gains suspend there, and its controller investigates; a spell cast from exile (a suspended card cast for free) does not trigger it (played). Partner with, first strike and lifelink are kw. CR 702.62a, 601.2i, 113.6k, 701.16a (from memory, unverified).",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "keyword",
+      "keyword": "partner with",
+      "filter": {
+       "name": "Amy Pond"
+      },
+      "text": "Partner with Amy Pond",
+      "src": [
+       0
+      ],
+      "prov": {
+       "by": "keyword",
+       "id": "partner with"
+      }
+     },
+     {
+      "kind": "keyword",
+      "keyword": "first strike",
+      "text": "First strike",
+      "src": [
+       1
+      ],
+      "prov": {
+       "by": "keyword",
+       "id": "first strike"
+      }
+     },
+     {
+      "kind": "keyword",
+      "keyword": "lifelink",
+      "text": "lifelink",
+      "src": [
+       1
+      ],
+      "prov": {
+       "by": "keyword",
+       "id": "lifelink"
+      }
+     },
+     {
+      "kind": "triggered",
+      "text": "When you cast ~ from anywhere other than exile, exile it with three time counters on it. It gains suspend. Then investigate.",
+      "src": [
+       2
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "trigger": {
+       "on": [
+        {
+         "ev": "cast",
+         "player": "you",
+         "spell": {
+          "self": true,
+          "not": {
+           "castFrom": "exile"
+          }
+         }
+        }
+       ]
+      },
+      "effect": {
+       "targets": [],
+       "steps": [
+        {
+         "op": "move",
+         "what": {
+          "ref": "event",
+          "role": "spell"
+         },
+         "to": {
+          "zone": "exile",
+          "counters": [
+           {
+            "kind": "time",
+            "count": 3
+           }
+          ]
+         },
+         "as": "moved"
+        },
+        {
+         "op": "effect",
+         "duration": {
+          "d": "permanent"
+         },
+         "effects": [
+          {
+           "s": "continuous",
+           "affects": {
+            "ref": "bound",
+            "name": "moved"
+           },
+           "mods": [
+            {
+             "layer": 6,
+             "add": [
+              {
+               "kind": "keyword",
+               "keyword": "suspend",
+               "text": "suspend"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "op": "action",
+         "action": "investigate",
+         "who": {
+          "ref": "you"
+         }
+        }
+       ]
+      },
+      "zone": [
+       "stack"
+      ],
+      "label": "The Last Centurion"
+     }
+    ]
+   }
+  ]
+ }
+]

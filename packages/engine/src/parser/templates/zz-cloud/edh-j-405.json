@@ -1,0 +1,171 @@
+[
+  {
+    "id": "rep.edhj405.enters.mayChooseObject",
+    "kind": "static",
+    "since": 10,
+    "status": "stable",
+    "cr": [
+      "CR 614.12a",
+      "CR 607.2d",
+      "CR 400.7"
+    ],
+    "pattern": "as ~ enters , you may choose a {f:Filter}",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "chooseObject": {
+              "filter": "$f",
+              "optional": true
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "as",
+      "may",
+      "choose"
+    ],
+    "examples": [
+      {
+        "text": "Vigilance, reach, lifelink\nAs ~ enters, you may choose a creature.\nActivated abilities of the chosen creature can't be activated."
+      },
+      {
+        "text": "As ~ enters, you may choose a creature.\nActivated abilities of the chosen creature can't be activated."
+      }
+    ],
+    "counterExamples": [
+      "As ~ enters, you may choose a creature type.\nActivated abilities of the chosen creature can't be activated.",
+      "When ~ enters, you may choose a creature.\nActivated abilities of the chosen creature can't be activated.",
+      "As ~ enters, you may choose a creature you control with the highest power.\nActivated abilities of the chosen creature can't be activated."
+    ],
+    "note": "edh-j-405 (Scheming Fence): the optional form of rep.edhj115.enters.chooseCreature (the controller may choose nothing; the link then holds no object and the abilities that read it affect nothing). Stable on one golden card plus template tests (design 6.9 deviation, owner's)."
+  },
+  {
+    "id": "sta.edhj405.chosen.cantActivate",
+    "kind": "static",
+    "since": 10,
+    "status": "stable",
+    "cr": [
+      "CR 602.1",
+      "CR 607.2d",
+      "CR 101.2"
+    ],
+    "pattern": "activated abilities of the chosen ( permanent | creature ) can't be activated",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "linked",
+            "link": "chosen"
+          },
+          "mode": "cant",
+          "action": "activate"
+        }
+      ]
+    },
+    "consumes": [
+      "can't",
+      "chosen"
+    ],
+    "examples": [
+      {
+        "text": "As ~ enters, you may choose a creature.\nActivated abilities of the chosen creature can't be activated."
+      },
+      {
+        "text": "Vigilance, reach, lifelink\nAs ~ enters, you may choose a creature.\nActivated abilities of the chosen creature can't be activated."
+      }
+    ],
+    "counterExamples": [
+      "As ~ enters, you may choose a creature.\nActivated abilities of the chosen creature can't be activated this turn.",
+      "As ~ enters, you may choose a creature.\nActivated abilities of the chosen creature can't be activated unless they're mana abilities.",
+      "As ~ enters, you may choose a creature.\nTriggered abilities of the chosen creature can't be activated."
+    ],
+    "note": "edh-j-405 (Scheming Fence): the activated abilities of the one permanent this object's \"as ~ enters\" choice kept (link `chosen`); a mana ability is an activated ability too, so it is stopped as well (CR 605.1a). Stable on one golden card plus template tests (design 6.9 deviation)."
+  },
+  {
+    "id": "sta.edhj405.self.hasActivatedOfChosen.anyColor",
+    "kind": "static",
+    "since": 10,
+    "status": "stable",
+    "cr": [
+      "CR 613.1f",
+      "CR 606.1",
+      "CR 607.2d",
+      "CR 609.4b",
+      "CR 602.2b"
+    ],
+    "pattern": "~ has all activated abilities of the chosen ( permanent | creature ) except for loyalty abilities . you may spend mana as though it were mana of any color to activate those abilities",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "self"
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "addActivatedOf": {
+                "ref": "linked",
+                "link": "chosen"
+              },
+              "exceptLoyalty": true
+            }
+          ]
+        },
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "spendMana",
+          "asThough": "any color",
+          "of": {
+            "self": true
+          },
+          "abilities": true
+        }
+      ]
+    },
+    "consumes": [
+      "all",
+      "may",
+      "as though",
+      "chosen",
+      "except"
+    ],
+    "examples": [
+      {
+        "text": "As ~ enters, you may choose a creature.\nActivated abilities of the chosen creature can't be activated.\n~ has all activated abilities of the chosen creature except for loyalty abilities. You may spend mana as though it were mana of any color to activate those abilities."
+      },
+      {
+        "text": "Vigilance, reach, lifelink\nAs ~ enters, you may choose a creature.\nActivated abilities of the chosen creature can't be activated.\n~ has all activated abilities of the chosen creature except for loyalty abilities. You may spend mana as though it were mana of any color to activate those abilities."
+      }
+    ],
+    "counterExamples": [
+      "As ~ enters, you may choose a creature.\n~ has all activated abilities of the chosen creature. You may spend mana as though it were mana of any color to activate those abilities.",
+      "As ~ enters, you may choose a creature.\n~ has all activated abilities of the chosen creature except for loyalty abilities. You may spend mana as though it were mana of any type to activate those abilities.",
+      "As ~ enters, you may choose a creature.\n~ has all activated abilities of the chosen creature except for mana abilities. You may spend mana as though it were mana of any color to activate those abilities."
+    ],
+    "note": "edh-j-405 (Scheming Fence): the grant (statics/mods.ts#activatedOf, `exceptLoyalty`) and the permission to spend mana as though it were mana of any color for this object's own activated abilities (rules/sources.ts, 'anyColor' for abilities). The card has no printed activated ability of its own, so \"those abilities\" are all of its abilities. Stable on one golden card plus template tests (design 6.9 deviation)."
+  }
+]

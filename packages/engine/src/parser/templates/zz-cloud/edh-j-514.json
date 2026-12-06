@@ -1,0 +1,100 @@
+[
+  {
+    "id": "eff.edhj514.untilEot.coloredManaBecomesWhite",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 106.4",
+      "CR 614.1a",
+      "CR 106.1b",
+      "CR 611.2a"
+    ],
+    "pattern": "until end of turn , spells and abilities you control that would add colored mana instead add that much white mana",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "coloredManaBecomes",
+          "manaType": "W",
+          "player": {
+            "ref": "you"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "until",
+      "would",
+      "instead",
+      "that much"
+    ],
+    "examples": [
+      {
+        "text": "Draw a card. Until end of turn, spells and abilities you control that would add colored mana instead add that much white mana."
+      },
+      {
+        "text": "Scry 1. Until end of turn, spells and abilities you control that would add colored mana instead add that much white mana."
+      }
+    ],
+    "counterExamples": [
+      "Draw a card. Until end of turn, spells and abilities you control that would add colored mana instead add that much blue mana.",
+      "Draw a card. Until end of turn, spells and abilities that would add colored mana instead add that much white mana.",
+      "Draw a card. Spells and abilities you control that would add colored mana instead add that much white mana."
+    ]
+  },
+  {
+    "id": "eff.edhj514.untilEot.spendColorAsAny",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 609.4b",
+      "CR 106.1",
+      "CR 601.2h",
+      "CR 611.2a"
+    ],
+    "pattern": "until end of turn , you may spend {m:Color} mana as though it were mana of any color",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "spendMana",
+          "asThough": "any color",
+          "spentType": "$m"
+        }
+      ]
+    },
+    "consumes": [
+      "until",
+      "may",
+      "as though"
+    ],
+    "examples": [
+      {
+        "text": "Draw a card. Until end of turn, you may spend white mana as though it were mana of any color."
+      },
+      {
+        "text": "Scry 1. Until end of turn, you may spend blue mana as though it were mana of any color."
+      }
+    ],
+    "counterExamples": [
+      "Draw a card. Until end of turn, you may spend white mana as though it were mana of any color to cast creature spells.",
+      "Draw a card. You may spend white mana as though it were mana of any color.",
+      "Draw a card. Until end of turn, you may spend white mana as though it were red mana."
+    ]
+  }
+]

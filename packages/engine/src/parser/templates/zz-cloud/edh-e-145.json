@@ -1,0 +1,272 @@
+[
+  {
+    "id": "eff.edhe145.attach.toAnotherSameController",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.3a",
+      "CR 701.3b",
+      "CR 303.4a",
+      "CR 303.4d",
+      "CR 109.4",
+      "CR 608.2d",
+      "CR 115.1"
+    ],
+    "pattern": "attach {o:Obj} to another permanent with the same controller",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "auraMovesTo": "$o",
+            "auraMovesToSharing": {
+              "controller": true
+            }
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "attachTo"
+      },
+      {
+        "op": "attach",
+        "what": "$o",
+        "to": {
+          "ref": "bound",
+          "name": "attachTo"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "another",
+      "with",
+      "the",
+      "same",
+      "controller"
+    ],
+    "examples": [
+      {
+        "text": "Attach target Aura attached to a permanent to another permanent with the same controller."
+      },
+      {
+        "text": "Attach target Aura attached to a creature to another permanent with the same controller."
+      }
+    ],
+    "counterExamples": [
+      "Attach target Aura attached to a permanent to another permanent.",
+      "Attach target Aura attached to a permanent to another creature with the same controller.",
+      "Attach target Equipment you control to another permanent with the same controller.",
+      "Attach target Aura attached to a permanent to target permanent with the same controller."
+    ]
+  },
+  {
+    "id": "eff.edhe145.attach.toAnotherOfThatType",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.3a",
+      "CR 701.3b",
+      "CR 303.4a",
+      "CR 303.4d",
+      "CR 205.2",
+      "CR 608.2d",
+      "CR 115.1"
+    ],
+    "pattern": "attach {o:Obj} to another permanent of that type",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "auraMovesTo": "$o",
+            "auraMovesToSharing": {
+              "cardTypes": [
+                "Creature",
+                "Land"
+              ]
+            }
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "attachTo"
+      },
+      {
+        "op": "attach",
+        "what": "$o",
+        "to": {
+          "ref": "bound",
+          "name": "attachTo"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "another",
+      "of",
+      "that",
+      "type"
+    ],
+    "examples": [
+      {
+        "text": "{2}, {T}: Attach target Aura attached to a creature or land to another permanent of that type."
+      },
+      {
+        "text": "Attach target Aura you control attached to a creature or land to another permanent of that type."
+      }
+    ],
+    "counterExamples": [
+      "Attach target Aura attached to a creature or land to another permanent.",
+      "Attach target Aura attached to a creature or land to another creature of that type.",
+      "Attach target Aura attached to a creature or artifact to another permanent of that type.",
+      "Attach target Equipment attached to a creature or land to another permanent of that type."
+    ]
+  },
+  {
+    "id": "eff.edhe145.attach.toAnotherItCanEnchant",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.3a",
+      "CR 701.3b",
+      "CR 303.4a",
+      "CR 303.4d",
+      "CR 608.2d"
+    ],
+    "pattern": "attach {o:Obj} to another permanent it can enchant",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "auraMovesTo": "$o"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "attachTo"
+      },
+      {
+        "op": "attach",
+        "what": "$o",
+        "to": {
+          "ref": "bound",
+          "name": "attachTo"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "another",
+      "it",
+      "can",
+      "enchant"
+    ],
+    "examples": [
+      {
+        "text": "Attach target Aura you control to another permanent it can enchant."
+      },
+      {
+        "text": "Gain control of target Aura attached to a creature. Attach it to another permanent it can enchant."
+      }
+    ],
+    "counterExamples": [
+      "Attach target Aura you control to another permanent.",
+      "Attach target Aura you control to another creature it can enchant.",
+      "Attach target Equipment you control to another permanent it can enchant.",
+      "Attach target Aura you control to target permanent it can enchant."
+    ]
+  },
+  {
+    "id": "rid.edhe145.whenItRegenerates",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.19a",
+      "CR 603.7",
+      "CR 603.3"
+    ],
+    "pattern": "when it regenerates this way , {x:Effects}",
+    "build": {
+      "$patchPrevious": {
+        "then": {
+          "@new": "$x"
+        }
+      }
+    },
+    "attachTo": "regenerate",
+    "consumes": [
+      "when",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "{2}: Regenerate target creature. When it regenerates this way, you gain 2 life."
+      },
+      {
+        "text": "{1}: Regenerate target Golem. When it regenerates this way, you draw a card."
+      }
+    ],
+    "counterExamples": [
+      "{2}: Regenerate target creature. When it regenerates, you gain 2 life.",
+      "{2}: Destroy target creature. When it regenerates this way, you gain 2 life.",
+      "{2}: Regenerate target creature. Whenever it regenerates this way, you gain 2 life.",
+      "{2}: When it regenerates this way, you gain 2 life."
+    ]
+  },
+  {
+    "id": "rid.edhe145.ifItRegenerates",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.19a",
+      "CR 603.7",
+      "CR 603.3"
+    ],
+    "pattern": "{x:Effects} if it regenerates this way",
+    "build": {
+      "$patchPrevious": {
+        "then": {
+          "@new": "$x"
+        }
+      }
+    },
+    "attachTo": "regenerate",
+    "consumes": [
+      "if",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "{2}: Regenerate target creature. Draw a card if it regenerates this way."
+      },
+      {
+        "text": "{3}: Regenerate target creature. You gain 2 life if it regenerates this way."
+      }
+    ],
+    "counterExamples": [
+      "{2}: Regenerate target creature. Draw a card if it regenerates.",
+      "{2}: Destroy target creature. Draw a card if it regenerates this way.",
+      "{2}: Regenerate target creature. If it regenerates this way, draw a card.",
+      "{2}: Draw a card if it regenerates this way."
+    ]
+  }
+]

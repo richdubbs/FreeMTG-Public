@@ -1,0 +1,71 @@
+[
+ {
+  "id": "eff.edhj408.dig.reveal.cardThat.hand",
+  "kind": "effect",
+  "since": 10,
+  "status": "stable",
+  "subject": "none",
+  "cr": [
+   "CR 701.20a",
+   "CR 701.20e",
+   "CR 608.2d",
+   "CR 400.7"
+  ],
+  "pattern": "you may reveal a card that's exactly two colors from among {g:Seen} and put ( it | that card ) into your hand",
+  "build": [
+   {
+    "op": "chooseObjects",
+    "who": {
+     "ref": "you"
+    },
+    "from": {
+     "ref": "each",
+     "filter": {
+      "colorCount": 2,
+      "is": "$g",
+      "zone": "library"
+     }
+    },
+    "min": 0,
+    "max": 1,
+    "as": "chosen"
+   },
+   {
+    "op": "reveal",
+    "who": {
+     "ref": "you"
+    },
+    "what": {
+     "ref": "bound",
+     "name": "chosen"
+    }
+   },
+   {
+    "op": "move",
+    "what": {
+     "ref": "bound",
+     "name": "chosen"
+    },
+    "to": {
+     "zone": "hand"
+    }
+   }
+  ],
+  "consumes": [
+   "may"
+  ],
+  "examples": [
+   {
+    "text": "Look at the top six cards of your library. You may reveal a card that's exactly two colors from among them and put it into your hand. Put the rest on the bottom of your library in a random order."
+   },
+   {
+    "text": "Look at the top five cards of your library. You may reveal a card that's exactly two colors from among them and put that card into your hand. Put the rest on the bottom of your library in any order."
+   }
+  ],
+  "counterExamples": [
+   "Look at the top six cards of your library. You may reveal a card that's exactly two colors from among them and put it onto the battlefield. Put the rest on the bottom of your library in a random order.",
+   "Look at the top six cards of your library. You must reveal a card that's exactly two colors from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+   "Look at the top six cards of your library. You may reveal two cards that are exactly two colors from among them and put them into your hand. Put the rest on the bottom of your library in a random order."
+  ]
+ }
+]

@@ -1,0 +1,102 @@
+// Pia Nalaar, Chief Mechanic — Living Energy Upgraded
+// Format: Commander
+// Cover: Pia Nalaar, Chief Mechanic
+// Notes: This upgraded deck swarms opponents with cheap, evasive artifact creatures to generate massive energy bursts each combat step, converting them into enormous flying Nalaar Aetherjet tokens. It overwhelms the table through aerial superiority, vehicle-crewing combat engines, and lethal artifact overrun finishers like Cyberdrive Awakener.
+
+Commander
+1 Pia Nalaar, Chief Mechanic
+
+Main
+1 Abrade
+1 Aether Hub
+1 Aethersphere Harvester
+1 Aetherworks Marvel
+1 An Offer You Can't Refuse
+1 Arcane Denial
+1 Arcane Signet
+1 Bala Ged Recovery // Bala Ged Sanctuary
+1 Balthier and Fran
+1 Beast Within
+1 Bident of Thassa
+1 Birds of Paradise
+1 Blasphemous Act
+1 Boseiju, Who Endures
+1 Breeding Pool
+1 Chaos Warp
+1 Chart a Course
+1 Command Tower
+1 Counterspell
+1 Cultivate
+1 Cultivator's Caravan
+1 Cyberdrive Awakener
+1 Decoction Module
+1 Demand Answers
+1 Dreamroot Cascade
+1 Enduring Curiosity
+1 Esika's Chariot
+1 Exotic Orchard
+1 Farseek
+4 Forest
+1 Gingerbrute
+1 Hangarback Walker
+1 Heroic Intervention
+1 Hope of Ghirapur
+1 Inventors' Fair
+3 Island
+1 Izzet Generatorium
+1 Kappa Cannoneer
+1 Karplusan Forest
+1 Ketria Triome
+1 Loyal Apprentice
+1 Mech Hangar
+1 Misty Rainforest
+1 Mobilizer Mech
+2 Mountain
+1 Nautiloid Ship
+1 Nature's Lore
+1 Ohran Frostfang
+1 Ornithopter of Paradise
+1 Otawara, Soaring City
+1 Padeem, Consul of Innovation
+1 Peema Trailblazer
+1 Pia and Kiran Nalaar
+1 Pongify
+1 Professional Face-Breaker
+1 Rampaging Aetherhood
+1 Reconnaissance Mission
+1 Rejuvenating Springs
+1 Resculpt
+1 Retrofitter Foundry
+1 Rockfall Vale
+1 Sai, Master Thopterist
+1 Scalding Tarn
+1 Sharding Sphinx
+1 Shatterskull Smashing // Shatterskull, the Hammer Pass
+1 Shimmer Dragon
+1 Shivan Reef
+1 Signal Pest
+1 Sink into Stupor // Soporific Springs
+1 Smuggler's Copter
+1 Solar Transformer
+1 Sol Ring
+1 Spire Garden
+1 Spire of Industry
+1 Steam Vents
+1 Stomping Ground
+1 Stormcarved Coast
+1 Subterranean Schooner
+1 Swan Song
+1 Talisman of Creativity
+1 Talisman of Curiosity
+1 Talisman of Impulse
+1 Tamiyo's Safekeeping
+1 Third Path Iconoclast
+1 Thopter Spy Network
+1 Three Visits
+1 Toski, Bearer of Secrets
+1 Training Center
+1 Unlicensed Hearse
+1 Whirler Rogue
+1 Whirler Virtuoso
+1 Wooded Foothills
+1 Yavimaya Coast

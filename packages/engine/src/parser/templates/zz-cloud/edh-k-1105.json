@@ -1,0 +1,152 @@
+[
+  {
+    "id": "eff.edhk1105.copy.enchantedCard",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 707.12",
+      "CR 303.4a",
+      "CR 607.2a"
+    ],
+    "pattern": "copy the {e:EnchantedCard}",
+    "build": {
+      "op": "copy",
+      "what": "$e",
+      "result": "spell",
+      "who": {
+        "ref": "you"
+      }
+    },
+    "consumes": [],
+    "examples": [
+      {
+        "text": "Whenever you cast a sorcery spell, copy the enchanted instant card. You may cast the copy without paying its mana cost."
+      },
+      {
+        "text": "Whenever you cast an instant spell, copy the enchanted sorcery card. You may cast the copy without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "Whenever you cast a sorcery spell, copy the enchanted instant card twice.",
+      "Whenever you cast a sorcery spell, copy target instant card.",
+      "Whenever you cast a sorcery spell, copy the enchanted creature."
+    ]
+  },
+  {
+    "id": "eff.edhk1105.exileEnchanted.attachSelfToAnother",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 303.4a",
+      "CR 303.4f",
+      "CR 701.3a",
+      "CR 701.13a",
+      "CR 400.7"
+    ],
+    "pattern": "exile the enchanted card and attach ~ to another {f:Filter}",
+    "build": [
+      {
+        "op": "move",
+        "what": {
+          "ref": "attachedTo"
+        },
+        "to": {
+          "zone": "exile"
+        }
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": "$f"
+        },
+        "min": 1,
+        "max": 1,
+        "as": "newHost"
+      },
+      {
+        "op": "attach",
+        "what": {
+          "ref": "self"
+        },
+        "to": {
+          "ref": "bound",
+          "name": "newHost"
+        }
+      }
+    ],
+    "consumes": [
+      "exile",
+      "attach",
+      "another"
+    ],
+    "examples": [
+      {
+        "text": "Whenever you cast an instant spell, copy the enchanted sorcery card. You may cast the copy without paying its mana cost. If you do, exile the enchanted card and attach ~ to another sorcery card in a graveyard."
+      },
+      {
+        "text": "Whenever you cast a creature spell, copy the enchanted instant card. You may cast the copy without paying its mana cost. If you do, exile the enchanted card and attach ~ to another instant card in a graveyard."
+      }
+    ],
+    "counterExamples": [
+      "Whenever you cast a sorcery spell, copy the enchanted instant card. You may cast the copy without paying its mana cost. If you do, exile the enchanted card and attach ~ to target instant card in a graveyard.",
+      "Whenever you cast a sorcery spell, copy the enchanted instant card. You may cast the copy without paying its mana cost. If you do, exile the enchanted card."
+    ]
+  },
+  {
+    "id": "rid.edhk1105.mayCastCopy.free.enchantedCard",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 707.12",
+      "CR 608.2g",
+      "CR 601.2",
+      "CR 118.9"
+    ],
+    "pattern": "you may cast the copy without paying the copy 's mana cost",
+    "build": {
+      "$patchPrevious": {
+        "op": "cast",
+        "result": null,
+        "copyIn": "exile",
+        "optional": true,
+        "free": true,
+        "as": "copyCast",
+        "@into": true,
+        "@require": {
+          "what.ref": "each",
+          "what.filter.attachedToSource": true,
+          "result": "spell",
+          "count": null,
+          "newTargets": null,
+          "except": null,
+          "as": null
+        }
+      }
+    },
+    "attachTo": "copy",
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "Whenever you cast a sorcery spell, copy the enchanted instant card. You may cast the copy without paying its mana cost."
+      },
+      {
+        "text": "Whenever you cast a creature spell, copy the enchanted sorcery card. You may cast the copy without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "Whenever you cast a sorcery spell, copy the enchanted instant card. You may cast it without paying its mana cost.",
+      "Whenever you cast a sorcery spell, copy the enchanted instant card. You may cast the copy."
+    ]
+  }
+]

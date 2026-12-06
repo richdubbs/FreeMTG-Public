@@ -1,0 +1,74 @@
+[
+  {
+    "id": "rep.edhj38.enters.coinFlip.becomes",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 614.12a",
+      "CR 705.1",
+      "CR 613.2a",
+      "CR 205.1b"
+    ],
+    "pattern": "as ~ enters , flip a coin . if the coin comes up heads , ~ enters as ( a | an ) {p1:BasePT} creature with {a1:Abilities} . if it comes up tails , ~ enters as ( a | an ) {p2:BasePT} creature with {a2:Abilities}",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "coinFlip": true,
+            "becomesOneOf": [
+              {
+                "power": "$p1.p",
+                "toughness": "$p1.t",
+                "types": [
+                  "Creature"
+                ],
+                "add": "$a1"
+              },
+              {
+                "power": "$p2.p",
+                "toughness": "$p2.t",
+                "types": [
+                  "Creature"
+                ],
+                "add": "$a2"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "as",
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "As ~ enters, flip a coin. If the coin comes up heads, ~ enters as a 4/1 creature with trample. If it comes up tails, ~ enters as a 1/4 creature with reach."
+      },
+      {
+        "text": "As ~ enters, flip a coin. If the coin comes up heads, ~ enters as a 3/3 creature with flying. If it comes up tails, ~ enters as a 3/3 creature with vigilance."
+      }
+    ],
+    "counterExamples": [
+      "As ~ enters, flip a coin. If the coin comes up heads, ~ enters as a 4/1 creature with trample.",
+      "As ~ enters, flip a coin. If the coin comes up tails, ~ enters as a 4/1 creature with trample. If it comes up heads, ~ enters as a 1/4 creature with reach.",
+      "As ~ enters, you flip a coin. If the coin comes up heads, ~ enters as a 4/1 creature with trample. If it comes up tails, ~ enters as a 1/4 creature with reach.",
+      "As ~ enters, flip a coin. If the coin comes up heads, ~ enters as a 4/1 creature with trample. If it comes up tails, ~ enters as a 1/4 creature."
+    ]
+  }
+]

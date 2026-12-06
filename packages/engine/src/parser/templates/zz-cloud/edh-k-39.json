@@ -1,0 +1,40 @@
+[
+ {
+  "id": "eff.edhk39.copy.comma.mayNewTargets",
+  "kind": "effect",
+  "since": 39,
+  "status": "stable",
+  "cr": [
+   "CR 707.10",
+   "CR 707.10c",
+   "CR 115.7"
+  ],
+  "pattern": "copy {o:Obj} , you may choose new targets for the copy",
+  "build": {
+   "op": "copy",
+   "what": "$o",
+   "result": "spell",
+   "who": {
+    "ref": "you"
+   },
+   "newTargets": "may"
+  },
+  "subject": "none",
+  "consumes": [
+   "may"
+  ],
+  "examples": [
+   {
+    "text": "Copy target instant spell, you may choose new targets for the copy, and draw a card."
+   },
+   {
+    "text": "Copy target sorcery spell, you may choose new targets for the copy, and you gain 2 life."
+   }
+  ],
+  "counterExamples": [
+   "Copy target instant spell, you may choose new targets for the copies, and draw a card.",
+   "Copy target instant spell, choose new targets for the copy, and draw a card.",
+   "Copy target instant spell, you may not choose new targets for the copy, and draw a card."
+  ]
+ }
+]

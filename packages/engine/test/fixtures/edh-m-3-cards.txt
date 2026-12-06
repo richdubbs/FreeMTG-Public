@@ -1,0 +1,4 @@
+# edh-m-3 (Commander group E, part 3; test/cloud/edh-m-3, golden edh-m-3-review.json)
+# "the next time target ... would be destroyed this turn, remove all damage marked on it instead"; "you choose one of those cards" after a reveal of the top cards
+Pyramids
+Balshan Beguiler

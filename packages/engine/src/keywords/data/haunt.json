@@ -1,0 +1,119 @@
+{
+  "name": "haunt",
+  "rule": "702.55",
+  "params": [],
+  "mechanisms": [
+    "expands"
+  ],
+  "reminder": "When this creature dies, exile it haunting target creature.",
+  "multiple": "independent",
+  "status": "implemented",
+  "expand": [
+    {
+      "kind": "triggered",
+      "text": "When ~ dies, exile it haunting target creature.",
+      "trigger": {
+        "on": [
+          {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "from": "battlefield",
+            "to": "graveyard"
+          }
+        ]
+      },
+      "effect": {
+        "targets": [
+          {
+            "id": "t0",
+            "kind": "object",
+            "min": 1,
+            "max": 1,
+            "text": "target creature",
+            "filter": {
+              "types": [
+                "Creature"
+              ]
+            }
+          }
+        ],
+        "steps": [
+          {
+            "op": "move",
+            "what": {
+              "ref": "event",
+              "role": "subject"
+            },
+            "to": {
+              "zone": "exile"
+            },
+            "remember": {
+              "link": "haunting",
+              "what": {
+                "ref": "target",
+                "id": "t0"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "triggered",
+      "text": "When this spell card is put into a graveyard after resolving, exile it haunting target creature.",
+      "zone": [
+        "graveyard"
+      ],
+      "trigger": {
+        "on": [
+          {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "from": "stack",
+            "to": "graveyard",
+            "cause": "resolve"
+          }
+        ]
+      },
+      "effect": {
+        "targets": [
+          {
+            "id": "t0",
+            "kind": "object",
+            "min": 1,
+            "max": 1,
+            "text": "target creature",
+            "filter": {
+              "types": [
+                "Creature"
+              ]
+            }
+          }
+        ],
+        "steps": [
+          {
+            "op": "move",
+            "what": {
+              "ref": "event",
+              "role": "subject"
+            },
+            "to": {
+              "zone": "exile"
+            },
+            "remember": {
+              "link": "haunting",
+              "what": {
+                "ref": "target",
+                "id": "t0"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+[
+ {
+  "id": "eff.edhj530.controllerExilesIt.withDelayCounters",
+  "kind": "effect",
+  "since": 530,
+  "status": "stable",
+  "cr": [
+   "CR 702.62a",
+   "CR 122.1",
+   "CR 109.4",
+   "CR 608.2b"
+  ],
+  "pattern": "{o:Obj} 's controller exiles it with {n:Qty} delay counters on it",
+  "build": [
+   {
+    "op": "move",
+    "what": "$o",
+    "to": {
+     "zone": "exile",
+     "counters": [
+      {
+       "kind": "delay",
+       "count": "$n"
+      }
+     ]
+    },
+    "as": "exiledDelay",
+    "by": {
+     "ref": "controllerOf",
+     "object": "$o"
+    }
+   }
+  ],
+  "subject": "none",
+  "consumes": [
+   "exiles"
+  ],
+  "examples": [
+   {
+    "text": "Target spell's controller exiles it with two delay counters on it."
+   },
+   {
+    "text": "Target spell's controller exiles it with three delay counters on it."
+   }
+  ],
+  "counterExamples": [
+   "Target spell's owner exiles it with X delay counters on it.",
+   "Target spell's controller exiles it with X time counters on it.",
+   "Target spell's controller exiles it with X delay counters on them.",
+   "Target spell's controller sacrifices it with X delay counters on it."
+  ]
+ },
+ {
+  "id": "eff.edhj530.eachUpkeepOfThatPlayer.removeDelayCounterThenCopy",
+  "kind": "effect",
+  "since": 530,
+  "status": "stable",
+  "cr": [
+   "CR 702.62a",
+   "CR 707.10",
+   "CR 603.7",
+   "CR 122.1"
+  ],
+  "pattern": "at the beginning of each of that player 's upkeeps , if that card is exiled , remove ( a | one ) delay counter from it . if the card has no delay counters on it , the player puts it onto the stack as a copy of the original spell",
+  "build": [
+   {
+    "op": "delay",
+    "when": {
+     "at": "step",
+     "step": "upkeep",
+     "whose": {
+      "ref": "controllerOf",
+      "object": {
+       "ref": "bound",
+       "name": "exiledDelay"
+      }
+     }
+    },
+    "once": false,
+    "duration": {
+     "d": "permanent"
+    },
+    "capture": [
+     "exiledDelay"
+    ],
+    "do": [
+     {
+      "op": "if",
+      "cond": {
+       "cond": "matches",
+       "object": {
+        "ref": "bound",
+        "name": "exiledDelay"
+       },
+       "filter": {
+        "zone": "exile"
+       }
+      },
+      "then": [
+       {
+        "op": "removeCounters",
+        "from": {
+         "ref": "bound",
+         "name": "exiledDelay"
+        },
+        "kind": "delay",
+        "count": 1
+       },
+       {
+        "op": "if",
+        "cond": {
+         "cond": "not",
+         "of": {
+          "cond": "matches",
+          "object": {
+           "ref": "bound",
+           "name": "exiledDelay"
+          },
+          "filter": {
+           "counters": {
+            "kind": "delay"
+           }
+          }
+         }
+        },
+        "then": [
+         {
+          "op": "copy",
+          "what": {
+           "ref": "bound",
+           "name": "exiledDelay"
+          },
+          "result": "spell",
+          "who": {
+           "ref": "controllerOf",
+           "object": {
+            "ref": "bound",
+            "name": "exiledDelay"
+           }
+          },
+          "ofExiledSpell": true
+         }
+        ]
+       }
+      ],
+      "intervening": true
+     }
+    ]
+   }
+  ],
+  "subject": "none",
+  "consumes": [
+   "each",
+   "if",
+   "remove",
+   "as"
+  ],
+  "examples": [
+   {
+    "text": "Target spell's controller exiles it with three delay counters on it.\nAt the beginning of each of that player's upkeeps, if that card is exiled, remove one delay counter from it. If the card has no delay counters on it, the player puts it onto the stack as a copy of the original spell."
+   },
+   {
+    "text": "Target spell's controller exiles it with two delay counters on it.\nAt the beginning of each of that player's upkeeps, if that card is exiled, remove one delay counter from it. If the card has no delay counters on it, the player puts it onto the stack as a copy of the original spell."
+   }
+  ],
+  "counterExamples": [
+   "Target spell's controller exiles it with three delay counters on it.\nAt the beginning of each of that player's upkeeps, if that card is exiled, remove a time counter from it. If the card has no time counters on it, the player puts it onto the stack as a copy of the original spell.",
+   "Target spell's controller exiles it with three delay counters on it.\nAt the beginning of each of your upkeeps, if that card is exiled, remove a delay counter from it. If the card has no delay counters on it, the player puts it onto the stack as a copy of the original spell.",
+   "Target spell's controller exiles it with three delay counters on it.\nAt the beginning of each of that player's upkeeps, if that card is exiled, remove a delay counter from it. If the card has no delay counters on it, the player casts it."
+  ]
+ }
+]

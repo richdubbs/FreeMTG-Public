@@ -1,0 +1,187 @@
+[
+  {
+    "id": "eff.edhe120.obj.cantHaveCounters.dur",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 122.6",
+      "CR 611.2a",
+      "CR 614.17"
+    ],
+    "pattern": "{o:Obj} can't have counters put on it {d:Dur}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": "$o",
+          "mode": "cant",
+          "action": "haveCountersPut"
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "Target creature can't have counters put on it until end of turn."
+      },
+      {
+        "text": "Target artifact can't have counters put on it until your next turn."
+      }
+    ],
+    "counterExamples": [
+      "Target creature can have counters put on it until end of turn.",
+      "Target creature can't have counters put on it.",
+      "Target creature can't have +1/+1 counters put on it until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhe120.player.cantGetCounters.dur",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 122.1",
+      "CR 611.2a",
+      "CR 614.17"
+    ],
+    "pattern": "{p:Player} can't get counters {d:Dur}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": "$p",
+          "mode": "cant",
+          "action": "haveCountersPut"
+        }
+      ]
+    },
+    "subject": "player",
+    "consumes": [
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "Target player can't get counters until end of turn."
+      },
+      {
+        "text": "Each opponent can't get counters until your next turn."
+      }
+    ],
+    "counterExamples": [
+      "Target player can get counters until end of turn.",
+      "Target player can't get counters.",
+      "Target player can't get poison counters until end of turn."
+    ]
+  },
+  {
+    "id": "sta.edhe120.self.pump.xy.exiledCardPowerToughness",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 607.2a",
+      "CR 613.4c",
+      "CR 208.1"
+    ],
+    "pattern": "~ gets +x / + y , where x is the exiled creature card 's power and y is its toughness",
+    "build": {
+      "s": "continuous",
+      "affects": {
+        "ref": "self"
+      },
+      "mods": [
+        {
+          "layer": "7c",
+          "power": {
+            "q": "stat",
+            "stat": "power",
+            "of": {
+              "ref": "linked",
+              "link": "exiled",
+              "last": {
+                "types": [
+                  "Creature"
+                ]
+              }
+            }
+          },
+          "toughness": {
+            "q": "stat",
+            "stat": "toughness",
+            "of": {
+              "ref": "linked",
+              "link": "exiled",
+              "last": {
+                "types": [
+                  "Creature"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "When this creature enters, you may exile target nontoken Elf.\nThis creature gets +X/+Y, where X is the exiled creature card's power and Y is its toughness. This creature has trample."
+      },
+      {
+        "text": "Reach, trample, vigilance, haste\nWhen this creature enters, you may exile target nontoken Elf.\nThis creature gets +X/+Y, where X is the exiled creature card's power and Y is its toughness. This creature has lifelink."
+      }
+    ],
+    "counterExamples": [
+      "~ gets +X/+Y until end of turn, where X is the exiled creature card's power and Y is its toughness.",
+      "~ gets +X/+Y, where X is the exiled creature card's toughness and Y is its power.",
+      "~ gets +X/+Y, where X is the exiled card's power and Y is its toughness.",
+      "~ gets -X/-Y, where X is the exiled creature card's power and Y is its toughness."
+    ],
+    "consumes": []
+  },
+  {
+    "id": "eff.edhe120.counters.put.onCreatureTappedForAdditionalCost",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 122.1",
+      "CR 601.2b",
+      "CR 118.3",
+      "CR 608.2h"
+    ],
+    "pattern": "put {n:Qty} {k:CounterKind} counter[s] on the creature tapped to pay ~ 's additional cost",
+    "build": {
+      "op": "putCounters",
+      "on": {
+        "ref": "costTapped"
+      },
+      "kind": "$k",
+      "count": "$n"
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "As an additional cost to cast this spell, tap an untapped Elf you control.\nDestroy target artifact. Put a +1/+1 counter on the creature tapped to pay this spell's additional cost."
+      },
+      {
+        "text": "As an additional cost to cast this spell, tap an untapped Elf you control.\nYou gain 2 life. Put two +1/+1 counters on the creature tapped to pay this spell's additional cost."
+      }
+    ],
+    "counterExamples": [
+      "Put a +1/+1 counter on the creature tapped to pay this spell's mana cost.",
+      "Put a +1/+1 counter on the creature tapped to pay this ability's cost.",
+      "Put a +1/+1 counter on the creature tapped this turn."
+    ],
+    "consumes": [
+      "additional"
+    ]
+  }
+]

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "rid.edhe128.putCounters.removeAt.cleanup.plus",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 122.1",
+      "CR 603.7a",
+      "CR 514.3a",
+      "CR 601.2d"
+    ],
+    "pattern": "for each +1/+1 counter you put on a creature this way , remove a +1/+1 counter from that creature at the beginning of the next cleanup step",
+    "build": {
+      "$patchPrevious": {
+        "@require": {
+          "op": "putCounters",
+          "kind": "+1/+1",
+          "on.ref": "target"
+        },
+        "removeAt": "cleanup"
+      }
+    },
+    "attachTo": "putCounters",
+    "consumes": [
+      "for each",
+      "each",
+      "that creature",
+      "this way",
+      "at the beginning of",
+      "next"
+    ],
+    "examples": [
+      {
+        "text": "Distribute five +1/+1 counters among one, two, or three target creatures. For each +1/+1 counter you put on a creature this way, remove a +1/+1 counter from that creature at the beginning of the next cleanup step."
+      },
+      {
+        "text": "Distribute two +1/+1 counters among one or two target creatures. For each +1/+1 counter you put on a creature this way, remove a +1/+1 counter from that creature at the beginning of the next cleanup step."
+      }
+    ],
+    "counterExamples": [
+      "Distribute two +1/+1 counters among one or two target creatures. For each +1/+1 counter you put on a creature this way, remove a -1/-1 counter from that creature at the beginning of the next cleanup step.",
+      "Draw a card. For each +1/+1 counter you put on a creature this way, remove a +1/+1 counter from that creature at the beginning of the next cleanup step.",
+      "Distribute two +1/+1 counters among one or two target creatures. For each +1/+1 counter you put on a creature this way, remove a +1/+1 counter from that creature at the beginning of the next upkeep step."
+    ]
+  },
+  {
+    "id": "rid.edhe128.putCounters.removeAt.end.minus",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 122.1",
+      "CR 603.7a",
+      "CR 513.1",
+      "CR 601.2d"
+    ],
+    "pattern": "for each -1/-1 counter you put on a creature this way , remove a -1/-1 counter from that creature at the beginning of the next end step",
+    "build": {
+      "$patchPrevious": {
+        "@require": {
+          "op": "putCounters",
+          "kind": "-1/-1",
+          "on.ref": "target"
+        },
+        "removeAt": "end"
+      }
+    },
+    "attachTo": "putCounters",
+    "consumes": [
+      "for each",
+      "each",
+      "that creature",
+      "this way",
+      "at the beginning of",
+      "next"
+    ],
+    "examples": [
+      {
+        "text": "Distribute five -1/-1 counters among one, two, or three target creatures. For each -1/-1 counter you put on a creature this way, remove a -1/-1 counter from that creature at the beginning of the next end step."
+      },
+      {
+        "text": "Distribute two -1/-1 counters among one or two target creatures. For each -1/-1 counter you put on a creature this way, remove a -1/-1 counter from that creature at the beginning of the next end step."
+      }
+    ],
+    "counterExamples": [
+      "Distribute two -1/-1 counters among one or two target creatures. For each -1/-1 counter you put on a creature this way, remove a +1/+1 counter from that creature at the beginning of the next end step.",
+      "Draw a card. For each -1/-1 counter you put on a creature this way, remove a -1/-1 counter from that creature at the beginning of the next end step.",
+      "Distribute two -1/-1 counters among one or two target creatures. For each -1/-1 counter you put on a creature this way, remove a -1/-1 counter from that creature at the beginning of the next combat."
+    ]
+  },
+  {
+    "id": "eff.edhe128.entersWith.countersForEach.sacrificedThisWay",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 601.2i",
+      "CR 603.2",
+      "CR 614.1c",
+      "CR 113.6k"
+    ],
+    "pattern": "( it | ~ ) enters with {m:Count} {k:CounterKind} counter[s] on it for each {f:Filter}",
+    "build": {
+      "op": "putCounters",
+      "on": {
+        "ref": "self"
+      },
+      "kind": "$k",
+      "count": {
+        "q": "math",
+        "op": "*",
+        "args": [
+          "$m",
+          {
+            "q": "count",
+            "of": {
+              "ref": "each",
+              "filter": "$f"
+            }
+          }
+        ]
+      },
+      "intoSpell": true
+    },
+    "consumes": [
+      "each",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "When you cast this spell, each opponent sacrifices two creatures. This creature enters with three +1/+1 counters on it for each creature sacrificed this way."
+      },
+      {
+        "text": "When you cast this spell, each player sacrifices a land. This creature enters with a +1/+1 counter on it for each land sacrificed this way."
+      }
+    ],
+    "counterExamples": [
+      "When you cast this spell, each player sacrifices a land. This creature enters with a +1/+1 counter on it for each creature sacrificed this way.",
+      "Whenever this creature attacks, each player sacrifices a land. This creature enters with a +1/+1 counter on it for each land sacrificed this way.",
+      "When you cast this spell, each player discards a card. This creature enters with a +1/+1 counter on it for each land sacrificed this way."
+    ]
+  },
+  {
+    "id": "eff.edhe128.entersWith.countersWhereX",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 601.2i",
+      "CR 603.2",
+      "CR 614.1c",
+      "CR 113.6k"
+    ],
+    "pattern": "( it | ~ ) enters with x {k:CounterKind} counters on it , where x is {q:Qty}",
+    "build": {
+      "op": "putCounters",
+      "on": {
+        "ref": "self"
+      },
+      "kind": "$k",
+      "count": "$q",
+      "intoSpell": true
+    },
+    "consumes": [
+      "where"
+    ],
+    "examples": [
+      {
+        "text": "When you cast this spell, each opponent reveals the top card of their library. This creature enters with X +1/+1 counters on it, where X is the total mana value of all cards revealed this way."
+      },
+      {
+        "text": "When you cast this spell, each player reveals the top card of their library. This creature enters with X +1/+1 counters on it, where X is the greatest mana value among cards revealed this way."
+      }
+    ],
+    "counterExamples": [
+      "Each player reveals the top card of their library. This creature enters with X +1/+1 counters on it, where X is the total mana value of all cards revealed this way.",
+      "When you cast this spell, each opponent reveals the top card of their library. This creature enters with X +1/+1 counters on it, where X is the total mana value of all cards revealed this turn.",
+      "When you cast this spell, each opponent reveals the top card of their library. This creature enters with X +1/+1 counters on it, where X is the number of cards in your hand."
+    ]
+  }
+]

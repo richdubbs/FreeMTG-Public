@@ -1,0 +1,127 @@
+[
+  {
+    "id": "eff.edhj379.becomes.subtype.artifact.ptManaValue.gains",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 205.1a",
+      "CR 205.3g",
+      "CR 611.2a",
+      "CR 613.1d",
+      "CR 613.1f",
+      "CR 613.4b",
+      "CR 202.3"
+    ],
+    "pattern": "{d:Dur} , {o:Obj} becomes ( a | an ) {st:Subtypes} artifact with base power and toughness each equal to its mana value , and it gains {a:Abilities}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "types": {
+                "set": [
+                  "Artifact"
+                ]
+              },
+              "subtypes": {
+                "set": "$st"
+              }
+            },
+            {
+              "layer": 6,
+              "add": "$a"
+            },
+            {
+              "layer": "7b",
+              "power": {
+                "q": "stat",
+                "stat": "manaValue",
+                "of": {
+                  "ref": "subject"
+                }
+              },
+              "toughness": {
+                "q": "stat",
+                "stat": "manaValue",
+                "of": {
+                  "ref": "subject"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "each",
+      "until"
+    ],
+    "examples": [
+      {
+        "text": "Until end of turn, target nonland permanent you control becomes a Vehicle artifact with base power and toughness each equal to its mana value, and it gains crew 2."
+      },
+      {
+        "text": "Until end of turn, target land you control becomes an Equipment artifact with base power and toughness each equal to its mana value, and it gains trample."
+      }
+    ],
+    "counterExamples": [
+      "Target nonland permanent you control becomes a Vehicle artifact with base power and toughness each equal to its mana value, and it gains crew 2.",
+      "Until end of turn, target nonland permanent you control becomes a Vehicle artifact with base power and toughness each equal to its power, and it gains crew 2.",
+      "Until end of turn, target nonland permanent you control becomes a Vehicle artifact with power and toughness each equal to its mana value, and it gains crew 2."
+    ]
+  },
+  {
+    "id": "eff.edhj379.sacrifice.thenItDeals",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.21a",
+      "CR 120.3",
+      "CR 608.2c",
+      "CR 603.10a",
+      "CR 113.7a"
+    ],
+    "pattern": "sacrifice {o:Obj} , then it deals that much damage to {to:Recipient}",
+    "build": [
+      {
+        "op": "sacrifice",
+        "what": "$o"
+      },
+      {
+        "op": "damage",
+        "source": "$o",
+        "to": "$to",
+        "amount": {
+          "q": "eventAmount"
+        }
+      }
+    ],
+    "subject": "object",
+    "examples": [
+      {
+        "text": "Whenever ~ deals damage, sacrifice ~, then it deals that much damage to any target."
+      },
+      {
+        "text": "Whenever ~ deals damage, sacrifice ~, then it deals that much damage to each opponent."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ deals damage, sacrifice ~, then it deals 3 damage to any target.",
+      "Whenever ~ deals damage, sacrifice another creature, then it deals that much damage to any target.",
+      "Whenever ~ deals damage, sacrifice ~, then it deals twice that much damage to any target."
+    ],
+    "priority": 1,
+    "consumes": [
+      "then",
+      "that much"
+    ]
+  }
+]

@@ -1,0 +1,364 @@
+[
+  {
+    "id": "kw.edhk35.craft.shareCardType",
+    "kind": "ability",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 702.167a",
+      "CR 702.167b",
+      "CR 205.2a",
+      "CR 601.2b",
+      "CR 602.1"
+    ],
+    "pattern": "craft with {n:Qty} that share a card type {c:ManaCost}",
+    "build": {
+      "kind": "keyword",
+      "keyword": "craft",
+      "cost": {
+        "mana": "$c"
+      },
+      "filter": {},
+      "amount": "$n",
+      "quality": "share a card type"
+    },
+    "examples": [
+      {
+        "text": "Craft with two that share a card type {6}"
+      },
+      {
+        "text": "Craft with three that share a card type {2}{U}"
+      }
+    ],
+    "counterExamples": [
+      "Craft with two that share a card type",
+      "Craft with two that share a color {6}",
+      "Craft with two that share a creature type {6}"
+    ]
+  },
+  {
+    "id": "rep.edhk35.enters.tapped.choose.cardType.sharedCraft",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1c",
+      "CR 614.12",
+      "CR 614.12a",
+      "CR 607.2d",
+      "CR 702.167a",
+      "CR 205.2a"
+    ],
+    "pattern": "~ enters tapped . as it enters , choose a card type shared among two exiled cards used to craft ( it | ~ )",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "tapped": true,
+            "choose": [
+              {
+                "what": "cardType",
+                "link": "cardType",
+                "sharedAmongRemembered": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "This permanent enters tapped. As it enters, choose a card type shared among two exiled cards used to craft it."
+      },
+      {
+        "text": "{8}, {T}: You gain 4 life.\nThis permanent enters tapped. As it enters, choose a card type shared among two exiled cards used to craft it."
+      }
+    ],
+    "counterExamples": [
+      "This artifact enters tapped. As it enters, choose a card type shared among three exiled cards used to craft it.",
+      "This artifact enters tapped. As it enters, choose a card type.",
+      "This artifact enters. As it enters, choose a card type shared among two exiled cards used to craft it.",
+      "This artifact enters tapped. As it enters, choose a creature type shared among two exiled cards used to craft it."
+    ]
+  },
+  {
+    "id": "eff.edhk35.nextSpell.free.chosen",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 118.9",
+      "CR 601.2b",
+      "CR 601.2i",
+      "CR 611.2",
+      "CR 607.2d"
+    ],
+    "pattern": "the next spell you cast this turn {c:Chosen} can be cast without paying its mana cost",
+    "build": {
+      "op": "nextSpell",
+      "who": {
+        "ref": "you"
+      },
+      "filter": {
+        "stackKind": "spell",
+        "zone": "stack",
+        "chosen": "$c"
+      },
+      "rider": "free"
+    },
+    "subject": "none",
+    "consumes": [
+      "next",
+      "its",
+      "chosen"
+    ],
+    "examples": [
+      {
+        "text": "As this permanent enters, choose a card type.\n{2}, {T}: The next spell you cast this turn of the chosen type can be cast without paying its mana cost."
+      },
+      {
+        "text": "As this permanent enters, choose a color.\n{3}, {T}: The next spell you cast this turn of the chosen color can be cast without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "{T}: The next spell you cast of the chosen type can be cast without paying its mana cost.",
+      "{T}: The next spell an opponent casts this turn of the chosen type can be cast without paying its mana cost.",
+      "{T}: The next spell you cast this turn of the chosen type costs {2} less to cast.",
+      "{T}: Spells you cast this turn of the chosen type can be cast without paying their mana costs."
+    ]
+  },
+  {
+    "id": "sta.edhk35.asAttached.choose.craftedCreatureCard",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.3a",
+      "CR 607.2a",
+      "CR 607.2d",
+      "CR 702.167a"
+    ],
+    "pattern": "as ~ becomes attached to ( a | an ) {f:Filter} , choose an exiled creature card used to craft ( ~ | it )",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "chooseAsAttached",
+          "of": "$f",
+          "asAttached": [
+            {
+              "what": "craftedCard",
+              "link": "craftedCard",
+              "cardKind": "creature"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "as",
+      "choose"
+    ],
+    "examples": [
+      {
+        "text": "As ~ becomes attached to a legendary creature, choose an exiled creature card used to craft ~."
+      },
+      {
+        "text": "As ~ becomes attached to an artifact creature, choose an exiled creature card used to craft ~."
+      }
+    ],
+    "counterExamples": [
+      "As ~ becomes attached to a creature, choose an exiled card used to craft ~.",
+      "As ~ becomes attached to a creature, choose two exiled creature cards used to craft ~.",
+      "As ~ enters, choose an exiled creature card used to craft ~.",
+      "As ~ becomes attached to a creature, choose an exiled artifact card used to craft ~."
+    ]
+  },
+  {
+    "id": "sta.edhk35.attached.copyOfLastChosenCard",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 707.2",
+      "CR 707.2c",
+      "CR 613.2a",
+      "CR 701.3a",
+      "CR 607.2d"
+    ],
+    "pattern": "{o:Obj} is a copy of the last chosen card",
+    "build": [
+      {
+        "s": "continuous",
+        "affects": "$o",
+        "mods": [
+          {
+            "layer": "1a",
+            "copyOf": {
+              "ref": "linked",
+              "link": "craftedCard"
+            }
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "chosen",
+      "copy",
+      "last"
+    ],
+    "examples": [
+      {
+        "text": "As ~ becomes attached to a creature, choose an exiled creature card used to craft ~.\nEquipped creature has haste. Equipped creature is a copy of the last chosen card."
+      },
+      {
+        "text": "As ~ becomes attached to a creature, choose an exiled creature card used to craft ~.\nEquipped creature is a copy of the last chosen card. Equipped creature has flying."
+      }
+    ],
+    "counterExamples": [
+      "As ~ becomes attached to a creature, choose an exiled creature card used to craft ~.\nEquipped creature is a copy of the last chosen card until end of turn.",
+      "As ~ becomes attached to a creature, choose an exiled creature card used to craft ~.\nEquipped creature becomes a copy of the last chosen card.",
+      "Equipped creature is a copy of the last chosen creature."
+    ]
+  },
+  {
+    "id": "sta.edhk35.has.allActivatedOf.onceEachTurn",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 613.1f",
+      "CR 602.5b",
+      "CR 607.2a"
+    ],
+    "pattern": "~ has all activated abilities of {o:Objs} . you may activate each of those abilities only once each turn",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "self"
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "addActivatedOf": "$o",
+              "activatedOfLimit": {
+                "per": "turn",
+                "max": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "all",
+      "each",
+      "may",
+      "only"
+    ],
+    "subject": "none",
+    "examples": [
+      {
+        "text": "~ has all activated abilities of all cards you own in exile with charge counters on them. You may activate each of those abilities only once each turn."
+      },
+      {
+        "text": "~ has all activated abilities of all creature cards you own in exile with wish counters on them. You may activate each of those abilities only once each turn."
+      }
+    ],
+    "counterExamples": [
+      "~ has all activated abilities of all cards you own in exile with cage counters on them.",
+      "~ has all activated abilities of all cards you own in exile with cage counters on them. You may activate each of those abilities only twice each turn.",
+      "~ has all activated abilities of creatures you control. You may activate each of those abilities only once each turn."
+    ]
+  },
+  {
+    "id": "eff.edhk35.may.exile.handOrGraveyard.counterOnIt",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2d",
+      "CR 406.3",
+      "CR 122.1",
+      "CR 400.7"
+    ],
+    "pattern": "you may exile ( a | an ) {f:Filter} and put ( a | an ) {k:CounterKind} counter on it",
+    "build": {
+      "op": "may",
+      "who": {
+        "ref": "you"
+      },
+      "do": [
+        {
+          "op": "chooseObjects",
+          "who": {
+            "ref": "you"
+          },
+          "from": {
+            "ref": "each",
+            "filter": "$f"
+          },
+          "min": 1,
+          "max": 1,
+          "as": "exiled"
+        },
+        {
+          "op": "move",
+          "what": {
+            "ref": "bound",
+            "name": "exiled"
+          },
+          "to": {
+            "zone": "exile"
+          }
+        },
+        {
+          "op": "putCounters",
+          "on": {
+            "ref": "bound",
+            "name": "exiled"
+          },
+          "kind": "$k",
+          "count": 1
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "it"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, you may exile a creature card from your hand or graveyard and put a cage counter on it."
+      },
+      {
+        "text": "Whenever ~ attacks, you may exile an artifact card from your hand or graveyard and put a charge counter on it."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, you may exile a creature card from your graveyard and put a cage counter on it.",
+      "When ~ enters, you may exile a creature card from your hand or graveyard and put two cage counters on it.",
+      "When ~ enters, exile a creature card from your hand or graveyard and put a cage counter on it.",
+      "When ~ enters, you may exile a creature card from your hand or graveyard and put a cage counter on ~."
+    ]
+  }
+]

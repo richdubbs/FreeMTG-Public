@@ -1,0 +1,154 @@
+[
+  {
+    "id": "eff.edhj385.balance.keepFive.lands",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2e",
+      "CR 701.21a",
+      "CR 101.4",
+      "CR 608.2d"
+    ],
+    "pattern": "each player who controls six or more lands chooses five lands they control and sacrifices the rest",
+    "build": {
+      "op": "balance",
+      "parts": [
+        "lands"
+      ],
+      "keep": 5
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "six",
+      "five",
+      "rest",
+      "chooses"
+    ],
+    "examples": [
+      {
+        "text": "Each player who controls six or more lands chooses five lands they control and sacrifices the rest."
+      },
+      {
+        "text": "You gain 2 life. Each player who controls six or more lands chooses five lands they control and sacrifices the rest."
+      }
+    ],
+    "counterExamples": [
+      "Each player who controls six or more lands chooses four lands they control and sacrifices the rest.",
+      "Each player who controls six or more creatures chooses five creatures they control and sacrifices the rest.",
+      "Each player who controls six or more lands chooses five lands they control."
+    ]
+  },
+  {
+    "id": "eff.edhj385.eachPlayerFewLands.mayFetchBasics.fiveMinus",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.23a",
+      "CR 107.1",
+      "CR 107.3",
+      "CR 101.4",
+      "CR 608.2e",
+      "CR 110.2"
+    ],
+    "pattern": "each player who controls four or fewer lands may search their library for up to x basic land cards and put them onto the battlefield , where x is five minus the number of lands they control",
+    "build": {
+      "op": "forEach",
+      "over": {
+        "ref": "controlsCount",
+        "filter": {
+          "types": [
+            "Land"
+          ]
+        },
+        "atMost": 4
+      },
+      "as": "fewLands",
+      "do": [
+        {
+          "op": "may",
+          "who": {
+            "ref": "iterating"
+          },
+          "do": [
+            {
+              "op": "search",
+              "who": {
+                "ref": "iterating"
+              },
+              "zone": "library",
+              "filter": {
+                "supertypes": [
+                  "Basic"
+                ],
+                "types": [
+                  "Land"
+                ]
+              },
+              "min": 0,
+              "max": {
+                "q": "math",
+                "op": "-",
+                "args": [
+                  5,
+                  {
+                    "q": "count",
+                    "of": {
+                      "ref": "each",
+                      "filter": {
+                        "types": [
+                          "Land"
+                        ],
+                        "controller": {
+                          "ref": "iterating"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "as": "search"
+            },
+            {
+              "op": "move",
+              "what": {
+                "ref": "bound",
+                "name": "search"
+              },
+              "to": {
+                "zone": "battlefield",
+                "controller": {
+                  "ref": "iterating"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "four",
+      "five",
+      "may",
+      "their",
+      "up to"
+    ],
+    "examples": [
+      {
+        "text": "Each player who controls four or fewer lands may search their library for up to X basic land cards and put them onto the battlefield, where X is five minus the number of lands they control."
+      },
+      {
+        "text": "Draw a card. Each player who controls four or fewer lands may search their library for up to X basic land cards and put them onto the battlefield, where X is five minus the number of lands they control."
+      }
+    ],
+    "counterExamples": [
+      "Each player who controls three or fewer lands may search their library for up to X basic land cards and put them onto the battlefield, where X is five minus the number of lands they control.",
+      "Each player who controls four or fewer creatures may search their library for up to X basic land cards and put them onto the battlefield, where X is five minus the number of lands they control.",
+      "Each player who controls four or fewer lands may search their library for up to X basic land cards and put them onto the battlefield tapped, where X is five minus the number of lands they control."
+    ]
+  }
+]

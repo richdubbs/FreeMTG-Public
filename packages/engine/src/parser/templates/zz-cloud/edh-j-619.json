@@ -1,0 +1,208 @@
+[
+  {
+    "id": "rst.edhj619.cast.self.combatYourTurnBeforeBlockers",
+    "kind": "static",
+    "since": 619,
+    "status": "stable",
+    "cr": [
+      "CR 601.3",
+      "CR 101.2",
+      "CR 506.1",
+      "CR 508.1",
+      "CR 509.1",
+      "CR 102.1"
+    ],
+    "pattern": "cast ~ only during combat on your turn before blockers are declared",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack"
+      ],
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "self"
+          },
+          "mode": "onlyIf",
+          "action": "cast",
+          "when": {
+            "cond": "turnOf",
+            "whose": "you",
+            "step": [
+              "beginCombat",
+              "declareAttackers"
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "only",
+      "during"
+    ],
+    "examples": [
+      {
+        "text": "Cast Example Subject only during combat on your turn before blockers are declared.\nTarget creature you control gets +4/+0 until end of turn."
+      },
+      {
+        "text": "Cast Example Subject only during combat on your turn before blockers are declared.\nCreatures you control gain menace and haste until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "Cast Example Subject only during combat on an opponent's turn before blockers are declared.\nTarget creature you control gets +4/+0 until end of turn.",
+      "Cast Example Subject only during combat on your turn after blockers are declared.\nTarget creature you control gets +4/+0 until end of turn.",
+      "Cast Example Subject only during your turn before blockers are declared.\nTarget creature you control gets +4/+0 until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhj619.whenever.event.thisCombat",
+    "kind": "effect",
+    "since": 619,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 603.7",
+      "CR 603.7b",
+      "CR 603.7c",
+      "CR 506.1"
+    ],
+    "pattern": "whenever {e:Event} this combat , {x:Effects}",
+    "build": {
+      "op": "delay",
+      "when": {
+        "at": "event",
+        "event": "$e.0"
+      },
+      "do": "$x",
+      "duration": {
+        "d": "endOfCombat"
+      }
+    },
+    "consumes": [
+      "whenever",
+      "this combat"
+    ],
+    "examples": [
+      {
+        "text": "Draw a card. Whenever a creature attacks and isn't blocked this combat, you gain 1 life."
+      },
+      {
+        "text": "Draw a card. Whenever a creature you control deals combat damage to a player this combat, investigate."
+      }
+    ],
+    "counterExamples": [
+      "Draw a card. Whenever a creature attacks and isn't blocked, you gain 1 life.",
+      "Draw a card. Whenever a creature attacks and isn't blocked this turn, you gain 1 life.",
+      "Draw a card. Whenever a creature attacks and isn't blocked next combat, you gain 1 life."
+    ]
+  },
+  {
+    "id": "eff.edhj619.swapBlocks.blockers",
+    "kind": "effect",
+    "since": 619,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 509.1h",
+      "CR 506.4",
+      "CR 509.3",
+      "CR 115.1"
+    ],
+    "pattern": "choose two target blocking creatures controlled by the same opponent . if each of those creatures could block all creatures that the other is blocking , remove both of them from combat . each one then blocks all creatures the other was blocking",
+    "build": {
+      "op": "swapBlocks",
+      "what": {
+        "ref": "target",
+        "id": "",
+        "$target": {
+          "kind": "object",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "blocking": true,
+            "controller": "opponent"
+          },
+          "min": 2,
+          "max": 2,
+          "text": "two target blocking creatures controlled by the same opponent",
+          "sameController": true
+        }
+      },
+      "side": "blockers"
+    },
+    "consumes": [
+      "each",
+      "other",
+      "all",
+      "if",
+      "then",
+      "same",
+      "those",
+      "both"
+    ],
+    "examples": [
+      {
+        "text": "{1}, {T}: Choose two target blocking creatures controlled by the same opponent. If each of those creatures could block all creatures that the other is blocking, remove both of them from combat. Each one then blocks all creatures the other was blocking."
+      }
+    ],
+    "counterExamples": [
+      "{1}, {T}: Choose two target blocking creatures controlled by the same opponent. If each of those creatures could block all creatures that the other is blocking, remove both of them from combat.",
+      "{1}, {T}: Choose two target blocking creatures controlled by the same opponent. If each of those creatures could block all creatures that the other is blocking, remove one of them from combat. Each one then blocks all creatures the other was blocking.",
+      "{T}: Choose two target attacking creatures controlled by the same opponent. If each of those creatures could block all creatures that the other is blocking, remove both of them from combat. Each one then blocks all creatures the other was blocking."
+    ]
+  },
+  {
+    "id": "eff.edhj619.swapBlocks.attackers",
+    "kind": "effect",
+    "since": 619,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 509.1h",
+      "CR 509.1a",
+      "CR 115.1"
+    ],
+    "pattern": "choose two target blocked attacking creatures . if each of those creatures could be blocked by all creatures that the other is blocked by , each creature that's blocking exactly one of those attacking creatures stops blocking it and is blocking the other attacking creature",
+    "build": {
+      "op": "swapBlocks",
+      "what": {
+        "ref": "target",
+        "id": "",
+        "$target": {
+          "kind": "object",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "attacking": true,
+            "blocked": true
+          },
+          "min": 2,
+          "max": 2,
+          "text": "two target blocked attacking creatures"
+        }
+      },
+      "side": "attackers"
+    },
+    "consumes": [
+      "each",
+      "other",
+      "all",
+      "if",
+      "exactly one",
+      "those"
+    ],
+    "examples": [
+      {
+        "text": "{1}, {T}: Choose two target blocked attacking creatures. If each of those creatures could be blocked by all creatures that the other is blocked by, each creature that's blocking exactly one of those attacking creatures stops blocking it and is blocking the other attacking creature."
+      }
+    ],
+    "counterExamples": [
+      "{1}, {T}: Choose two target blocked attacking creatures. If each of those creatures could be blocked by all creatures that the other is blocked by, each creature that's blocking exactly one of those attacking creatures stops blocking it.",
+      "{1}, {T}: Choose two target blocked attacking creatures. If either of those creatures could be blocked by all creatures that the other is blocked by, each creature that's blocking exactly one of those attacking creatures stops blocking it and is blocking the other attacking creature.",
+      "{1}, {T}: Choose two target blocking creatures. If each of those creatures could be blocked by all creatures that the other is blocked by, each creature that's blocking exactly one of those attacking creatures stops blocking it and is blocking the other attacking creature."
+    ]
+  }
+]

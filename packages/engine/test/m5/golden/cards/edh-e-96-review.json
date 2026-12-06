@@ -1,0 +1,279 @@
+[
+ {
+  "card": "Cannibalize",
+  "expect": "full",
+  "verified": "edh-e-96 review, by hand against the Oracle text and the rules cited (eff.stdeoe.choose.targets, eff.edhe96.exileOneOf.countersOnOther; CR 115.1, 110.2, 406.1, 608.2d, 608.2c, 122.1): two target creatures controlled by the same player (one controller for both); the caster chooses one of them and exiles it; two +1/+1 counters go on the other.",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "spell",
+      "text": "Choose two target creatures controlled by the same player. Exile one of those creatures and put two +1/+1 counters on the other.",
+      "src": [
+       0
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "effect": {
+       "targets": [
+        {
+         "id": "t0",
+         "kind": "object",
+         "min": 2,
+         "max": 2,
+         "text": "two target creatures controlled by the same player",
+         "filter": {
+          "types": [
+           "Creature"
+          ]
+         },
+         "sameController": true
+        }
+       ],
+       "steps": [
+        {
+         "op": "chooseObjects",
+         "who": {
+          "ref": "you"
+         },
+         "from": {
+          "ref": "each",
+          "filter": {
+           "is": {
+            "ref": "target",
+            "id": "t0"
+           }
+          }
+         },
+         "min": 1,
+         "max": 1,
+         "as": "chosen"
+        },
+        {
+         "op": "move",
+         "what": {
+          "ref": "bound",
+          "name": "chosen"
+         },
+         "to": {
+          "zone": "exile"
+         }
+        },
+        {
+         "op": "putCounters",
+         "on": {
+          "ref": "each",
+          "filter": {
+           "is": {
+            "ref": "target",
+            "id": "t0"
+           },
+           "not": {
+            "is": {
+             "ref": "bound",
+             "name": "chosen"
+            }
+           }
+          }
+         },
+         "kind": "+1/+1",
+         "count": 2
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Retribution",
+  "expect": "full",
+  "verified": "edh-e-96 review, by hand against the Oracle text and the rules cited (eff.stdeoe.choose.targets, eff.edhe96.player.choosesAndSacrifices.oneOf, eff.edhe96.counters.put.rest; CR 115.1, 110.2, 701.21a, 608.2d, 608.2c, 122.1): two target creatures controlled by the same opponent; that player chooses one and sacrifices it; a -1/-1 counter goes on the other.",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "spell",
+      "text": "Choose two target creatures controlled by the same opponent. That player chooses and sacrifices one of those creatures. Put a -1/-1 counter on the other.",
+      "src": [
+       0
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "effect": {
+       "targets": [
+        {
+         "id": "t0",
+         "kind": "object",
+         "min": 2,
+         "max": 2,
+         "text": "two target creatures controlled by the same opponent",
+         "filter": {
+          "types": [
+           "Creature"
+          ],
+          "controller": "opponent"
+         },
+         "sameController": true
+        }
+       ],
+       "steps": [
+        {
+         "op": "chooseObjects",
+         "who": {
+          "ref": "controllerOf",
+          "object": {
+           "ref": "target",
+           "id": "t0"
+          }
+         },
+         "from": {
+          "ref": "each",
+          "filter": {
+           "is": {
+            "ref": "target",
+            "id": "t0"
+           }
+          }
+         },
+         "min": 1,
+         "max": 1,
+         "as": "chosen"
+        },
+        {
+         "op": "sacrifice",
+         "what": {
+          "ref": "bound",
+          "name": "chosen"
+         },
+         "byControllers": true
+        },
+        {
+         "op": "putCounters",
+         "on": {
+          "ref": "each",
+          "filter": {
+           "is": {
+            "ref": "target",
+            "id": "t0"
+           },
+           "not": {
+            "is": {
+             "ref": "bound",
+             "name": "chosen"
+            }
+           }
+          }
+         },
+         "kind": "-1/-1",
+         "count": 1
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Ashling the Pilgrim",
+  "expect": "full",
+  "verified": "edh-e-96 review, by hand against the Oracle text and the rules cited (eff.counters.put, cond.if, eff.counters.remove.all, eff.t8.damage.eachAndPlayers; lowering quantities.ts#branchRemovalAmount; CR 122.1, 602.2, 608.2c, 608.2h, 120.3): put a +1/+1 counter on it; if this is the third resolution of this ability this turn, remove all +1/+1 counters and deal that much damage (the counters removed) to each creature and each player.",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "activated",
+      "text": "{1}{R}: Put a +1/+1 counter on ~. If this is the third time this ability has resolved this turn, remove all +1/+1 counters from ~, and it deals that much damage to each creature and each player.",
+      "src": [
+       0
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "cost": {
+       "mana": [
+        {
+         "kind": "generic",
+         "amount": 1
+        },
+        {
+         "kind": "colored",
+         "color": "R"
+        }
+       ]
+      },
+      "effect": {
+       "targets": [],
+       "steps": [
+        {
+         "op": "putCounters",
+         "on": {
+          "ref": "self"
+         },
+         "kind": "+1/+1",
+         "count": 1
+        },
+        {
+         "op": "if",
+         "cond": {
+          "cond": "compare",
+          "left": {
+           "q": "resolvedThisTurn"
+          },
+          "op": "==",
+          "right": 3
+         },
+         "then": [
+          {
+           "op": "removeCounters",
+           "from": {
+            "ref": "self"
+           },
+           "kind": "+1/+1",
+           "count": "all",
+           "as": "removecounters"
+          },
+          {
+           "op": "damage",
+           "source": {
+            "ref": "self"
+           },
+           "to": {
+            "ref": "each",
+            "filter": {
+             "types": [
+              "Creature"
+             ]
+            }
+           },
+           "amount": {
+            "q": "countersRemoved",
+            "step": "removecounters"
+           },
+           "also": [
+            {
+             "to": {
+              "ref": "each",
+              "who": "player"
+             },
+             "amount": {
+              "q": "countersRemoved",
+              "step": "removecounters"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

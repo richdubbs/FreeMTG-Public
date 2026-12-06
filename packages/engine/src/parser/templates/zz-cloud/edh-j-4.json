@@ -1,0 +1,87 @@
+[
+  {
+    "id": "abl.edhj4.pregame.reveal.eachOpponentFirstSpell.counterUnlessPays",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 103.6",
+      "CR 103.6b",
+      "CR 603.7",
+      "CR 603.7a",
+      "CR 701.6a",
+      "CR 118.12",
+      "CR 113.6"
+    ],
+    "pattern": "you may reveal ~ from your opening hand . if you do , when each opponent casts their first spell of the game , counter that spell unless that player pays {m:ManaCost}",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "hand"
+      ],
+      "effects": [
+        {
+          "s": "pregame",
+          "action": "reveal",
+          "optional": true,
+          "perOpponent": true,
+          "then": [
+            {
+              "op": "delay",
+              "when": {
+                "at": "event",
+                "event": {
+                  "ev": "cast",
+                  "player": "opponent"
+                }
+              },
+              "do": [
+                {
+                  "op": "pay",
+                  "who": {
+                    "ref": "event",
+                    "role": "player"
+                  },
+                  "cost": {
+                    "mana": "$m"
+                  },
+                  "else": [
+                    {
+                      "op": "counter",
+                      "what": {
+                        "ref": "event",
+                        "role": "spell"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "may",
+      "when",
+      "each",
+      "unless",
+      "first"
+    ],
+    "examples": [
+      {
+        "text": "You may reveal ~ from your opening hand. If you do, when each opponent casts their first spell of the game, counter that spell unless that player pays {2}."
+      },
+      {
+        "text": "You may reveal this card from your opening hand. If you do, when each opponent casts their first spell of the game, counter that spell unless that player pays {3}."
+      }
+    ],
+    "counterExamples": [
+      "You may reveal ~ from your opening hand. If you do, when each opponent casts their first spell of the game, counter that spell unless you pay {1}.",
+      "You may reveal ~ from your opening hand. If you do, when each opponent casts their first spell of the turn, counter that spell unless that player pays {1}.",
+      "You may reveal ~ from your hand. If you do, when each opponent casts their first spell of the game, counter that spell unless that player pays {1}.",
+      "You may reveal ~ from your opening hand. If you do, when you cast your first spell of the game, counter that spell unless that player pays {1}."
+    ]
+  }
+]

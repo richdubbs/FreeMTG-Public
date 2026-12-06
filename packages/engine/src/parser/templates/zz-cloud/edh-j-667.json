@@ -1,0 +1,196 @@
+[
+  {
+    "id": "eff.edhj667.sectors.blockedOnlySameSector",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 702.158",
+      "CR 607.2d",
+      "CR 608.2d",
+      "CR 509.1b",
+      "CR 611.2a"
+    ],
+    "pattern": "creatures in each sector can be blocked this turn only by creatures in the same sector",
+    "build": [
+      {
+        "op": "assignSectors"
+      },
+      {
+        "op": "effect",
+        "duration": {
+          "d": "endOfTurn"
+        },
+        "effects": [
+          {
+            "s": "restrict",
+            "subject": {
+              "ref": "each",
+              "filter": {
+                "types": [
+                  "Creature"
+                ]
+              }
+            },
+            "mode": "cant",
+            "action": "beBlocked",
+            "sameSector": true
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "this turn",
+      "each",
+      "only",
+      "same"
+    ],
+    "examples": [
+      {
+        "text": "Draw a card. Creatures in each sector can be blocked this turn only by creatures in the same sector."
+      },
+      {
+        "text": "Creatures in each sector can be blocked this turn only by creatures in the same sector. You gain 1 life."
+      }
+    ],
+    "counterExamples": [
+      "Creatures in each sector can be blocked this turn only by creatures in another sector.",
+      "Creatures in each sector can't be blocked this turn by creatures in the same sector.",
+      "Creatures in each sector can be blocked only by creatures in the same sector.",
+      "Creatures in each sector can be blocked this turn only by creatures you control in the same sector."
+    ]
+  },
+  {
+    "id": "eff.edhj667.sectors.counterEachInChosen",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 702.158",
+      "CR 607.2d",
+      "CR 608.2d",
+      "CR 122.1"
+    ],
+    "pattern": "put a +1/+1 counter on each creature in the sector of your choice",
+    "build": [
+      {
+        "op": "assignSectors"
+      },
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "option",
+        "options": [
+          "alpha",
+          "beta",
+          "gamma"
+        ],
+        "as": "sector",
+        "link": "sector"
+      },
+      {
+        "op": "putCounters",
+        "on": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "chosen": {
+              "link": "sector",
+              "quality": "sector"
+            }
+          }
+        },
+        "kind": "+1/+1",
+        "count": 1
+      }
+    ],
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "Draw a card. Put a +1/+1 counter on each creature in the sector of your choice."
+      },
+      {
+        "text": "Put a +1/+1 counter on each creature in the sector of your choice. You gain 1 life."
+      }
+    ],
+    "counterExamples": [
+      "Put a +1/+1 counter on each creature in each sector of your choice.",
+      "Put a +1/+1 counter on each creature you control in the sector of your choice.",
+      "Put a +1/+1 counter on each creature in the sector of an opponent's choice.",
+      "Put two +1/+1 counters on each creature in the sector of your choice."
+    ]
+  },
+  {
+    "id": "eff.edhj667.sectors.destroyEachInChosen",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 702.158",
+      "CR 607.2d",
+      "CR 608.2d",
+      "CR 701.8a"
+    ],
+    "pattern": "destroy all creatures in the sector of your choice",
+    "build": [
+      {
+        "op": "assignSectors"
+      },
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "option",
+        "options": [
+          "alpha",
+          "beta",
+          "gamma"
+        ],
+        "as": "sector",
+        "link": "sector"
+      },
+      {
+        "op": "destroy",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "chosen": {
+              "link": "sector",
+              "quality": "sector"
+            }
+          }
+        }
+      }
+    ],
+    "consumes": [
+      "all"
+    ],
+    "examples": [
+      {
+        "text": "Draw a card. Destroy all creatures in the sector of your choice."
+      },
+      {
+        "text": "Destroy all creatures in the sector of your choice. You gain 1 life."
+      }
+    ],
+    "counterExamples": [
+      "Destroy all creatures in each sector of your choice.",
+      "Destroy all creatures you control in the sector of your choice.",
+      "Destroy all creatures in the sector of an opponent's choice.",
+      "Destroy all creatures in the sector of your choice. They can't be regenerated."
+    ]
+  }
+]

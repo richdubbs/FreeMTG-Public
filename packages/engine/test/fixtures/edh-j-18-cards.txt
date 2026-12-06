@@ -1,0 +1,4 @@
+# edh-j-18 (Commander worker 18; test/cloud/edh-j-18, golden edh-j-18-review.json): "that target" of any target and a flashback cost with "X can't be 0", the last chosen color, the same-name condition of a counter trigger, an untap replacement that removes counters
+Light Up the Night
+Bazaar of Wonders
+Freyalise's Winds

@@ -1,0 +1,214 @@
+[
+ {
+  "id": "sta.edhj727.draftOnly.instantSorcery",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "before you shuffle your deck to start the game , you may reveal ~ from your deck and exile an instant or sorcery card you drafted that isn't in your deck",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "before you shuffle your deck to start the game, you may reveal ~ from your deck and exile an instant or sorcery card you drafted that isn't in your deck"
+  },
+  "consumes": [
+   "may"
+  ],
+  "examples": [
+   {
+    "text": "Before you shuffle your deck to start the game, you may reveal ~ from your deck and exile an instant or sorcery card you drafted that isn't in your deck."
+   },
+   {
+    "text": "Before you shuffle your deck to start the game, you may reveal ~ from your deck and exile an instant or sorcery card you drafted that isn't in your deck.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "Before you shuffle your deck to start the game, you may reveal ~ from your deck and exile an instant or sorcery card you drafted that isn't in your deck twice.",
+   "Before you shuffle your deck to start the game, you may reveal ~ from your deck and exile a land card you drafted that isn't in your deck.",
+   "Flying\nBefore you shuffle your deck to start the game, you may reveal ~ from your deck and exile an instant or sorcery card you drafted that isn't in your deck."
+  ]
+ },
+ {
+  "id": "sta.edhj727.draftOnly.creature",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "before you shuffle your deck to start the game , you may reveal ~ from your deck and exile a creature card you drafted that isn't in your deck",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "before you shuffle your deck to start the game, you may reveal ~ from your deck and exile a creature card you drafted that isn't in your deck"
+  },
+  "consumes": [
+   "may"
+  ],
+  "examples": [
+   {
+    "text": "Before you shuffle your deck to start the game, you may reveal ~ from your deck and exile a creature card you drafted that isn't in your deck."
+   },
+   {
+    "text": "Before you shuffle your deck to start the game, you may reveal ~ from your deck and exile a creature card you drafted that isn't in your deck.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "Before you shuffle your deck to start the game, you may reveal ~ from your deck and exile a creature card you drafted that isn't in your deck twice.",
+   "Before you shuffle your deck to start the game, you may reveal ~ from your deck and exile a land card you drafted that isn't in your deck.",
+   "Flying\nBefore you shuffle your deck to start the game, you may reveal ~ from your deck and exile a creature card you drafted that isn't in your deck."
+  ]
+ },
+ {
+  "id": "sta.edhj727.draftOnly.threeCreatures",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "before you shuffle your deck to start the game , you may reveal ~ from your deck and exile three or more creature cards you drafted that aren't in your deck",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "before you shuffle your deck to start the game, you may reveal ~ from your deck and exile three or more creature cards you drafted that aren't in your deck"
+  },
+  "consumes": [
+   "may"
+  ],
+  "examples": [
+   {
+    "text": "Before you shuffle your deck to start the game, you may reveal ~ from your deck and exile three or more creature cards you drafted that aren't in your deck."
+   },
+   {
+    "text": "Before you shuffle your deck to start the game, you may reveal ~ from your deck and exile three or more creature cards you drafted that aren't in your deck.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "Before you shuffle your deck to start the game, you may reveal ~ from your deck and exile three or more creature cards you drafted that aren't in your deck twice.",
+   "Before you shuffle your deck to start the game, you may reveal ~ from your deck and exile two or more creature cards you drafted that aren't in your deck.",
+   "Flying\nBefore you shuffle your deck to start the game, you may reveal ~ from your deck and exile three or more creature cards you drafted that aren't in your deck."
+  ]
+ },
+ {
+  "id": "eff.edhj727.copyCast",
+  "kind": "effect",
+  "since": 10,
+  "priority": 1,
+  "status": "stable",
+  "subject": "none",
+  "cr": [
+   "CR 113.6n",
+   "CR 400.7"
+  ],
+  "pattern": "copy a card you exiled with cards named ( ~ | {nm:Name} ) . you may cast the copy without paying its mana cost",
+  "build": {
+   "op": "action",
+   "action": "castDraftExiledCopy",
+   "who": {
+    "ref": "you"
+   }
+  },
+  "needs": [
+   "action:castDraftExiledCopy"
+  ],
+  "examples": [
+   {
+    "text": "When this creature enters, copy a card you exiled with cards named ~. You may cast the copy without paying its mana cost."
+   },
+   {
+    "text": "Copy a card you exiled with cards named ~. You may cast the copy without paying its mana cost."
+   }
+  ],
+  "counterExamples": [
+   "When this creature enters, copy a card you exiled with cards named ~.",
+   "When this creature enters, copy a card you exiled with cards named ~. You may cast the copy.",
+   "When this creature enters, copy a card you exiled with cards named ~. You may cast the copy by paying its mana cost.",
+   "When this creature enters, copy a card an opponent exiled with cards named ~. You may cast the copy without paying its mana cost."
+  ],
+  "consumes": [
+   "may"
+  ]
+ },
+ {
+  "id": "eff.edhj727.tokenCopy",
+  "kind": "effect",
+  "since": 10,
+  "priority": 1,
+  "status": "stable",
+  "subject": "none",
+  "cr": [
+   "CR 113.6n",
+   "CR 400.7"
+  ],
+  "pattern": "create a token that's a copy of a card you exiled with cards named ( ~ | {nm:Name} )",
+  "build": {
+   "op": "action",
+   "action": "tokenDraftExiledCopy",
+   "who": {
+    "ref": "you"
+   }
+  },
+  "needs": [
+   "action:tokenDraftExiledCopy"
+  ],
+  "examples": [
+   {
+    "text": "When this creature enters, create a token that's a copy of a card you exiled with cards named ~."
+   },
+   {
+    "text": "Create a token that's a copy of a card you exiled with cards named ~."
+   }
+  ],
+  "counterExamples": [
+   "When this creature enters, create two tokens that are copies of a card you exiled with cards named ~.",
+   "When this creature enters, create a token that's a copy of a card an opponent exiled with cards named ~.",
+   "When this creature enters, create a token that's a copy of a card you exiled."
+  ]
+ },
+ {
+  "id": "eff.edhj727.becomeCopy",
+  "kind": "effect",
+  "since": 10,
+  "priority": 1,
+  "status": "stable",
+  "subject": "none",
+  "cr": [
+   "CR 113.6n",
+   "CR 400.7"
+  ],
+  "pattern": "choose a card at random you exiled with cards named ( ~ | {nm:Name} ) . ~ becomes a copy of that card , except it has this ability",
+  "build": {
+   "op": "action",
+   "action": "becomeDraftExiledCopy",
+   "who": {
+    "ref": "you"
+   }
+  },
+  "needs": [
+   "action:becomeDraftExiledCopy"
+  ],
+  "examples": [
+   {
+    "text": "{1}{R}: Choose a card at random you exiled with cards named ~. ~ becomes a copy of that card, except it has this ability."
+   },
+   {
+    "text": "{2}: Choose a card at random you exiled with cards named ~. ~ becomes a copy of that card, except it has this ability."
+   }
+  ],
+  "counterExamples": [
+   "{1}{R}: Choose a card at random you exiled with cards named ~. ~ becomes a copy of that card.",
+   "{1}{R}: Choose a card you exiled with cards named ~. ~ becomes a copy of that card, except it has this ability.",
+   "{1}{R}: Choose a card at random you exiled with cards named ~. ~ becomes a copy of that card, except it has flying."
+  ],
+  "consumes": [
+   "random",
+   "except"
+  ]
+ }
+]

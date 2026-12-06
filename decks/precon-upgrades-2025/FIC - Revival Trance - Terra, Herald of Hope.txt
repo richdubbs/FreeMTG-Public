@@ -1,0 +1,103 @@
+// Terra, Herald of Hope — Revival Trance Upgraded
+// Format: Commander
+// Cover: Terra, Herald of Hope
+// Notes: Mills cards each combat and reanimates high-utility creatures with power 3 or less whenever Terra connects in the air. Duelist's Heritage doubles triggers while Karmic Guide, Priest of Fell Rites, and aristocrat drain engines bury opponents in continuous card advantage and damage.
+
+Commander
+1 Terra, Herald of Hope
+
+Main
+1 Accursed Marauder
+1 Altar of Dementia
+1 Anger
+1 Anguished Unmaking
+1 Apprentice Necromancer
+1 Arcane Signet
+1 Arid Mesa
+1 Banon, the Returners' Leader
+1 Battlefield Forge
+1 Bitter Triumph
+1 Black Market Connections
+1 Blasphemous Act
+1 Blood Artist
+1 Blood Crypt
+1 Bloodstained Mire
+1 Bojuka Bog
+1 Boros Charm
+1 Caves of Koilos
+1 City of Brass
+1 Clever Concealment
+1 Combustible Gearhulk
+1 Command Tower
+1 Corpse Knight
+1 Cruel Celebrant
+1 Dauthi Voidwalker
+1 Deep Gnome Terramancer
+1 Delney, Streetwise Lookout
+1 Doomed Necromancer
+1 Duelist's Heritage
+1 Eiganjo, Seat of the Empire
+1 Enduring Innocence
+1 Esper Sentinel
+1 Exotic Orchard
+1 Extraction Specialist
+1 Faithless Looting
+1 Fell the Profane // Fell Mire
+1 Fellwar Stone
+1 Flayer of the Hatebound
+1 Gau, Feral Youth
+1 Generous Gift
+1 Godless Shrine
+1 Grim Haruspex
+1 Haunted Ridge
+1 High Market
+1 Karmic Guide
+1 Key to the City
+1 Knight of the White Orchid
+1 Living Death
+1 Locke, Treasure Hunter
+1 Loran of the Third Path
+1 Loyal Warhound
+1 Luxury Suite
+1 Malakir Rebirth // Malakir Mire
+1 Mana Confluence
+1 Marionette Apprentice
+1 Marsh Flats
+1 Mayhem Devil
+1 Midnight Reaper
+1 Mind Stone
+1 Morbid Opportunist
+2 Mountain
+1 Night's Whisper
+1 Path to Exile
+3 Plains
+1 Priest of Fell Rites
+1 Reconnaissance
+1 Reflecting Pool
+1 Rogue's Passage
+1 Sacred Foundry
+1 Savai Triome
+1 Sepulchral Primordial
+1 Shattered Sanctum
+1 Shizo, Death's Storehouse
+1 Skullclamp
+1 Skyclave Apparition
+1 Sol Ring
+1 Solemn Simulacrum
+1 Spectator Seating
+1 Stitcher's Supplier
+1 Stroke of Midnight
+1 Sulfurous Springs
+1 Sun Titan
+1 Sundering Eruption // Volcanic Fissure
+1 Sundown Pass
+3 Swamp
+1 Swords to Plowshares
+1 Takenuma, Abandoned Mire
+1 Talisman of Conviction
+1 Talisman of Hierarchy
+1 Talisman of Indulgence
+1 Tocasia's Welcome
+1 Toxic Deluge
+1 Vault of Champions
+1 Welcoming Vampire

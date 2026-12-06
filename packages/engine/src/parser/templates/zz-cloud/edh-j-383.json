@@ -1,0 +1,75 @@
+[
+  {
+    "id": "eff.edhj383.chooseAtRandom.thisAuraCanEnchant.returnAttached",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2d",
+      "CR 303.4a",
+      "CR 303.4f",
+      "CR 702.5a"
+    ],
+    "pattern": "choose a {f:Filter} at random ~ can enchant . return ~ to the battlefield attached to that creature",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$f"
+            ],
+            "enchantableBy": {
+              "ref": "self",
+              "moved": true
+            }
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "random": true,
+        "as": "chosen"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "self",
+          "moved": true
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          },
+          "attachedTo": {
+            "ref": "bound",
+            "name": "chosen"
+          }
+        }
+      }
+    ],
+    "consumes": [
+      "choose",
+      "random"
+    ],
+    "examples": [
+      {
+        "text": "Whenever enchanted creature dies, choose a creature at random this Aura can enchant. Return this card to the battlefield attached to that creature."
+      },
+      {
+        "text": "Whenever a creature you control dies, choose a creature at random this Aura can enchant. Return this card to the battlefield attached to that creature."
+      }
+    ],
+    "counterExamples": [
+      "Whenever enchanted creature dies, choose a creature at random this Aura can enchant. Return this card to your hand.",
+      "Whenever enchanted creature dies, choose a creature this Aura can enchant. Return this card to the battlefield attached to that creature.",
+      "Whenever enchanted creature dies, choose a creature at random. Return this card to the battlefield attached to that creature.",
+      "Whenever enchanted creature dies, choose a green creature at random this Aura can enchant. Return this card to the battlefield attached to that creature."
+    ]
+  }
+]

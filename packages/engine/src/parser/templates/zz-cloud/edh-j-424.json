@@ -1,0 +1,43 @@
+[
+  {
+    "id": "rep.edhj424.opponentLandEnters.atLeastAsManyLands.sacrificeOne",
+    "kind": "static",
+    "since": 424,
+    "status": "stable",
+    "cr": ["CR 614.1a", "CR 614.6", "CR 701.21a", "CR 305.1"],
+    "pattern": "if an opponent who controls at least as many lands as you do would put a land onto the battlefield , that player instead puts that land onto the battlefield then sacrifices a land of their choice",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": { "ev": "zoneChange", "subject": { "types": ["Land"], "controller": "opponent" }, "to": "battlefield" },
+          "condition": {
+            "cond": "compare",
+            "left": { "q": "count", "of": { "ref": "each", "filter": { "types": ["Land"], "controller": { "ref": "controllerOf", "object": { "ref": "event", "role": "subject" } } } } },
+            "op": ">=",
+            "right": { "q": "count", "of": { "ref": "each", "filter": { "types": ["Land"], "controller": "you" } } }
+          },
+          "body": {
+            "b": "modify",
+            "destination": { "zone": "battlefield", "controller": "owner" },
+            "then": {
+              "as": "moved",
+              "do": [{ "op": "sacrificeChoice", "who": { "ref": "controllerOf", "object": { "ref": "bound", "name": "moved" } }, "filter": { "types": ["Land"] }, "count": 1 }]
+            }
+          }
+        }
+      ]
+    },
+    "consumes": ["if", "would", "instead", "then", "at least"],
+    "examples": [
+      { "text": "If an opponent who controls at least as many lands as you do would put a land onto the battlefield, that player instead puts that land onto the battlefield then sacrifices a land of their choice." },
+      { "text": "If an opponent who controls at least as many lands as you do would put a land onto the battlefield, that player instead puts that land onto the battlefield then sacrifices a land of their choice.\nFlying" }
+    ],
+    "counterExamples": [
+      "If an opponent who controls at least as many lands as you do would put a land onto the battlefield, that player instead puts that land onto the battlefield then sacrifices a creature of their choice.",
+      "If an opponent who controls more lands than you do would put a land onto the battlefield, that player instead puts that land onto the battlefield then sacrifices a land of their choice.",
+      "If an opponent who controls at least as many lands as you do would put a land onto the battlefield, that player instead puts that land onto the battlefield then sacrifices two lands of their choice."
+    ]
+  }
+]

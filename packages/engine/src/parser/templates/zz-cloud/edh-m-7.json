@@ -1,0 +1,143 @@
+[
+  {
+    "id": "eff.edhm7.distributeStickers.art2",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 123.1",
+      "CR 123.3",
+      "CR 123.3c"
+    ],
+    "consumes": [
+      "up to"
+    ],
+    "pattern": "distribute up to two art stickers among one or two {f:Filter} you own",
+    "build": {
+      "op": "distributeStickers",
+      "who": {
+        "ref": "you"
+      },
+      "max": 2,
+      "sticker": "art",
+      "among": {
+        "anyOf": [
+          "$f"
+        ],
+        "owner": "you"
+      }
+    },
+    "examples": [
+      {
+        "text": "When ~ dies, distribute up to two art stickers among one or two creatures you own."
+      },
+      {
+        "text": "At the beginning of your upkeep, distribute up to two art stickers among one or two artifacts you own."
+      }
+    ],
+    "counterExamples": [
+      "When ~ dies, distribute up to three art stickers among one or two creatures you own.",
+      "When ~ dies, distribute up to two ability stickers among one or two creatures you own."
+    ]
+  },
+  {
+    "id": "sta.edhm7.hasAbilitiesOfAbilityStickers",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 123.1",
+      "CR 123.7",
+      "CR 613.1f"
+    ],
+    "pattern": "{o:Obj} has all abilities of ability stickers on {f:Filter}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 6,
+              "addStickerAbilitiesOf": {
+                "ref": "each",
+                "filter": "$f"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "all"
+    ],
+    "examples": [
+      {
+        "text": "~ has all abilities of ability stickers on creatures you control."
+      },
+      {
+        "text": "~ has all abilities of ability stickers on other permanents you own."
+      }
+    ],
+    "counterExamples": [
+      "~ has all abilities of power and toughness stickers on creatures you control.",
+      "~ has all activated abilities of ability stickers on creatures you control."
+    ]
+  },
+  {
+    "id": "sta.edhm7.hasAbilitiesOfAbilityStickers.two",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 123.1",
+      "CR 123.7",
+      "CR 613.1f"
+    ],
+    "pattern": "{o:Obj} has all abilities of ability stickers on {f:Filter} and {g:Filter}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 6,
+              "addStickerAbilitiesOf": {
+                "ref": "union",
+                "of": [
+                  {
+                    "ref": "each",
+                    "filter": "$f"
+                  },
+                  {
+                    "ref": "each",
+                    "filter": "$g"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "all"
+    ],
+    "examples": [
+      {
+        "text": "~ has all abilities of ability stickers on creatures you control and cards in your hand."
+      },
+      {
+        "text": "~ has all abilities of ability stickers on artifacts you own and cards in your graveyard."
+      }
+    ],
+    "counterExamples": [
+      "~ has all abilities of power and toughness stickers on creatures you control and cards in your graveyard.",
+      "~ has all activated abilities of ability stickers on creatures you control and cards in your graveyard."
+    ]
+  }
+]

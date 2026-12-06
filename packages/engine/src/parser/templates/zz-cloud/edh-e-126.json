@@ -1,0 +1,494 @@
+[
+  {
+    "id": "rep.edhe126.enters.choose.noncreatureNonlandCardName",
+    "kind": "static",
+    "cr": [
+      "CR 614.1c",
+      "CR 614.12",
+      "CR 614.12a",
+      "CR 607.2d",
+      "CR 201.3"
+    ],
+    "pattern": "as ~ enters , choose ( a | any ) noncreature , nonland card name",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "choose": [
+              {
+                "what": "cardName",
+                "link": "cardName",
+                "cardKind": "noncreatureNonland"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "As this creature enters, choose any noncreature, nonland card name."
+      },
+      {
+        "text": "As this artifact enters, choose any noncreature, nonland card name."
+      }
+    ],
+    "counterExamples": [
+      "As this creature enters, choose any nonland card name.",
+      "As this creature enters, choose two noncreature, nonland card names.",
+      "As this creature attacks, choose any noncreature, nonland card name."
+    ],
+    "status": "stable",
+    "since": 9
+  },
+  {
+    "id": "rep.edhe126.enters.choose.nonbasicLandCardName",
+    "kind": "static",
+    "cr": [
+      "CR 614.1c",
+      "CR 614.12",
+      "CR 614.12a",
+      "CR 607.2d",
+      "CR 201.3",
+      "CR 205.4"
+    ],
+    "pattern": "as ~ enters , choose ( a | any ) nonbasic land card name",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "choose": [
+              {
+                "what": "cardName",
+                "link": "cardName",
+                "cardKind": "nonbasicLand"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "As this creature enters, choose a nonbasic land card name."
+      },
+      {
+        "text": "As this creature enters, choose any nonbasic land card name."
+      }
+    ],
+    "counterExamples": [
+      "As this creature enters, choose a land card name.",
+      "As this creature enters, choose two nonbasic land card names.",
+      "As this creature attacks, choose a nonbasic land card name."
+    ],
+    "status": "stable",
+    "since": 9
+  },
+  {
+    "id": "sta.edhe126.spells.youCast.chosenName.less",
+    "kind": "static",
+    "cr": [
+      "CR 601.2f",
+      "CR 118.7",
+      "CR 201.3",
+      "CR 607.2d",
+      "CR 604.1"
+    ],
+    "pattern": "spells with ( the chosen name | that name ) you cast cost {m:ManaCost} less to cast",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "costMod",
+          "applies": {
+            "spells": {
+              "chosen": {
+                "link": "cardName",
+                "quality": "cardName"
+              }
+            },
+            "caster": "you"
+          },
+          "change": {
+            "kind": "reduce",
+            "generic": "$m.0.amount",
+            "floor": "zero"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "chosen"
+    ],
+    "priority": 1,
+    "examples": [
+      {
+        "text": "As this creature enters, choose any card name.\nSpells with that name you cast cost {1} less to cast."
+      },
+      {
+        "text": "As this artifact enters, choose any noncreature, nonland card name.\nSpells with the chosen name you cast cost {3} less to cast."
+      }
+    ],
+    "counterExamples": [
+      "As this creature enters, choose any card name.\nSpells with that name you cast cost {1} more to cast.",
+      "As this creature enters, choose any card name.\nSpells with that name your opponents cast cost {1} less to cast.",
+      "As this creature enters, choose any card name.\nSpells with that name you cast cost {1} less to cast this turn."
+    ],
+    "status": "stable",
+    "since": 9
+  },
+  {
+    "id": "sta.edhe126.opponentLands.chosenName.loseAll.gain",
+    "kind": "static",
+    "cr": [
+      "CR 205.3i",
+      "CR 305.7",
+      "CR 613.1d",
+      "CR 613.1f",
+      "CR 201.3",
+      "CR 607.2d",
+      "CR 604.1"
+    ],
+    "pattern": "lands your opponents control with ( the chosen name | that name ) lose all land types and abilities , and they gain {a:Abilities}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Land"
+              ],
+              "controller": "opponent",
+              "chosen": {
+                "link": "cardName",
+                "quality": "cardName"
+              }
+            }
+          },
+          "mods": [
+            {
+              "layer": 4,
+              "subtypes": {
+                "removeAll": "land"
+              }
+            },
+            {
+              "layer": 6,
+              "removeAll": true
+            },
+            {
+              "layer": 6,
+              "add": "$a"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "all",
+      "chosen"
+    ],
+    "examples": [
+      {
+        "text": "As this creature enters, choose any nonbasic land card name.\nLands your opponents control with the chosen name lose all land types and abilities, and they gain \"{T}: Add {C}.\""
+      },
+      {
+        "text": "As this artifact enters, choose any nonbasic land card name.\nLands your opponents control with that name lose all land types and abilities, and they gain \"{T}: Add one mana of any color.\""
+      }
+    ],
+    "counterExamples": [
+      "As this creature enters, choose any nonbasic land card name.\nLands you control with the chosen name lose all land types and abilities, and they gain \"{T}: Add {C}.\"",
+      "As this creature enters, choose any nonbasic land card name.\nLands your opponents control with the chosen name lose all land types, and they gain \"{T}: Add {C}.\"",
+      "As this creature enters, choose any nonbasic land card name.\nCreatures your opponents control with the chosen name lose all land types and abilities, and they gain \"{T}: Add {C}.\""
+    ],
+    "status": "stable",
+    "since": 9
+  },
+  {
+    "id": "eff.edhe126.opponents.cantCast.chosenName.dur",
+    "kind": "effect",
+    "cr": [
+      "CR 611.2a",
+      "CR 601.3",
+      "CR 201.3",
+      "CR 608.2h",
+      "CR 101.2"
+    ],
+    "pattern": "opponents can't cast {f:Filter} {d:Dur}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "each",
+            "who": "opponent"
+          },
+          "mode": "cant",
+          "action": "cast",
+          "other": "$f"
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "can't",
+      "chosen"
+    ],
+    "examples": [
+      {
+        "text": "Choose a card name. Opponents can't cast spells with the chosen name until the end of your next turn."
+      },
+      {
+        "text": "Choose a nonland card name. Opponents can't cast spells with that name this turn."
+      }
+    ],
+    "counterExamples": [
+      "Choose a nonland card name. Opponents can't cast spells with the chosen name.",
+      "Choose a nonland card name. Players can't cast spells with the chosen name until your next turn.",
+      "Choose a nonland card name. Opponents can't cast spells of the chosen color until your next turn."
+    ],
+    "status": "stable",
+    "since": 9
+  },
+  {
+    "id": "eff.edhe126.cantCastCantPlay.chosenName.dur",
+    "kind": "effect",
+    "cr": [
+      "CR 611.2a",
+      "CR 601.3",
+      "CR 305.1",
+      "CR 201.3",
+      "CR 608.2h",
+      "CR 101.2"
+    ],
+    "pattern": "{d:Dur} , {f:Filter} can't be cast and {g:Filter} can't be played",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "each",
+            "who": "player"
+          },
+          "mode": "cant",
+          "action": "cast",
+          "other": "$f"
+        },
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "each",
+            "who": "player"
+          },
+          "mode": "cant",
+          "action": "playLand",
+          "other": "$g"
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "can't",
+      "chosen"
+    ],
+    "examples": [
+      {
+        "text": "Choose a card name. Until end of turn, spells with that name can't be cast and lands with that name can't be played."
+      },
+      {
+        "text": "Choose a nonland card name. Until your next turn, spells with the chosen name can't be cast and lands with the chosen name can't be played. You gain 1 life."
+      }
+    ],
+    "counterExamples": [
+      "Choose a card name. Until end of turn, spells with that name can't be cast.",
+      "Choose a card name. Until end of turn, spells with that name can't be cast and lands with that name can't be activated.",
+      "Choose a card name. Spells with that name can't be cast and lands with that name can't be played."
+    ],
+    "status": "stable",
+    "since": 9
+  },
+  {
+    "id": "eff.edhe126.choose.cardNameOtherThanBasicLand",
+    "kind": "effect",
+    "cr": [
+      "CR 608.2d",
+      "CR 201.3",
+      "CR 607.2d",
+      "CR 205.4"
+    ],
+    "pattern": "choose a card name other than a basic land card name",
+    "build": {
+      "op": "chooseValue",
+      "who": {
+        "ref": "you"
+      },
+      "what": "cardName",
+      "as": "chosenCardName",
+      "link": "cardName",
+      "cardKind": "notBasicLandName"
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "Choose a card name other than a basic land card name. Exile all cards with that name from target player's graveyard."
+      },
+      {
+        "text": "When this artifact enters, choose a card name other than a basic land card name."
+      }
+    ],
+    "counterExamples": [
+      "Choose a card name.",
+      "Target opponent chooses a card name other than a basic land card name.",
+      "Choose two card names other than a basic land card name."
+    ],
+    "status": "stable",
+    "since": 9,
+    "consumes": [
+      "other"
+    ]
+  },
+  {
+    "id": "eff.edhe126.player.shuffles.thenCreates.foreach",
+    "kind": "effect",
+    "cr": [
+      "CR 701.24a",
+      "CR 111.1",
+      "CR 608.2c",
+      "CR 608.2h"
+    ],
+    "pattern": "{p:Player} shuffles , then creates ( a | an ) {t:TokenDesc} for each {f:Filter}",
+    "build": [
+      {
+        "op": "shuffle",
+        "who": "$p"
+      },
+      {
+        "op": "createToken",
+        "who": "$p",
+        "count": {
+          "q": "count",
+          "of": {
+            "ref": "each",
+            "filter": "$f"
+          }
+        },
+        "token": "$t"
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "Exile target artifact. Search its controller's graveyard, hand, and library for any number of cards with the same name as that artifact and exile them. That player shuffles, then creates a 2/2 black Zombie creature token for each card exiled from their hand this way."
+      },
+      {
+        "text": "Exile target creature. Search its controller's graveyard, hand, and library for any number of cards with the same name as that creature and exile them. That player shuffles, then creates a 1/1 white Spirit creature token for each card exiled from their hand this way."
+      }
+    ],
+    "counterExamples": [
+      "Exile target artifact. Search its controller's graveyard, hand, and library for any number of cards with the same name as that artifact and exile them. That player shuffles, then creates two 2/2 black Zombie creature tokens for each card exiled from their hand this way.",
+      "Exile target artifact. Search its controller's graveyard, hand, and library for any number of cards with the same name as that artifact and exile them. You shuffle, then create a 2/2 black Zombie creature token for each card exiled from their hand this way.",
+      "Exile target artifact. Search its controller's graveyard, hand, and library for any number of cards with the same name as that artifact and exile them. That player shuffles, then draws a card for each card exiled from their hand this way."
+    ],
+    "status": "stable",
+    "since": 9
+  },
+  {
+    "id": "rep.edhe126.damageToYou.bySource.redirectController",
+    "kind": "static",
+    "cr": [
+      "CR 614.9",
+      "CR 614.1a",
+      "CR 120.3",
+      "CR 112.1",
+      "CR 607.2d"
+    ],
+    "pattern": "if {f:Filter} would deal damage to you , it deals that damage to its controller instead",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "source": "$f",
+            "recipient": {
+              "player": "you"
+            }
+          },
+          "body": {
+            "b": "redirect",
+            "to": {
+              "ref": "controllerOf",
+              "object": {
+                "ref": "event",
+                "role": "source"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "would",
+      "instead"
+    ],
+    "examples": [
+      {
+        "text": "If an instant spell would deal damage to you, it deals that damage to its controller instead."
+      },
+      {
+        "text": "If a red sorcery spell would deal damage to you, it deals that damage to its controller instead."
+      }
+    ],
+    "counterExamples": [
+      "If an instant spell would deal damage to you, it deals that damage to you instead.",
+      "If an instant spell would deal damage to you, prevent that damage.",
+      "If an instant spell would deal damage to target player, it deals that damage to its controller instead."
+    ],
+    "status": "stable",
+    "since": 9
+  }
+]

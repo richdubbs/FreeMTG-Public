@@ -1,0 +1,3 @@
+[
+{"card":"Undiscovered Paradise","expect":"full","verified":"edh-j-301 review (EDHREC top 30,000, rank 17275, held-out), by hand against the Oracle text: a mana ability adding one mana of any color, then the land returns to its owner's hand during its controller's next untap step, as that player untaps (CR 502.3; eff.edhj301.returnSelf.nextUntap); made stable on this card: a design 6.9 deviation","faces":[{"abilities":[{"kind":"activated","text":"{T}: Add one mana of any color. During your next untap step, as you untap your permanents, return ~ to its owner's hand.","cost":{"tap":true},"effect":{"targets":[],"steps":[{"op":"addMana","who":{"ref":"you"},"units":[["W","U","B","R","G"]]},{"op":"returnSelfAtNextUntap"}]},"isMana":true}]}]}
+]

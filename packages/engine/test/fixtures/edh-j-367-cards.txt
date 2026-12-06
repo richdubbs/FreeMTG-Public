@@ -1,0 +1,2 @@
+# edh-j-367 (Commander effort, replacement worker K3; test/cloud/edh-j-367, golden edh-j-367-review.json): a static effect that continues until end of turn after its source leaves
+Titania's Song

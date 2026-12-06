@@ -1,0 +1,99 @@
+// Captain Kirk, Boldly Going — U.S.S. Enterprise Upgraded
+// Format: Commander
+// Cover: Captain Kirk, Boldly Going
+// Notes: Deploys Starfleet's Spacecraft fleet using Captain Kirk's enter and attack triggers to tutor Starship Enterprise and guarantee consistent basic land drops. Powers up Spacecraft charge counters through landfall and stationing, turning ships into +3/+3 flying titans that draw massive card advantage on combat damage.
+
+Commander
+1 Captain Kirk, Boldly Going
+
+Main
+1 Academy Ruins
+1 Arcane Signet
+1 Azusa, Lost but Seeking
+1 Bala Ged Recovery // Bala Ged Sanctuary
+1 Beast Within
+1 Boseiju, Who Endures
+1 Bountiful Promenade
+1 Brad Boimler, Eager Ensign
+1 Breeding Pool
+1 Buried Ruin
+1 Burgeoning
+1 Captain Jean-Luc Picard
+1 Chief Montgomery Scott
+1 Class-F Shuttlecraft
+1 Clever Concealment
+1 Command Tower
+1 Counterspell
+1 Deserted Beach
+1 Dolmen Gate
+1 Dovin's Veto
+1 Dreamroot Cascade
+1 Eiganjo, Seat of the Empire
+1 Enduring Innocence
+1 Enterprise NX-01
+1 Esper Sentinel
+1 Exotic Orchard
+1 Exploration
+1 Fabled Passage
+1 Farseek
+1 Flooded Strand
+4 Forest
+1 Generous Gift
+1 Hallowed Fountain
+1 Hemmer, Fixing What Is Broken
+1 Heroic Intervention
+4 Island
+1 Karn's Bastion
+1 Kirk, Man of Action
+1 Lightning Greaves
+1 Losheel, Clockwork Scholar
+1 Lotus Cobra
+1 Misty Rainforest
+1 Nature's Lore
+1 Otawara, Soaring City
+1 Overgrown Farmland
+1 Path to Exile
+4 Plains
+1 Pongify
+1 Pulsar Squadron Ace
+1 Reconnaissance
+1 Rejuvenating Springs
+1 Reliquary Tower
+1 Rishkar's Expertise
+1 Roaming Throne
+1 Romulan Bird-of-Prey
+1 Sakura-Tribe Scout
+1 Sea of Clouds
+1 Shamanic Revelation
+1 Shuttlecraft Galileo
+1 Sink into Stupor // Soporific Springs
+1 Sol Ring
+1 Spara's Headquarters
+1 Starship Enterprise
+1 Sulu, Heroic Helmsman
+1 Sulu, Space Swashbuckler
+1 Supreme Verdict
+1 Swan Song
+1 Swiftfoot Boots
+1 Swords to Plowshares
+1 Talisman of Curiosity
+1 Talisman of Progress
+1 Talisman of Unity
+1 Temple Garden
+1 Thought Monitor
+1 Three Visits
+1 Toski, Bearer of Secrets
+1 U.S.S. Discovery, at Black Alert
+1 U.S.S. Enterprise-A, Free Spirit
+1 U.S.S. Enterprise-C, Time-Tossed
+1 U.S.S. Enterprise-D, Galaxy-Class
+1 U.S.S. Enterprise-E, Sovereign
+1 U.S.S. Prometheus, Prototype
+1 U.S.S. Stargazer, Here and There
+1 U.S.S. Voyager, Lone Wanderer
+1 Unwinding Clock
+1 Walking Atlas
+1 Warp Core
+1 Welcoming Vampire
+1 Windswept Heath
+1 Zefram Cochrane, Warp Pioneer

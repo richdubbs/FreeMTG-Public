@@ -1,0 +1,85 @@
+[
+  {
+    "id": "cm.edhm10.additionalCost.chooseNumber",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 601.2b",
+      "CR 118.8",
+      "CR 607.2d",
+      "CR 107.1"
+    ],
+    "pattern": "as an additional cost to cast ~ , choose a number between {lo:Count} and {hi:Count}",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack"
+      ],
+      "effects": [
+        {
+          "s": "additionalCost",
+          "chooseNumber": {
+            "min": "$lo",
+            "max": "$hi",
+            "link": "chosenNumber"
+          },
+          "cost": {}
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "As an additional cost to cast ~, choose a number between 1 and 3.\n~ gets +2/+2 as long as you control a Goblin and a Wall."
+      },
+      {
+        "text": "As an additional cost to cast this spell, choose a number between 2 and 6."
+      }
+    ],
+    "counterExamples": [
+      "As an additional cost to cast ~, you may choose a number between 0 and 5.",
+      "As an additional cost to cast ~, choose a number greater than 2.",
+      "As an additional cost to cast ~, choose two numbers between 0 and 5.",
+      "As ~ enters, choose a number between 1 and 3."
+    ],
+    "consumes": [
+      "additional"
+    ]
+  },
+  {
+    "id": "sta.edhm10.echo.payZeroInstead",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 702.30a",
+      "CR 118.9"
+    ],
+    "pattern": "you may pay {0} rather than pay ( the | an ) echo cost for permanents you control",
+    "build": {
+      "s": "rule",
+      "rule": "echoPayZero"
+    },
+    "needs": [
+      "rulemod:echoPayZero"
+    ],
+    "consumes": [
+      "may",
+      "rather than"
+    ],
+    "examples": [
+      {
+        "text": "You may pay {0} rather than pay an echo cost for permanents you control."
+      },
+      {
+        "text": "~ gets +2/+2 as long as you control a Goblin and a Wall.\nYou may pay {0} rather than pay an echo cost for permanents you control."
+      }
+    ],
+    "counterExamples": [
+      "You may pay {1} rather than pay the echo cost for permanents you control.",
+      "You may pay {0} rather than pay the echo cost for permanents your opponents control.",
+      "You may pay {0} rather than pay the cumulative upkeep cost for permanents you control.",
+      "You may pay {0} rather than pay the echo cost for permanents you control unless it is blue."
+    ]
+  }
+]

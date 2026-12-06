@@ -1,0 +1,95 @@
+[
+  {
+    "id": "sta.edhj421.has.allActivatedOf.exceptMana",
+    "kind": "static",
+    "since": 10,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 613.1f",
+      "CR 605.1a"
+    ],
+    "pattern": "{o:Obj} has all activated abilities of [( all | each )] {f:Filter} except mana abilities",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 6,
+              "addActivatedOf": {
+                "ref": "each",
+                "filter": "$f"
+              },
+              "exceptMana": true
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "all",
+      "each",
+      "except"
+    ],
+    "examples": [
+      {
+        "text": "~ has all activated abilities of artifacts your opponents control except mana abilities."
+      },
+      {
+        "text": "~ has all activated abilities of each creature you control except mana abilities."
+      }
+    ],
+    "counterExamples": [
+      "~ has all activated abilities of artifacts your opponents control except loyalty abilities.",
+      "~ has all activated abilities of artifacts your opponents control except activated mana abilities.",
+      "~ has all activated abilities of artifacts your opponents control except mana abilities and loyalty abilities.",
+      "~ has all triggered abilities of artifacts your opponents control except mana abilities."
+    ]
+  },
+  {
+    "id": "sta.edhj421.manaOfAnyType.activateOwnAbilities",
+    "kind": "static",
+    "since": 10,
+    "status": "stable",
+    "cr": [
+      "CR 609.4b",
+      "CR 602.2b",
+      "CR 106.1"
+    ],
+    "pattern": "mana of any type can be spent to activate ~ 's abilities",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "spendMana",
+          "asThough": "any type",
+          "of": {
+            "self": true
+          },
+          "abilities": true
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "Mana of any type can be spent to activate Example Relic's abilities."
+      },
+      {
+        "text": "Mana of any type can be spent to activate Example Relic's abilities.\nMenace, reach, haste, vigilance"
+      }
+    ],
+    "counterExamples": [
+      "Mana of any type can be spent to cast Example Relic.",
+      "Creatures you control get +1/+1. Mana of any color can be spent to activate Example Relic's abilities.",
+      "Mana of any type can be spent to activate abilities of artifacts you control.",
+      "Creatures you control get +1/+1. Each opponent may spend mana of any type to activate Example Relic's abilities."
+    ]
+  }
+]

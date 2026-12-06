@@ -1,0 +1,113 @@
+[
+ {
+  "id": "eff.edhd118.whenever.objIsDealtDamage.byAttacking.thisTurn",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "subject": "none",
+  "cr": [
+   "CR 603.7",
+   "CR 603.7c",
+   "CR 120.1",
+   "CR 120.3",
+   "CR 506.4",
+   "CR 514.2"
+  ],
+  "pattern": "whenever {o:Obj} is dealt damage by an attacking creature this turn , {x:Effects}",
+  "build": {
+   "op": "delay",
+   "when": {
+    "at": "event",
+    "event": {
+     "ev": "damage",
+     "source": {
+      "types": [
+       "Creature"
+      ],
+      "attacking": true
+     },
+     "recipient": {
+      "object": {
+       "is": "$o"
+      }
+     }
+    }
+   },
+   "do": "$x",
+   "duration": {
+    "d": "endOfTurn"
+   }
+  },
+  "consumes": [
+   "whenever",
+   "this turn",
+   "attacking"
+  ],
+  "examples": [
+   {
+    "text": "Choose target creature. Whenever that creature is dealt damage by an attacking creature this turn, you gain that much life."
+   },
+   {
+    "text": "Target creature gets +0/+3 until end of turn. Whenever it is dealt damage by an attacking creature this turn, you draw a card."
+   }
+  ],
+  "counterExamples": [
+   "Choose target creature. Whenever that creature is dealt damage by an attacking creature, you gain that much life.",
+   "Choose target creature. Whenever that creature is dealt damage by a blocking creature this turn, you gain that much life.",
+   "Choose target creature. Whenever that creature deals damage to an attacking creature this turn, you gain that much life."
+  ]
+ },
+ {
+  "id": "eff.edhd118.whenever.obj.combatDamage.toA.thisTurn",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "subject": "none",
+  "cr": [
+   "CR 603.7",
+   "CR 603.7c",
+   "CR 510.2",
+   "CR 120.3",
+   "CR 514.2"
+  ],
+  "pattern": "whenever {o:Obj} deals combat damage to ( a | an ) {f:Filter} this turn , {x:Effects}",
+  "build": {
+   "op": "delay",
+   "when": {
+    "at": "event",
+    "event": {
+     "ev": "damage",
+     "source": {
+      "is": "$o"
+     },
+     "combat": true,
+     "recipient": {
+      "object": "$f"
+     }
+    }
+   },
+   "do": "$x",
+   "duration": {
+    "d": "endOfTurn"
+   }
+  },
+  "consumes": [
+   "whenever",
+   "this turn",
+   "combat"
+  ],
+  "examples": [
+   {
+    "text": "Whenever target creature deals combat damage to a creature this turn, you gain 2 life."
+   },
+   {
+    "text": "Target creature gets +1/+0 until end of turn. Whenever it deals combat damage to an artifact creature this turn, draw a card."
+   }
+  ],
+  "counterExamples": [
+   "Whenever target creature deals combat damage to a creature, you gain 2 life.",
+   "Whenever target creature deals damage to a creature this turn, you gain 2 life.",
+   "Whenever target creature is dealt combat damage by a creature this turn, you gain 2 life."
+  ]
+ }
+]

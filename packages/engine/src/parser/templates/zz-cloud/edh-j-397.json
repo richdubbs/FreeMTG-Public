@@ -1,0 +1,328 @@
+[
+  {
+    "id": "eff.edhj397.opponentDig.creature.rest.graveyard",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 608.2d",
+      "CR 701.14a",
+      "CR 701.14b",
+      "CR 400.7"
+    ],
+    "pattern": "target opponent reveals the top three cards of their library , may put a creature card from among them onto the battlefield , then puts the rest into their graveyard",
+    "build": [
+      {
+        "op": "reveal",
+        "who": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "player",
+            "players": {
+              "who": "opponent"
+            },
+            "min": 1,
+            "max": 1,
+            "text": "target opponent"
+          }
+        },
+        "what": {
+          "ref": "topCards",
+          "player": {
+            "ref": "target",
+            "id": "",
+            "$target": {
+              "kind": "player",
+              "players": {
+                "who": "opponent"
+              },
+              "min": 1,
+              "max": 1,
+              "text": "target opponent"
+            }
+          },
+          "count": 3
+        },
+        "as": "theirs"
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "player",
+            "players": {
+              "who": "opponent"
+            },
+            "min": 1,
+            "max": 1,
+            "text": "target opponent"
+          }
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              {
+                "types": [
+                  "Creature"
+                ]
+              }
+            ],
+            "is": {
+              "ref": "bound",
+              "name": "theirs"
+            },
+            "zone": "library"
+          }
+        },
+        "min": 0,
+        "max": 1,
+        "as": "theirPick"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "theirPick"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "target",
+            "id": "",
+            "$target": {
+              "kind": "player",
+              "players": {
+                "who": "opponent"
+              },
+              "min": 1,
+              "max": 1,
+              "text": "target opponent"
+            }
+          }
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "theirs"
+            },
+            "not": {
+              "is": {
+                "ref": "bound",
+                "name": "theirPick"
+              }
+            },
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "graveyard"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "may",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "When this creature enters, Target opponent reveals the top three cards of their library, may put a creature card from among them onto the battlefield, then puts the rest into their graveyard. You do the same with the top three cards of your library. If two creatures are put onto the battlefield this way, those creatures fight each other."
+      },
+      {
+        "text": "Whenever this creature attacks, Target opponent reveals the top three cards of their library, may put a creature card from among them onto the battlefield, then puts the rest into their graveyard. You do the same with the top three cards of your library. If two creatures are put onto the battlefield this way, those creatures fight each other."
+      }
+    ],
+    "counterExamples": [
+      "When this creature enters, Target opponent reveals the top three cards of their library, may put a land card from among them onto the battlefield, then puts the rest into their graveyard. You do the same with the top three cards of your library. If two creatures are put onto the battlefield this way, those creatures fight each other.",
+      "When this creature enters, Target opponent reveals the top three cards of their library, may put a creature card from among them onto the battlefield, then puts the rest into their hand. You do the same with the top three cards of your library. If two creatures are put onto the battlefield this way, those creatures fight each other.",
+      "When this creature enters, Target opponent reveals the top three cards of their library, may put a creature card from among them onto the battlefield under your control, then puts the rest into their graveyard. You do the same with the top three cards of your library. If two creatures are put onto the battlefield this way, those creatures fight each other."
+    ]
+  },
+  {
+    "id": "eff.edhj397.youDoTheSame.dig.creature.rest.graveyard",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 608.2d",
+      "CR 701.14a",
+      "CR 701.14b",
+      "CR 400.7"
+    ],
+    "pattern": "you do the same with the top three cards of your library",
+    "build": [
+      {
+        "op": "reveal",
+        "who": {
+          "ref": "you"
+        },
+        "what": {
+          "ref": "topCards",
+          "player": {
+            "ref": "you"
+          },
+          "count": 3
+        },
+        "as": "mine"
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              {
+                "types": [
+                  "Creature"
+                ]
+              }
+            ],
+            "is": {
+              "ref": "bound",
+              "name": "mine"
+            },
+            "zone": "library"
+          }
+        },
+        "min": 0,
+        "max": 1,
+        "as": "myPick"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "myPick"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          }
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "mine"
+            },
+            "not": {
+              "is": {
+                "ref": "bound",
+                "name": "myPick"
+              }
+            },
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "graveyard"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "same",
+      "the same"
+    ],
+    "examples": [
+      {
+        "text": "When this creature enters, Target opponent reveals the top three cards of their library, may put a creature card from among them onto the battlefield, then puts the rest into their graveyard. You do the same with the top three cards of your library. If two creatures are put onto the battlefield this way, those creatures fight each other."
+      },
+      {
+        "text": "Whenever this creature attacks, Target opponent reveals the top three cards of their library, may put a creature card from among them onto the battlefield, then puts the rest into their graveyard. You do the same with the top three cards of your library. If two creatures are put onto the battlefield this way, those creatures fight each other."
+      }
+    ],
+    "counterExamples": [
+      "When this creature enters, Target opponent reveals the top three cards of their library, may put a creature card from among them onto the battlefield, then puts the rest into their graveyard. You do the same with the top four cards of your library. If two creatures are put onto the battlefield this way, those creatures fight each other.",
+      "When this creature enters, Target opponent reveals the top three cards of their library, may put a creature card from among them onto the battlefield, then puts the rest into their graveyard. You do the same with the top three cards of their library. If two creatures are put onto the battlefield this way, those creatures fight each other.",
+      "When this creature enters, Target opponent reveals the top three cards of their library, may put a creature card from among them onto the battlefield, then puts the rest into their graveyard. Each opponent does the same with the top three cards of your library. If two creatures are put onto the battlefield this way, those creatures fight each other."
+    ]
+  },
+  {
+    "id": "eff.edhj397.twoCreaturesPutThisWay.fight",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 608.2d",
+      "CR 701.14a",
+      "CR 701.14b",
+      "CR 400.7"
+    ],
+    "pattern": "if two creatures are put onto the battlefield this way , those creatures fight each other",
+    "build": [
+      {
+        "op": "if",
+        "cond": {
+          "cond": "all",
+          "of": [
+            {
+              "cond": "did",
+              "step": "theirPick",
+              "to": "battlefield"
+            },
+            {
+              "cond": "did",
+              "step": "myPick",
+              "to": "battlefield"
+            }
+          ]
+        },
+        "then": [
+          {
+            "op": "fight",
+            "a": {
+              "ref": "bound",
+              "name": "theirPick"
+            },
+            "b": {
+              "ref": "bound",
+              "name": "myPick"
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "if",
+      "this way",
+      "each other",
+      "each",
+      "other"
+    ],
+    "examples": [
+      {
+        "text": "When this creature enters, Target opponent reveals the top three cards of their library, may put a creature card from among them onto the battlefield, then puts the rest into their graveyard. You do the same with the top three cards of your library. If two creatures are put onto the battlefield this way, those creatures fight each other."
+      },
+      {
+        "text": "Whenever this creature attacks, Target opponent reveals the top three cards of their library, may put a creature card from among them onto the battlefield, then puts the rest into their graveyard. You do the same with the top three cards of your library. If two creatures are put onto the battlefield this way, those creatures fight each other."
+      }
+    ],
+    "counterExamples": [
+      "When this creature enters, Target opponent reveals the top three cards of their library, may put a creature card from among them onto the battlefield, then puts the rest into their graveyard. You do the same with the top three cards of your library. If two creatures are put onto the battlefield this way, those creatures deal damage to each other.",
+      "When this creature enters, Target opponent reveals the top three cards of their library, may put a creature card from among them onto the battlefield, then puts the rest into their graveyard. You do the same with the top three cards of your library. If three creatures are put onto the battlefield this way, those creatures fight each other.",
+      "When this creature enters, Target opponent reveals the top three cards of their library, may put a creature card from among them onto the battlefield, then puts the rest into their graveyard. You do the same with the top three cards of your library. If two lands are put onto the battlefield this way, those creatures fight each other."
+    ]
+  }
+]

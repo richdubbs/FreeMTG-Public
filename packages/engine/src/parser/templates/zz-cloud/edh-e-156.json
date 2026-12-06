@@ -1,0 +1,185 @@
+[
+  {
+    "id": "sta.edhe156.tappedBasicLand.colorOfChoice",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 106.12",
+      "CR 614.1a",
+      "CR 106.1b",
+      "CR 205.4a"
+    ],
+    "pattern": "if a basic land you control is tapped for mana , it produces mana of a color of your choice instead of any other type",
+    "build": {
+      "s": "rule",
+      "rule": "tappedLandManaColorOfChoice",
+      "of": {
+        "supertypes": [
+          "Basic"
+        ]
+      },
+      "player": {
+        "ref": "you"
+      }
+    },
+    "consumes": [
+      "if",
+      "instead",
+      "other"
+    ],
+    "examples": [
+      {
+        "text": "If a basic land you control is tapped for mana, it produces mana of a color of your choice instead of any other type. Creatures you control get +1/+1."
+      },
+      {
+        "text": "If a basic land you control is tapped for mana, it produces mana of a color of your choice instead of any other type. Artifacts you control have hexproof."
+      }
+    ],
+    "counterExamples": [
+      "If a basic land you control is tapped for mana, it produces {G} instead of any other type.",
+      "If a land you control is tapped for mana, it produces mana of a color of your choice instead of any other type.",
+      "If a basic land an opponent controls is tapped for mana, it produces mana of a color of your choice instead of any other type.",
+      "If a basic land you control is tapped for mana, it produces mana of a color of your choice."
+    ]
+  },
+  {
+    "id": "eff.edhe156.untilEot.tapLand.oneManaColorOfChoice",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 106.12",
+      "CR 614.1a",
+      "CR 106.1b",
+      "CR 611.2a"
+    ],
+    "pattern": "until end of turn , if you tap a land for mana , it produces one mana of a color of your choice instead of any other type and amount",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "tappedLandManaColorOfChoice",
+          "value": 1,
+          "player": {
+            "ref": "you"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "until",
+      "if",
+      "instead",
+      "other"
+    ],
+    "examples": [
+      {
+        "text": "Draw a card. Until end of turn, if you tap a land for mana, it produces one mana of a color of your choice instead of any other type and amount."
+      },
+      {
+        "text": "Scry 1. Until end of turn, if you tap a land for mana, it produces one mana of a color of your choice instead of any other type and amount."
+      }
+    ],
+    "counterExamples": [
+      "Draw a card. Until end of turn, if you tap a land for mana, it produces one mana of a color of your choice instead of any other type.",
+      "Draw a card. Until end of turn, if a player taps a land for mana, it produces one mana of a color of your choice instead of any other type and amount.",
+      "Draw a card. If you tap a land for mana, it produces one mana of a color of your choice instead of any other type and amount."
+    ]
+  },
+  {
+    "id": "eff.edhe156.thatPlayerChoosesColor",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 105.1",
+      "CR 607.2d",
+      "CR 608.2d"
+    ],
+    "pattern": "that player chooses a color",
+    "build": {
+      "op": "chooseValue",
+      "who": {
+        "ref": "event",
+        "role": "player"
+      },
+      "what": "color",
+      "as": "chosenColor",
+      "link": "color"
+    },
+    "consumes": [
+      "chooses"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of each player's upkeep, that player chooses a color. Destroy all creatures of the chosen color."
+      },
+      {
+        "text": "At the beginning of each opponent's upkeep, that player chooses a color. Creatures you control gain protection from the chosen color until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "That player chooses a color other than white.",
+      "Target opponent chooses a color.",
+      "That player chooses two colors."
+    ]
+  },
+  {
+    "id": "eff.edhe156.untilEot.landsTapped.chosenColor",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 106.12",
+      "CR 614.1a",
+      "CR 106.1b",
+      "CR 607.2d",
+      "CR 611.2a"
+    ],
+    "pattern": "until end of turn , lands tapped for mana produce mana of the chosen color instead of any other color",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "tappedLandManaOnlyType",
+          "manaTypeChosen": "color",
+          "player": {
+            "ref": "each",
+            "who": "player"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "until",
+      "chosen",
+      "instead",
+      "other"
+    ],
+    "examples": [
+      {
+        "text": "Choose a color. Until end of turn, lands tapped for mana produce mana of the chosen color instead of any other color."
+      },
+      {
+        "text": "Draw a card. Until end of turn, lands tapped for mana produce mana of the chosen color instead of any other color."
+      }
+    ],
+    "counterExamples": [
+      "Choose a color. Until end of turn, lands you control tapped for mana produce mana of the chosen color instead of any other color.",
+      "Choose a color. Until end of turn, lands tapped for mana produce mana of the chosen color.",
+      "Choose a color. Lands tapped for mana produce mana of the chosen color instead of any other color."
+    ]
+  }
+]

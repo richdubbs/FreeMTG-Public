@@ -1,0 +1,155 @@
+[
+  {
+    "id": "eff.edhj388.prevent.toYou.bySourceSharingActivationColor",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 615.1",
+      "CR 609.7a",
+      "CR 105.4",
+      "CR 106.1",
+      "CR 602.2b"
+    ],
+    "pattern": "prevent all damage that would be dealt to you {d:Dur} by a source of your choice that shares a color with the mana spent on this activation cost",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "zone": [
+              "battlefield",
+              "stack",
+              "command"
+            ],
+            "sharesColorWithActivationMana": true
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "damageSource",
+        "damageSource": true
+      },
+      {
+        "op": "effect",
+        "duration": "$d",
+        "effects": [
+          {
+            "s": "replace",
+            "replaces": {
+              "ev": "damage",
+              "source": {
+                "is": {
+                  "ref": "bound",
+                  "name": "damageSource"
+                }
+              },
+              "recipient": {
+                "player": "you"
+              }
+            },
+            "body": {
+              "b": "prevent",
+              "amount": "all"
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "prevent",
+      "all",
+      "would",
+      "choice"
+    ],
+    "examples": [
+      {
+        "text": "{1}, Pay 1 life: Prevent all damage that would be dealt to you this turn by a source of your choice that shares a color with the mana spent on this activation cost."
+      }
+    ],
+    "counterExamples": [
+      "Prevent all damage that would be dealt to you this turn by a source of your choice that shares a color with the spell most recently cast this turn.",
+      "Prevent all damage that would be dealt to you this turn by a source of an opponent's choice that shares a color with the mana spent on this activation cost.",
+      "Prevent all combat damage that would be dealt to you this turn by a source of your choice that shares a color with the mana spent on this activation cost."
+    ]
+  },
+  {
+    "id": "sta.edhj388.power.notedExileManaValue",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 604.3",
+      "CR 613.4a",
+      "CR 202.3",
+      "CR 611.3a"
+    ],
+    "pattern": "~ 's power is equal to the greatest number noted for it this turn",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "cda": true,
+          "affects": {
+            "ref": "self"
+          },
+          "mods": [
+            {
+              "layer": "7a",
+              "power": {
+                "q": "notedExileManaValue"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "~'s power is equal to the greatest number noted for it this turn."
+      }
+    ],
+    "counterExamples": [
+      "~'s toughness is equal to the greatest number noted for it this turn.",
+      "~'s power is equal to the greatest number noted for it this game."
+    ]
+  },
+  {
+    "id": "sta.edhj388.note.exileManaValue",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 202.3",
+      "CR 611.3a"
+    ],
+    "pattern": "note the mana value of each card as it's put into exile",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "notesExileManaValue"
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "Note the mana value of each card as it's put into exile."
+      }
+    ],
+    "counterExamples": [
+      "Note the mana value of each card as it's put into a graveyard.",
+      "Note the mana value of each creature card as it's put into exile."
+    ],
+    "consumes": [
+      "each"
+    ]
+  }
+]

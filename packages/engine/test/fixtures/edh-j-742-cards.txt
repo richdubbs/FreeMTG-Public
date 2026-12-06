@@ -1,0 +1,3 @@
+# edh-j-742 (Commander effort, group B/D; test/cloud/edh-j-742, golden edh-j-742-review.json): note the name of a card put face down with a granted copy-and-cast trigger, the Contraption action assemble and its replacement
+Magar of the Magic Strings
+Steamflogger Boss

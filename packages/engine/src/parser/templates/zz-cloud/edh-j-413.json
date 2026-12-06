@@ -1,0 +1,36 @@
+[
+  {
+    "id": "eff.edhj413.play.top.free.maxManaValue",
+    "kind": "effect",
+    "since": 413,
+    "status": "stable",
+    "cr": [
+      "CR 305.1",
+      "CR 601.2",
+      "CR 118.9",
+      "CR 202.3",
+      "CR 608.2g"
+    ],
+    "pattern": "you may play a land from the top of your library or cast a spell with mana value less than or equal to {n:Qty} from the top of your library without paying its mana cost",
+    "build": {
+      "op": "cast",
+      "who": { "ref": "you" },
+      "what": { "ref": "topCards", "player": { "ref": "you" }, "count": 1 },
+      "free": true,
+      "play": true,
+      "optional": true,
+      "maxManaValue": "$n"
+    },
+    "subject": "none",
+    "consumes": ["may"],
+    "examples": [
+      { "text": "Look at the top card of your library. You may play a land from the top of your library or cast a spell with mana value less than or equal to 3 from the top of your library without paying its mana cost." },
+      { "text": "You may play a land from the top of your library or cast a spell with mana value less than or equal to the number of creatures you control from the top of your library without paying its mana cost." }
+    ],
+    "counterExamples": [
+      "You may play a land from the top of your library or cast a spell with mana value greater than 3 from the top of your library without paying its mana cost.",
+      "You may play a land from the top of your library or cast a spell with mana value less than or equal to 3 from the top of your library.",
+      "You may play a land from your graveyard or cast a spell with mana value less than or equal to 3 from the top of your library without paying its mana cost."
+    ]
+  }
+]

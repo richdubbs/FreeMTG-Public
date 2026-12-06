@@ -1,0 +1,284 @@
+[
+  {
+    "id": "eff.edhf41.revealTop.creatureEntersAttacking.elseHand.thenFightsSelf",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 508.4",
+      "CR 603.12",
+      "CR 701.14a",
+      "CR 608.2c"
+    ],
+    "pattern": "reveal the top card of your library . if it's a creature card , put it onto the battlefield tapped and attacking defending player or a planeswalker they control . otherwise , put that card into your hand . when you put a creature card onto the battlefield this way , it fights ~",
+    "build": [
+      {
+        "op": "reveal",
+        "who": {
+          "ref": "you"
+        },
+        "what": {
+          "ref": "topCards",
+          "player": {
+            "ref": "you"
+          },
+          "count": 1
+        },
+        "as": "shown"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "shown"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          },
+          "tapped": true,
+          "attacking": {
+            "defender": {
+              "ref": "defending"
+            },
+            "orPlaneswalkers": true
+          }
+        },
+        "as": "entered",
+        "guard": {
+          "cond": "matches",
+          "object": {
+            "ref": "bound",
+            "name": "shown"
+          },
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "isCard": true
+          }
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "shown"
+        },
+        "to": {
+          "zone": "hand"
+        },
+        "guard": {
+          "cond": "not",
+          "of": {
+            "cond": "matches",
+            "object": {
+              "ref": "bound",
+              "name": "shown"
+            },
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "isCard": true
+            }
+          }
+        }
+      },
+      {
+        "op": "reflexive",
+        "when": {
+          "did": "entered"
+        },
+        "targets": [],
+        "do": [
+          {
+            "op": "fight",
+            "a": {
+              "ref": "bound",
+              "name": "entered"
+            },
+            "b": {
+              "ref": "self"
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "if",
+      "otherwise",
+      "when",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks alone, reveal the top card of your library. If it's a creature card, put it onto the battlefield tapped and attacking defending player or a planeswalker they control. Otherwise, put that card into your hand. When you put a creature card onto the battlefield this way, it fights ~."
+      },
+      {
+        "text": "Whenever ~ attacks a player, reveal the top card of your library. If it's a creature card, put it onto the battlefield tapped and attacking defending player or a planeswalker they control. Otherwise, put that card into your hand. When you put a creature card onto the battlefield this way, it fights ~."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks alone, reveal the top card of your library. If it's a creature card, put it onto the battlefield tapped and attacking defending player or a planeswalker they control. Otherwise, put that card into your hand.",
+      "Whenever ~ attacks alone, reveal the top card of your library. If it's a creature card, put it onto the battlefield tapped and attacking defending player or a planeswalker they control. Otherwise, put that card into your graveyard. When you put a creature card onto the battlefield this way, it fights ~."
+    ]
+  },
+  {
+    "id": "eff.edhf41.mayPutLesserCreature.handOrCommandZone.returnAttachedNextEndStep",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 202.3",
+      "CR 408.1",
+      "CR 603.7",
+      "CR 303.4f",
+      "CR 400.7"
+    ],
+    "pattern": "you may put a creature card you own with lesser mana value from your hand or from the command zone onto the battlefield . if you do , return ~ to the battlefield attached to that creature at the beginning of the next end step",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "union",
+          "of": [
+            {
+              "ref": "each",
+              "filter": {
+                "types": [
+                  "Creature"
+                ],
+                "manaValue": {
+                  "op": "<",
+                  "value": {
+                    "q": "stat",
+                    "stat": "manaValue",
+                    "of": {
+                      "ref": "event",
+                      "role": "subject"
+                    }
+                  }
+                },
+                "zone": "hand",
+                "owner": "you",
+                "isCard": true
+              }
+            },
+            {
+              "ref": "each",
+              "filter": {
+                "types": [
+                  "Creature"
+                ],
+                "manaValue": {
+                  "op": "<",
+                  "value": {
+                    "q": "stat",
+                    "stat": "manaValue",
+                    "of": {
+                      "ref": "event",
+                      "role": "subject"
+                    }
+                  }
+                },
+                "zone": "command",
+                "owner": "you",
+                "isCard": true
+              }
+            }
+          ]
+        },
+        "min": 0,
+        "max": 1,
+        "as": "heir"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "heir"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          }
+        },
+        "as": "heirEntered"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "compare",
+          "left": {
+            "q": "count",
+            "of": {
+              "ref": "bound",
+              "name": "heirEntered"
+            }
+          },
+          "op": ">=",
+          "right": 1
+        },
+        "then": [
+          {
+            "op": "delay",
+            "when": {
+              "at": "step",
+              "step": "end",
+              "next": true
+            },
+            "capture": [
+              "heirEntered"
+            ],
+            "do": [
+              {
+                "op": "move",
+                "what": {
+                  "ref": "self",
+                  "moved": true
+                },
+                "to": {
+                  "zone": "battlefield",
+                  "controller": {
+                    "ref": "you"
+                  },
+                  "attachedTo": {
+                    "ref": "bound",
+                    "name": "heirEntered"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "may",
+      "if",
+      "next"
+    ],
+    "examples": [
+      {
+        "text": "Enchant red creature\nWhenever enchanted creature dies, you may put a creature card you own with lesser mana value from your hand or from the command zone onto the battlefield. If you do, return ~ to the battlefield attached to that creature at the beginning of the next end step."
+      },
+      {
+        "text": "Enchant blue creature\nWhen enchanted creature dies, you may put a creature card you own with lesser mana value from your hand or from the command zone onto the battlefield. If you do, return ~ to the battlefield attached to that creature at the beginning of the next end step. You gain 1 life."
+      }
+    ],
+    "counterExamples": [
+      "Enchant red creature\nWhen enchanted creature dies, you may put a creature card you own with lesser mana value from your hand or from the command zone onto the battlefield.",
+      "Enchant red creature\nWhen enchanted creature dies, you may put a creature card you own with greater mana value from your hand or from the command zone onto the battlefield. If you do, return ~ to the battlefield attached to that creature at the beginning of the next end step."
+    ]
+  }
+]

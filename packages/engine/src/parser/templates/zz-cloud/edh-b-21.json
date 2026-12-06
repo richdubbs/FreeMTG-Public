@@ -1,0 +1,179 @@
+[
+  {
+    "id": "eff.edhb21.anyOpponent.mayHaveYouPutIntoHand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 608.2c",
+      "CR 402.1"
+    ],
+    "pattern": "any opponent may have you put {o:Obj} into your hand",
+    "build": {
+      "op": "may",
+      "who": {
+        "ref": "each",
+        "who": "opponent"
+      },
+      "anyOne": true,
+      "do": [
+        {
+          "op": "move",
+          "what": "$o",
+          "to": {
+            "zone": "hand"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "any"
+    ],
+    "examples": [
+      {
+        "text": "Exile the top card of your library. Any opponent may have you put that card into your hand. If no player does, you gain 3 life."
+      },
+      {
+        "text": "When ~ enters, exile the top card of your library. Any opponent may have you put it into your hand. If no one does, draw a card."
+      }
+    ],
+    "counterExamples": [
+      "Exile the top card of your library. Any opponent may have you put that card into your library. If no player does, you gain 3 life.",
+      "Exile the top card of your library. Each opponent may have you put that card into your hand. If no player does, you gain 3 life.",
+      "Exile the top card of your library. Any opponent has you put that card into your hand. If no player does, you gain 3 life."
+    ]
+  },
+  {
+    "id": "eff.edhb21.kickedWith.itDamages",
+    "priority": 1,
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 702.33a",
+      "CR 702.33f",
+      "CR 608.2c",
+      "CR 120.3"
+    ],
+    "pattern": "if {c:KickedWith} , it deals {n:Qty} damage to {r:Recipient}",
+    "build": {
+      "op": "if",
+      "cond": "$c",
+      "then": [
+        {
+          "op": "damage",
+          "source": {
+            "ref": "self"
+          },
+          "to": "$r",
+          "amount": "$n"
+        }
+      ]
+    },
+    "consumes": [
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "Kicker {1}{R} and/or {2}{U}\n~ deals 2 damage to target creature. If ~ was kicked with its {1}{R} kicker, it deals 3 damage to that creature's controller."
+      },
+      {
+        "text": "Kicker {1}{R} and/or {2}{U}\nTap target creature. If ~ was kicked with its {2}{U} kicker, it deals 1 damage to each opponent."
+      }
+    ],
+    "counterExamples": [
+      "Kicker {1}{R} and/or {2}{U}\n~ deals 2 damage to target creature. If ~ was kicked with its {1}{R} kicker, it deals 3 damage to that creature's controller instead.",
+      "Kicker {1}{R} and/or {2}{U}\n~ deals 2 damage to target creature. If ~ was kicked with its {1}{R} kicker, that creature deals 3 damage to its controller.",
+      "Kicker {1}{R} and/or {2}{U}\n~ deals 2 damage to target creature. If ~ was kicked with its {G} kicker, it deals 3 damage to that creature's controller."
+    ]
+  },
+  {
+    "id": "eff.edhb21.youDestroy.thenPlayerDestroys",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.8a",
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 702.12b"
+    ],
+    "pattern": "you destroy {n:Count} {f:Filter} you control , then {p:Player} destroys {m:Count} {g:Filter} they control",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$f"
+            ],
+            "controller": "you",
+            "notKeyword": "indestructible"
+          }
+        },
+        "min": "$n",
+        "max": "$n",
+        "as": "chosen"
+      },
+      {
+        "op": "destroy",
+        "what": {
+          "ref": "bound",
+          "name": "chosen"
+        }
+      },
+      {
+        "op": "chooseObjects",
+        "who": "$p",
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$g"
+            ],
+            "controller": "$p",
+            "notKeyword": "indestructible"
+          }
+        },
+        "min": "$m",
+        "max": "$m",
+        "as": "chosenThen"
+      },
+      {
+        "op": "destroy",
+        "what": {
+          "ref": "bound",
+          "name": "chosenThen"
+        }
+      }
+    ],
+    "consumes": [
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "You destroy two artifacts you control, then target opponent destroys two artifacts they control."
+      },
+      {
+        "text": "You destroy three lands you control, then target player destroys two creatures they control."
+      }
+    ],
+    "counterExamples": [
+      "You destroy two artifacts you control, then target opponent sacrifices two artifacts they control.",
+      "You sacrifice two artifacts you control, then target opponent destroys two artifacts they control.",
+      "You destroy two artifacts you control, then target opponent destroys two artifacts you control.",
+      "You destroy two artifacts you control, then each opponent destroys all artifacts they control.",
+      "You destroy two artifacts you control, then each opponent destroys two artifacts they control."
+    ]
+  }
+]

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "eff.edhk16.linked.putOne.manaValueX.battlefield",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 607.2a",
+      "CR 608.2d",
+      "CR 110.2",
+      "CR 205.1b",
+      "CR 400.7"
+    ],
+    "pattern": "put ( a | an ) {f:Filter} card with mana value x exiled with ~ onto the battlefield under your control",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "linked",
+              "link": "exiled"
+            },
+            "zone": "any",
+            "isCard": true,
+            "anyOf": [
+              "$f"
+            ],
+            "manaValue": {
+              "op": "==",
+              "value": {
+                "q": "X"
+              }
+            }
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "returned"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "returned"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          }
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "x"
+    ],
+    "examples": [
+      {
+        "text": "+1: Exile the top card of target opponent's library.\n−X: Put a creature card with mana value X exiled with ~ onto the battlefield under your control."
+      },
+      {
+        "text": "+1: Exile the top card of target opponent's library.\n−X: Put an artifact card with mana value X exiled with ~ onto the battlefield under your control. It's a Horror in addition to its other types."
+      }
+    ],
+    "counterExamples": [
+      "+1: Exile the top card of target opponent's library.\n−X: Put a creature card with mana value X or less exiled with ~ onto the battlefield under your control.",
+      "+1: Exile the top card of target opponent's library.\n−X: Put a creature card with mana value X exiled with ~ into your hand.",
+      "+1: Exile the top card of target opponent's library.\n−X: Put a creature card with mana value X exiled with ~ onto the battlefield under an opponent's control."
+    ]
+  }
+]

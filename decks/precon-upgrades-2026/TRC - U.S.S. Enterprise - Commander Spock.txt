@@ -1,0 +1,108 @@
+// Commander Spock — U.S.S. Enterprise Upgraded
+// Format: Commander
+// Cover: Commander Spock
+// Notes: Explores strange new worlds by assembling a diverse manabase of uniquely named lands to cast high-mana value bombs for free directly from the top of the library. Blinking Spock with Chief Kyle and Teleportation Circle guarantees endless card advantage, ramping lands, and overwhelming token armies from Field of the Dead and Scute Swarm.
+
+Commander
+1 Commander Spock
+
+Main
+1 Aesi, Tyrant of Gyre Strait
+1 Akroma's Will
+1 Arcane Signet
+1 Augur of Autumn
+1 Austere Command
+1 Bala Ged Recovery // Bala Ged Sanctuary
+1 Beast Whisperer
+1 Beast Within
+1 Birds of Paradise
+1 Bloom Tender
+1 Boseiju, Who Endures
+1 Bountiful Promenade
+1 Brainstorm
+1 Breeding Pool
+1 Burgeoning
+1 Chief Kyle, Transporter Tech
+1 Christine Chapel, Combat Medic
+1 City of Brass
+1 Clever Concealment
+1 Command Tower
+1 Counterspell
+1 Courser of Kruphix
+1 David and Carol Marcus, Creators
+1 Dovin's Veto
+1 Eiganjo, Seat of the Empire
+1 Elesh Norn, Mother of Machines
+1 Enduring Innocence
+1 Ephemerate
+1 Esper Sentinel
+1 Exotic Orchard
+1 Exploration
+1 Fabled Passage
+1 Farewell
+1 Farseek
+1 Field of the Dead
+1 Floodfarm Verge
+1 Flooded Strand
+1 Forest
+1 Generous Gift
+1 Guardian Project
+1 Hallowed Fountain
+1 Hedge Maze
+1 Heroic Intervention
+1 Island
+1 Koma, Cosmos Serpent
+1 Lightning Greaves
+1 Lotus Cobra
+1 Lush Portico
+1 Mana Confluence
+1 Meticulous Archive
+1 Mirari's Wake
+1 Misty Rainforest
+1 Nature's Lore
+1 Otawara, Soaring City
+1 Path to Exile
+1 Plains
+1 Plaza of Heroes
+1 Ponder
+1 Pongify
+1 Preordain
+1 Rampant Growth
+1 Reflecting Pool
+1 Reliquary Tower
+1 Return of the Wildspeaker
+1 Rishkar's Expertise
+1 Roaming Throne
+1 Rogue's Passage
+1 Scroll Rack
+1 Scute Swarm
+1 Sea of Clouds
+1 Rejuvenating Springs
+1 Sensei's Divining Top
+1 Sink into Stupor // Soporific Springs
+1 Snow-Covered Forest
+1 Snow-Covered Island
+1 Snow-Covered Plains
+1 Sol Ring
+1 Soulherder
+1 Spara's Headquarters
+1 Strionic Resonator
+1 Sun Titan
+1 Supreme Verdict
+1 Swan Song
+1 Swiftfoot Boots
+1 Swords to Plowshares
+1 Sylvan Library
+1 Tatyova, Benthic Druid
+1 Teleportation Circle
+1 Temple Garden
+1 Thassa, Deep-Dwelling
+1 The Reality Chip
+1 Three Visits
+1 Tireless Provisioner
+1 Toski, Bearer of Secrets
+1 U.S.S. Voyager, Lone Wanderer
+1 Welcoming Vampire
+1 Willowrush Verge
+1 Windswept Heath
+1 Witch Enchanter // Witch-Blessed Meadow

@@ -1,0 +1,63 @@
+[
+  {
+    "id": "rep.edhj326.prevent.x.combatByCreatureToYouAndCreatures.whereX",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 615.1a",
+      "CR 615.7",
+      "CR 510.2",
+      "CR 107.3",
+      "CR 120.3"
+    ],
+    "pattern": "if a creature would deal combat damage to you and/or one or more creatures you control , prevent x of that damage , where x is {q:Qty}",
+    "build": {
+      "s": "replace",
+      "replaces": {
+        "ev": "damage",
+        "combat": true,
+        "source": {
+          "types": [
+            "Creature"
+          ]
+        },
+        "recipient": {
+          "player": "you",
+          "object": {
+            "types": [
+              "Creature"
+            ],
+            "controller": "you"
+          }
+        }
+      },
+      "body": {
+        "b": "prevent",
+        "amount": "$q",
+        "perSource": true
+      }
+    },
+    "consumes": [
+      "if",
+      "would",
+      "prevent",
+      "and/or"
+    ],
+    "examples": [
+      {
+        "text": "If a creature would deal combat damage to you and/or one or more creatures you control, prevent X of that damage, where X is the number of artifacts you control."
+      },
+      {
+        "text": "If a creature would deal combat damage to you and/or one or more creatures you control, prevent X of that damage, where X is the number of lands you control."
+      }
+    ],
+    "counterExamples": [
+      "If a creature would deal combat damage to you or one or more creatures you control, prevent X of that damage, where X is the number of artifacts you control.",
+      "If a creature would deal damage to you and/or one or more creatures you control, prevent X of that damage, where X is the number of artifacts you control.",
+      "If a creature would deal combat damage to you and/or one or more creatures you control, prevent 2 of that damage.",
+      "If a creature would deal combat damage to you and/or one or more creatures you control, prevent X of that damage, where X is the number of artifacts you control, rounded up.",
+      "If a creature would deal combat damage to you and/or one or more creatures you control, prevent X of that damage, where X is the number of artifacts you control, divided as you choose."
+    ]
+  }
+]

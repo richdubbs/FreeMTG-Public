@@ -1,0 +1,149 @@
+[
+  {
+    "id": "eff.edhe96.player.choosesAndSacrifices.oneOf",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 701.21a",
+      "CR 608.2d",
+      "CR 608.2c",
+      "CR 115.1"
+    ],
+    "pattern": "{p:Player} chooses and sacrifices one of {o:Objs}",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": "$p",
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": "$o"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "chosen"
+      },
+      {
+        "op": "sacrifice",
+        "what": {
+          "ref": "bound",
+          "name": "chosen"
+        },
+        "byControllers": true
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "and"
+    ],
+    "examples": [
+      {
+        "text": "Choose two target creatures controlled by the same opponent. That player chooses and sacrifices one of those creatures. Put two -1/-1 counters on the other."
+      },
+      {
+        "text": "Choose two target artifact creatures controlled by the same opponent. That player chooses and sacrifices one of those creatures. Put three +1/+1 counters on the other."
+      }
+    ],
+    "counterExamples": [
+      "Choose two target creatures controlled by the same opponent. That player chooses and sacrifices two of those creatures. Put two -1/-1 counters on the other.",
+      "Choose two target creatures controlled by the same opponent. That player chooses and exiles one of those creatures. Put two -1/-1 counters on the other.",
+      "Choose two target creatures controlled by different players. That player chooses and sacrifices one of those creatures. Put two -1/-1 counters on the other."
+    ],
+    "weak": 1
+  },
+  {
+    "id": "eff.edhe96.exileOneOf.countersOnOther",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 406.1",
+      "CR 608.2d",
+      "CR 608.2c",
+      "CR 115.1"
+    ],
+    "pattern": "exile one of {o:Objs} and put {n:Qty} {k:CounterKind} counter[s] on {r:Rest}",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": "$o"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "chosen"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "chosen"
+        },
+        "to": {
+          "zone": "exile"
+        }
+      },
+      {
+        "op": "putCounters",
+        "on": "$r",
+        "kind": "$k",
+        "count": "$n"
+      }
+    ],
+    "subject": "none",
+    "examples": [
+      {
+        "text": "Choose two target creatures controlled by the same player. Exile one of those creatures and put three +1/+1 counters on the other."
+      },
+      {
+        "text": "Choose two target artifacts controlled by the same player. Exile one of those artifacts and put a charge counter on the other."
+      }
+    ],
+    "counterExamples": [
+      "Choose two target creatures controlled by the same player. Exile one of those creatures.",
+      "Choose two target creatures controlled by the same player. Destroy one of those creatures and put three +1/+1 counters on the other.",
+      "Choose two target creatures controlled by the same player. Exile one of those creatures and put three +1/+1 counters on each of the others."
+    ],
+    "consumes": [
+      "and"
+    ]
+  },
+  {
+    "id": "eff.edhe96.counters.put.rest",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 122.1",
+      "CR 608.2c"
+    ],
+    "pattern": "put {n:Qty} {k:CounterKind} counter[s] on {r:Rest}",
+    "build": {
+      "op": "putCounters",
+      "on": "$r",
+      "kind": "$k",
+      "count": "$n"
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "Choose two target creatures controlled by the same opponent. That player chooses and sacrifices one of those creatures. Put four -1/-1 counters on the other."
+      },
+      {
+        "text": "Choose two target artifact creatures controlled by the same opponent. That player chooses and sacrifices one of those creatures. Put three +1/+1 counters on the other."
+      }
+    ],
+    "counterExamples": [
+      "Choose two target creatures controlled by the same opponent. That player chooses and sacrifices one of those creatures. Put four -1/-1 counters on each of the others.",
+      "Choose two target creatures controlled by the same opponent. That player chooses and sacrifices one of those creatures. Remove four -1/-1 counters from the other."
+    ]
+  }
+]

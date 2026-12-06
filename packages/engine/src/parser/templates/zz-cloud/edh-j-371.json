@@ -1,0 +1,60 @@
+[
+  {
+    "id": "eff.edhj371.player.getsAnotherPoison.nextUpkeep.unlessPaysBefore",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 116.2",
+      "CR 603.7",
+      "CR 503.1",
+      "CR 122.1f"
+    ],
+    "pattern": "{p:Player} get[s] another poison counter at the beginning of their next upkeep unless they pay {m:ManaCost} before that step",
+    "build": {
+      "op": "delay",
+      "when": {
+        "at": "step",
+        "step": "upkeep",
+        "next": true,
+        "whose": "$p"
+      },
+      "payOff": {
+        "who": "$p",
+        "cost": {
+          "mana": "$m"
+        }
+      },
+      "do": [
+        {
+          "op": "putCounters",
+          "on": "$p",
+          "kind": "poison",
+          "count": 1
+        }
+      ]
+    },
+    "subject": "player",
+    "consumes": [
+      "another",
+      "unless",
+      "their",
+      "next",
+      "upkeep",
+      "step"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, target opponent gets a poison counter. That player gets another poison counter at the beginning of their next upkeep unless they pay {2} before that step."
+      },
+      {
+        "text": "Whenever ~ attacks, defending player gets a poison counter. That player gets another poison counter at the beginning of their next upkeep unless they pay {1} before that step."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, target opponent gets a poison counter. That player gets another poison counter at the beginning of your next upkeep unless they pay {2} before that step.",
+      "When ~ enters, target opponent gets a poison counter. That player gets another poison counter at the beginning of their next upkeep unless you pay {2} before that step.",
+      "When ~ enters, target opponent gets a poison counter. That player gets another poison counter at the beginning of their next upkeep unless they pay {2}."
+    ]
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "sta.edhj168.damageToSelf.preventPerCounter",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 615.1",
+      "CR 615.7",
+      "CR 614.1a",
+      "CR 122.1"
+    ],
+    "pattern": "for each 1 damage that would be dealt to ~ , if it has a {k:CounterKind} counter on it , remove a {j:CounterKind} counter from it and prevent that 1 damage",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "recipient": {
+              "object": {
+                "self": true
+              }
+            }
+          },
+          "body": {
+            "b": "prevent",
+            "amount": {
+              "q": "counters",
+              "on": {
+                "ref": "self"
+              },
+              "kind": "$k"
+            },
+            "then": [
+              {
+                "op": "removeCounters",
+                "from": {
+                  "ref": "self"
+                },
+                "kind": "$k",
+                "count": {
+                  "q": "preventedAmount"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "each",
+      "if",
+      "would",
+      "prevent"
+    ],
+    "examples": [
+      {
+        "text": "For each 1 damage that would be dealt to ~, if it has a charge counter on it, remove a charge counter from it and prevent that 1 damage."
+      },
+      {
+        "text": "For each 1 damage that would be dealt to ~, if it has a shield counter on it, remove a shield counter from it and prevent that 1 damage."
+      }
+    ],
+    "counterExamples": [
+      "For each 1 damage that would be dealt to ~, if it has a charge counter on it, remove a charge counter from it.",
+      "For each 1 damage that would be dealt to ~, if it has a charge counter on it, remove a shield counter from it and prevent that 1 damage.",
+      "For each 1 damage that would be dealt to ~ this turn, if it has a charge counter on it, remove a charge counter from it and prevent that 1 damage."
+    ]
+  }
+]

@@ -1,0 +1,149 @@
+[
+  {
+    "id": "rep.edhh34.escapes.choiceOfTwoCounters",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 702.138c",
+      "CR 614.1c",
+      "CR 614.12",
+      "CR 122.1b"
+    ],
+    "pattern": "~ escapes with your choice of ( a | an ) {k1:ListedCounterKind} counter or ( a | an ) {k2:ListedCounterKind} counter on it",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "condition": {
+        "cond": "wasCast",
+        "via": "escape"
+      },
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "choice": [
+              {
+                "label": "$k1",
+                "counters": [
+                  {
+                    "kind": "$k1",
+                    "count": 1
+                  }
+                ]
+              },
+              {
+                "label": "$k2",
+                "counters": [
+                  {
+                    "kind": "$k2",
+                    "count": 1
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "your",
+      "choice",
+      "or"
+    ],
+    "examples": [
+      {
+        "text": "~ escapes with your choice of a trample counter or a vigilance counter on it."
+      },
+      {
+        "text": "~ escapes with your choice of a +1/+1 counter or a reach counter on it."
+      }
+    ],
+    "counterExamples": [
+      "~ escapes with a trample counter and a vigilance counter on it.",
+      "~ enters with your choice of a trample counter or a vigilance counter on it.",
+      "~ escapes with your choice of two trample counters or a vigilance counter on it."
+    ]
+  },
+  {
+    "id": "rep.edhh34.eachDamageToSelf.removeCounter.prevent",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 615.1",
+      "CR 615.5",
+      "CR 614.1a",
+      "CR 122.1"
+    ],
+    "pattern": "for each 1 damage that would be dealt to ~ , if it has a +1/+1 counter on it , remove a +1/+1 counter from ( it | ~ ) and prevent that 1 damage",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "recipient": {
+              "object": {
+                "self": true
+              }
+            }
+          },
+          "body": {
+            "b": "prevent",
+            "amount": {
+              "q": "counters",
+              "on": {
+                "ref": "self"
+              },
+              "kind": "+1/+1"
+            },
+            "then": [
+              {
+                "op": "removeCounters",
+                "from": {
+                  "ref": "self"
+                },
+                "kind": "+1/+1",
+                "count": {
+                  "q": "preventedAmount"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "each",
+      "would",
+      "if",
+      "prevent"
+    ],
+    "examples": [
+      {
+        "text": "For each 1 damage that would be dealt to ~, if it has a +1/+1 counter on it, remove a +1/+1 counter from ~ and prevent that 1 damage."
+      },
+      {
+        "text": "For each 1 damage that would be dealt to ~, if it has a +1/+1 counter on it, remove a +1/+1 counter from ~ and prevent that 1 damage.\n{5}: ~ gets +3/+4 until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "For each 1 damage that would be dealt to ~, if it has a +1/+1 counter on it, put a +1/+1 counter on ~ and prevent that 1 damage.",
+      "For each 1 damage that would be dealt to you, if ~ has a +1/+1 counter on it, remove a +1/+1 counter from ~ and prevent that 1 damage.",
+      "For each 1 damage that would be dealt to ~, if it has a -1/-1 counter on it, remove a +1/+1 counter from ~ and prevent that 1 damage."
+    ]
+  }
+]

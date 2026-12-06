@@ -1,0 +1,104 @@
+[
+  {
+    "id": "sta.edhj332.castWhileSearching",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 601.3",
+      "CR 608.2g",
+      "CR 701.23a",
+      "CR 113.6"
+    ],
+    "pattern": "while you're searching your library , you may cast ~ from your library",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "library"
+      ],
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "castWhileSearching"
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "while"
+    ],
+    "examples": [
+      {
+        "text": "While you're searching your library, you may cast ~ from your library."
+      },
+      {
+        "text": "Trample\nWhile you're searching your library, you may cast ~ from your library."
+      }
+    ],
+    "counterExamples": [
+      "While you're searching your library, you may play ~ from your library.",
+      "While an opponent is searching their library, you may cast ~ from your library.",
+      "While you're searching your graveyard, you may cast ~ from your library.",
+      "While you're searching your library, you may cast ~ from your graveyard.",
+      "While you're searching your library, you may cast target card from your library."
+    ]
+  },
+  {
+    "id": "eff.edhj332.dig.putAllCards.chosen.revealed.hand.rest.bottomAny",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 607.2d",
+      "CR 701.20a",
+      "CR 205.2a",
+      "CR 401.4"
+    ],
+    "pattern": "put all cards {c:Chosen} {g:RevealedThisWay} into your hand and the rest on the bottom of your library in any order",
+    "build": [
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "chosen": "$c",
+            "is": "$g",
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "hand"
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": "$g",
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "library",
+          "position": "bottom",
+          "order": "chosen"
+        }
+      }
+    ],
+    "consumes": [
+      "all"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your end step, choose a card type, then reveal the top two cards of your library. Put all cards of the chosen type revealed this way into your hand and the rest on the bottom of your library in any order."
+      }
+    ],
+    "counterExamples": [
+      "Reveal the top two cards of your library. Put all cards revealed this way into your hand and the rest on the bottom of your library in any order.",
+      "At the beginning of your end step, choose a card type, then reveal the top two cards of your library. Put all cards of the chosen type revealed this way onto the battlefield and the rest on the bottom of your library in any order.",
+      "At the beginning of your end step, choose a card type, then reveal the top two cards of your library. Put all cards of the chosen type revealed this way into your hand and the rest on the bottom of your library in a random order."
+    ],
+    "subject": "none"
+  }
+]

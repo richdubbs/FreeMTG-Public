@@ -1,0 +1,373 @@
+[
+  {
+    "id": "sta.edhh7.cantBeTargetOfSpells.unless",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 115.1",
+      "CR 101.2"
+    ],
+    "pattern": "{o:Obj} can't be the target of spells unless {c:Cond}",
+    "build": {
+      "kind": "static",
+      "condition": {
+        "cond": "not",
+        "of": "$c"
+      },
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": "$o",
+          "mode": "cant",
+          "action": "beTargeted",
+          "other": {
+            "stackKind": "spell"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "can't",
+      "unless"
+    ],
+    "examples": [
+      {
+        "text": "~ can't be the target of spells unless you control a Wizard."
+      },
+      {
+        "text": "~ can't be the target of spells unless it attacked this turn."
+      }
+    ],
+    "counterExamples": [
+      "~ can't be the target of spells or abilities unless you control a Wizard.",
+      "~ can't be the target of spells if you control a Wizard."
+    ]
+  },
+  {
+    "id": "eff.edhh7.damage.eachCreature.nForEachAttachedToThatCreature",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 120.1",
+      "CR 120.3",
+      "CR 608.2h",
+      "CR 303.4"
+    ],
+    "pattern": "~ deals {n:Qty} damage to each creature for each {f:Filter} attached to that creature",
+    "build": {
+      "op": "forEach",
+      "over": {
+        "ref": "each",
+        "filter": {
+          "types": [
+            "Creature"
+          ]
+        }
+      },
+      "as": "eachCreature",
+      "do": [
+        {
+          "op": "damage",
+          "source": {
+            "ref": "self"
+          },
+          "to": {
+            "ref": "bound",
+            "name": "eachCreature"
+          },
+          "amount": {
+            "q": "math",
+            "op": "*",
+            "args": [
+              "$n",
+              {
+                "q": "count",
+                "of": {
+                  "ref": "each",
+                  "filter": {
+                    "anyOf": [
+                      "$f"
+                    ],
+                    "attachedToObject": {
+                      "ref": "bound",
+                      "name": "eachCreature"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "~ deals 3 damage to each creature for each Equipment attached to that creature."
+      },
+      {
+        "text": "~ deals 1 damage to each creature for each Aura attached to that creature."
+      }
+    ],
+    "counterExamples": [
+      "~ deals 3 damage to each creature for each Equipment attached to it.",
+      "~ deals 3 damage to each player for each Equipment attached to that creature."
+    ],
+    "priority": 1
+  },
+  {
+    "id": "eff.edhh7.ifLifeDifference.exchangeLifeTotals",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.12c",
+      "CR 608.2c",
+      "CR 119.7",
+      "CR 107.1"
+    ],
+    "pattern": "if the difference between your life total and {p:Player} 's life total is {n:Qty} or less , exchange life totals with that player",
+    "build": {
+      "op": "if",
+      "cond": {
+        "cond": "compare",
+        "left": {
+          "q": "math",
+          "op": "-",
+          "args": [
+            {
+              "q": "math",
+              "op": "max",
+              "args": [
+                {
+                  "q": "life",
+                  "of": {
+                    "ref": "you"
+                  }
+                },
+                {
+                  "q": "life",
+                  "of": "$p"
+                }
+              ]
+            },
+            {
+              "q": "math",
+              "op": "min",
+              "args": [
+                {
+                  "q": "life",
+                  "of": {
+                    "ref": "you"
+                  }
+                },
+                {
+                  "q": "life",
+                  "of": "$p"
+                }
+              ]
+            }
+          ]
+        },
+        "op": "<=",
+        "right": "$n"
+      },
+      "then": [
+        {
+          "op": "exchange",
+          "a": {
+            "ref": "you"
+          },
+          "b": "$p",
+          "what": "life"
+        }
+      ]
+    },
+    "consumes": [
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "If the difference between your life total and target player's life total is 3 or less, exchange life totals with that player."
+      },
+      {
+        "text": "If the difference between your life total and target opponent's life total is 7 or less, exchange life totals with that player."
+      }
+    ],
+    "counterExamples": [
+      "If the difference between your life total and target player's life total is 3 or more, exchange life totals with that player.",
+      "If the difference between your life total and target player's life total is 3 or less, exchange life totals with target player."
+    ]
+  },
+  {
+    "id": "eff.edhh7.forEach.returnToOwnersHand.unlessOwnerPays",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 118.12a",
+      "CR 400.3",
+      "CR 101.4"
+    ],
+    "pattern": "for each {f:Filter} , return it to its owner 's hand unless that player pays {c:ManaCost}",
+    "build": {
+      "op": "forEach",
+      "over": {
+        "ref": "each",
+        "filter": "$f"
+      },
+      "as": "eachOne",
+      "do": [
+        {
+          "op": "pay",
+          "who": {
+            "ref": "ownerOf",
+            "object": {
+              "ref": "bound",
+              "name": "eachOne"
+            }
+          },
+          "cost": {
+            "mana": "$c"
+          },
+          "else": [
+            {
+              "op": "move",
+              "what": {
+                "ref": "bound",
+                "name": "eachOne"
+              },
+              "to": {
+                "zone": "hand"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "each",
+      "unless"
+    ],
+    "examples": [
+      {
+        "text": "For each Wizard, return it to its owner's hand unless that player pays {2}."
+      },
+      {
+        "text": "For each artifact creature, return it to its owner's hand unless that player pays {1}."
+      }
+    ],
+    "counterExamples": [
+      "For each Wizard, return it to its owner's hand.",
+      "For each Wizard, return it to its owner's hand unless you pay {2}."
+    ]
+  },
+  {
+    "id": "rst.edhh7.cast.self.cantIf",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 601.2",
+      "CR 101.2",
+      "CR 113.6"
+    ],
+    "pattern": "you can't cast ~ if {c:Cond}",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack"
+      ],
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "self"
+          },
+          "mode": "cant",
+          "action": "cast",
+          "when": "$c"
+        }
+      ]
+    },
+    "consumes": [
+      "can't",
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "You can't cast ~ if you control a Wizard."
+      },
+      {
+        "text": "You can't cast ~ if an opponent controls three or more artifacts."
+      }
+    ],
+    "counterExamples": [
+      "You can't cast ~ unless you control a Wizard.",
+      "You can't cast spells if you control a Wizard."
+    ]
+  },
+  {
+    "id": "sta.edhh7.player.cantPlayLands.ifSelfCastThisTurn",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 305.1",
+      "CR 101.2",
+      "CR 601.2a",
+      "CR 400.7"
+    ],
+    "pattern": "{p:Player} can't play lands if ~ was cast this turn",
+    "build": {
+      "kind": "static",
+      "condition": {
+        "cond": "all",
+        "of": [
+          {
+            "cond": "wasCast"
+          },
+          {
+            "cond": "matches",
+            "object": {
+              "ref": "self"
+            },
+            "filter": {
+              "enteredThisTurn": true
+            }
+          }
+        ]
+      },
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": "$p",
+          "mode": "cant",
+          "action": "playLand"
+        }
+      ]
+    },
+    "consumes": [
+      "can't",
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "Each opponent can't play lands if ~ was cast this turn."
+      },
+      {
+        "text": "Each player can't play lands if ~ was cast this turn."
+      }
+    ],
+    "counterExamples": [
+      "Each opponent can't play lands if ~ entered this turn.",
+      "Each opponent can't cast spells if ~ was cast this turn."
+    ]
+  }
+]

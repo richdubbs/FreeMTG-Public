@@ -1,0 +1,3 @@
+# edh-j-179 (Commander, group B/D, part 179). After editing: npm run cards -- fixtures
+Dance of Many
+Ashnod the Uncaring

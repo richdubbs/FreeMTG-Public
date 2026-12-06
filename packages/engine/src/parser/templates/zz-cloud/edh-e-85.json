@@ -1,0 +1,239 @@
+[
+  {
+    "id": "eff.edhe85.eachTime.objDealsDamage.double.dur",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 611.2a",
+      "CR 120.3"
+    ],
+    "pattern": "each time {o:Obj} would deal damage to a permanent or player {d:Dur} , it deals double that damage to that permanent or player instead",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "source": {
+              "is": "$o"
+            }
+          },
+          "body": {
+            "b": "modify",
+            "amount": {
+              "mul": 2
+            }
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "each time",
+      "would",
+      "instead",
+      "double"
+    ],
+    "examples": [
+      {
+        "text": "Each time target artifact would deal damage to a permanent or player this turn, it deals double that damage to that permanent or player instead."
+      },
+      {
+        "text": "Each time target creature you control would deal damage to a permanent or player this turn, it deals double that damage to that permanent or player instead."
+      }
+    ],
+    "counterExamples": [
+      "Each time target permanent would deal damage to a permanent or player this turn, it deals triple that damage to that permanent or player instead.",
+      "Each time target permanent would deal damage to a permanent or player, it deals double that damage to that permanent or player instead.",
+      "Each time target permanent would deal damage to a player this turn, it deals double that damage to that player instead.",
+      "Each time target permanent would deal combat damage to a permanent or player this turn, it deals double that damage to that permanent or player instead."
+    ]
+  },
+  {
+    "id": "rep.edhe85.enters.loseLifeEqualLifeTotal",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 614.12",
+      "CR 614.12a",
+      "CR 119.3"
+    ],
+    "pattern": "as ~ enters , you lose life equal to your life total",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "steps": [
+              {
+                "op": "loseLife",
+                "who": {
+                  "ref": "you"
+                },
+                "amount": {
+                  "q": "life",
+                  "of": {
+                    "ref": "you"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "As ~ enters, you lose life equal to your life total."
+      },
+      {
+        "text": "As ~ enters, you lose life equal to your life total.\nCreatures you control get +3/+4."
+      }
+    ],
+    "counterExamples": [
+      "As ~ enters, you may lose life equal to your life total.",
+      "When ~ enters, you lose life equal to your life total.",
+      "As ~ enters, each opponent loses life equal to their life total.",
+      "As ~ enters, you lose life equal to half your life total."
+    ]
+  },
+  {
+    "id": "sta.edhe85.gainLife.you.drawInstead",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 119.3",
+      "CR 121.1"
+    ],
+    "pattern": "if you would gain life , draw that many cards instead",
+    "build": {
+      "s": "replace",
+      "replaces": {
+        "ev": "life",
+        "change": "gain",
+        "player": "you"
+      },
+      "body": {
+        "b": "instead",
+        "do": [
+          {
+            "op": "draw",
+            "who": {
+              "ref": "you"
+            },
+            "count": {
+              "q": "eventAmount"
+            }
+          }
+        ]
+      }
+    },
+    "consumes": [
+      "if",
+      "would",
+      "that many",
+      "instead"
+    ],
+    "examples": [
+      {
+        "text": "If you would gain life, draw that many cards instead."
+      },
+      {
+        "text": "If you would gain life, draw that many cards instead.\nCreatures you control get +3/+4."
+      }
+    ],
+    "counterExamples": [
+      "If you would gain life, draw a card instead.",
+      "If an opponent would gain life, draw that many cards instead.",
+      "If you would gain life, draw that many cards.",
+      "If you would lose life, draw that many cards instead."
+    ]
+  },
+  {
+    "id": "eff.edhe85.nextDamageToObj.destroyInstead.dur",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 614.6",
+      "CR 615.8",
+      "CR 701.8a",
+      "CR 611.2a"
+    ],
+    "pattern": "the next time damage would be dealt to {o:Obj} {d:Dur} , destroy that creature instead",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "recipient": {
+              "object": {
+                "is": "$o"
+              }
+            }
+          },
+          "body": {
+            "b": "instead",
+            "do": [
+              {
+                "op": "destroy",
+                "what": {
+                  "ref": "event",
+                  "role": "object"
+                }
+              }
+            ]
+          },
+          "shield": {
+            "uses": 1
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "next",
+      "would",
+      "instead"
+    ],
+    "examples": [
+      {
+        "text": "The next time damage would be dealt to target Goblin this turn, destroy that creature instead."
+      },
+      {
+        "text": "The next time damage would be dealt to target creature an opponent controls this turn, destroy that creature instead."
+      }
+    ],
+    "counterExamples": [
+      "The next time damage would be dealt to target creature this turn, exile that creature instead.",
+      "The next time damage would be dealt to target creature this turn, destroy that creature.",
+      "The next time damage would be dealt to target creature, destroy that creature instead.",
+      "The next time damage would be dealt to target player this turn, destroy that creature instead."
+    ]
+  }
+]

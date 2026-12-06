@@ -1,0 +1,136 @@
+[
+ {
+  "card": "Skyway Robber",
+  "expect": "full",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "keyword": "flying",
+      "kind": "keyword"
+     },
+     {
+      "cost": {
+       "mana": [
+        {
+         "amount": 3,
+         "kind": "generic"
+        },
+        {
+         "color": "U",
+         "kind": "colored"
+        }
+       ],
+       "other": [
+        {
+         "count": 5,
+         "filter": {
+          "other": true
+         },
+         "kind": "exileFrom",
+         "link": "exiled",
+         "zone": "graveyard"
+        }
+       ]
+      },
+      "keyword": "escape",
+      "kind": "keyword"
+     },
+     {
+      "condition": {
+       "cond": "wasCast",
+       "via": "escape"
+      },
+      "effects": [
+       {
+        "body": {
+         "b": "enters",
+         "withAbilities": [
+          {
+           "effect": {
+            "steps": [
+             {
+              "as": "cast",
+              "from": {
+               "filter": {
+                "anyOf": [
+                 {
+                  "types": [
+                   "Artifact",
+                   "Instant",
+                   "Sorcery"
+                  ]
+                 }
+                ],
+                "is": {
+                 "link": "exiled",
+                 "ref": "linked"
+                },
+                "notTypes": [
+                 "Land"
+                ],
+                "zone": "any"
+               },
+               "ref": "each"
+              },
+              "max": 1,
+              "min": 0,
+              "op": "chooseObjects",
+              "who": {
+               "ref": "you"
+              }
+             },
+             {
+              "free": true,
+              "op": "cast",
+              "what": {
+               "name": "cast",
+               "ref": "bound"
+              },
+              "who": {
+               "ref": "you"
+              }
+             }
+            ],
+            "targets": []
+           },
+           "kind": "triggered",
+           "trigger": {
+            "on": [
+             {
+              "combat": true,
+              "ev": "damage",
+              "recipient": {
+               "player": "any"
+              },
+              "source": {
+               "self": true
+              }
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "replaces": {
+         "ev": "zoneChange",
+         "subject": {
+          "self": true
+         },
+         "to": "battlefield"
+        },
+        "s": "replace"
+       }
+      ],
+      "kind": "static",
+      "zone": [
+       "battlefield",
+       "stack"
+      ]
+     }
+    ]
+   }
+  ],
+  "verified": "edh-j-365 review, by hand against the Oracle text and the rulings (CR 702.138c, 607.2q, 614.12, 603.1; templates rep.edhj365.escapes.withAbilities, kw.line, trg.when, eff.p2ep1.cast.linked.free): flying; escape with the exile of five other cards (linked to the permanent it becomes, parser change exileCostParts); an escaped Skyway Robber enters with a triggered ability that casts an artifact, instant or sorcery card from the cards exiled with it without paying its mana cost. Card of the owner's Commander effort list (EDHREC top 30,000)."
+ }
+]

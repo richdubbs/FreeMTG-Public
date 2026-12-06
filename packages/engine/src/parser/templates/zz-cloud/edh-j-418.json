@@ -1,0 +1,68 @@
+[
+ {
+  "id": "eff.edhj418.mayBecomeCopy.fromAmongThoseCards",
+  "kind": "effect",
+  "since": 418,
+  "status": "stable",
+  "cr": [
+   "CR 707.2",
+   "CR 707.4",
+   "CR 608.2d",
+   "CR 611.2a",
+   "CR 603.2c"
+  ],
+  "pattern": "you may have {o:Obj} become a copy of ( a | an ) {f:Filter} card from among those cards {d:Dur}",
+  "build": {
+   "op": "may",
+   "who": {
+    "ref": "you"
+   },
+   "do": [
+    {
+     "op": "effect",
+     "duration": "$d",
+     "effects": [
+      {
+       "s": "continuous",
+       "affects": "$o",
+       "mods": [
+        {
+         "layer": "1a",
+         "copyOf": {
+          "ref": "event",
+          "role": "subject"
+         },
+         "choose": "$f"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "subject": "none",
+  "consumes": [
+   "may",
+   "until",
+   "from among"
+  ],
+  "needs": [
+   "feature:copy.choose"
+  ],
+  "examples": [
+   {
+    "text": "Whenever one or more cards leave your graveyard, you may have ~ become a copy of an artifact or creature card from among those cards until end of turn."
+   },
+   {
+    "text": "Whenever one or more cards leave your graveyard, you may have ~ become a copy of a creature card from among those cards until end of turn."
+   }
+  ],
+  "counterExamples": [
+   "Whenever one or more cards leave your graveyard, you may have ~ become a copy of an artifact or creature card from among those cards.",
+   "Whenever one or more cards leave your graveyard, you may have ~ become a copy of an artifact or creature card from your graveyard until end of turn.",
+   "Whenever one or more cards leave your graveyard, ~ becomes a copy of an artifact or creature card from among those cards until end of turn.",
+   "Whenever one or more cards leave your graveyard, target opponent may have ~ become a copy of an artifact or creature card from among those cards until end of turn.",
+   "Whenever one or more cards leave your graveyard, you may have ~ become a copy of an artifact or creature card from among those creatures until end of turn."
+  ]
+ }
+]

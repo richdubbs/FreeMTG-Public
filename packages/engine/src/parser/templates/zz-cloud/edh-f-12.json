@@ -1,0 +1,500 @@
+[
+  {
+    "id": "eff.edhf12.delay.selfLeavesOrUntapped",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 603.7",
+      "CR 603.7c",
+      "CR 603.6c",
+      "CR 701.26b"
+    ],
+    "pattern": "when ~ leaves the battlefield or becomes untapped , {x:Effects}",
+    "build": {
+      "op": "delay",
+      "when": {
+        "at": "event",
+        "event": {
+          "ev": "zoneChange",
+          "subject": {
+            "self": true
+          },
+          "from": "battlefield"
+        },
+        "or": [
+          {
+            "ev": "becomes",
+            "what": "untapped",
+            "object": {
+              "self": true
+            }
+          }
+        ]
+      },
+      "do": "$x"
+    },
+    "consumes": [
+      "when"
+    ],
+    "examples": [
+      {
+        "text": "{T}: Gain control of target creature for as long as you control ~. When ~ leaves the battlefield or becomes untapped, destroy that creature."
+      },
+      {
+        "text": "{T}: Tap target creature. When ~ leaves the battlefield or becomes untapped, untap that creature."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Gain control of target creature for as long as you control ~. When ~ leaves the battlefield, destroy that creature.",
+      "{T}: Gain control of target creature for as long as you control ~. When ~ leaves the battlefield or becomes tapped, destroy that creature.",
+      "{T}: Gain control of target creature for as long as you control ~. Whenever ~ becomes untapped, destroy that creature."
+    ]
+  },
+  {
+    "id": "eff.edhf12.eachRevealsTop.ifAllCreatures.putOntoBattlefield",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.20a",
+      "CR 608.2c",
+      "CR 110.2a",
+      "CR 401.5"
+    ],
+    "pattern": "each player reveals the top card of their library . if all cards revealed this way are creature cards , put those cards onto the battlefield under their owners' control",
+    "build": [
+      {
+        "op": "reveal",
+        "who": {
+          "ref": "each",
+          "who": "player"
+        },
+        "what": {
+          "ref": "topCards",
+          "player": {
+            "ref": "each",
+            "who": "player"
+          },
+          "count": 1
+        },
+        "as": "preserved"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "not",
+          "of": {
+            "cond": "exists",
+            "of": {
+              "ref": "each",
+              "filter": {
+                "is": {
+                  "ref": "bound",
+                  "name": "preserved"
+                },
+                "notTypes": [
+                  "Creature"
+                ],
+                "zone": "library"
+              }
+            }
+          }
+        },
+        "then": [
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "preserved"
+            },
+            "to": {
+              "zone": "battlefield",
+              "controller": "owner"
+            }
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "each",
+      "all",
+      "if",
+      "those",
+      "this way",
+      "their"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of each upkeep, each player reveals the top card of their library. If all cards revealed this way are creature cards, put those cards onto the battlefield under their owners' control."
+      },
+      {
+        "text": "When ~ enters, each player reveals the top card of their library. If all cards revealed this way are creature cards, put those cards onto the battlefield under their owners' control."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your upkeep, each player reveals the top card of their library. If all cards revealed this way are land cards, put those cards onto the battlefield under their owners' control.",
+      "At the beginning of your upkeep, each player reveals the top card of their library. If all cards revealed this way are creature cards, put those cards into their owners' hands.",
+      "At the beginning of your upkeep, each player reveals the top card of their library."
+    ]
+  },
+  {
+    "id": "eff.edhf12.choosePermanent.preventCombatIfSharesColor",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 105.1",
+      "CR 615.1",
+      "CR 510.2"
+    ],
+    "pattern": "choose a permanent you control . prevent all combat damage {o:Obj} would deal this turn if it shares a color with that permanent",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "controller": "you"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "guardColor"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "matches",
+          "object": "$o",
+          "filter": {
+            "sharesWith": {
+              "with": {
+                "ref": "bound",
+                "name": "guardColor"
+              },
+              "quality": "color"
+            }
+          }
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": {
+              "d": "endOfTurn"
+            },
+            "effects": [
+              {
+                "s": "replace",
+                "replaces": {
+                  "ev": "damage",
+                  "source": {
+                    "is": "$o"
+                  },
+                  "combat": true
+                },
+                "body": {
+                  "b": "prevent",
+                  "amount": "all"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "all",
+      "prevent",
+      "would",
+      "if",
+      "that",
+      "shares"
+    ],
+    "examples": [
+      {
+        "text": "{3}, {T}: Choose a permanent you control. Prevent all combat damage target creature would deal this turn if it shares a color with that permanent."
+      },
+      {
+        "text": "{1}: Choose a permanent you control. Prevent all combat damage target attacking creature would deal this turn if it shares a color with that permanent."
+      }
+    ],
+    "counterExamples": [
+      "{2}{W}, {T}: Choose a permanent you control. Prevent all combat damage target creature would deal this turn.",
+      "{2}{W}, {T}: Choose a permanent you control. Prevent all combat damage target creature would deal this turn if it shares a creature type with that permanent.",
+      "{2}{W}, {T}: Choose a permanent you control. Prevent all damage target creature would deal this turn if it shares a color with that permanent."
+    ]
+  },
+  {
+    "id": "eff.edhf12.revealDiscardOfTheirChoice.thenTheyOfYours",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.20a",
+      "CR 701.9a",
+      "CR 608.2c",
+      "CR 608.2d"
+    ],
+    "pattern": "reveal your hand and discard a card of {p:Player} 's choice . then that player reveals their hand and discards a card of your choice",
+    "build": [
+      {
+        "op": "reveal",
+        "who": {
+          "ref": "you"
+        },
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": {
+              "ref": "you"
+            }
+          }
+        },
+        "as": "augerMine"
+      },
+      {
+        "op": "chooseObjects",
+        "who": "$p",
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "augerMine"
+            },
+            "zone": "hand"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "augerTheirPick"
+      },
+      {
+        "op": "discard",
+        "who": {
+          "ref": "you"
+        },
+        "count": 1,
+        "filter": {
+          "is": {
+            "ref": "bound",
+            "name": "augerTheirPick"
+          }
+        }
+      },
+      {
+        "op": "reveal",
+        "who": "$p",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": "$p"
+          }
+        },
+        "as": "augerTheirs"
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "augerTheirs"
+            },
+            "zone": "hand"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "augerMyPick"
+      },
+      {
+        "op": "discard",
+        "who": "$p",
+        "count": 1,
+        "filter": {
+          "is": {
+            "ref": "bound",
+            "name": "augerMyPick"
+          }
+        }
+      }
+    ],
+    "consumes": [
+      "then",
+      "that",
+      "their"
+    ],
+    "examples": [
+      {
+        "text": "{T}: Reveal your hand and discard a card of target opponent's choice. Then that player reveals their hand and discards a card of your choice."
+      },
+      {
+        "text": "When ~ enters, reveal your hand and discard a card of target opponent's choice. Then that player reveals their hand and discards a card of your choice."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Reveal your hand and discard a card of target opponent's choice.",
+      "{T}: Reveal your hand and discard a card of target opponent's choice. Then that player reveals their hand and discards a card at random.",
+      "{T}: Reveal your hand and discard a card. Then target opponent reveals their hand and discards a card of your choice."
+    ]
+  },
+  {
+    "id": "eff.edhf12.revealSearchSameName.hellbentAnyCard",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2c",
+      "CR 701.23a",
+      "CR 701.23b",
+      "CR 201.2",
+      "CR 207.2c",
+      "CR 701.20a"
+    ],
+    "pattern": "reveal a card from your hand . search your library for a card with the same name as that card , reveal it , put it into your hand , then shuffle . if you have no cards in hand , instead search your library for a card , put it into your hand , then shuffle",
+    "build": {
+      "op": "if",
+      "cond": {
+        "cond": "compare",
+        "left": {
+          "q": "zoneSize",
+          "zone": "hand",
+          "of": {
+            "ref": "you"
+          }
+        },
+        "op": "==",
+        "right": 0
+      },
+      "then": [
+        {
+          "op": "search",
+          "who": {
+            "ref": "you"
+          },
+          "zone": "library",
+          "filter": {},
+          "max": 1,
+          "as": "tutored"
+        },
+        {
+          "op": "move",
+          "what": {
+            "ref": "bound",
+            "name": "tutored"
+          },
+          "to": {
+            "zone": "hand"
+          }
+        },
+        {
+          "op": "shuffle",
+          "who": {
+            "ref": "you"
+          }
+        }
+      ],
+      "else": [
+        {
+          "op": "chooseObjects",
+          "who": {
+            "ref": "you"
+          },
+          "from": {
+            "ref": "each",
+            "filter": {
+              "zone": "hand",
+              "owner": "you"
+            }
+          },
+          "min": 1,
+          "max": 1,
+          "as": "tutorShown"
+        },
+        {
+          "op": "reveal",
+          "who": {
+            "ref": "you"
+          },
+          "what": {
+            "ref": "bound",
+            "name": "tutorShown"
+          }
+        },
+        {
+          "op": "search",
+          "who": {
+            "ref": "you"
+          },
+          "zone": "library",
+          "filter": {
+            "sharesWith": {
+              "with": {
+                "ref": "bound",
+                "name": "tutorShown"
+              },
+              "quality": "name"
+            }
+          },
+          "max": 1,
+          "reveal": true,
+          "as": "tutorFound"
+        },
+        {
+          "op": "move",
+          "what": {
+            "ref": "bound",
+            "name": "tutorFound"
+          },
+          "to": {
+            "zone": "hand"
+          }
+        },
+        {
+          "op": "shuffle",
+          "who": {
+            "ref": "you"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "instead",
+      "if",
+      "that",
+      "same",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "Reveal a card from your hand. Search your library for a card with the same name as that card, reveal it, put it into your hand, then shuffle.\nIf you have no cards in hand, instead search your library for a card, put it into your hand, then shuffle."
+      },
+      {
+        "text": "Reveal a card from your hand. Search your library for a card with the same name as that card, reveal it, put it into your hand, then shuffle. If you have no cards in hand, instead search your library for a card, put it into your hand, then shuffle. You lose 1 life."
+      }
+    ],
+    "counterExamples": [
+      "Reveal a card from your hand. Search your library for a card with the same name as that card, reveal it, put it into your hand, then shuffle. You lose 1 life.",
+      "Reveal a card from your hand. Search your library for a card with the same name as that card, reveal it, put it into your hand, then shuffle. If you have no cards in hand, instead search your library for a creature card, put it into your hand, then shuffle.",
+      "Reveal a card from your hand. Search your library for a card with the same name as that card, reveal it, put it into your hand, then shuffle. If you have no cards in hand, instead draw two cards."
+    ]
+  }
+]

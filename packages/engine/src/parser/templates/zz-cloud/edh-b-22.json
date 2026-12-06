@@ -1,0 +1,147 @@
+[
+  {
+    "id": "trg.edhb22.redCreatureOrSpell.dealsDamage",
+    "kind": "trigger",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 603.2",
+      "CR 120.1",
+      "CR 105.2",
+      "CR 112.1",
+      "CR 109.2"
+    ],
+    "pattern": "whenever a red creature or spell deals damage",
+    "build": {
+      "on": [
+        {
+          "ev": "damage",
+          "source": {
+            "colors": [
+              "R"
+            ],
+            "types": [
+              "Creature"
+            ]
+          },
+          "sourcePermanent": true
+        },
+        {
+          "ev": "damage",
+          "source": {
+            "colors": [
+              "R"
+            ],
+            "stackKind": "spell",
+            "zone": "stack"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "whenever",
+      "or"
+    ],
+    "examples": [
+      {
+        "text": "Whenever a red creature or spell deals damage, you gain 1 life."
+      },
+      {
+        "text": "Whenever a red creature or spell deals damage, ~ deals that much damage to that creature's or spell's controller and you gain 1 life."
+      }
+    ],
+    "counterExamples": [
+      "Whenever a red creature or spell is dealt damage, you gain 1 life.",
+      "Whenever a red creature deals damage, you gain 1 life.",
+      "Whenever a blue creature or spell deals damage, you gain 1 life."
+    ]
+  },
+  {
+    "id": "sta.edhb22.legendRule.exempt.exactlyTwoNamed",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 704.5j",
+      "CR 604.1",
+      "CR 201.2"
+    ],
+    "pattern": "if there are exactly two permanents named {n:Name} on the battlefield , the legend rule doesn't apply to them",
+    "build": {
+      "kind": "static",
+      "condition": {
+        "cond": "compare",
+        "left": {
+          "q": "count",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "name": "$n",
+              "zone": "battlefield"
+            }
+          }
+        },
+        "op": "==",
+        "right": 2
+      },
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "legendRuleExempt",
+          "of": {
+            "name": "$n"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "not"
+    ],
+    "examples": [
+      {
+        "text": "If there are exactly two permanents named Twin Guards on the battlefield, the \"legend rule\" doesn't apply to them."
+      },
+      {
+        "text": "If there are exactly two permanents named Mirror Sisters on the battlefield, the \"legend rule\" doesn't apply to them."
+      }
+    ],
+    "counterExamples": [
+      "If there are exactly three permanents named Twin Guards on the battlefield, the \"legend rule\" doesn't apply to them.",
+      "If there are two or more permanents named Twin Guards on the battlefield, the \"legend rule\" doesn't apply to them.",
+      "If there are exactly two permanents named Twin Guards on the battlefield, the \"legend rule\" doesn't apply."
+    ]
+  },
+  {
+    "id": "kw.edhb22.modular.sunburst",
+    "kind": "ability",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 702.43a",
+      "CR 702.44a",
+      "CR 702.44c"
+    ],
+    "pattern": "modular -- sunburst",
+    "build": {
+      "kind": "keyword",
+      "keyword": "modular",
+      "amount": {
+        "q": "colorsSpent"
+      }
+    },
+    "examples": [
+      {
+        "text": "Modular--Sunburst"
+      },
+      {
+        "text": "Flying\nModular--Sunburst"
+      }
+    ],
+    "counterExamples": [
+      "Modular 2",
+      "Sunburst",
+      "Modular--Flying"
+    ]
+  }
+]

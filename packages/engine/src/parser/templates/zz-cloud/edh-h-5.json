@@ -1,0 +1,274 @@
+[
+  {
+    "id": "eff.edhh5.tap.thenUnattachAllFromThem",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.26a",
+      "CR 701.3d",
+      "CR 301.5",
+      "CR 608.2c"
+    ],
+    "pattern": "tap {o:Objs} , then unattach all {f:Filter} from them",
+    "build": [
+      {
+        "op": "tap",
+        "what": "$o"
+      },
+      {
+        "op": "attach",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$f"
+            ],
+            "attachedToObject": "$o"
+          }
+        },
+        "to": null
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "all",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "Choose three target creatures. Tap those creatures, then unattach all Equipment from them."
+      },
+      {
+        "text": "Choose two target artifacts. Tap those artifacts, then unattach all Auras from them."
+      }
+    ],
+    "counterExamples": [
+      "Choose two target creatures. Untap those creatures, then unattach all Equipment from them.",
+      "Choose two target creatures. Tap those creatures, then destroy all Equipment attached to them."
+    ]
+  },
+  {
+    "id": "cm.edhh5.alternative.fromGraveyard.mana.entersWith",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 118.9",
+      "CR 601.2b",
+      "CR 601.3",
+      "CR 404.1",
+      "CR 614.1c",
+      "CR 122.6"
+    ],
+    "pattern": "you may cast ~ from your graveyard by paying {m:ManaCost} rather than paying its mana cost . if you do , it enters with {r:Qty} {k:CounterKind} counter[s] on it",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "graveyard"
+      ],
+      "effects": [
+        {
+          "s": "alternativeCost",
+          "cost": {
+            "mana": "$m"
+          },
+          "from": "graveyard",
+          "name": "alternative",
+          "entersWith": [
+            {
+              "kind": "$k",
+              "count": "$r"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "rather than",
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "You may cast ~ from your graveyard by paying {3}{B}{B} rather than paying its mana cost. If you do, it enters with three +1/+1 counters on it."
+      },
+      {
+        "text": "You may cast ~ from your graveyard by paying {1}{G} rather than paying its mana cost. If you do, it enters with a shield counter on it."
+      }
+    ],
+    "counterExamples": [
+      "You may cast ~ from your hand by paying {3}{B}{B} rather than paying its mana cost. If you do, it enters with three +1/+1 counters on it.",
+      "You may cast ~ from your graveyard by paying {3}{B}{B} rather than paying its mana cost. If you do, it enters with X +1/+1 counters on it.",
+      "You may cast ~ from your graveyard by paying {3}{B}{B} rather than paying its mana cost. If you do, it gains haste."
+    ]
+  },
+  {
+    "id": "sta.edhh5.self.has.fiveGrants.eachAsLongAs",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 611.3a",
+      "CR 613.1f",
+      "CR 604.2",
+      "CR 113.3"
+    ],
+    "pattern": "~ has {a1:Abilities} as long as {c1:Cond} , {a2:Abilities} as long as {c2:Cond} , {a3:Abilities} as long as {c3:Cond} , {a4:Abilities} as long as {c4:Cond} , and {a5:Abilities} as long as {c5:Cond}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "when": "$c1",
+          "affects": {
+            "ref": "self"
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "add": "$a1"
+            }
+          ]
+        },
+        {
+          "s": "continuous",
+          "when": "$c2",
+          "affects": {
+            "ref": "self"
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "add": "$a2"
+            }
+          ]
+        },
+        {
+          "s": "continuous",
+          "when": "$c3",
+          "affects": {
+            "ref": "self"
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "add": "$a3"
+            }
+          ]
+        },
+        {
+          "s": "continuous",
+          "when": "$c4",
+          "affects": {
+            "ref": "self"
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "add": "$a4"
+            }
+          ]
+        },
+        {
+          "s": "continuous",
+          "when": "$c5",
+          "affects": {
+            "ref": "self"
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "add": "$a5"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "as long as"
+    ],
+    "examples": [
+      {
+        "text": "~ has flying as long as you control a Bird, vigilance as long as you control a Knight, reach as long as you control a Spider, menace as long as you control a Rogue, and \"{G}: Regenerate ~\" as long as you control a Troll."
+      },
+      {
+        "text": "~ has lifelink as long as you control a Cleric, deathtouch as long as you control a Snake, haste as long as you control an Elemental, trample as long as you control a Wurm, and hexproof as long as you control a Shaman."
+      }
+    ],
+    "counterExamples": [
+      "~ has flying as long as you control a Bird, vigilance as long as you control a Knight, reach as long as you control a Spider, menace as long as you control a Rogue, and loses defender as long as you control a Troll.",
+      "~ has flying as long as you control a Bird, vigilance as long as you control a Knight, reach as long as you control a Spider, and menace as long as you control a Rogue.",
+      "Creatures you control have flying as long as you control a Bird, vigilance as long as you control a Knight, reach as long as you control a Spider, menace as long as you control a Rogue, and haste as long as you control a Troll."
+    ]
+  },
+  {
+    "id": "eff.edhh5.playerWhoControlsTheMost.gainsControl",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 109.4",
+      "CR 613.1b",
+      "CR 611.2a",
+      "CR 608.2c",
+      "CR 110.2"
+    ],
+    "pattern": "the player who controls the most {f:Filter} gains control of {o:Obj}",
+    "build": [
+      {
+        "op": "if",
+        "cond": {
+          "cond": "compare",
+          "left": {
+            "q": "countPlayers",
+            "of": {
+              "ref": "controlsMost",
+              "filter": "$f"
+            }
+          },
+          "op": "==",
+          "right": 1
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": {
+              "d": "permanent"
+            },
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": "$o",
+                "mods": [
+                  {
+                    "layer": 2,
+                    "controller": {
+                      "ref": "controlsMost",
+                      "filter": "$f"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [],
+    "examples": [
+      {
+        "text": "At the beginning of your end step, if a player controls more artifacts than each other player, the player who controls the most artifacts gains control of ~."
+      },
+      {
+        "text": "When ~ enters, the player who controls the most lands gains control of ~."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, the player who controls the fewest lands gains control of ~.",
+      "When ~ enters, each player who controls the most lands gains control of ~.",
+      "When ~ enters, the player who controls the most lands gains control of target creature."
+    ]
+  }
+]

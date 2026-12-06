@@ -1,0 +1,59 @@
+[
+  {
+    "id": "rep.edhj365.escapes.withAbilities",
+    "kind": "static",
+    "since": 365,
+    "status": "stable",
+    "cr": [
+      "CR 702.138c",
+      "CR 614.1c",
+      "CR 614.12",
+      "CR 113.1a"
+    ],
+    "pattern": "~ escapes with {a:Abilities}",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "condition": {
+        "cond": "wasCast",
+        "via": "escape"
+      },
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "withAbilities": "$a"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "escapes",
+      "with"
+    ],
+    "examples": [
+      {
+        "text": "~ escapes with \"Whenever you gain life, draw a card.\""
+      },
+      {
+        "text": "~ escapes with \"{T}, Pay 1 life: Draw a card.\""
+      }
+    ],
+    "counterExamples": [
+      "~ enters with \"Whenever you gain life, draw a card.\"",
+      "~ escapes with two oil counters on it.",
+      "~ escapes with"
+    ]
+  }
+]

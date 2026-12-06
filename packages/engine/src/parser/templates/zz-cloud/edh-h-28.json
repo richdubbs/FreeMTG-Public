@@ -1,0 +1,200 @@
+[
+  {
+    "id": "eff.edhh28.ifXIs.oneTwoThree.fourOrMoreAll",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "priority": 1,
+    "cr": [
+      "CR 107.3",
+      "CR 608.2c",
+      "CR 701.22a",
+      "CR 121.1",
+      "CR 111.1"
+    ],
+    "pattern": "if x is 1 , scry 1 , then draw ( a | one ) card . if x is 2 , you may choose a player . they return a creature they control to its owner 's hand . if x is 3 , create a 4/4 blue and red elemental creature token . if x is 4 or more , do all of the above",
+    "build": [
+      {
+        "op": "if",
+        "cond": {
+          "cond": "any",
+          "of": [
+            {
+              "cond": "compare",
+              "left": {
+                "q": "X"
+              },
+              "op": "==",
+              "right": 1
+            },
+            {
+              "cond": "compare",
+              "left": {
+                "q": "X"
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ]
+        },
+        "then": [
+          {
+            "op": "scry",
+            "who": {
+              "ref": "you"
+            },
+            "count": 1
+          },
+          {
+            "op": "draw",
+            "who": {
+              "ref": "you"
+            },
+            "count": 1
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "any",
+          "of": [
+            {
+              "cond": "compare",
+              "left": {
+                "q": "X"
+              },
+              "op": "==",
+              "right": 2
+            },
+            {
+              "cond": "compare",
+              "left": {
+                "q": "X"
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ]
+        },
+        "then": [
+          {
+            "op": "may",
+            "who": {
+              "ref": "you"
+            },
+            "do": [
+              {
+                "op": "chooseValue",
+                "who": {
+                  "ref": "you"
+                },
+                "what": "player",
+                "as": "quizzed"
+              }
+            ]
+          },
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "bound",
+              "name": "quizzed"
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "types": [
+                  "Creature"
+                ],
+                "controller": {
+                  "ref": "bound",
+                  "name": "quizzed"
+                }
+              }
+            },
+            "min": 1,
+            "max": 1,
+            "as": "quizBounce"
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "quizBounce"
+            },
+            "to": {
+              "zone": "hand"
+            }
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "any",
+          "of": [
+            {
+              "cond": "compare",
+              "left": {
+                "q": "X"
+              },
+              "op": "==",
+              "right": 3
+            },
+            {
+              "cond": "compare",
+              "left": {
+                "q": "X"
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ]
+        },
+        "then": [
+          {
+            "op": "createToken",
+            "who": {
+              "ref": "you"
+            },
+            "count": 1,
+            "token": {
+              "colors": [
+                "U",
+                "R"
+              ],
+              "types": [
+                "Creature"
+              ],
+              "subtypes": [
+                "Elemental"
+              ],
+              "power": 4,
+              "toughness": 4
+            }
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "if",
+      "then",
+      "may",
+      "all"
+    ],
+    "examples": [
+      {
+        "text": "If X is 1, scry 1, then draw one card. If X is 2, you may choose a player. They return a creature they control to its owner's hand. If X is 3, create a 4/4 blue and red Elemental creature token. If X is 4 or more, do all of the above."
+      },
+      {
+        "text": "If X is 1, scry 1, then draw one card. If X is 2, you may choose a player. They return a creature they control to its owner's hand. If X is 3, create a 4/4 blue and red Elemental creature token. If X is 4 or more, do all of the above. You gain 1 life."
+      }
+    ],
+    "counterExamples": [
+      "If X is 1, scry 1, then draw one card. If X is 2, you may choose a player. They return a creature they control to its owner's hand. If X is 3, create a 4/4 blue and red Elemental creature token.",
+      "If X is 1, scry 1, then draw one card. If X is 2, you may choose a player. They return a creature they control to its owner's hand. If X is 3, create a 4/4 blue and red Elemental creature token. If X is 5 or more, do all of the above.",
+      "If X is 1, scry 2, then draw one card. If X is 2, you may choose a player. They return a creature they control to its owner's hand. If X is 3, create a 4/4 blue and red Elemental creature token. If X is 4 or more, do all of the above."
+    ]
+  }
+]

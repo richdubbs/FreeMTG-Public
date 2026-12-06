@@ -1,0 +1,30 @@
+[
+ {
+  "id": "fl.edhj110.madness.itDealsInstead",
+  "kind": "rider",
+  "priority": 1,
+  "since": 10,
+  "status": "stable",
+  "cr": ["CR 702.35a", "CR 614.15", "CR 601.2d", "CR 120.3"],
+  "pattern": "if ~ 's madness cost was paid , it deals {n:Qty} damage divided as you choose among those permanents and/or players instead",
+  "build": {
+   "$patchPrevious": {
+    "@require": { "op": "damage", "source.ref": "self", "divided": "announced" },
+    "@replace": true,
+    "op": "if",
+    "cond": { "cond": "wasCast", "via": "madness" },
+    "then": [{ "op": "damage", "source": { "ref": "self" }, "to": "@previous.to", "amount": "$n", "divided": "announced" }],
+    "else": ["@previous"]
+   }
+  },
+  "consumes": ["if", "instead"],
+  "examples": [
+   { "text": "~ deals 3 damage divided as you choose among any number of targets. If ~'s madness cost was paid, it deals 6 damage divided as you choose among those permanents and/or players instead." },
+   { "text": "~ deals 4 damage divided as you choose among one or two targets. If ~'s madness cost was paid, it deals 8 damage divided as you choose among those permanents and/or players instead." }
+  ],
+  "counterExamples": [
+   "~ deals 3 damage divided as you choose among any number of targets. If ~'s madness cost was paid, it deals X damage divided as you choose among those permanents and/or players.",
+   "~ deals 3 damage divided as you choose among any number of targets. If ~'s madness cost wasn't paid, it deals X damage divided as you choose among those permanents and/or players instead."
+  ]
+ }
+]

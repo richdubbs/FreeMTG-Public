@@ -1,0 +1,74 @@
+[
+  {
+    "id": "rid.edhnn21.damage.additionalNextUpkeepUnlessControllerPays",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 116.2",
+      "CR 603.7",
+      "CR 503.1",
+      "CR 120.3"
+    ],
+    "pattern": "it deals an additional {n:Qty} damage to that player or planeswalker at the beginning of your next upkeep step unless that player or that planeswalker 's controller pays {m:ManaCost} before that step",
+    "build": {
+      "$patchPrevious": {
+        "@require": {
+          "to.ref": "target"
+        },
+        "@after": [
+          {
+            "op": "delay",
+            "when": {
+              "at": "step",
+              "step": "upkeep",
+              "next": true,
+              "whose": {
+                "ref": "you"
+              }
+            },
+            "payOff": {
+              "who": {
+                "ref": "controllerOf",
+                "object": "@previous.to",
+                "orPlayer": true
+              },
+              "cost": {
+                "mana": "$m"
+              }
+            },
+            "do": [
+              {
+                "op": "damage",
+                "source": "@previous.source",
+                "to": "@previous.to",
+                "amount": "$n"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "attachTo": "damage",
+    "consumes": [
+      "additional",
+      "unless",
+      "next",
+      "upkeep",
+      "step"
+    ],
+    "examples": [
+      {
+        "text": "~ deals 3 damage to target player or planeswalker. It deals an additional 3 damage to that player or planeswalker at the beginning of your next upkeep step unless that player or that planeswalker's controller pays {U} before that step."
+      },
+      {
+        "text": "~ deals 2 damage to target player or planeswalker. It deals an additional 4 damage to that player or planeswalker at the beginning of your next upkeep step unless that player or that planeswalker's controller pays {1}{U} before that step."
+      }
+    ],
+    "counterExamples": [
+      "~ deals 3 damage to target player or planeswalker. It deals an additional 3 damage to that player or planeswalker at the beginning of your next upkeep step.",
+      "~ deals 3 damage to target player or planeswalker. It deals an additional 3 damage to that player or planeswalker at the beginning of your next upkeep step unless you pay {U} before that step.",
+      "~ deals 3 damage to target creature. It deals an additional 3 damage to that player or planeswalker at the beginning of your next upkeep step unless that player or that planeswalker's controller pays {U} before that step."
+    ]
+  }
+]

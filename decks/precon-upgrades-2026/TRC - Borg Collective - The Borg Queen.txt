@@ -1,0 +1,105 @@
+// The Borg Queen — Borg Collective Upgraded
+// Format: Commander
+// Cover: The Borg Queen
+// Notes: This deck commands an unstoppable assimilation engine that repeatedly exiles and assimilates opponents' best creatures from libraries and graveyards, turning them into buffed cybernetic Borg horrors. Re-triggering the Queen's enters-and-attacks triggers with blink engines like Teleportation Circle, Thassa, and Ephemerate rapidly overwhelms the table under massive artifact anthems.
+
+Commander
+1 The Borg Queen
+
+Main
+1 Akroma's Will
+1 Ambulatory Reactor
+1 Anguished Unmaking
+1 Arcane Signet
+1 Assimilate the Wounded
+1 Assimilation Assessor
+1 Azorius Signet
+1 Baleful Strix
+1 Bennie Bracks, Zoologist
+1 Bio-Asset Allocator
+1 Borg Cube
+1 Borg Queen, Perfection Manifest
+1 Bronze Guardian
+1 Caretaker's Talent
+1 Clever Concealment
+1 Collation Trimatrix
+1 Conjurer's Closet
+1 Counterspell
+1 Cyberdrive Awakener
+1 Death Is Irrelevant
+1 Despark
+1 Dimir Signet
+1 Displacer Kitten
+1 Dovin's Veto
+1 Enduring Innocence
+1 Ephemerate
+1 Esper Sentinel
+1 Fell the Profane // Fell Mire
+1 Fellwar Stone
+1 Hive Mind Coprocessor
+1 Join the Collective
+1 Lightning Greaves
+1 Master Transmuter
+1 Mind Stone
+1 Negate
+1 Night's Whisper
+1 Noxious Gearhulk
+1 One, Borg Evolved
+1 Orzhov Signet
+1 Panharmonicon
+1 Path to Exile
+1 Phyrexian Metamorph
+1 Read the Bones
+1 Sink into Stupor // Soporific Springs
+1 Skullclamp
+1 Sol Ring
+1 Soulherder
+1 Sphinx of the Steel Wind
+1 Stroke of Midnight
+1 Supreme Verdict
+1 Swiftfoot Boots
+1 Talisman of Dominance
+1 Talisman of Hierarchy
+1 Talisman of Progress
+1 Teleportation Circle
+1 Thassa, Deep-Dwelling
+1 The Best of Both Worlds
+1 Thought Vessel
+1 Tocasia's Welcome
+1 Toxic Deluge
+1 Void Rend
+1 Whispersilk Cloak
+1 Witch Enchanter // Witch-Blessed Meadow
+1 Wurmcoil Engine
+1 Academy Ruins
+1 Adarkar Wastes
+1 Bojuka Bog
+1 Caves of Koilos
+1 City of Brass
+1 Command Tower
+1 Deserted Beach
+1 Eiganjo, Seat of the Empire
+1 Exotic Orchard
+1 Flooded Strand
+1 Godless Shrine
+1 Hallowed Fountain
+2 Island
+1 Mana Confluence
+1 Marsh Flats
+1 Morphic Pool
+1 Otawara, Soaring City
+1 Path of Ancestry
+2 Plains
+1 Plaza of Heroes
+1 Polluted Delta
+1 Raffine's Tower
+1 Reflecting Pool
+1 Reliquary Tower
+1 Sea of Clouds
+1 Shattered Sanctum
+1 Shipwreck Marsh
+2 Swamp
+1 Takenuma, Abandoned Mire
+1 Underground River
+1 Vault of Champions
+1 Watery Grave

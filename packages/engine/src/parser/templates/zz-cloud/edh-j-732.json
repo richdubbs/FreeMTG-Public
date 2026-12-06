@@ -1,0 +1,259 @@
+[
+  {
+    "id": "eff.edhj732.ifObjDealsDamage.cantRegen",
+    "kind": "effect",
+    "since": 732,
+    "status": "stable",
+    "cr": [
+      "CR 701.19c",
+      "CR 120.1",
+      "CR 400.7",
+      "CR 611.2a"
+    ],
+    "pattern": "if {o:Obj} deals damage to a creature this turn , the creature dealt damage can't be regenerated this turn",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "dealtDamageByThisTurn": "$o"
+            }
+          },
+          "mode": "cant",
+          "action": "beRegenerated"
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "if",
+      "can't",
+      "this turn"
+    ],
+    "examples": [
+      {
+        "text": "Target attacking creature gets +2/+0 until end of turn. If the creature deals damage to a creature this turn, the creature dealt damage can't be regenerated this turn."
+      },
+      {
+        "text": "Target creature you control gets +1/+1 until end of turn. If the creature deals damage to a creature this turn, the creature dealt damage can't be regenerated this turn."
+      }
+    ],
+    "counterExamples": [
+      "If the creature deals damage to a creature this turn, the creature dealt damage can be regenerated this turn.",
+      "If the creature deals damage to a creature, the creature dealt damage can't be regenerated this turn.",
+      "If the creature deals damage to a creature this turn, the creature dealt damage can't be sacrificed this turn."
+    ]
+  },
+  {
+    "id": "eff.edhj732.ifDealtDamageByObj.wouldDie.exileThat",
+    "kind": "effect",
+    "since": 732,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 614.6",
+      "CR 700.4",
+      "CR 120.1",
+      "CR 400.7"
+    ],
+    "pattern": "if ( a | an ) {f:Filter} dealt damage by {o:Obj} would die this turn , exile that creature instead",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "anyOf": [
+                "$f"
+              ],
+              "dealtDamageByThisTurn": "$o"
+            },
+            "from": "battlefield",
+            "to": "graveyard"
+          },
+          "body": {
+            "b": "modify",
+            "destination": {
+              "zone": "exile"
+            }
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "if",
+      "would",
+      "would die",
+      "instead",
+      "that creature"
+    ],
+    "examples": [
+      {
+        "text": "Target attacking creature gets +2/+0 until end of turn. If a creature dealt damage by the targeted creature would die this turn, exile that creature instead."
+      },
+      {
+        "text": "Target creature you control gets +1/+1 until end of turn. If a creature dealt damage by the targeted creature would die this turn, exile that creature instead."
+      }
+    ],
+    "counterExamples": [
+      "If a creature dealt damage by the targeted creature would die, exile that creature instead.",
+      "If a creature dealt damage by the targeted creature would die this turn, destroy that creature instead.",
+      "If a creature dealt damage by the targeted creature would die this turn, exile it."
+    ]
+  },
+  {
+    "id": "eff.edhj732.eachPlayer.tapAny.chooseTwoPerTapped.destroyUnchosen",
+    "kind": "effect",
+    "since": 732,
+    "status": "stable",
+    "cr": [
+      "CR 101.4",
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 701.8",
+      "CR 701.26a"
+    ],
+    "pattern": "each player may tap any number of untapped white creatures they control . for each creature tapped this way , that player chooses up to two plains . then destroy all plains that weren't chosen this way by any player",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "each",
+          "who": "player"
+        },
+        "startingWith": {
+          "ref": "active"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "colors": [
+              "W"
+            ],
+            "types": [
+              "Creature"
+            ],
+            "controller": {
+              "ref": "iterating"
+            },
+            "tapped": false
+          }
+        },
+        "min": 0,
+        "max": "any",
+        "as": "tapCandidates"
+      },
+      {
+        "op": "tap",
+        "what": {
+          "ref": "bound",
+          "name": "tapCandidates"
+        },
+        "as": "tappedThisWay"
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "each",
+          "who": "player"
+        },
+        "startingWith": {
+          "ref": "active"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "subtypes": [
+              "Plains"
+            ],
+            "zone": "battlefield"
+          }
+        },
+        "min": 0,
+        "max": {
+          "q": "math",
+          "op": "*",
+          "args": [
+            2,
+            {
+              "q": "count",
+              "of": {
+                "ref": "each",
+                "filter": {
+                  "is": {
+                    "ref": "bound",
+                    "name": "tappedThisWay"
+                  },
+                  "controller": {
+                    "ref": "iterating"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "as": "plainsChosen"
+      },
+      {
+        "op": "destroy",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "subtypes": [
+              "Plains"
+            ],
+            "not": {
+              "is": {
+                "ref": "bound",
+                "name": "plainsChosen"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "all",
+      "may",
+      "chosen",
+      "any number",
+      "they",
+      "that player",
+      "up to",
+      "then",
+      "weren't",
+      "by any player",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "{1}: Each player may tap any number of untapped white creatures they control. For each creature tapped this way, that player chooses up to two Plains. Then destroy all Plains that weren't chosen this way by any player."
+      },
+      {
+        "text": "{2}, {T}: Each player may tap any number of untapped white creatures they control. For each creature tapped this way, that player chooses up to two Plains. Then destroy all Plains that weren't chosen this way by any player."
+      }
+    ],
+    "counterExamples": [
+      "{1}: Each player may tap any number of untapped white creatures they control. For each creature tapped this way, that player chooses up to three Plains. Then destroy all Plains that weren't chosen this way by any player.",
+      "{1}: Each player may tap any number of untapped white creatures they control. For each creature tapped this way, that player chooses up to two Plains. Then destroy all Islands that weren't chosen this way by any player.",
+      "{1}: Each player may tap any number of untapped red creatures they control. For each creature tapped this way, that player chooses up to two Plains. Then destroy all Plains that weren't chosen this way by any player."
+    ]
+  }
+]

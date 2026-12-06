@@ -1,0 +1,45 @@
+[
+  {
+    "id": "eff.edhj415.mana.couldProduce.untapped",
+    "kind": "effect",
+    "since": 10,
+    "status": "stable",
+    "cr": [
+      "CR 106.7",
+      "CR 605.1a",
+      "CR 701.26b",
+      "CR 608.2h"
+    ],
+    "pattern": "add one mana of any type that land could produce",
+    "build": {
+      "op": "addMana",
+      "who": {
+        "ref": "you"
+      },
+      "dynamic": {
+        "kind": "couldProduce",
+        "count": 1,
+        "among": {
+          "ref": "costUntapped"
+        }
+      }
+    },
+    "subject": "none",
+    "needs": [
+      "feature:mana.couldProduce"
+    ],
+    "examples": [
+      {
+        "text": "{T}, Untap a tapped land an opponent controls: Add one mana of any type that land could produce."
+      },
+      {
+        "text": "{2}, Untap a tapped land you control: Add one mana of any type that land could produce."
+      }
+    ],
+    "counterExamples": [
+      "{T}, Untap a tapped land an opponent controls: Add one mana of any color that land could produce.",
+      "{T}, Untap a tapped land an opponent controls: Add two mana of any type that land could produce.",
+      "{T}, Untap a tapped land an opponent controls: Add one mana of any type a land an opponent controls could produce."
+    ]
+  }
+]

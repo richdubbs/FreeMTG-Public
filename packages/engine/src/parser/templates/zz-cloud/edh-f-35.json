@@ -1,0 +1,173 @@
+[
+  {
+    "id": "eff.edhf35.damage.eachCreatureAndEachPlayer.equalTo",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 120.3",
+      "CR 608.2h"
+    ],
+    "pattern": "{src:Obj} deal[s] damage to each creature and each player equal to {n:Qty}",
+    "build": {
+      "op": "damage",
+      "source": "$src",
+      "to": {
+        "ref": "each",
+        "filter": {
+          "types": [
+            "Creature"
+          ]
+        }
+      },
+      "amount": "$n",
+      "also": [
+        {
+          "to": {
+            "ref": "each",
+            "who": "player"
+          },
+          "amount": "$n"
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "Draw a card. ~ deals damage to each creature and each player equal to the number of lands you control."
+      },
+      {
+        "text": "Destroy two target artifacts. ~ deals damage to each creature and each player equal to the number of artifacts put into a graveyard this way."
+      },
+      {
+        "text": "When ~ dies, it deals damage to each creature and each player equal to its power."
+      }
+    ],
+    "counterExamples": [
+      "Draw a card. ~ deals damage to each creature and each opponent equal to the number of lands you control.",
+      "Draw a card. ~ deals damage to each creature equal to the number of lands you control.",
+      "Draw a card. ~ deals damage to each other creature and each player equal to the number of lands you control."
+    ]
+  },
+  {
+    "id": "eff.edhf35.putOnTop.exileSelf.ifCond.insteadReturnThose",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 614.15",
+      "CR 207.2c"
+    ],
+    "pattern": "put {p:Obj} on top of your library . exile ~ . if {c:Cond} , instead return {t:Them} to your hand and exile ~",
+    "build": [
+      {
+        "op": "move",
+        "what": "$p",
+        "to": {
+          "zone": "library",
+          "position": "top"
+        },
+        "guard": {
+          "cond": "not",
+          "of": "$c"
+        }
+      },
+      {
+        "op": "if",
+        "cond": "$c",
+        "then": [
+          {
+            "op": "move",
+            "what": "$t",
+            "to": {
+              "zone": "hand"
+            }
+          }
+        ]
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "self"
+        },
+        "to": {
+          "zone": "exile"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "instead",
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "Return target creature card from your graveyard to your hand. Put up to one other target card from your graveyard on top of your library. Exile ~. If you control a Forest, instead return those cards to your hand and exile ~."
+      },
+      {
+        "text": "Return target land card from your graveyard to your hand. Put another target card from your graveyard on top of your library. Exile ~. If you control an artifact, instead return those cards to your hand and exile ~."
+      }
+    ],
+    "counterExamples": [
+      "Return target creature card from your graveyard to your hand. Put up to one other target card from your graveyard on top of your library. Exile ~. If you control a Forest, return those cards to your hand and exile ~.",
+      "Return target creature card from your graveyard to your hand. Put up to one other target card from your graveyard on top of your library. Exile ~. If you control a Forest, instead return those cards to your hand.",
+      "Return target creature card from your graveyard to your hand. Put up to one other target card from your graveyard on the bottom of your library. Exile ~. If you control a Forest, instead return those cards to your hand and exile ~."
+    ]
+  },
+  {
+    "id": "eff.edhf35.return.hand.ifSharesCardTypeWithCostExiled",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 205.2a",
+      "CR 608.2c",
+      "CR 608.2h",
+      "CR 406.1"
+    ],
+    "pattern": "return {o:Obj} to your hand if it shares a card type with the card exiled this way",
+    "build": {
+      "op": "move",
+      "what": "$o",
+      "to": {
+        "zone": "hand"
+      },
+      "guard": {
+        "cond": "matches",
+        "object": "$o",
+        "filter": {
+          "sharesWith": {
+            "with": {
+              "ref": "costExiled"
+            },
+            "quality": "cardType"
+          },
+          "zone": "graveyard"
+        }
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "if",
+      "exiled",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "{2}, Exile a card from your hand: Return target card from your graveyard to your hand if it shares a card type with the card exiled this way."
+      },
+      {
+        "text": "{T}, Exile a creature card from your hand: Return target permanent card from your graveyard to your hand if it shares a card type with the card exiled this way."
+      }
+    ],
+    "counterExamples": [
+      "{2}, Exile a card from your hand: Return target card from your graveyard to your hand if it shares a color with the card exiled this way.",
+      "{2}, Exile a card from your hand: Return target card from your graveyard to your hand.",
+      "{2}, Discard a card: Return target card from your graveyard to your hand if it shares a card type with the card exiled this way."
+    ]
+  }
+]

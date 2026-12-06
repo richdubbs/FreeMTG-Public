@@ -1,0 +1,685 @@
+[
+  {
+    "id": "eff.edhf36.revealTop.upToTwoNoncreatureArtifacts.totalManaValueOfSacrificed.restBottom",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 202.3",
+      "CR 608.2d",
+      "CR 608.2h",
+      "CR 400.7"
+    ],
+    "pattern": "reveal the top {n:Qty} cards of your library . put up to two noncreature artifact cards with total mana value less than or equal to the sacrificed artifact 's mana value from among them onto the battlefield and the rest on the bottom of your library in a random order",
+    "build": [
+      {
+        "op": "reveal",
+        "who": {
+          "ref": "you"
+        },
+        "what": {
+          "ref": "topCards",
+          "player": {
+            "ref": "you"
+          },
+          "count": "$n"
+        },
+        "as": "smelted"
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Artifact"
+            ],
+            "notTypes": [
+              "Creature"
+            ],
+            "is": {
+              "ref": "bound",
+              "name": "smelted"
+            },
+            "zone": "library"
+          }
+        },
+        "min": 0,
+        "max": 2,
+        "as": "cast",
+        "groupLimit": {
+          "stat": "manaValue",
+          "cmp": {
+            "op": "<=",
+            "value": {
+              "q": "stat",
+              "stat": "manaValue",
+              "of": {
+                "ref": "costSacrificed"
+              }
+            }
+          }
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "cast"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          }
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "smelted"
+            },
+            "not": {
+              "is": {
+                "ref": "bound",
+                "name": "cast"
+              }
+            },
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "library",
+          "position": "bottom",
+          "order": "random"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "up to",
+      "random"
+    ],
+    "examples": [
+      {
+        "text": "{2}, {T}, Sacrifice another artifact: Reveal the top six cards of your library. Put up to two noncreature artifact cards with total mana value less than or equal to the sacrificed artifact's mana value from among them onto the battlefield and the rest on the bottom of your library in a random order."
+      },
+      {
+        "text": "{T}, Sacrifice an artifact: Reveal the top five cards of your library. Put up to two noncreature artifact cards with total mana value less than or equal to the sacrificed artifact's mana value from among them onto the battlefield and the rest on the bottom of your library in a random order."
+      }
+    ],
+    "counterExamples": [
+      "{2}, {T}, Sacrifice another artifact: Reveal the top six cards of your library. Put up to two noncreature artifact cards with total mana value less than or equal to the sacrificed artifact's mana value from among them into your hand and the rest on the bottom of your library in a random order.",
+      "{2}, {T}, Sacrifice another artifact: Reveal the top six cards of your library. Put up to two artifact cards with total mana value less than or equal to the sacrificed artifact's mana value from among them onto the battlefield and the rest on the bottom of your library in a random order."
+    ]
+  },
+  {
+    "id": "eff.edhf36.revealTop.mayPutPermanentWithCounter.isEnchantmentToo",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 608.2d",
+      "CR 122.1",
+      "CR 205.1b",
+      "CR 611.2a",
+      "CR 613.1d"
+    ],
+    "pattern": "reveal the top card of your library . if it's an artifact , creature , or land card , you may put it onto the battlefield with (a | an) {k:CounterKind} counter on it . that permanent is an enchantment in addition to its other types",
+    "build": [
+      {
+        "op": "reveal",
+        "who": {
+          "ref": "you"
+        },
+        "what": {
+          "ref": "topCards",
+          "player": {
+            "ref": "you"
+          },
+          "count": 1
+        },
+        "as": "shown"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "matches",
+          "object": {
+            "ref": "bound",
+            "name": "shown"
+          },
+          "filter": {
+            "types": [
+              "Artifact",
+              "Creature",
+              "Land"
+            ],
+            "isCard": true
+          }
+        },
+        "then": [
+          {
+            "op": "may",
+            "who": {
+              "ref": "you"
+            },
+            "do": [
+              {
+                "op": "move",
+                "what": {
+                  "ref": "bound",
+                  "name": "shown"
+                },
+                "to": {
+                  "zone": "battlefield",
+                  "controller": {
+                    "ref": "you"
+                  },
+                  "counters": [
+                    {
+                      "kind": "$k",
+                      "count": 1
+                    }
+                  ]
+                },
+                "as": "ideal"
+              },
+              {
+                "op": "effect",
+                "duration": {
+                  "d": "permanent"
+                },
+                "effects": [
+                  {
+                    "s": "continuous",
+                    "affects": {
+                      "ref": "bound",
+                      "name": "ideal"
+                    },
+                    "mods": [
+                      {
+                        "layer": 4,
+                        "types": {
+                          "add": [
+                            "Enchantment"
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "if",
+      "may",
+      "in addition",
+      "other"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, reveal the top card of your library. If it's an artifact, creature, or land card, you may put it onto the battlefield with a dream counter on it. That permanent is an enchantment in addition to its other types."
+      },
+      {
+        "text": "{3}, {T}: Reveal the top card of your library. If it's an artifact, creature, or land card, you may put it onto the battlefield with a muse counter on it. That permanent is an enchantment in addition to its other types."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, reveal the top card of your library. If it's an artifact, creature, or land card, you may put it onto the battlefield with a dream counter on it.",
+      "Whenever ~ attacks, reveal the top card of your library. If it's an artifact, creature, or land card, you may put it onto the battlefield with a dream counter on it. That permanent is an artifact in addition to its other types."
+    ]
+  },
+  {
+    "id": "eff.edhf36.targetControllerSacrifices.revealUntilSharedCardType.battlefield.shuffle",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.21a",
+      "CR 608.2c",
+      "CR 701.20a",
+      "CR 205.2a",
+      "CR 608.2h",
+      "CR 701.24a"
+    ],
+    "pattern": "target permanent 's controller sacrifices it . if the player does , they reveal cards from the top of their library until they reveal a permanent card that shares a card type with the sacrificed permanent , put that card onto the battlefield , then shuffle",
+    "build": [
+      {
+        "op": "sacrificeChoice",
+        "who": {
+          "ref": "controllerOf",
+          "object": {
+            "ref": "target",
+            "id": "",
+            "$target": {
+              "kind": "object",
+              "min": 1,
+              "max": 1,
+              "text": "target permanent"
+            }
+          }
+        },
+        "filter": {
+          "is": {
+            "ref": "target",
+            "id": "",
+            "$target": {
+              "kind": "object",
+              "min": 1,
+              "max": 1,
+              "text": "target permanent"
+            }
+          }
+        },
+        "count": 1,
+        "as": "rewoven"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "did",
+          "step": "rewoven"
+        },
+        "then": [
+          {
+            "op": "revealUntil",
+            "who": {
+              "ref": "controllerOf",
+              "object": {
+                "ref": "target",
+                "id": "",
+                "$target": {
+                  "kind": "object",
+                  "min": 1,
+                  "max": 1,
+                  "text": "target permanent"
+                }
+              }
+            },
+            "filter": {
+              "types": [
+                "Artifact",
+                "Battle",
+                "Creature",
+                "Enchantment",
+                "Land",
+                "Planeswalker"
+              ],
+              "sharesWith": {
+                "with": {
+                  "ref": "target",
+                  "id": "",
+                  "$target": {
+                    "kind": "object",
+                    "min": 1,
+                    "max": 1,
+                    "text": "target permanent"
+                  }
+                },
+                "quality": "cardType"
+              }
+            },
+            "as": "hit",
+            "revealed": "revealed"
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "hit"
+            },
+            "to": {
+              "zone": "battlefield",
+              "controller": {
+                "ref": "controllerOf",
+                "object": {
+                  "ref": "target",
+                  "id": "",
+                  "$target": {
+                    "kind": "object",
+                    "min": 1,
+                    "max": 1,
+                    "text": "target permanent"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "op": "shuffle",
+            "who": {
+              "ref": "controllerOf",
+              "object": {
+                "ref": "target",
+                "id": "",
+                "$target": {
+                  "kind": "object",
+                  "min": 1,
+                  "max": 1,
+                  "text": "target permanent"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "if",
+      "until",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, target permanent's controller sacrifices it. If the player does, they reveal cards from the top of their library until they reveal a permanent card that shares a card type with the sacrificed permanent, put that card onto the battlefield, then shuffle."
+      },
+      {
+        "text": "{4}, {T}: Target permanent's controller sacrifices it. If the player does, they reveal cards from the top of their library until they reveal a permanent card that shares a card type with the sacrificed permanent, put that card onto the battlefield, then shuffle."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, target permanent's controller sacrifices it.",
+      "When ~ enters, target permanent's controller sacrifices it. If the player does, they reveal cards from the top of their library until they reveal a permanent card that shares a color with the sacrificed permanent, put that card onto the battlefield, then shuffle."
+    ]
+  },
+  {
+    "id": "eff.edhf36.eachPlayer.shufflesCreaturesOwned.revealsUntilCreature.battlefield.restBottom",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.24a",
+      "CR 108.3",
+      "CR 111.7",
+      "CR 701.20a",
+      "CR 101.4",
+      "CR 608.2c"
+    ],
+    "pattern": "each player shuffles all creatures they own into their library . each player who shuffled a nontoken creature into their library this way reveals cards from the top of their library until they reveal a creature card , then puts that card onto the battlefield and the rest on the bottom of their library in a random order",
+    "build": [
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "each",
+          "who": "player"
+        },
+        "as": "realm",
+        "gather": "hit",
+        "do": [
+          {
+            "op": "move",
+            "what": {
+              "ref": "each",
+              "filter": {
+                "types": [
+                  "Creature"
+                ],
+                "owner": {
+                  "ref": "iterating"
+                }
+              }
+            },
+            "to": {
+              "zone": "library",
+              "owner": {
+                "ref": "iterating"
+              }
+            },
+            "as": "collided"
+          },
+          {
+            "op": "shuffle",
+            "who": {
+              "ref": "iterating"
+            }
+          },
+          {
+            "op": "if",
+            "cond": {
+              "cond": "compare",
+              "left": {
+                "q": "resultCount",
+                "step": "collided",
+                "which": {
+                  "token": false
+                }
+              },
+              "op": ">=",
+              "right": 1
+            },
+            "then": [
+              {
+                "op": "revealUntil",
+                "who": {
+                  "ref": "iterating"
+                },
+                "filter": {
+                  "types": [
+                    "Creature"
+                  ]
+                },
+                "as": "hit",
+                "revealed": "revealed"
+              },
+              {
+                "op": "move",
+                "what": {
+                  "ref": "each",
+                  "filter": {
+                    "is": {
+                      "ref": "bound",
+                      "name": "revealed"
+                    },
+                    "not": {
+                      "is": {
+                        "ref": "bound",
+                        "name": "hit"
+                      }
+                    },
+                    "zone": "library"
+                  }
+                },
+                "to": {
+                  "zone": "library",
+                  "position": "bottom",
+                  "order": "random"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "hit"
+            },
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": "owner"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "all",
+      "this way",
+      "until",
+      "then",
+      "random"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, each player shuffles all creatures they own into their library. Each player who shuffled a nontoken creature into their library this way reveals cards from the top of their library until they reveal a creature card, then puts that card onto the battlefield and the rest on the bottom of their library in a random order."
+      },
+      {
+        "text": "{7}, {T}: Each player shuffles all creatures they own into their library. Each player who shuffled a nontoken creature into their library this way reveals cards from the top of their library until they reveal a creature card, then puts that card onto the battlefield and the rest on the bottom of their library in a random order."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, each player shuffles all creatures they own into their library.",
+      "When ~ enters, each player shuffles all creatures they own into their library. Each player who shuffled a nontoken creature into their library this way reveals cards from the top of their library until they reveal a creature card, then puts that card into their hand and the rest on the bottom of their library in a random order."
+    ]
+  },
+  {
+    "id": "eff.edhf36.destroyXTargets.controllersRevealUntilArtifactOrCreature.exile.battlefield.shuffle",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.8a",
+      "CR 107.3a",
+      "CR 608.2c",
+      "CR 701.20a",
+      "CR 406.1",
+      "CR 608.2h",
+      "CR 701.24a"
+    ],
+    "pattern": "destroy x target artifacts and/or creatures . for each permanent destroyed this way , its controller reveals cards from the top of their library until an artifact or creature card is revealed and exiles that card . those players put the exiled cards onto the battlefield , then shuffle",
+    "build": [
+      {
+        "op": "destroy",
+        "what": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "object",
+            "filter": {
+              "types": [
+                "Artifact",
+                "Creature"
+              ]
+            },
+            "min": {
+              "q": "X"
+            },
+            "max": {
+              "q": "X"
+            },
+            "text": "x target artifacts and/or creatures"
+          }
+        },
+        "as": "destroyed"
+      },
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "bound",
+          "name": "destroyed"
+        },
+        "as": "eachDestroyed",
+        "do": [
+          {
+            "op": "revealUntil",
+            "who": {
+              "ref": "controllerOf",
+              "object": {
+                "ref": "bound",
+                "name": "eachDestroyed"
+              }
+            },
+            "filter": {
+              "types": [
+                "Artifact",
+                "Creature"
+              ]
+            },
+            "as": "hit"
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "hit"
+            },
+            "to": {
+              "zone": "exile"
+            },
+            "as": "created"
+          }
+        ],
+        "gather": "created"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "created"
+            },
+            "zone": "exile"
+          }
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": "owner"
+        }
+      },
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "bound",
+          "name": "destroyed"
+        },
+        "as": "eachShuffler",
+        "do": [
+          {
+            "op": "shuffle",
+            "who": {
+              "ref": "controllerOf",
+              "object": {
+                "ref": "bound",
+                "name": "eachShuffler"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "this way",
+      "until",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "{X}{R}, {T}: Destroy X target artifacts and/or creatures. For each permanent destroyed this way, its controller reveals cards from the top of their library until an artifact or creature card is revealed and exiles that card. Those players put the exiled cards onto the battlefield, then shuffle. You gain 1 life."
+      },
+      {
+        "text": "{X}{2}, {T}: Destroy X target artifacts and/or creatures. For each permanent destroyed this way, its controller reveals cards from the top of their library until an artifact or creature card is revealed and exiles that card. Those players put the exiled cards onto the battlefield, then shuffle."
+      }
+    ],
+    "counterExamples": [
+      "{X}{R}, {T}: Destroy X target artifacts and/or creatures. For each permanent destroyed this way, its controller reveals cards from the top of their library until an artifact or creature card is revealed and exiles that card.",
+      "{X}{R}, {T}: Destroy X target artifacts and/or creatures. For each permanent destroyed this way, its controller reveals cards from the top of their library until an artifact or creature card is revealed and exiles that card. Those players put the exiled cards into their hands, then shuffle."
+    ]
+  }
+]

@@ -1,0 +1,45 @@
+[
+ {
+  "id": "sta.edhj177.cantbetargeted.canTargetOnly",
+  "kind": "static",
+  "since": 8,
+  "status": "stable",
+  "cr": [
+   "CR 604.1",
+   "CR 115.1",
+   "CR 601.2c",
+   "CR 101.2"
+  ],
+  "pattern": "{o:Obj} can't be the target of spells that can target only Walls or of abilities that can target only Walls",
+  "build": {
+   "s": "restrict",
+   "subject": "$o",
+   "mode": "cant",
+   "action": "beTargeted",
+   "other": {
+    "canTargetOnly": {
+     "subtypes": [
+      "Wall"
+     ]
+    }
+   }
+  },
+  "consumes": [
+   "can't",
+   "only"
+  ],
+  "examples": [
+   {
+    "text": "Enchanted creature can't be the target of spells that can target only Walls or of abilities that can target only Walls."
+   },
+   {
+    "text": "Equipped creature can't be the target of spells that can target only Walls or of abilities that can target only Walls."
+   }
+  ],
+  "counterExamples": [
+   "~ can't be the target of spells that can target only Walls.",
+   "~ can't be the target of spells that can target only Elves or of abilities that can target only Elves.",
+   "~ can't be the target of spells that can target only Walls or of abilities that can target only Elves."
+  ]
+ }
+]

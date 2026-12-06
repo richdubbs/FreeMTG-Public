@@ -1,0 +1,277 @@
+[
+ {
+  "id": "eff.edhj102.whileControl.playOneExiled.anyColor",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 607.2a",
+   "CR 611.2b",
+   "CR 601.3",
+   "CR 305.1",
+   "CR 609.4b",
+   "CR 400.7"
+  ],
+  "pattern": "for as long as you control ~ , you may play one of the exiled cards , and you may spend mana as though it were mana of any color to cast it",
+  "build": {
+   "op": "effect",
+   "duration": {
+    "d": "whileSource",
+    "as": "controlled"
+   },
+   "effects": [
+    {
+     "s": "permit",
+     "who": {
+      "ref": "you"
+     },
+     "action": "play",
+     "of": {
+      "is": {
+       "ref": "linked",
+       "link": "exiled"
+      }
+     },
+     "single": true,
+     "anyManaColor": true
+    }
+   ]
+  },
+  "subject": "none",
+  "consumes": [
+   "may",
+   "as though"
+  ],
+  "examples": [
+   {
+    "text": "When ~ enters, exile target card from an opponent's graveyard. For as long as you control ~, you may play one of the exiled cards, and you may spend mana as though it were mana of any color to cast it."
+   },
+   {
+    "text": "Whenever ~ attacks, exile target creature card from an opponent's graveyard. For as long as you control ~, you may play one of the exiled cards, and you may spend mana as though it were mana of any color to cast it."
+   }
+  ],
+  "counterExamples": [
+   "When ~ enters, exile target card from an opponent's graveyard. For as long as you control ~, you may play two of the exiled cards, and you may spend mana as though it were mana of any color to cast it.",
+   "When ~ enters, exile target card from an opponent's graveyard. For as long as you control ~, you may play one of the exiled cards, and you may spend mana as though it were mana of any color to cast spells.",
+   "When ~ enters, exile target card from an opponent's graveyard. Until end of turn, you may play one of the exiled cards, and you may spend mana as though it were mana of any color to cast it."
+  ]
+ },
+ {
+  "id": "eff.edhj102.exile.another.chosen.one",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 406.1",
+   "CR 608.2d",
+   "CR 400.7",
+   "CR 603.10a"
+  ],
+  "pattern": "exile another {f:Filter}",
+  "build": [
+   {
+    "op": "chooseObjects",
+    "who": {
+     "ref": "you"
+    },
+    "from": {
+     "ref": "each",
+     "filter": {
+      "$merge": [
+       "$f",
+       {
+        "other": true
+       }
+      ]
+     }
+    },
+    "min": 1,
+    "max": 1,
+    "as": "exiled"
+   },
+   {
+    "op": "move",
+    "what": {
+     "ref": "bound",
+     "name": "exiled"
+    },
+    "to": {
+     "zone": "exile"
+    }
+   }
+  ],
+  "subject": "none",
+  "weak": 1,
+  "consumes": [
+   "another"
+  ],
+  "examples": [
+   {
+    "text": "When ~ enters or dies, exile another card from a graveyard."
+   },
+   {
+    "text": "When ~ enters, exile another creature card from a graveyard."
+   }
+  ],
+  "counterExamples": [
+   "When ~ enters, exile two other creature cards from a graveyard.",
+   "When ~ enters, exile another target creature card from a graveyard.",
+   "When ~ enters, exile a creature card from a graveyard."
+  ]
+ },
+ {
+  "id": "eff.edhj102.counters.remove.any.whereX",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 122.1",
+   "CR 107.3",
+   "CR 608.2h",
+   "CR 121.6"
+  ],
+  "pattern": "remove x counters from {o:Objs} , where x is {q:Qty}",
+  "build": {
+   "lower": "whereX",
+   "value": "$q",
+   "steps": [
+    {
+     "op": "removeCounters",
+     "from": "$o",
+     "kind": "any",
+     "count": {
+      "q": "X"
+     }
+    }
+   ]
+  },
+  "subject": "none",
+  "consumes": [],
+  "examples": [
+   {
+    "text": "{2}: Remove X counters from target artifact, where X is the number of Elves you control."
+   },
+   {
+    "text": "When ~ enters, remove X counters from target permanent, where X is the number of Elves you control."
+   }
+  ],
+  "counterExamples": [
+   "{2}: Remove X counters from target artifact.",
+   "{2}: Remove X counters from target artifact, where Y is the number of Elves you control.",
+   "{2}: Remove two counters from target artifact, where X is the number of Elves you control."
+  ]
+ },
+ {
+  "id": "eff.edhj102.gainControl.oneOfThose.untap",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 108.4",
+   "CR 613.1b",
+   "CR 611.2a",
+   "CR 701.26b",
+   "CR 608.2d",
+   "CR 603.4"
+  ],
+  "pattern": "{p:Player} gains control of one of {o:Objs} of their choice and untaps it",
+  "build": [
+   {
+    "op": "chooseObjects",
+    "who": "$p",
+    "from": "$o",
+    "min": 1,
+    "max": 1,
+    "as": "chosen"
+   },
+   {
+    "op": "effect",
+    "duration": {
+     "d": "permanent"
+    },
+    "effects": [
+     {
+      "s": "continuous",
+      "affects": {
+       "ref": "bound",
+       "name": "chosen"
+      },
+      "mods": [
+       {
+        "layer": 2,
+        "controller": "$p"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "op": "untap",
+    "what": {
+     "ref": "bound",
+     "name": "chosen"
+    }
+   }
+  ],
+  "subject": "none",
+  "consumes": [],
+  "examples": [
+   {
+    "text": "Whenever a creature deals combat damage to a player, if that player controls one or more lands with charge counters on them, that creature's controller gains control of one of those lands of their choice and untaps it."
+   },
+   {
+    "text": "Whenever a creature deals combat damage to a player, if that player controls one or more artifacts with charge counters on them, that creature's controller gains control of one of those artifacts of their choice and untaps it."
+   }
+  ],
+  "counterExamples": [
+   "Whenever a creature deals combat damage to a player, if that player controls one or more lands with charge counters on them, that creature's controller gains control of one of those lands and untaps it.",
+   "Whenever a creature deals combat damage to a player, if that player controls one or more lands with charge counters on them, that creature's controller gains control of one of those lands of your choice and untaps it.",
+   "Whenever a creature deals combat damage to a player, if that player controls one or more lands with charge counters on them, that creature's controller gains control of all of those lands of their choice and untaps it."
+  ]
+ },
+ {
+  "id": "eff.edhj102.nextCast.fromHand.handInstead",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 614.1a",
+   "CR 608.2n",
+   "CR 601.2a",
+   "CR 611.2",
+   "CR 400.7"
+  ],
+  "pattern": "the next time you cast ( a | an ) {f:Filter} from your hand this turn , put that card into your hand instead of into your graveyard as it resolves",
+  "build": {
+   "op": "nextSpell",
+   "who": {
+    "ref": "you"
+   },
+   "filter": {
+    "anyOf": [
+     "$f"
+    ],
+    "castFrom": "hand"
+   },
+   "rider": "handInstead"
+  },
+  "subject": "none",
+  "consumes": [
+   "next",
+   "instead"
+  ],
+  "examples": [
+   {
+    "text": "{2}: The next time you cast an instant or sorcery spell from your hand this turn, put that card into your hand instead of into your graveyard as it resolves."
+   },
+   {
+    "text": "{1}{U}: The next time you cast a sorcery spell from your hand this turn, put that card into your hand instead of into your graveyard as it resolves."
+   }
+  ],
+  "counterExamples": [
+   "{2}: The next time you cast an instant or sorcery spell from your graveyard this turn, put that card into your hand instead of into your graveyard as it resolves.",
+   "{2}: The next time you cast an instant or sorcery spell from your hand this turn, put that card into your hand instead of into exile as it resolves.",
+   "{2}: The next time you cast an instant or sorcery spell from your hand this turn, put that card on top of your library instead of into your graveyard as it resolves."
+  ]
+ }
+]

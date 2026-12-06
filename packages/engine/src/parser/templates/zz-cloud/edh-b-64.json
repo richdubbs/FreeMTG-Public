@@ -1,0 +1,525 @@
+[
+  {
+    "id": "eff.edhb64.player.puts.counters.onTargets",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "weak": 1,
+    "cr": [
+      "CR 122.1",
+      "CR 122.6",
+      "CR 608.2c",
+      "CR 115.1"
+    ],
+    "pattern": "{p:Player} put[s] {n:Qty} {k:CounterKind} counter[s] on {o:Objs}",
+    "build": {
+      "op": "putCounters",
+      "by": "$p",
+      "on": "$o",
+      "kind": "$k",
+      "count": "$n"
+    },
+    "subject": "player",
+    "examples": [
+      {
+        "text": "At the beginning of each player's upkeep, that player puts a charge counter on target land they control of their choice."
+      },
+      {
+        "text": "Target opponent puts two -1/-1 counters on target creature."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of each player's upkeep, that player removes a charge counter from target land they control of their choice.",
+      "Target opponent puts two -1/-1 counters on each creature.",
+      "Target opponent puts target creature onto the battlefield."
+    ]
+  },
+  {
+    "id": "eff.edhb64.obj.isAnIsland.whileItHasCounter",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 305.7",
+      "CR 611.2a",
+      "CR 611.2b",
+      "CR 613.1d",
+      "CR 122.1"
+    ],
+    "pattern": "{o:Obj} is an island for as long as it has ( a | an ) {k:CounterKind} counter on it",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "whileObject",
+        "object": "$o",
+        "as": "counter",
+        "counter": "$k"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "subtypes": {
+                "set": [
+                  "Island"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "as long as"
+    ],
+    "examples": [
+      {
+        "text": "Put a charge counter on target land. That land is an Island for as long as it has a charge counter on it."
+      },
+      {
+        "text": "When ~ enters, put a mire counter on target land an opponent controls. That land is an Island for as long as it has a mire counter on it."
+      }
+    ],
+    "counterExamples": [
+      "Put a charge counter on target land. That land is an Island until end of turn.",
+      "Put a charge counter on target land. That land is a Swamp for as long as it has a charge counter on it.",
+      "Put a charge counter on target land. That land is an Island for as long as ~ has a charge counter on it."
+    ]
+  },
+  {
+    "id": "eff.edhb64.eachOpp.chooseTarget.returnUnlessControllerHasYouDraw",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 115.1",
+      "CR 601.2c",
+      "CR 608.2c",
+      "CR 101.4",
+      "CR 121.1",
+      "CR 400.3"
+    ],
+    "pattern": "for each opponent , choose {o:OppTarget} , then return that creature to its owner 's hand unless its controller has you draw a card",
+    "build": [
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "each",
+          "who": "opponent"
+        },
+        "as": "controllerOfChosen",
+        "gather": "hasYouDraw",
+        "do": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "iterating"
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "is": "$o",
+                "controller": {
+                  "ref": "iterating"
+                }
+              }
+            },
+            "min": 0,
+            "max": "any",
+            "as": "hasYouDraw"
+          }
+        ]
+      },
+      {
+        "op": "draw",
+        "who": {
+          "ref": "you"
+        },
+        "count": {
+          "q": "count",
+          "of": {
+            "ref": "bound",
+            "name": "hasYouDraw"
+          }
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": "$o",
+            "not": {
+              "is": {
+                "ref": "bound",
+                "name": "hasYouDraw"
+              }
+            }
+          }
+        },
+        "to": {
+          "zone": "hand"
+        }
+      }
+    ],
+    "consumes": [
+      "each",
+      "then",
+      "unless",
+      "up to"
+    ],
+    "examples": [
+      {
+        "text": "For each opponent, choose up to one target tapped creature that player controls, then return that creature to its owner's hand unless its controller has you draw a card."
+      },
+      {
+        "text": "For each opponent, choose up to one target attacking creature that player controls, then return that creature to its owner's hand unless its controller has you draw a card."
+      }
+    ],
+    "counterExamples": [
+      "For each opponent, choose up to one target creature that player controls, then return that creature to its owner's hand unless its controller pays {2}.",
+      "For each player, choose up to one target creature that player controls, then return that creature to its owner's hand unless its controller has you draw a card.",
+      "For each opponent, choose up to one target creature that player controls, then destroy that creature unless its controller has you draw a card."
+    ]
+  },
+  {
+    "id": "eff.edhb64.eachPlayer.secretlyChooses.ownAndOther.destroy",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2d",
+      "CR 608.2c",
+      "CR 101.4",
+      "CR 701.8a"
+    ],
+    "pattern": "each player secretly chooses a creature they control and a creature they don't control . then those choices are revealed . destroy each creature chosen this way",
+    "build": [
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "each",
+          "who": "player"
+        },
+        "as": "secretChooser",
+        "gather": "secretMine",
+        "do": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "iterating"
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "types": [
+                  "Creature"
+                ],
+                "controller": {
+                  "ref": "iterating"
+                }
+              }
+            },
+            "min": 1,
+            "max": 1,
+            "as": "secretMine",
+            "secret": true
+          }
+        ]
+      },
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "each",
+          "who": "player"
+        },
+        "as": "secretChooser",
+        "gather": "secretOther",
+        "do": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "iterating"
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "types": [
+                  "Creature"
+                ],
+                "not": {
+                  "controller": {
+                    "ref": "iterating"
+                  }
+                }
+              }
+            },
+            "min": 1,
+            "max": 1,
+            "as": "secretOther",
+            "secret": true
+          }
+        ],
+        "revealChoices": true
+      },
+      {
+        "op": "destroy",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              {
+                "is": {
+                  "ref": "bound",
+                  "name": "secretMine"
+                }
+              },
+              {
+                "is": {
+                  "ref": "bound",
+                  "name": "secretOther"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "consumes": [
+      "each",
+      "they",
+      "then",
+      "this way",
+      "chosen"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, each player secretly chooses a creature they control and a creature they don't control. Then those choices are revealed. Destroy each creature chosen this way."
+      },
+      {
+        "text": "Whenever ~ attacks, each player secretly chooses a creature they control and a creature they don't control. Then those choices are revealed. Destroy each creature chosen this way."
+      }
+    ],
+    "counterExamples": [
+      "Each player secretly chooses a creature they control and a creature they don't control. Then those choices are revealed. Exile each creature chosen this way.",
+      "Each player secretly chooses a creature they control and a land they don't control. Then those choices are revealed. Destroy each creature chosen this way.",
+      "Each opponent secretly chooses a creature they control and a creature they don't control. Then those choices are revealed. Destroy each creature chosen this way."
+    ],
+    "needs": [
+      "op:chooseObjects.secret",
+      "op:forEach.revealChoices"
+    ]
+  },
+  {
+    "id": "eff.edhb64.lookTop.eachToGraveyardUnlessYouPayLife.restToHand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.20e",
+      "CR 118.12a",
+      "CR 119.4",
+      "CR 608.2c"
+    ],
+    "pattern": "look at the top {n:Qty} cards of your library . for each card , put that card into your graveyard unless you pay {m:Qty} life . then put the rest into your hand",
+    "build": [
+      {
+        "op": "look",
+        "who": {
+          "ref": "you"
+        },
+        "at": {
+          "ref": "topCards",
+          "player": {
+            "ref": "you"
+          },
+          "count": "$n"
+        },
+        "as": "looked"
+      },
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "looked"
+            },
+            "zone": "library"
+          }
+        },
+        "as": "eachLooked",
+        "do": [
+          {
+            "op": "pay",
+            "who": {
+              "ref": "you"
+            },
+            "cost": {
+              "other": [
+                {
+                  "kind": "payLife",
+                  "amount": "$m"
+                }
+              ]
+            },
+            "else": [
+              {
+                "op": "move",
+                "what": {
+                  "ref": "bound",
+                  "name": "eachLooked"
+                },
+                "to": {
+                  "zone": "graveyard"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "looked"
+            },
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "hand"
+        }
+      }
+    ],
+    "consumes": [
+      "each",
+      "unless",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "Look at the top four cards of your library. For each card, put that card into your graveyard unless you pay 2 life. Then put the rest into your hand."
+      },
+      {
+        "text": "Look at the top three cards of your library. For each card, put that card into your graveyard unless you pay 1 life. Then put the rest into your hand."
+      }
+    ],
+    "counterExamples": [
+      "Look at the top five cards of your library. For each card, put that card into your hand unless you pay 2 life. Then put the rest into your graveyard.",
+      "Look at the top five cards of your library. For each card, put that card into your graveyard unless you pay {2}. Then put the rest into your hand.",
+      "Look at the top five cards of your library. For each card, put that card into your graveyard unless you pay 2 life. Then exile the rest."
+    ]
+  },
+  {
+    "id": "eff.edhb64.forEach.mySearch.sameName.putAll.shuffle",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.23a",
+      "CR 201.2a",
+      "CR 608.2c",
+      "CR 701.24a"
+    ],
+    "needs": [
+      "op:search.oneForEachNameOf"
+    ],
+    "pattern": "for each creature you control , you may search your library for a creature card with the same name as that creature . put those cards onto the battlefield , then shuffle",
+    "build": [
+      {
+        "op": "may",
+        "who": {
+          "ref": "you"
+        },
+        "do": [
+          {
+            "op": "search",
+            "who": {
+              "ref": "you"
+            },
+            "zone": "library",
+            "filter": {
+              "types": [
+                "Creature"
+              ]
+            },
+            "min": 0,
+            "max": {
+              "q": "count",
+              "of": {
+                "ref": "each",
+                "filter": {
+                  "types": [
+                    "Creature"
+                  ],
+                  "controller": "you"
+                }
+              }
+            },
+            "oneForEachNameOf": {
+              "ref": "each",
+              "filter": {
+                "types": [
+                  "Creature"
+                ],
+                "controller": "you"
+              }
+            },
+            "as": "found"
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "found"
+            },
+            "to": {
+              "zone": "battlefield",
+              "controller": {
+                "ref": "you"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "op": "shuffle",
+        "who": {
+          "ref": "you"
+        }
+      }
+    ],
+    "consumes": [
+      "each",
+      "may",
+      "then",
+      "same"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, for each creature you control, you may search your library for a creature card with the same name as that creature. Put those cards onto the battlefield, then shuffle."
+      },
+      {
+        "text": "Whenever ~ attacks, for each creature you control, you may search your library for a creature card with the same name as that creature. Put those cards onto the battlefield, then shuffle."
+      }
+    ],
+    "counterExamples": [
+      "For each creature you control, you may search your library for a creature card with the same name as that creature. Put those cards into your hand, then shuffle.",
+      "For each creature you control, search your library for a creature card with the same name as that creature. Put those cards onto the battlefield, then shuffle.",
+      "For each creature you control, you may search your library for a creature card with the same mana value as that creature. Put those cards onto the battlefield, then shuffle."
+    ]
+  }
+]

@@ -1,0 +1,179 @@
+[
+  {
+    "id": "sta.edhh30.attached.cantAttackOrBlock.grant",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 508.1c",
+      "CR 509.1b",
+      "CR 613.1f",
+      "CR 604.1",
+      "CR 303.4"
+    ],
+    "pattern": "( enchanted | equipped ) creature can't attack or block and has {a:Abilities}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "attachedTo"
+          },
+          "mode": "cant",
+          "action": "attack"
+        },
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "attachedTo"
+          },
+          "mode": "cant",
+          "action": "block"
+        },
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "attachedTo"
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "add": "$a"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "Enchanted creature can't attack or block and has hexproof."
+      },
+      {
+        "text": "Equipped creature can't attack or block and has lifelink and vigilance."
+      },
+      {
+        "text": "Enchanted creature can't attack or block and has \"{3}: Draw a card.\""
+      }
+    ],
+    "counterExamples": [
+      "Enchanted creature can't block and has hexproof.",
+      "Enchanted creature can't attack or block and loses hexproof.",
+      "Enchanted creature can't attack or block alone and has hexproof.",
+      "Enchanted creature can attack or block and has hexproof."
+    ]
+  },
+  {
+    "id": "eff.edhh30.grantorController.sacrificesIt.drawsACard",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.21a",
+      "CR 109.4",
+      "CR 113.6",
+      "CR 121.1",
+      "CR 608.2h"
+    ],
+    "pattern": "¤ 's controller sacrifices it and draws a card",
+    "build": [
+      {
+        "op": "sacrificeChoice",
+        "who": {
+          "ref": "controllerOf",
+          "object": {
+            "ref": "grantor"
+          }
+        },
+        "filter": {
+          "is": {
+            "ref": "grantor"
+          }
+        },
+        "count": 1
+      },
+      {
+        "op": "draw",
+        "who": {
+          "ref": "controllerOf",
+          "object": {
+            "ref": "grantor"
+          }
+        },
+        "count": 1
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "sacrifices"
+    ],
+    "examples": [
+      {
+        "text": "Enchanted creature has \"{5}: ¤'s controller sacrifices it and draws a card.\""
+      },
+      {
+        "text": "Equipped creature has \"{2}, {T}: ¤'s controller sacrifices it and draws a card.\""
+      }
+    ],
+    "counterExamples": [
+      "Enchanted creature has \"{5}: ~'s owner sacrifices it and draws a card.\"",
+      "Enchanted creature has \"{5}: ¤'s controller sacrifices it and draws two cards.\"",
+      "Enchanted creature has \"{5}: ¤'s controller sacrifices a creature and draws a card.\"",
+      "Enchanted creature has \"{5}: ¤'s controller exiles it and draws a card.\""
+    ]
+  },
+  {
+    "id": "sta.edhh30.damagedBySelf.cantBeRegenerated",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.19c",
+      "CR 120.1",
+      "CR 400.7",
+      "CR 604.1",
+      "CR 611.3a"
+    ],
+    "pattern": "creatures dealt damage by ~ this turn can't be regenerated this turn",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "dealtDamageBySourceThisTurn": true
+            }
+          },
+          "mode": "cant",
+          "action": "beRegenerated"
+        }
+      ]
+    },
+    "consumes": [
+      "can't",
+      "this turn"
+    ],
+    "examples": [
+      {
+        "text": "Creatures dealt damage by ~ this turn can't be regenerated this turn."
+      },
+      {
+        "text": "{R}: Until end of turn, ~ gains \"Creatures dealt damage by ~ this turn can't be regenerated this turn.\""
+      }
+    ],
+    "counterExamples": [
+      "Creatures dealt damage this turn can't be regenerated this turn.",
+      "Creatures dealt damage by ~ this turn can be regenerated this turn.",
+      "Creatures dealt damage by ~ can't be regenerated this turn.",
+      "Creatures dealt damage by ~ this turn can't be sacrificed this turn."
+    ]
+  }
+]

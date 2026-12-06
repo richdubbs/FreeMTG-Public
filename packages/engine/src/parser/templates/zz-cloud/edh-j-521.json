@@ -1,0 +1,64 @@
+[
+  {
+    "id": "sta.edhj521.delveExiledCreatureHas.selfHas.sameFor",
+    "kind": "static",
+    "since": 521,
+    "status": "stable",
+    "cr": [
+      "CR 607.2a",
+      "CR 613.1f",
+      "CR 702.66a",
+      "CR 702.9a"
+    ],
+    "pattern": "if a creature card with {k:Abilities} was exiled with ~ 's delve ability , ~ has {k2:Abilities} . the same is true for {a:Abilities}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "self"
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "keywordsOf": {
+                "ref": "linked",
+                "link": "exiled"
+              },
+              "keywordsOfOnly": {
+                "types": [
+                  "Creature"
+                ]
+              },
+              "keywordsFirst": "$k",
+              "keywordsAmong": "$a"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "creature",
+      "card",
+      "exiled",
+      "delve",
+      "ability",
+      "same"
+    ],
+    "examples": [
+      {
+        "text": "Delve\nIf a creature card with flying was exiled with this creature's delve ability, this creature has flying. The same is true for reach, trample, and vigilance."
+      },
+      {
+        "text": "Delve\nIf a creature card with haste was exiled with this creature's delve ability, this creature has haste. The same is true for first strike and menace."
+      }
+    ],
+    "counterExamples": [
+      "Delve\nIf a creature card with flying was exiled with this creature's delve ability, this creature has reach. The same is true for trample and vigilance.",
+      "Delve\nIf a card with flying was exiled with this creature's delve ability, this creature has flying. The same is true for reach and trample.",
+      "Delve\nIf a creature card with flying was exiled with this creature's delve ability, this creature has flying. The same is true for creature spells and trample."
+    ]
+  }
+]

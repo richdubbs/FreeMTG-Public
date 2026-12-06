@@ -1,0 +1,5 @@
+# edh-j-320 (Commander EDHREC top 30,000, replacement worker, round 320): draws revealed or exiled from an opponent, poison replacement, exiled-with-counter permits. After editing: npm run cards -- fixtures
+Zur's Weirding
+Shared Fate
+Melira, the Living Cure
+Haldan, Avid Arcanist

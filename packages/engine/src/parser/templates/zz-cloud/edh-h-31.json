@@ -1,0 +1,70 @@
+[
+  {
+    "id": "sta.edhh31.spells.cast.exactlyColors.replicate",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 611.3a",
+      "CR 613.1f",
+      "CR 601.2a",
+      "CR 601.2b",
+      "CR 702.56a",
+      "CR 707.10",
+      "CR 105.2"
+    ],
+    "pattern": "each {f:Filter} you cast that's exactly three colors has replicate {m:ManaCost}",
+    "build": {
+      "s": "continuous",
+      "affects": {
+        "ref": "each",
+        "filter": {
+          "anyOf": [
+            "$f"
+          ],
+          "colorCount": 3,
+          "controller": "you",
+          "not": {
+            "stackKind": "copy",
+            "zone": "stack"
+          },
+          "zone": "stack"
+        }
+      },
+      "mods": [
+        {
+          "layer": 6,
+          "add": [
+            {
+              "kind": "keyword",
+              "keyword": "replicate",
+              "cost": {
+                "mana": "$m"
+              },
+              "text": "replicate"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "Each spell you cast that's exactly three colors has replicate {2}."
+      },
+      {
+        "text": "Each instant spell you cast that's exactly three colors has replicate {1}{R}."
+      }
+    ],
+    "counterExamples": [
+      "Each spell you cast that's exactly two colors has replicate {2}.",
+      "Each spell you cast that's three colors has replicate {2}.",
+      "Each spell you control that's exactly three colors has replicate {2}.",
+      "Each spell an opponent casts that's exactly three colors has replicate {2}.",
+      "Each spell you cast that's exactly three colors has replicate."
+    ]
+  }
+]

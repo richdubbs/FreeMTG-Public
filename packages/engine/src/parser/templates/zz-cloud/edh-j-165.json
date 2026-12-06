@@ -1,0 +1,108 @@
+[
+  {
+    "id": "eff.edhj165.eachPlayer.nameRevealTop.handElseBottom",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 701.16a",
+      "CR 401.3",
+      "CR 400.7"
+    ],
+    "pattern": "each player chooses a card name . then each player reveals the top card of their library . if the card a player revealed has the name they chose , that player puts it into their hand . if it doesn't , that player puts it on the bottom of their library",
+    "build": {
+      "op": "forEach",
+      "over": {
+        "ref": "each",
+        "who": "player"
+      },
+      "as": "p",
+      "do": [
+        {
+          "op": "chooseValue",
+          "who": {
+            "ref": "iterating"
+          },
+          "what": "cardName",
+          "as": "n",
+          "link": "cardName"
+        },
+        {
+          "op": "reveal",
+          "who": {
+            "ref": "iterating"
+          },
+          "what": {
+            "ref": "topCards",
+            "player": {
+              "ref": "iterating"
+            },
+            "count": 1
+          },
+          "as": "c"
+        },
+        {
+          "op": "if",
+          "cond": {
+            "cond": "matches",
+            "object": {
+              "ref": "bound",
+              "name": "c"
+            },
+            "filter": {
+              "chosen": {
+                "link": "cardName",
+                "quality": "cardName"
+              }
+            }
+          },
+          "then": [
+            {
+              "op": "move",
+              "what": {
+                "ref": "bound",
+                "name": "c"
+              },
+              "to": {
+                "zone": "hand"
+              }
+            }
+          ],
+          "else": [
+            {
+              "op": "move",
+              "what": {
+                "ref": "bound",
+                "name": "c"
+              },
+              "to": {
+                "zone": "library",
+                "position": "bottom"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "then",
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "{0}: Each player chooses a card name. Then each player reveals the top card of their library. If the card a player revealed has the name they chose, that player puts it into their hand. If it doesn't, that player puts it on the bottom of their library."
+      },
+      {
+        "text": "At the beginning of your upkeep, each player chooses a card name. Then each player reveals the top card of their library. If the card a player revealed has the name they chose, that player puts it into their hand. If it doesn't, that player puts it on the bottom of their library."
+      }
+    ],
+    "counterExamples": [
+      "{0}: each player chooses a card name. Then each player reveals the top card of their library. If the card a player revealed has the name they chose, that player puts it into their hand. If it doesn't, that player puts it into their graveyard.",
+      "{0}: each opponent chooses a card name. Then each opponent reveals the top card of their library. If the card an opponent revealed has the name they chose, that player puts it into their hand. If it doesn't, that player puts it on the bottom of their library.",
+      "{0}: each player chooses a card name. Then each player reveals the top card of their library. If the card a player revealed has the name they chose, that player puts it onto the battlefield. If it doesn't, that player puts it on the bottom of their library."
+    ]
+  }
+]

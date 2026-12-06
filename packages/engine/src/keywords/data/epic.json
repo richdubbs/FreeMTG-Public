@@ -1,0 +1,63 @@
+{
+  "name": "epic",
+  "rule": "702.50",
+  "params": [],
+  "mechanisms": [
+    "expands"
+  ],
+  "reminder": "For the rest of the game, you can't cast spells. At the beginning of each of your upkeeps, copy this spell except for its epic ability. You may choose a new target for the copy.",
+  "multiple": "independent",
+  "status": "implemented",
+  "expand": [
+    {
+      "kind": "spell",
+      "text": "For the rest of the game, you can't cast spells. At the beginning of each of your upkeeps for the rest of the game, copy this spell except for its epic ability. If the spell has any targets, you may choose new targets for the copy.",
+      "effect": {
+        "targets": [],
+        "steps": [
+          {
+            "op": "effect",
+            "duration": {
+              "d": "permanent"
+            },
+            "effects": [
+              {
+                "s": "restrict",
+                "subject": {
+                  "ref": "you"
+                },
+                "mode": "cant",
+                "action": "cast"
+              }
+            ]
+          },
+          {
+            "op": "delay",
+            "when": {
+              "at": "step",
+              "step": "upkeep",
+              "whose": "you"
+            },
+            "duration": {
+              "d": "permanent"
+            },
+            "do": [
+              {
+                "op": "copy",
+                "who": {
+                  "ref": "you"
+                },
+                "what": {
+                  "ref": "self"
+                },
+                "result": "spell",
+                "newTargets": "may",
+                "exceptKeyword": "epic"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "eff.edhj366.eachPlayer.mayPayAnyMana",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "priority": 1,
+    "subject": "none",
+    "cr": ["CR 101.4", "CR 118.12", "CR 608.2d", "CR 107.4"],
+    "pattern": "each player may pay any amount of mana",
+    "build": {
+      "op": "pay",
+      "who": { "ref": "each", "who": "player" },
+      "cost": { "mana": [{ "kind": "generic", "amount": 1 }] },
+      "anyAmount": true,
+      "as": "manaPaid",
+      "link": "manaPaid"
+    },
+    "consumes": ["each", "may", "any"],
+    "needs": ["op:pay.byPlayerLink"],
+    "examples": [
+      { "text": "When this creature dies, each player may pay any amount of mana. Then each player creates a number of 1/1 green Squirrel creature tokens equal to the amount of mana they paid this way." },
+      { "text": "When this creature dies, each player may pay any amount of mana. Then each player creates a number of 2/2 black Zombie creature tokens equal to the amount of mana they paid this way." }
+    ],
+    "counterExamples": [
+      "When this creature dies, each opponent may pay any amount of mana. Then each player creates a number of 1/1 green Squirrel creature tokens equal to the amount of mana they paid this way.",
+      "When this creature dies, each player may pay any amount of life. Then each player creates a number of 1/1 green Squirrel creature tokens equal to the amount of mana they paid this way.",
+      "When this creature dies, each player may pay any amount of mana."
+    ]
+  },
+  {
+    "id": "eff.edhj366.eachPlayer.createsTokens.equalManaTheyPaid",
+    "kind": "effect",
+    "priority": 1,
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": ["CR 111.1", "CR 608.2c", "CR 608.2d"],
+    "pattern": "each player creates a number of {t:TokenDesc} equal to the amount of mana they paid this way",
+    "build": {
+      "op": "createToken",
+      "who": { "ref": "each", "who": "player" },
+      "count": { "q": "chosenNumber", "link": "manaPaid", "of": { "ref": "iterating" } },
+      "token": "$t"
+    },
+    "consumes": ["each", "equal to", "this way"],
+    "needs": ["feature:q.chosenNumber.of"],
+    "examples": [
+      { "text": "When this creature dies, each player may pay any amount of mana. Then each player creates a number of 1/1 green Squirrel creature tokens equal to the amount of mana they paid this way." },
+      { "text": "When this creature dies, each player may pay any amount of mana. Then each player creates a number of 2/2 black Zombie creature tokens equal to the amount of mana they paid this way." }
+    ],
+    "counterExamples": [
+      "Each player creates a number of 1/1 green Squirrel creature tokens equal to the amount of mana they paid this way.",
+      "When this creature dies, each player may pay any amount of life. Then each player creates a number of 1/1 green Squirrel creature tokens equal to the amount of mana they paid this way.",
+      "When this creature dies, each player may pay any amount of mana. Then you create a number of 1/1 green Squirrel creature tokens equal to the amount of mana they paid this way."
+    ]
+  }
+]

@@ -1,0 +1,249 @@
+[
+  {
+    "id": "eff.edhf15.eachFriend.returnsCard.graveyard.hand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "priority": 1,
+    "cr": [
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 404.1"
+    ],
+    "pattern": "each friend returns ( a | an ) {f:Filter} card from their graveyard to their hand",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "iterating"
+        },
+        "perPlayer": {
+          "ref": "chose",
+          "link": "friendOrFoe",
+          "value": "friend"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$f"
+            ],
+            "zone": "graveyard",
+            "owner": {
+              "ref": "iterating"
+            },
+            "isCard": true
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "regrown"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "regrown"
+        },
+        "to": {
+          "zone": "hand"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "For each player, choose friend or foe. Each friend returns a creature card from their graveyard to their hand. Each foe discards a card."
+      },
+      {
+        "text": "For each player, choose friend or foe. Each friend returns an artifact card from their graveyard to their hand. Each foe loses 2 life."
+      }
+    ],
+    "counterExamples": [
+      "For each player, choose friend or foe. Each friend returns a creature card from their graveyard to the battlefield. Each foe sacrifices a creature of their choice.",
+      "For each player, choose friend or foe. Each friend returns two creature cards from their graveyard to their hand. Each foe sacrifices a creature of their choice.",
+      "For each player, choose friend or foe. Each foe returns a creature card from their graveyard to their hand. Each friend draws a card."
+    ]
+  },
+  {
+    "id": "eff.edhf15.eachPlayer.mayExileAny.graveyard",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 404.1",
+      "CR 406.1"
+    ],
+    "pattern": "each player may exile any number of cards from their graveyard",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "iterating"
+        },
+        "perPlayer": {
+          "ref": "each",
+          "who": "player"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "zone": "graveyard",
+            "owner": {
+              "ref": "iterating"
+            },
+            "isCard": true
+          }
+        },
+        "min": 0,
+        "max": "any",
+        "as": "purged"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "purged"
+        },
+        "to": {
+          "zone": "exile"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "may",
+      "any number"
+    ],
+    "examples": [
+      {
+        "text": "Each player may exile any number of cards from their graveyard. Then each player gains 1 life for each card in their graveyard."
+      },
+      {
+        "text": "When ~ enters, each player may exile any number of cards from their graveyard."
+      }
+    ],
+    "counterExamples": [
+      "Each player exiles any number of cards from their graveyard.",
+      "Each player may exile any number of cards from their hand.",
+      "Each opponent may exile any number of cards from their graveyard.",
+      "Each player may exile a card from their graveyard."
+    ]
+  },
+  {
+    "id": "kw.edhf15.ratOffering",
+    "kind": "ability",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 702.48a",
+      "CR 702.48b",
+      "CR 702.48c",
+      "CR 118.9"
+    ],
+    "pattern": "rat offering",
+    "build": {
+      "kind": "keyword",
+      "keyword": "offering",
+      "quality": "Rat",
+      "costIsManaCost": true
+    },
+    "examples": [
+      {
+        "text": "Flying, rat offering"
+      },
+      {
+        "text": "Haste, rat offering"
+      }
+    ],
+    "counterExamples": [
+      "Rat offerings",
+      "Rat offering {1}",
+      "Creature offering"
+    ]
+  },
+  {
+    "id": "eff.edhf15.eachPlayer.choosesType.returnsAnyOfThatType.graveyard.hand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 205.3m",
+      "CR 404.1"
+    ],
+    "pattern": "each player chooses a creature type and returns any number of cards of that type from their graveyard to their hand",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "each",
+          "who": "player"
+        },
+        "what": "creatureType",
+        "as": "siftedType",
+        "link": "siftedType"
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "iterating"
+        },
+        "perPlayer": {
+          "ref": "each",
+          "who": "player"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "zone": "graveyard",
+            "owner": {
+              "ref": "iterating"
+            },
+            "isCard": true,
+            "creatureTypeChosenByOwner": "siftedType"
+          }
+        },
+        "min": 0,
+        "max": "any",
+        "as": "sifted"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "sifted"
+        },
+        "to": {
+          "zone": "hand"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "any number"
+    ],
+    "examples": [
+      {
+        "text": "When ~ dies, each player chooses a creature type and returns any number of cards of that type from their graveyard to their hand."
+      },
+      {
+        "text": "Each player chooses a creature type and returns any number of cards of that type from their graveyard to their hand."
+      }
+    ],
+    "counterExamples": [
+      "Each player chooses a creature type and returns a card of that type from their graveyard to their hand.",
+      "Each player chooses a creature type and returns any number of cards of that type from their graveyard to the battlefield.",
+      "Each opponent chooses a creature type and returns any number of cards of that type from their graveyard to their hand.",
+      "Each player chooses a card type and returns any number of cards of that type from their graveyard to their hand."
+    ]
+  }
+]

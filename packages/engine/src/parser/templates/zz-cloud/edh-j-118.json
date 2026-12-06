@@ -1,0 +1,152 @@
+[
+  {
+    "id": "eff.edhj118.mayPay.perCounterOn",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 118.12",
+      "CR 122.1",
+      "CR 608.2c",
+      "CR 608.2h"
+    ],
+    "pattern": "you may pay {c:Cost} for each {k:CounterKind} counter on {o:Obj}",
+    "build": {
+      "op": "pay",
+      "who": {
+        "ref": "you"
+      },
+      "cost": "$c",
+      "times": {
+        "q": "counters",
+        "on": "$o",
+        "kind": "$k"
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "may",
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, you may pay {2} for each wage counter on ~. If you don't, remove all wage counters from ~ and an opponent gains control of it."
+      },
+      {
+        "text": "At the beginning of your upkeep, you may pay {1} for each ember counter on ~. If you don't, sacrifice ~."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your upkeep, you may pay {2} for each counter on ~. If you don't, sacrifice ~.",
+      "At the beginning of your upkeep, you pay {2} for each wage counter on ~. If you don't, sacrifice ~."
+    ]
+  },
+  {
+    "id": "rep.edhj118.eachPlayer.skips.untapStep",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1b",
+      "CR 614.10",
+      "CR 502.1"
+    ],
+    "pattern": "each player skips their untap step",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "step",
+            "step": "untap",
+            "whose": "any"
+          },
+          "body": {
+            "b": "skip"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "skip",
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "Each player skips their untap step."
+      },
+      {
+        "text": "Each player skips their untap step.\n{2}, {T}: Gain 1 life."
+      }
+    ],
+    "counterExamples": [
+      "Each player skips their draw step.",
+      "Each player skips their next untap step.",
+      "Each opponent skips their untap step."
+    ]
+  },
+  {
+    "id": "eff.edhj118.player.simultaneously.untapsTapped.tapsUntapped",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "player",
+    "cr": [
+      "CR 701.26a",
+      "CR 701.26b",
+      "CR 608.2c"
+    ],
+    "pattern": "{p:Player} simultaneously untap[s] each {f:Filter} they control and tap[s] each {g:Filter} they control",
+    "build": [
+      {
+        "op": "untap",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$f"
+            ],
+            "controller": "$p"
+          }
+        },
+        "as": "swapped"
+      },
+      {
+        "op": "tap",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$g"
+            ],
+            "controller": "$p",
+            "not": {
+              "is": {
+                "ref": "bound",
+                "name": "swapped"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "consumes": [
+      "simultaneously",
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of each opponent's upkeep, that player simultaneously untaps each tapped land they control and taps each untapped land they control."
+      },
+      {
+        "text": "Target player simultaneously untaps each tapped creature they control and taps each untapped creature they control."
+      }
+    ],
+    "counterExamples": [
+      "Target player simultaneously untaps each tapped creature they control.",
+      "Target player untaps each tapped creature they control and taps each untapped creature they control.",
+      "Target player simultaneously destroys each tapped creature they control and taps each untapped creature they control."
+    ]
+  }
+]

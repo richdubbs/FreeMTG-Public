@@ -1,0 +1,64 @@
+[
+  {
+    "id": "eff.edhj107.ifLoseFlip.unlessPay.andRepeatProcess",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 118.12",
+      "CR 608.2c",
+      "CR 608.2d"
+    ],
+    "pattern": "if you lose the flip , {e:Effects} unless you pay {c:Cost} and repeat this process",
+    "build": {
+      "op": "if",
+      "cond": {
+        "cond": "flip",
+        "won": false
+      },
+      "then": [
+        {
+          "op": "pay",
+          "who": {
+            "ref": "you"
+          },
+          "cost": "$c",
+          "then": [
+            {
+              "op": "repeat",
+              "times": 1,
+              "do": [],
+              "process": true,
+              "again": true
+            }
+          ],
+          "else": "$e"
+        }
+      ]
+    },
+    "subject": "none",
+    "needs": [
+      "op:repeat.again"
+    ],
+    "consumes": [
+      "if",
+      "unless",
+      "and"
+    ],
+    "priority": 1,
+    "examples": [
+      {
+        "text": "Flip a coin. If you lose the flip, destroy target creature you control unless you pay {3} and repeat this process."
+      },
+      {
+        "text": "Flip a coin. If you lose the flip, sacrifice a land unless you pay {2} and repeat this process."
+      }
+    ],
+    "counterExamples": [
+      "Flip a coin. If you lose the flip, destroy target creature you control unless you pay {3}.",
+      "Flip a coin. If you lose the flip, destroy target creature you control and repeat this process.",
+      "Flip a coin. If you win the flip, destroy target creature you control unless you pay {3} and repeat this process.",
+      "Flip a coin. If you lose the flip, destroy target creature you control unless you pay {3} or repeat this process."
+    ]
+  }
+]

@@ -1,0 +1,206 @@
+[
+  {
+    "id": "eff.edhj311.forEachPlayer.mayCastMilled.free",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 701.17a",
+      "CR 601.2",
+      "CR 118.9"
+    ],
+    "pattern": "for each player , you may cast a card that player milled this way without paying its mana cost",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "milledThisWay"
+            },
+            "zone": "graveyard",
+            "isCard": true,
+            "owner": {
+              "ref": "iterating"
+            }
+          }
+        },
+        "min": 0,
+        "max": 1,
+        "perPlayer": {
+          "ref": "each",
+          "who": "player"
+        },
+        "as": "cast"
+      },
+      {
+        "op": "cast",
+        "who": {
+          "ref": "you"
+        },
+        "what": {
+          "ref": "bound",
+          "name": "cast"
+        },
+        "free": true
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "may",
+      "without",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "Each player mills three cards. For each player, you may cast a card that player milled this way without paying its mana cost."
+      },
+      {
+        "text": "Each player mills two cards. For each player, you may cast a card that player milled this way without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "For each opponent, you may cast a card that player milled this way without paying its mana cost.",
+      "For each player, you may cast two cards that player milled this way without paying their mana costs.",
+      "For each player, you may cast a card that player milled this way."
+    ]
+  },
+  {
+    "id": "eff.edhj311.return.anyNumber.graveyard.bf.attachedToYourCreatures",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 303.4f",
+      "CR 303.4g",
+      "CR 608.2c",
+      "CR 400.7",
+      "CR 701.15"
+    ],
+    "pattern": "return any number of {f:Filter} cards from your graveyard to the battlefield attached to creatures you control",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$f"
+            ],
+            "zone": "graveyard",
+            "owner": "you",
+            "isCard": true
+          }
+        },
+        "min": 0,
+        "max": "any",
+        "as": "chosen"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "chosen"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          },
+          "enchantOnly": {
+            "types": [
+              "Creature"
+            ],
+            "controller": "you"
+          }
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "any number"
+    ],
+    "examples": [
+      {
+        "text": "Return any number of Aura cards from your graveyard to the battlefield attached to creatures you control."
+      },
+      {
+        "text": "Return any number of white Aura cards from your graveyard to the battlefield attached to creatures you control."
+      }
+    ],
+    "counterExamples": [
+      "Return any number of Aura cards from your graveyard to the battlefield attached to creatures target opponent controls.",
+      "Return any number of Aura cards from your graveyard to the battlefield attached to a creature you control.",
+      "Return any number of Aura cards from a graveyard to the battlefield attached to creatures you control."
+    ]
+  },
+  {
+    "id": "rep.edhj311.leave.exileInsteadAnywhere.objs",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 611.2a",
+      "CR 400.7",
+      "CR 608.2c"
+    ],
+    "pattern": "if {o:Objs} would leave the battlefield , exile them instead of putting them anywhere else",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "permanent"
+      },
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "is": "$o"
+            },
+            "from": "battlefield"
+          },
+          "body": {
+            "b": "modify",
+            "destination": {
+              "zone": "exile"
+            }
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "if",
+      "would",
+      "instead",
+      "else"
+    ],
+    "examples": [
+      {
+        "text": "Return up to two target creature cards from your graveyard to the battlefield. If those creatures would leave the battlefield, exile them instead of putting them anywhere else."
+      },
+      {
+        "text": "Return any number of Aura cards with different names from your graveyard to the battlefield. If those Auras would leave the battlefield, exile them instead of putting them anywhere else."
+      }
+    ],
+    "counterExamples": [
+      "Return up to two target creature cards from your graveyard to the battlefield. If those creatures would leave the battlefield, return them instead of putting them anywhere else.",
+      "Return up to two target creature cards from your graveyard to the battlefield. If those creatures would die, exile them instead of putting them anywhere else.",
+      "Return up to two target creature cards from your graveyard to the battlefield. If those creatures would leave the battlefield, exile them instead."
+    ]
+  }
+]

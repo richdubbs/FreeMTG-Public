@@ -1,0 +1,116 @@
+[
+  {
+    "id": "eff.edhj176.cast.fromHand.free.sameNameAsSpellCast",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2g",
+      "CR 601.2",
+      "CR 118.9",
+      "CR 201.2"
+    ],
+    "pattern": "you may cast ( a | an ) spell from your hand without paying its mana cost if it has the same name as a spell that was cast this turn",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              {
+                "sameNameAsSpellCastThisTurn": true
+              }
+            ],
+            "notTypes": [
+              "Land"
+            ],
+            "zone": "hand",
+            "owner": "you",
+            "isCard": true
+          }
+        },
+        "min": 0,
+        "max": 1,
+        "as": "cast"
+      },
+      {
+        "op": "cast",
+        "who": {
+          "ref": "you"
+        },
+        "what": {
+          "ref": "bound",
+          "name": "cast"
+        },
+        "free": true
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "may",
+      "without",
+      "if",
+      "same",
+      "it",
+      "its"
+    ],
+    "priority": 1,
+    "examples": [
+      {
+        "text": "When ~ enters, you may cast a spell from your hand without paying its mana cost if it has the same name as a spell that was cast this turn."
+      },
+      {
+        "text": "{2}, {T}: You may cast a spell from your hand without paying its mana cost if it has the same name as a spell that was cast this turn."
+      }
+    ],
+    "counterExamples": [
+      "{1}, {T}: You may cast a spell from your graveyard without paying its mana cost if it has the same name as a spell that was cast this turn.",
+      "{1}, {T}: You may cast a spell from your hand without paying its mana cost if it has the same name as a spell that was cast last turn.",
+      "{1}, {T}: You may cast a spell from your hand without paying its mana cost if it has the same name as a spell you control."
+    ]
+  },
+  {
+    "id": "sta.edhj176.self.cantHaveMoreCounters",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 122.1",
+      "CR 614.17",
+      "CR 101.2"
+    ],
+    "pattern": "~ can't have more than {n:Qty} {k:CounterKind} counters on it",
+    "build": {
+      "s": "restrict",
+      "subject": {
+        "ref": "self"
+      },
+      "mode": "cant",
+      "action": "haveCountersPut",
+      "counter": "$k",
+      "max": "$n"
+    },
+    "consumes": [
+      "can't",
+      "more"
+    ],
+    "examples": [
+      {
+        "text": "~ can't have more than seven dream counters on it."
+      },
+      {
+        "text": "~ can't have more than three stun counters on it.\n{1}{R}, {T}: Draw a card."
+      }
+    ],
+    "counterExamples": [
+      "~ can have more than seven dream counters on it.",
+      "~ can't have fewer than seven dream counters on it.",
+      "~ can't have more than seven dream counters on it this turn.",
+      "Creatures you control can't have more than seven dream counters on them."
+    ]
+  }
+]

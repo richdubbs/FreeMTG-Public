@@ -1,0 +1,57 @@
+[
+  {
+    "id": "eff.edhj395.damage.eachOpponentAndPlaneswalker.dealtDamageBySourceEver",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 120.1",
+      "CR 120.2b",
+      "CR 400.7",
+      "CR 608.2c"
+    ],
+    "pattern": "{src:Obj} deal[s] {n:Qty} damage to each opponent and planeswalker it has dealt damage to this game",
+    "build": {
+      "op": "damage",
+      "source": "$src",
+      "to": {
+        "ref": "each",
+        "who": "opponent",
+        "dealtDamageBySourceEver": true
+      },
+      "amount": "$n",
+      "also": [
+        {
+          "to": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Planeswalker"
+              ],
+              "dealtDamageBySourceEver": true
+            }
+          },
+          "amount": "$n"
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "each",
+      "it"
+    ],
+    "examples": [
+      {
+        "text": "{2}, {T}: ~ deals 3 damage to each opponent and planeswalker it has dealt damage to this game."
+      },
+      {
+        "text": "Whenever you cast a spell, ~ deals 2 damage to each opponent and planeswalker it has dealt damage to this game."
+      }
+    ],
+    "counterExamples": [
+      "{2}, {T}: ~ deals 3 damage to each opponent and planeswalker.",
+      "{2}, {T}: ~ deals 3 damage to each opponent and each planeswalker it has dealt damage to this game.",
+      "{2}, {T}: ~ deals 3 damage to each opponent it has dealt damage to this turn."
+    ]
+  }
+]

@@ -1,0 +1,3 @@
+# edh-e-110 (Commander group E; test/cloud/edh-e-110, golden edh-e-110-review.json): the number of counters a cost removed, in a target's description and from among a group
+Simic Manipulator
+Ooze Flux

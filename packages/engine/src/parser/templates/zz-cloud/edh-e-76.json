@@ -1,0 +1,103 @@
+[
+  {
+    "id": "sta.edhe76.deckConstruction.commanderPool.basicLands",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 903.4",
+      "CR 113.6n"
+    ],
+    "pattern": "a deck with this commander can have {f:Filter} cards of any color identity and any basic land cards",
+    "build": {
+      "s": "deckConstruction",
+      "rule": "commanderPool",
+      "filter": "$f",
+      "basicLands": true
+    },
+    "consumes": [
+      "any"
+    ],
+    "examples": [
+      {
+        "text": "A deck with this commander can have Angel cards of any color identity and any basic land cards."
+      },
+      {
+        "text": "A deck with this commander can have artifact creature and Equipment cards of any color identity and any basic land cards."
+      }
+    ],
+    "counterExamples": [
+      "A deck with this commander can have Angel cards of any color identity.",
+      "A deck with this commander can have Angel cards of any color identity and any land cards.",
+      "A deck with this commander can have Angel cards of any color identity and any nonbasic land cards."
+    ]
+  },
+  {
+    "id": "sta.edhe76.deckConstruction.commanderPool.cards",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 903.4",
+      "CR 113.6n"
+    ],
+    "pattern": "a deck with this commander can have any {f:Filter} cards",
+    "build": {
+      "s": "deckConstruction",
+      "rule": "commanderPool",
+      "filter": "$f"
+    },
+    "consumes": [
+      "any"
+    ],
+    "examples": [
+      {
+        "text": "A deck with this commander can have any land cards."
+      },
+      {
+        "text": "A deck with this commander can have any artifact cards."
+      }
+    ],
+    "counterExamples": [
+      "A deck with this commander can have any land cards of any color identity.",
+      "A deck with this commander can have any basic land cards.",
+      "A deck with this commander can have any number of land cards."
+    ]
+  },
+  {
+    "id": "sta.edhe76.deckConstruction.commanderExtraColor.basicLands",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 903.4",
+      "CR 903.5c",
+      "CR 113.6n"
+    ],
+    "pattern": "if ~ is your commander , the color identity of {f:Filter} cards in your deck can include one color of your choice not in your commander 's color identity , and your deck can have any basic land cards",
+    "build": {
+      "s": "deckConstruction",
+      "rule": "commanderExtraColor",
+      "filter": "$f",
+      "basicLands": true
+    },
+    "consumes": [
+      "if",
+      "can",
+      "not"
+    ],
+    "examples": [
+      {
+        "text": "If ~ is your commander, the color identity of instant and sorcery cards in your deck can include one color of your choice not in your commander's color identity, and your deck can have any basic land cards."
+      },
+      {
+        "text": "If ~ is your commander, the color identity of artifact cards in your deck can include one color of your choice not in your commander's color identity, and your deck can have any basic land cards."
+      }
+    ],
+    "counterExamples": [
+      "If ~ is your commander, the color identity of instant and sorcery cards in your deck can include one color of your choice not in your commander's color identity.",
+      "If ~ is your commander, the color identity of instant and sorcery cards in your deck can include two colors of your choice not in your commander's color identity, and your deck can have any basic land cards.",
+      "If ~ is your commander, the color identity of instant and sorcery cards in your deck can include one color of your choice not in your commander's color identity, and your deck can have any land cards."
+    ]
+  }
+]

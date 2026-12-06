@@ -1,0 +1,96 @@
+[
+  {
+    "id": "sta.edhj663.asTransforms.becomesCopyExiled",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 712.20",
+      "CR 614.1e",
+      "CR 707.9",
+      "CR 607.2a",
+      "CR 613.2a",
+      "CR 122.1"
+    ],
+    "pattern": "as ~ transforms into ~ , it becomes a copy of a creature card exiled with it , except {x:CopyExcept} . put a number of +1/+1 counters on ~ equal to {n:Qty}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "becomes",
+            "what": "transformed",
+            "object": {
+              "self": true
+            }
+          },
+          "body": {
+            "b": "during",
+            "do": [
+              {
+                "op": "effect",
+                "duration": {
+                  "d": "permanent"
+                },
+                "effects": [
+                  {
+                    "s": "continuous",
+                    "affects": {
+                      "ref": "self"
+                    },
+                    "mods": [
+                      {
+                        "layer": "1a",
+                        "copyOf": {
+                          "ref": "linked",
+                          "link": "exiled"
+                        },
+                        "choose": {
+                          "types": [
+                            "Creature"
+                          ]
+                        },
+                        "except": "$x"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "putCounters",
+                "on": {
+                  "ref": "self"
+                },
+                "kind": "+1/+1",
+                "count": "$n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "needs": [
+      "body:during",
+      "feature:replace.on.transform",
+      "feature:copy.choose"
+    ],
+    "consumes": [
+      "except",
+      "put"
+    ],
+    "examples": [
+      {
+        "text": "As this creature transforms into ~, it becomes a copy of a creature card exiled with it, except its name is ~, it's 4/4, and it's a legendary blue and black Zombie in addition to its other colors and types. Put a number of +1/+1 counters on ~ equal to the number of creature cards exiled with it."
+      },
+      {
+        "text": "As this permanent transforms into ~, it becomes a copy of a creature card exiled with it, except its name is ~, it's 3/3, and it's a legendary red Horror in addition to its other colors and types. Put a number of +1/+1 counters on ~ equal to the number of creature cards exiled with it."
+      }
+    ],
+    "counterExamples": [
+      "As this creature transforms into ~, it becomes a copy of a creature card exiled with it, except its name is ~, it's 4/4, and it's a legendary blue and black Zombie in addition to its other colors and types. Put a number of -1/-1 counters on ~ equal to the number of creature cards exiled with it.",
+      "When this creature transforms into ~, it becomes a copy of a creature card exiled with it, except its name is ~, it's 4/4, and it's a legendary blue and black Zombie in addition to its other colors and types. Put a number of +1/+1 counters on ~ equal to the number of creature cards exiled with it.",
+      "As this creature transforms into ~, it becomes a copy of a creature card in your graveyard, except its name is ~, it's 4/4, and it's a legendary blue and black Zombie in addition to its other colors and types. Put a number of +1/+1 counters on ~ equal to the number of creature cards exiled with it."
+    ]
+  }
+]

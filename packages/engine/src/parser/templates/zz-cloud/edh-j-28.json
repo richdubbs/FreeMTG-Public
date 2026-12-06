@@ -1,0 +1,63 @@
+[
+  {
+    "id": "rep.edhj28.enters.attached.chosenCreatureYouControl",
+    "kind": "static",
+    "since": 28,
+    "status": "stable",
+    "cr": [
+      "CR 614.12a",
+      "CR 303.4f",
+      "CR 303.4h",
+      "CR 301.5",
+      "CR 701.3a"
+    ],
+    "pattern": "as ~ enters , choose a creature you control it could be attached to . if you do , it enters attached to that creature",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "attachTo": {
+              "ref": "each",
+              "filter": {
+                "types": [
+                  "Creature"
+                ],
+                "controller": "you"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "Loose Grip \u2014 As this creature enters, choose a creature you control it could be attached to. If you do, it enters attached to that creature."
+      },
+      {
+        "text": "Tight Grip \u2014 As this creature enters, choose a creature you control it could be attached to. If you do, it enters attached to that creature."
+      }
+    ],
+    "counterExamples": [
+      "As this creature enters, choose a creature an opponent controls it could be attached to. If you do, it enters attached to that creature.",
+      "As this creature enters, choose a creature you control it could be attached to. If you do, it enters tapped.",
+      "As this creature enters, choose a creature you control. If you do, it enters attached to that creature."
+    ]
+  }
+]

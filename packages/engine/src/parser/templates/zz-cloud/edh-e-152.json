@@ -1,0 +1,128 @@
+[
+  {
+    "id": "rid.edhe152.entersWith.manaCostX.numberOf",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1c",
+      "CR 608.2c",
+      "CR 107.3",
+      "CR 202.1",
+      "CR 122.6",
+      "CR 400.7"
+    ],
+    "pattern": "if its mana cost contains {x} , it enters with a number of {k:CounterKind} counters on it equal to {q:Qty}",
+    "build": {
+      "$patchPrevious": {
+        "@require": {
+          "to.zone": "battlefield"
+        },
+        "to": {
+          "countersIf": {
+            "@new": [
+              {
+                "if": {
+                  "manaCostHasX": true
+                },
+                "counters": [
+                  {
+                    "kind": "$k",
+                    "count": "$q"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "consumes": [
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "You may put a creature card from your hand onto the battlefield. If its mana cost contains {X}, it enters with a number of +1/+1 counters on it equal to the number of lands you control."
+      }
+    ],
+    "counterExamples": [
+      "You may put a creature card from your hand onto the battlefield. If its mana cost contains {X}, it enters with a number of +1/+1 counters on it equal to the number of lands you control, then sacrifice it.",
+      "Return target permanent card from your graveyard to its owner's hand. If its mana cost contains {X}, it enters with a number of +1/+1 counters on it equal to the number of lands you control."
+    ],
+    "attachTo": "move"
+  },
+  {
+    "id": "eff.edhe152.choose.targetCreature.thenAnotherPerKick",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 115.1",
+      "CR 115.3",
+      "CR 601.2c",
+      "CR 702.33c",
+      "CR 608.2c"
+    ],
+    "pattern": "choose target creature , then choose another target creature for each time ~ was kicked",
+    "build": {
+      "lower": "chooseTargets",
+      "what": {
+        "ref": "union",
+        "of": [
+          {
+            "ref": "target",
+            "id": "",
+            "$target": {
+              "kind": "object",
+              "filter": {
+                "types": [
+                  "Creature"
+                ]
+              },
+              "min": 1,
+              "max": 1,
+              "text": "target creature"
+            }
+          },
+          {
+            "ref": "target",
+            "id": "",
+            "$target": {
+              "kind": "object",
+              "filter": {
+                "types": [
+                  "Creature"
+                ]
+              },
+              "min": {
+                "q": "kickCount"
+              },
+              "max": {
+                "q": "kickCount"
+              },
+              "text": "another target creature",
+              "another": true
+            }
+          }
+        ]
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "another",
+      "each time",
+      "each",
+      "then"
+    ],
+    "needs": [],
+    "examples": [
+      {
+        "text": "Multikicker {1}\nChoose target creature, then choose another target creature for each time this spell was kicked. Put X +1/+1 counters on each of them."
+      }
+    ],
+    "counterExamples": [
+      "Multikicker {1}\nChoose target creature, then choose another target creature for each time this spell was cast. Put X +1/+1 counters on each of them.",
+      "Multikicker {1}\nChoose target creature, then choose another target for each time this spell was kicked. Put X +1/+1 counters on each of them."
+    ]
+  }
+]

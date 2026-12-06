@@ -1,0 +1,54 @@
+[
+  {
+    "id": "eff.edhk34.note.itsCreatureType.notNotedForThis",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 205.3m",
+      "CR 607.2d",
+      "CR 608.2d",
+      "CR 601.2i"
+    ],
+    "pattern": "note one of its creature types that hasn't been noted for ~",
+    "build": {
+      "op": "chooseValue",
+      "who": {
+        "ref": "you"
+      },
+      "what": "creatureType",
+      "as": "notedType",
+      "link": "notedTypes",
+      "keepEarlier": true,
+      "ofObject": {
+        "ref": "event",
+        "role": "spell"
+      },
+      "exclude": [
+        {
+          "chosen": "notedTypes"
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "note",
+      "noted",
+      "its"
+    ],
+    "examples": [
+      {
+        "text": "Whenever you cast a creature spell, note one of its creature types that hasn't been noted for this artifact."
+      },
+      {
+        "text": "Whenever you cast a creature spell with flying, note one of its creature types that hasn't been noted for this artifact."
+      }
+    ],
+    "counterExamples": [
+      "Whenever you cast a creature spell, note one of its creature types that hasn't been noted for target artifact.",
+      "Whenever you cast a creature spell, note one of its land types that hasn't been noted for this artifact.",
+      "Whenever you cast a creature spell, note two of its creature types that haven't been noted for this artifact.",
+      "Whenever you cast a creature spell, note one of its creature types that hasn't been noted for this artifact twice."
+    ]
+  }
+]

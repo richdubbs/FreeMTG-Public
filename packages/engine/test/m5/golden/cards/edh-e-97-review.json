@@ -1,0 +1,470 @@
+[
+ {
+  "card": "Chaotic Transformation",
+  "expect": "full",
+  "verified": "edh-e-97 review, by hand against the Oracle text (held in the local index) and CR 2026-09-25 (cites from memory, unverified): up to one target of each of five permanent types, exiled together (CR 115.1, 601.2c, 608.2b); for each permanent actually exiled (the group the exile moved, CR 608.2c) its controller (as it last existed, CR 608.2h) reveals from their own library until a card shares a card type with it (CR 205.2a, 701.20a), puts that card onto the battlefield and shuffles (CR 701.24a); the revealed cards stay in the library (CR 701.20a) (eff.edhe97.forEach.controllerRevealsUntil.putsBf.shuffles).",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "spell",
+      "effect": {
+       "targets": [
+        {
+         "id": "t0",
+         "kind": "object",
+         "min": 0,
+         "max": 1,
+         "filter": {
+          "types": [
+           "Artifact"
+          ]
+         }
+        },
+        {
+         "id": "t1",
+         "kind": "object",
+         "min": 0,
+         "max": 1,
+         "filter": {
+          "types": [
+           "Creature"
+          ]
+         }
+        },
+        {
+         "id": "t2",
+         "kind": "object",
+         "min": 0,
+         "max": 1,
+         "filter": {
+          "types": [
+           "Enchantment"
+          ]
+         }
+        },
+        {
+         "id": "t3",
+         "kind": "object",
+         "min": 0,
+         "max": 1,
+         "filter": {
+          "types": [
+           "Planeswalker"
+          ]
+         }
+        },
+        {
+         "id": "t4",
+         "kind": "object",
+         "min": 0,
+         "max": 1,
+         "filter": {
+          "types": [
+           "Land"
+          ]
+         }
+        }
+       ],
+       "steps": [
+        {
+         "op": "move",
+         "what": {
+          "ref": "union",
+          "of": [
+           {
+            "ref": "target",
+            "id": "t0"
+           },
+           {
+            "ref": "target",
+            "id": "t1"
+           },
+           {
+            "ref": "target",
+            "id": "t2"
+           },
+           {
+            "ref": "target",
+            "id": "t3"
+           },
+           {
+            "ref": "target",
+            "id": "t4"
+           }
+          ]
+         },
+         "to": {
+          "zone": "exile"
+         },
+         "as": "move"
+        },
+        {
+         "op": "forEach",
+         "over": {
+          "ref": "bound",
+          "name": "move"
+         },
+         "as": "subject",
+         "do": [
+          {
+           "op": "revealUntil",
+           "who": {
+            "ref": "controllerOf",
+            "object": {
+             "ref": "bound",
+             "name": "subject"
+            }
+           },
+           "filter": {
+            "sharesWith": {
+             "with": {
+              "ref": "bound",
+              "name": "subject"
+             },
+             "quality": "cardType"
+            }
+           },
+           "as": "hit",
+           "revealed": "revealed"
+          },
+          {
+           "op": "move",
+           "what": {
+            "ref": "bound",
+            "name": "hit"
+           },
+           "to": {
+            "zone": "battlefield",
+            "controller": "owner"
+           }
+          },
+          {
+           "op": "shuffle",
+           "who": {
+            "ref": "controllerOf",
+            "object": {
+             "ref": "bound",
+             "name": "subject"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Transforming Flourish",
+  "expect": "full",
+  "verified": "edh-e-97 review, by hand against the Oracle text and CR 2026-09-25 (cites from memory, unverified): Demonstrate is the keyword (CR 702.144); the destroy of the one target, then, only if it was destroyed (a regenerated or indestructible permanent was not, CR 701.8a, 701.19), its controller (as it last existed) exiles from their own library until a nonland card (CR 406.1) and may cast it without paying its mana cost (CR 118.9, 601.2); the exiled cards before it stay in exile (eff.edhe97.if.objPlayer.exilesUntil.thenMayCastFree).",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "keyword",
+      "keyword": "demonstrate"
+     },
+     {
+      "kind": "spell",
+      "effect": {
+       "targets": [
+        {
+         "id": "t0",
+         "kind": "object",
+         "min": 1,
+         "max": 1,
+         "filter": {
+          "types": [
+           "Artifact",
+           "Creature"
+          ],
+          "not": {
+           "controller": "you"
+          }
+         }
+        }
+       ],
+       "steps": [
+        {
+         "op": "destroy",
+         "what": {
+          "ref": "target",
+          "id": "t0"
+         },
+         "as": "did"
+        },
+        {
+         "op": "if",
+         "cond": {
+          "cond": "did",
+          "step": "did",
+          "which": {}
+         },
+         "then": [
+          {
+           "op": "exileUntil",
+           "who": {
+            "ref": "controllerOf",
+            "object": {
+             "ref": "target",
+             "id": "t0"
+            }
+           },
+           "filter": {
+            "notTypes": [
+             "Land"
+            ]
+           },
+           "as": "hit"
+          },
+          {
+           "op": "cast",
+           "who": {
+            "ref": "controllerOf",
+            "object": {
+             "ref": "target",
+             "id": "t0"
+            }
+           },
+           "what": {
+            "ref": "bound",
+            "name": "hit"
+           },
+           "free": true,
+           "optional": true
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Emergent Sequence",
+  "expect": "full",
+  "verified": "edh-e-97 review, by hand against the Oracle text and CR 2026-09-25 (cites from memory, unverified): search for a basic land card, put it onto the battlefield tapped, shuffle (CR 701.23a, 701.24a); that land becomes a 0/0 green and blue Fractal creature that is still a land with no duration (CR 205.1b, 611.2a, 613.1d-e, 613.4b: permanent, the land types stay); a +1/+1 counter on it for each land that entered under your control this turn, itself included, counted when the instruction is carried out (CR 122.1, 608.2h) (eff.edhe97.becomes.twoColors.subtypes.creature.thatsStillLand).",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "spell",
+      "effect": {
+       "targets": [],
+       "steps": [
+        {
+         "op": "search",
+         "who": {
+          "ref": "you"
+         },
+         "zone": "library",
+         "filter": {
+          "supertypes": [
+           "Basic"
+          ],
+          "types": [
+           "Land"
+          ]
+         },
+         "max": 1,
+         "as": "search"
+        },
+        {
+         "op": "move",
+         "what": {
+          "ref": "bound",
+          "name": "search"
+         },
+         "to": {
+          "zone": "battlefield",
+          "controller": {
+           "ref": "you"
+          },
+          "tapped": true
+         }
+        },
+        {
+         "op": "shuffle",
+         "who": {
+          "ref": "you"
+         }
+        },
+        {
+         "op": "effect",
+         "duration": {
+          "d": "permanent"
+         },
+         "effects": [
+          {
+           "s": "continuous",
+           "affects": {
+            "ref": "bound",
+            "name": "search"
+           },
+           "mods": [
+            {
+             "layer": 4,
+             "types": {
+              "add": [
+               "Creature"
+              ]
+             },
+             "subtypes": {
+              "add": [
+               "Fractal"
+              ]
+             }
+            },
+            {
+             "layer": 5,
+             "colors": {
+              "set": [
+               "G",
+               "U"
+              ]
+             }
+            },
+            {
+             "layer": "7b",
+             "power": 0,
+             "toughness": 0
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "op": "putCounters",
+         "on": {
+          "ref": "bound",
+          "name": "search"
+         },
+         "kind": "+1/+1",
+         "count": {
+          "q": "happenedCount",
+          "event": {
+           "ev": "zoneChange",
+           "subject": {
+            "types": [
+             "Land"
+            ],
+            "controller": "you"
+           },
+           "to": "battlefield"
+          },
+          "scope": "turn"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Ryan Sinclair",
+  "expect": "full",
+  "verified": "edh-e-97 review, by hand against the Oracle text and CR 2026-09-25 (cites from memory, unverified): the attack trigger exiles from the top until a nonland card (CR 406.1, 608.2c); the controller may cast that card without paying its mana cost only if it is a spell (a nonland card, CR 601.2) with mana value at most Ryan's power at that time (CR 118.9, 202.3, 208.1); the exiled cards not cast (still in exile) go to the bottom in a random order (CR 401.4, 608.2c); Doctor's companion is a partner variant (CR 702.124) (eff.edhe97.cast.free.optional.ifSpellManaValue).",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "triggered",
+      "trigger": {
+       "on": [
+        {
+         "ev": "attacks",
+         "attacker": {
+          "self": true
+         }
+        }
+       ]
+      },
+      "effect": {
+       "targets": [],
+       "steps": [
+        {
+         "op": "exileUntil",
+         "who": {
+          "ref": "you"
+         },
+         "filter": {
+          "notTypes": [
+           "Land"
+          ]
+         },
+         "as": "them",
+         "exiled": "exiledcards"
+        },
+        {
+         "op": "cast",
+         "who": {
+          "ref": "you"
+         },
+         "what": {
+          "ref": "bound",
+          "name": "them"
+         },
+         "free": true,
+         "optional": true,
+         "guard": {
+          "cond": "matches",
+          "object": {
+           "ref": "bound",
+           "name": "them"
+          },
+          "filter": {
+           "notTypes": [
+            "Land"
+           ],
+           "manaValue": {
+            "op": "<=",
+            "value": {
+             "q": "stat",
+             "stat": "power",
+             "of": {
+              "ref": "self"
+             }
+            }
+           }
+          }
+         }
+        },
+        {
+         "op": "move",
+         "what": {
+          "ref": "each",
+          "filter": {
+           "is": {
+            "ref": "bound",
+            "name": "exiledcards"
+           },
+           "zone": "exile"
+          }
+         },
+         "to": {
+          "zone": "library",
+          "position": "bottom",
+          "order": "random"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "kind": "keyword",
+      "keyword": "doctor's companion"
+     }
+    ]
+   }
+  ]
+ }
+]

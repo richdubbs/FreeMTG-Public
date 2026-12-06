@@ -1,0 +1,205 @@
+[
+  {
+    "id": "eff.edhj386.payAnyEnergy.shuffleExileThatMany.playOneFree",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 107.14",
+      "CR 118.12",
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 701.24a",
+      "CR 406.1",
+      "CR 118.9",
+      "CR 305.1",
+      "CR 601.2"
+    ],
+    "pattern": "pay any amount of {e} . if you paid one or more {e} this way , shuffle your library , then exile that many cards from the top . you may play one of those cards without paying its mana cost",
+    "build": {
+      "op": "pay",
+      "who": {
+        "ref": "you"
+      },
+      "cost": {
+        "other": [
+          {
+            "kind": "payEnergy",
+            "amount": 1
+          }
+        ]
+      },
+      "anyAmount": true,
+      "as": "vaultPaid",
+      "then": [
+        {
+          "op": "shuffle",
+          "who": {
+            "ref": "you"
+          }
+        },
+        {
+          "op": "move",
+          "what": {
+            "ref": "topCards",
+            "player": {
+              "ref": "you"
+            },
+            "count": {
+              "q": "resultCount",
+              "step": "vaultPaid"
+            }
+          },
+          "to": {
+            "zone": "exile"
+          },
+          "as": "vaultExiled"
+        },
+        {
+          "op": "chooseObjects",
+          "who": {
+            "ref": "you"
+          },
+          "from": {
+            "ref": "each",
+            "filter": {
+              "is": {
+                "ref": "bound",
+                "name": "vaultExiled"
+              },
+              "zone": "exile"
+            }
+          },
+          "min": 0,
+          "max": 1,
+          "as": "vaultPick"
+        },
+        {
+          "op": "cast",
+          "who": {
+            "ref": "you"
+          },
+          "what": {
+            "ref": "bound",
+            "name": "vaultPick"
+          },
+          "free": true,
+          "play": true
+        }
+      ]
+    },
+    "consumes": [
+      "any",
+      "if",
+      "may",
+      "those",
+      "without",
+      "this way",
+      "that many",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "Pay any amount of {E}. If you paid one or more {E} this way, shuffle your library, then exile that many cards from the top. You may play one of those cards without paying its mana cost."
+      },
+      {
+        "text": "You get {E}{E}{E}. Pay any amount of {E}. If you paid one or more {E} this way, shuffle your library, then exile that many cards from the top. You may play one of those cards without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "Pay any amount of {E}. If you paid one or more {E} this way, shuffle your library, then exile that many cards from the top.",
+      "Pay any amount of {E}. If you paid one or more {E} this way, shuffle your library, then exile that many cards from the bottom. You may play one of those cards without paying its mana cost.",
+      "Pay any amount of {E}. If you paid one or more {E} this way, shuffle your library, then exile that many cards from the top. You may play those cards without paying their mana costs."
+    ]
+  },
+  {
+    "id": "eff.edhj386.mayCast.obj.byPayingMana.inAddition.exileInstead.pumpByManaValue",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 601.2b",
+      "CR 601.2f",
+      "CR 118.8",
+      "CR 608.2g",
+      "CR 614.1a",
+      "CR 601.2i",
+      "CR 202.3",
+      "CR 611.2a"
+    ],
+    "pattern": "you may cast {o:Obj} by paying {m:ManaCost} in addition to its other costs . if that spell would be put into a graveyard , exile it instead . when you cast that spell , ~ gets +x/+0 until end of turn , where x is that spell 's mana value",
+    "build": [
+      {
+        "op": "cast",
+        "who": {
+          "ref": "you"
+        },
+        "what": "$o",
+        "optional": true,
+        "addCost": {
+          "mana": "$m"
+        },
+        "graveyardInstead": {
+          "to": {
+            "zone": "exile"
+          }
+        },
+        "as": "ogreSpell"
+      },
+      {
+        "op": "effect",
+        "duration": {
+          "d": "endOfTurn"
+        },
+        "effects": [
+          {
+            "s": "continuous",
+            "affects": {
+              "ref": "self"
+            },
+            "mods": [
+              {
+                "layer": "7c",
+                "power": {
+                  "q": "stat",
+                  "stat": "manaValue",
+                  "of": {
+                    "ref": "bound",
+                    "name": "ogreSpell"
+                  }
+                },
+                "toughness": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "may",
+      "if",
+      "would",
+      "instead",
+      "in addition",
+      "other",
+      "that spell",
+      "when",
+      "until"
+    ],
+    "examples": [
+      {
+        "text": "{T}: You may cast target sorcery card from your graveyard by paying {1}{U} in addition to its other costs. If that spell would be put into a graveyard, exile it instead. When you cast that spell, this creature gets +X/+0 until end of turn, where X is that spell's mana value."
+      },
+      {
+        "text": "{2}, {T}: You may cast target instant card from your graveyard by paying {B} in addition to its other costs. If that spell would be put into a graveyard, exile it instead. When you cast that spell, this creature gets +X/+0 until end of turn, where X is that spell's mana value."
+      }
+    ],
+    "counterExamples": [
+      "{T}: You may cast target sorcery card from your graveyard by paying {1}{U} rather than paying its mana cost. If that spell would be put into a graveyard, exile it instead. When you cast that spell, this creature gets +X/+0 until end of turn, where X is that spell's mana value.",
+      "{T}: You may cast target sorcery card from your graveyard by paying {1}{U} in addition to its other costs. If that spell would be put into a graveyard, exile it instead.",
+      "{T}: You may cast target sorcery card from your graveyard by paying {1}{U} in addition to its other costs. If that spell would be put into a graveyard, exile it instead. When you cast that spell, this creature gets +X/+0 until end of turn, where X is the number of cards in your graveyard."
+    ]
+  }
+]

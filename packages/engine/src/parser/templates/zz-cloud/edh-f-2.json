@@ -1,0 +1,379 @@
+[
+  {
+    "id": "eff.edhf2.wish.reveal.multicolored",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 400.11b",
+      "CR 701.20a",
+      "CR 712.8a",
+      "CR 105.2"
+    ],
+    "pattern": "you may reveal a multicolored card you own from outside the game and put it into your hand",
+    "build": {
+      "op": "may",
+      "who": {
+        "ref": "you"
+      },
+      "do": [
+        {
+          "op": "fromOutside",
+          "who": {
+            "ref": "you"
+          },
+          "reveal": true,
+          "filter": {
+            "multicolored": true
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "You may reveal a multicolored card you own from outside the game and put it into your hand."
+      },
+      {
+        "text": "Draw a card. You may reveal a multicolored card you own from outside the game and put it into your hand."
+      }
+    ],
+    "counterExamples": [
+      "You may reveal a multicolored card you own from your graveyard and put it into your hand.",
+      "Reveal a multicolored card you own from outside the game and put it into your hand.",
+      "You may reveal a multicolored card you own from outside the game and put it onto the battlefield."
+    ]
+  },
+  {
+    "id": "eff.edhf2.putThat.nextEnd.sacrificeWhenLoseControlOfSelf",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 603.7",
+      "CR 603.7c",
+      "CR 108.4",
+      "CR 701.21a",
+      "CR 400.7"
+    ],
+    "pattern": "put that card onto the battlefield under your control at the beginning of the next end step . sacrifice the creature when you lose control of ~",
+    "build": {
+      "op": "delay",
+      "when": {
+        "at": "step",
+        "step": "end",
+        "next": true
+      },
+      "do": [
+        {
+          "op": "move",
+          "what": {
+            "ref": "event",
+            "role": "subject"
+          },
+          "to": {
+            "zone": "battlefield",
+            "controller": {
+              "ref": "you"
+            }
+          },
+          "as": "returned"
+        },
+        {
+          "op": "delay",
+          "when": {
+            "at": "event",
+            "event": {
+              "ev": "controlChange",
+              "object": {
+                "self": true
+              },
+              "from": "you"
+            },
+            "or": [
+              {
+                "ev": "zoneChange",
+                "subject": {
+                  "self": true,
+                  "controller": "you"
+                },
+                "from": "battlefield"
+              }
+            ]
+          },
+          "do": [
+            {
+              "op": "sacrifice",
+              "what": {
+                "ref": "bound",
+                "name": "returned"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "Whenever a creature dealt damage by ~ this turn dies, put that card onto the battlefield under your control at the beginning of the next end step. Sacrifice the creature when you lose control of ~."
+      },
+      {
+        "text": "Whenever a creature an opponent controls dies, put that card onto the battlefield under your control at the beginning of the next end step. Sacrifice the creature when you lose control of ~."
+      }
+    ],
+    "counterExamples": [
+      "Whenever a creature dealt damage by ~ this turn dies, put that card onto the battlefield under your control at the beginning of the next end step.",
+      "Whenever a creature dealt damage by ~ this turn dies, put that card onto the battlefield under your control at the beginning of the next end step. Sacrifice the creature when you gain control of ~.",
+      "Whenever a creature dealt damage by ~ this turn dies, put that card onto the battlefield under your control. Sacrifice the creature when you lose control of ~."
+    ],
+    "consumes": [
+      "when",
+      "lose control",
+      "next"
+    ]
+  },
+  {
+    "id": "eff.edhf2.tap.allCreaturesBlocking",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 509.1g",
+      "CR 506.4",
+      "CR 701.26a",
+      "CR 608.2h"
+    ],
+    "pattern": "tap all creatures blocking {o:Obj}",
+    "build": {
+      "op": "tap",
+      "what": {
+        "ref": "each",
+        "filter": {
+          "types": [
+            "Creature"
+          ],
+          "blockingObject": "$o"
+        }
+      }
+    },
+    "examples": [
+      {
+        "text": "Tap all creatures blocking target attacking creature."
+      },
+      {
+        "text": "Tap all creatures blocking target creature you control. Draw a card."
+      }
+    ],
+    "counterExamples": [
+      "Tap all creatures blocked by target attacking creature.",
+      "Untap all creatures blocking target attacking creature.",
+      "Tap all creatures target player controls."
+    ],
+    "consumes": [
+      "all"
+    ]
+  },
+  {
+    "id": "eff.edhf2.prevent.combat.byObjAndItsBlockers",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 615.1",
+      "CR 615.6",
+      "CR 509.1g",
+      "CR 510.2",
+      "CR 608.2h"
+    ],
+    "pattern": "prevent all combat damage that would be dealt {d:Dur} by {o:Obj} and each creature blocking it",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "source": {
+              "is": "$o"
+            },
+            "combat": true
+          },
+          "body": {
+            "b": "prevent",
+            "amount": "all"
+          }
+        },
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "source": {
+              "types": [
+                "Creature"
+              ],
+              "blockingObject": "$o"
+            },
+            "combat": true
+          },
+          "body": {
+            "b": "prevent",
+            "amount": "all"
+          }
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "Tap target attacking creature. Prevent all combat damage that would be dealt this turn by that creature and each creature blocking it."
+      },
+      {
+        "text": "Prevent all combat damage that would be dealt this turn by target attacking creature and each creature blocking it."
+      }
+    ],
+    "counterExamples": [
+      "Prevent all combat damage that would be dealt this turn by target attacking creature.",
+      "Prevent all combat damage that would be dealt this turn to target attacking creature and each creature blocking it.",
+      "Prevent all damage that would be dealt this turn by target attacking creature and each creature blocking it."
+    ],
+    "consumes": [
+      "all",
+      "each",
+      "prevent",
+      "would"
+    ]
+  },
+  {
+    "id": "eff.edhf2.look.topN.player.anyBottom.restTop",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.29a",
+      "CR 401.4",
+      "CR 701.20e",
+      "CR 608.2c"
+    ],
+    "pattern": "look at the top {n:Qty} cards of {p:Player} 's library . put any number of them on the bottom of that library in any order and the rest on top of the library in any order",
+    "build": {
+      "op": "scry",
+      "who": {
+        "ref": "you"
+      },
+      "count": "$n",
+      "fateseal": true,
+      "ofPlayer": "$p"
+    },
+    "needs": [
+      "op:scry.fateseal",
+      "op:scry.fateseal.ofPlayer"
+    ],
+    "consumes": [
+      "any number"
+    ],
+    "examples": [
+      {
+        "text": "Look at the top four cards of target player's library. Put any number of them on the bottom of that library in any order and the rest on top of the library in any order."
+      },
+      {
+        "text": "Look at the top three cards of target opponent's library. Put any number of them on the bottom of that library in any order and the rest on top of the library in any order. Draw a card."
+      }
+    ],
+    "counterExamples": [
+      "Look at the top five cards of target player's library. Put any number of them into that player's graveyard and the rest on top of the library in any order.",
+      "Look at the top five cards of target player's library.",
+      "Reveal the top five cards of target player's library. Put any number of them on the bottom of that library in any order and the rest on top of the library in any order."
+    ]
+  },
+  {
+    "id": "eff.edhf2.search.landOfEachBasicLandType",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.23a",
+      "CR 701.23b",
+      "CR 305.6",
+      "CR 205.3i"
+    ],
+    "pattern": "search your library for a land card of each basic land type",
+    "build": {
+      "op": "search",
+      "who": {
+        "ref": "you"
+      },
+      "zone": "library",
+      "filter": {
+        "types": [
+          "Land"
+        ],
+        "subtypes": [
+          "Plains"
+        ]
+      },
+      "max": 1,
+      "and": [
+        {
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Island"
+          ]
+        },
+        {
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Swamp"
+          ]
+        },
+        {
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Mountain"
+          ]
+        },
+        {
+          "types": [
+            "Land"
+          ],
+          "subtypes": [
+            "Forest"
+          ]
+        }
+      ],
+      "as": "search"
+    },
+    "needs": [
+      "op:search.and"
+    ],
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "Search your library for a land card of each basic land type, put those cards onto the battlefield, then shuffle. You gain 1 life."
+      },
+      {
+        "text": "Draw a card. Search your library for a land card of each basic land type, put those cards onto the battlefield, then shuffle."
+      }
+    ],
+    "counterExamples": [
+      "Search your library for a basic land card of each basic land type, put those cards onto the battlefield, then shuffle. You gain 1 life.",
+      "Search your graveyard for a land card of each basic land type, put those cards onto the battlefield, then shuffle. You gain 1 life.",
+      "Search your library for a land card, put it onto the battlefield, then shuffle. You gain 1 life."
+    ]
+  }
+]

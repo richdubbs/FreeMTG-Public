@@ -1,0 +1,59 @@
+[
+  {
+    "id": "sta.edhj614.attached.pump.allNamesOfNonlegendaryCreatureCards",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 201.2",
+      "CR 301.5",
+      "CR 604.1",
+      "CR 611.3a",
+      "CR 613.1d"
+    ],
+    "pattern": "equipped creature gets {pt:PT} and has all names of nonlegendary creature cards in addition to its name",
+    "build": {
+      "s": "continuous",
+      "affects": {
+        "ref": "attachedTo"
+      },
+      "mods": [
+        {
+          "layer": 4,
+          "allNames": {
+            "types": [
+              "Creature"
+            ],
+            "notSupertypes": [
+              "Legendary"
+            ]
+          }
+        },
+        {
+          "layer": "7c",
+          "power": "$pt.p",
+          "toughness": "$pt.t"
+        }
+      ]
+    },
+    "consumes": [
+      "all",
+      "names",
+      "in addition",
+      "nonlegendary"
+    ],
+    "examples": [
+      {
+        "text": "Equipped creature gets +2/+0 and has all names of nonlegendary creature cards in addition to its name.\nEquip {5}{W}{B}"
+      },
+      {
+        "text": "Equipped creature gets +3/-1 and has all names of nonlegendary creature cards in addition to its name.\nEquip {4}{R}{G}"
+      }
+    ],
+    "counterExamples": [
+      "Equipped creature gets +2/+0 and has all names of legendary creature cards in addition to its name.\nEquip {5}{W}{B}",
+      "Equipped creature gets +2/+0 and has all names of nonlegendary artifact cards in addition to its name.\nEquip {5}{W}{B}",
+      "Equipped creature gets +2/+0 and has all names of nonlegendary creature cards.\nEquip {5}{W}{B}"
+    ]
+  }
+]

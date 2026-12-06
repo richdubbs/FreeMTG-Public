@@ -1,0 +1,97 @@
+[
+  {
+    "id": "eff.edhk33.payAnyTimes.counters.exileCopyCast",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 118.12",
+      "CR 603.12",
+      "CR 608.2c",
+      "CR 707.12",
+      "CR 115.1"
+    ],
+    "pattern": "you may pay {m:ManaCost} any number of times . when you pay this cost one or more times , put that many +1/+1 counters on ~ , then exile {o:Objs} and copy them . you may cast any number of the copies without paying their mana costs",
+    "build": [
+      {
+        "op": "pay",
+        "who": {
+          "ref": "you"
+        },
+        "cost": {
+          "mana": "$m"
+        },
+        "anyAmount": true,
+        "as": "pay"
+      },
+      {
+        "op": "reflexive",
+        "when": {
+          "did": "pay"
+        },
+        "targets": [],
+        "do": [
+          {
+            "op": "putCounters",
+            "on": {
+              "ref": "self"
+            },
+            "kind": "+1/+1",
+            "count": {
+              "q": "resultCount",
+              "step": "pay"
+            }
+          },
+          {
+            "op": "move",
+            "what": "$o",
+            "to": {
+              "zone": "exile"
+            },
+            "as": "moved"
+          },
+          {
+            "op": "cast",
+            "what": {
+              "ref": "bound",
+              "name": "moved"
+            },
+            "who": {
+              "ref": "you"
+            },
+            "copyIn": "exile",
+            "optional": true,
+            "free": true
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "may",
+      "when",
+      "them",
+      "any number",
+      "one or more",
+      "that many",
+      "up to",
+      "then",
+      "or less",
+      "and/or"
+    ],
+    "examples": [
+      {
+        "text": "When this creature enters, you may pay {2}{U} any number of times. When you pay this cost one or more times, put that many +1/+1 counters on this creature, then exile up to that many target instant and/or sorcery cards with mana value 3 or less from your graveyard and copy them. You may cast any number of the copies without paying their mana costs."
+      },
+      {
+        "text": "When this creature enters, you may pay {1}{G} any number of times. When you pay this cost one or more times, put that many +1/+1 counters on this creature, then exile up to that many target instant and/or sorcery cards with mana value 3 or less from your graveyard and copy them. You may cast any number of the copies without paying their mana costs."
+      }
+    ],
+    "counterExamples": [
+      "When this creature enters, you may pay {2}{R} any number of times. When you pay this cost one or more times, put that many +1/+1 counters on this creature, then exile up to that many target instant cards with mana value 3 or less from your graveyard and copy them. You may cast any number of the copies without paying their mana costs.",
+      "When this creature enters, you may pay {2}{R} any number of times. When you pay this cost one or more times, put that many +1/+1 counters on this creature, then exile up to that many target instant and/or sorcery cards with mana value 4 or less from your graveyard and copy them. You may cast any number of the copies without paying their mana costs.",
+      "When this creature enters, you may pay {2}{R} any number of times. When you pay this cost one or more times, put that many +1/+1 counters on this creature, then exile up to that many target instant and/or sorcery cards with mana value 3 or less from your graveyard and copy them. You may cast one of the copies without paying their mana costs.",
+      "When this creature enters, you may pay {2}{R} any number of times. When you pay this cost one or more times, put that many +1/+1 counters on this creature, then exile up to that many target instant and/or sorcery cards with mana value 3 or less from your graveyard and copy them."
+    ]
+  }
+]

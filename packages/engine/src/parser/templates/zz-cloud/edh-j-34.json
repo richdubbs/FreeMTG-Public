@@ -1,0 +1,49 @@
+[
+  {
+    "id": "eff.edhj34.must.block.eachFilter",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 509.1c",
+      "CR 509.1d",
+      "CR 611.2a",
+      "CR 508.1d"
+    ],
+    "pattern": "{o:Obj} blocks each {f:Filter} {d:Dur} if able",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": "$o",
+          "mode": "mustIfAble",
+          "action": "block",
+          "other": "$f",
+          "each": true
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "if",
+      "if able"
+    ],
+    "examples": [
+      {
+        "text": "Target creature blocks each attacking creature this turn if able."
+      },
+      {
+        "text": "Target creature an opponent controls blocks each attacking Goblin this turn if able."
+      }
+    ],
+    "counterExamples": [
+      "Target creature blocks each attacking creature this turn.",
+      "Target creature blocks an attacking creature this turn if able.",
+      "Target creature blocks each attacking creature each combat if able.",
+      "Target creature blocks target Goblin this turn if able."
+    ]
+  }
+]

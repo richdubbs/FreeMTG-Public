@@ -1,0 +1,139 @@
+[
+  {
+    "id": "sta.edhf8.asLongAs.self.isCreature.with",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 611.3a",
+      "CR 613.1d",
+      "CR 613.1f",
+      "CR 613.4b",
+      "CR 205.1a",
+      "CR 306.4"
+    ],
+    "pattern": "as long as {c:Cond} , ( ~ is | it's ) ( a | an ) {pt:BasePT} {st:Subtypes} creature with {a:Abilities}",
+    "build": {
+      "kind": "static",
+      "condition": "$c",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "self"
+          },
+          "mods": [
+            {
+              "layer": 4,
+              "types": {
+                "set": [
+                  "Creature"
+                ]
+              },
+              "subtypes": {
+                "set": "$st"
+              }
+            },
+            {
+              "layer": 6,
+              "add": "$a"
+            },
+            {
+              "layer": "7b",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [],
+    "examples": [
+      {
+        "text": "As long as ~ has six or more loyalty counters on it, ~ is a 6/6 Dragon God creature with flying and indestructible."
+      },
+      {
+        "text": "As long as ~ has five or more loyalty counters on it, it's a 5/5 Angel creature with flying."
+      }
+    ],
+    "counterExamples": [
+      "As long as ~ has six or more loyalty counters on it, ~ is a 6/6 Dragon God creature with flying and indestructible that's still a planeswalker.",
+      "As long as ~ has six or more loyalty counters on it, ~ is a 6/6 Dragon God creature in addition to its other types.",
+      "As long as ~ has six or more loyalty counters on it, ~ is a 6/6 Dragon God artifact creature with flying and indestructible."
+    ]
+  },
+  {
+    "id": "eff.edhf8.choose.cardType",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 205.2a",
+      "CR 608.2d",
+      "CR 608.2c"
+    ],
+    "pattern": "choose a card type",
+    "build": {
+      "op": "chooseValue",
+      "who": {
+        "ref": "you"
+      },
+      "what": "cardType",
+      "as": "chosenCardType",
+      "link": "cardType"
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "At the beginning of your end step, choose a card type. Each opponent sacrifices a permanent of that type."
+      },
+      {
+        "text": "When ~ enters, choose a card type. Each player sacrifices a permanent of that type."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your end step, choose a creature type. Each opponent sacrifices a permanent of that type.",
+      "At the beginning of your end step, choose a card type. Each opponent sacrifices a permanent.",
+      "At the beginning of your end step, choose a card name. Each opponent sacrifices a permanent of that type."
+    ]
+  },
+  {
+    "id": "eff.edhf8.sacrifice.theirChoice.ofThatCardType",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.21a",
+      "CR 608.2d",
+      "CR 608.2e",
+      "CR 205.2a",
+      "CR 101.4"
+    ],
+    "pattern": "{p:Player} sacrifice[s] ( a | an ) permanent of their choice of that type",
+    "build": {
+      "op": "sacrificeChoice",
+      "who": "$p",
+      "filter": {
+        "chosen": {
+          "link": "cardType",
+          "quality": "cardType"
+        }
+      },
+      "count": 1
+    },
+    "subject": "player",
+    "examples": [
+      {
+        "text": "At the beginning of your end step, choose a card type. Each opponent sacrifices a permanent of their choice of that type."
+      },
+      {
+        "text": "When ~ enters, you may choose a card type. If you do, each player sacrifices a permanent of their choice of that type."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your end step, choose a creature type. Each opponent sacrifices a permanent of their choice of that type.",
+      "At the beginning of your end step, each opponent sacrifices a permanent of their choice of that type.",
+      "At the beginning of your end step, choose a card type. Each opponent sacrifices two permanents of their choice of that type."
+    ]
+  }
+]

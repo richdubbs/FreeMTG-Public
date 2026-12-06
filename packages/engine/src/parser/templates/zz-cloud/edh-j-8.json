@@ -1,0 +1,199 @@
+[
+  {
+    "id": "eff.edhj8.search.graveyardAndLibrary.anyNumber",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 701.23a",
+      "CR 701.23b",
+      "CR 107.1",
+      "CR 406.1"
+    ],
+    "pattern": "search your graveyard and library for any number of {f:CardsDesc}",
+    "build": {
+      "op": "search",
+      "who": {
+        "ref": "you"
+      },
+      "zone": "library",
+      "alsoZones": [
+        "graveyard"
+      ],
+      "allZones": true,
+      "filter": "$f",
+      "min": 0,
+      "max": "any",
+      "as": "search"
+    },
+    "subject": "none",
+    "consumes": [
+      "any number"
+    ],
+    "weak": 1,
+    "examples": [
+      {
+        "text": "Search your graveyard and library for any number of Island cards, exile them, then shuffle."
+      },
+      {
+        "text": "Search your graveyard and library for any number of enchantment cards, put them into your hand, then shuffle."
+      }
+    ],
+    "counterExamples": [
+      "Search your graveyard and library for a number of Island cards, exile them, then shuffle.",
+      "Search your graveyard for any number of Island cards, exile them, then shuffle.",
+      "Search your graveyard, hand, and library for any number of Island cards, exile them, then shuffle."
+    ]
+  },
+  {
+    "id": "eff.edhj8.becomes.yourChoiceOf.twoCreatures",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "subject": "object",
+    "cr": [
+      "CR 608.2d",
+      "CR 611.2a",
+      "CR 611.2c",
+      "CR 205.1a",
+      "CR 613.1d",
+      "CR 613.1e",
+      "CR 613.1f",
+      "CR 613.4b"
+    ],
+    "pattern": "{d:Dur} , {o:Obj} loses all abilities and becomes your choice of ( a | an ) {c:Color} {st:Subtypes} creature with base power and toughness {pt:BasePT} or ( a | an ) {c2:Color} {st2:Subtypes} creature with base power and toughness {pt2:BasePT}",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "option",
+        "options": [
+          "$st.0",
+          "$st2.0"
+        ],
+        "as": "form",
+        "link": "form"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "form",
+          "equals": "$st.0"
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": "$d",
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": "$o",
+                "mods": [
+                  {
+                    "layer": 4,
+                    "types": {
+                      "set": [
+                        "Creature"
+                      ]
+                    },
+                    "subtypes": {
+                      "set": "$st"
+                    }
+                  },
+                  {
+                    "layer": 5,
+                    "colors": {
+                      "set": [
+                        "$c"
+                      ]
+                    }
+                  },
+                  {
+                    "layer": 6,
+                    "removeAll": true
+                  },
+                  {
+                    "layer": "7b",
+                    "power": "$pt.p",
+                    "toughness": "$pt.t"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "form",
+          "equals": "$st2.0"
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": "$d",
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": "$o",
+                "mods": [
+                  {
+                    "layer": 4,
+                    "types": {
+                      "set": [
+                        "Creature"
+                      ]
+                    },
+                    "subtypes": {
+                      "set": "$st2"
+                    }
+                  },
+                  {
+                    "layer": 5,
+                    "colors": {
+                      "set": [
+                        "$c2"
+                      ]
+                    }
+                  },
+                  {
+                    "layer": 6,
+                    "removeAll": true
+                  },
+                  {
+                    "layer": "7b",
+                    "power": "$pt2.p",
+                    "toughness": "$pt2.t"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "all",
+      "until",
+      "or"
+    ],
+    "examples": [
+      {
+        "text": "Until end of turn, target nonland permanent loses all abilities and becomes your choice of a green Snail creature with base power and toughness 1/2 or a white Goat creature with base power and toughness 0/3."
+      },
+      {
+        "text": "Until end of turn, target artifact loses all abilities and becomes your choice of a red Rat creature with base power and toughness 2/1 or a black Bat creature with base power and toughness 1/1."
+      }
+    ],
+    "counterExamples": [
+      "Until end of turn, target nonland permanent loses all abilities and becomes a green Snail creature with base power and toughness 1/2 or a white Goat creature with base power and toughness 0/3.",
+      "Until end of turn, target nonland permanent loses all abilities and becomes your choice of a green Snail with base power and toughness 1/2 or a white Goat with base power and toughness 0/3.",
+      "Until end of turn, target nonland permanent loses all abilities and becomes your choice of a green Snail creature with base power and toughness 1/2."
+    ]
+  }
+]

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "eff.edhk27.exileUntil.castOnePutOneBottomRest",
+    "kind": "effect",
+    "since": 27,
+    "status": "stable",
+    "cr": [
+      "CR 406.1",
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 601.2",
+      "CR 118.9",
+      "CR 401.4",
+      "CR 701.24c"
+    ],
+    "pattern": "exile cards from the top of your library until you exile {n:Qty} {f:CardsDesc} . you may cast one of those two cards without paying its mana cost . put one of them into your hand . then put the other cards exiled this way on the bottom of your library in a random order",
+    "build": [
+      {
+        "op": "exileUntil",
+        "who": {
+          "ref": "you"
+        },
+        "filter": "$f",
+        "count": "$n",
+        "as": "hit",
+        "exiled": "all"
+      },
+      {
+        "op": "cast",
+        "who": {
+          "ref": "you"
+        },
+        "what": {
+          "ref": "bound",
+          "name": "hit"
+        },
+        "free": true,
+        "optional": true,
+        "select": {
+          "max": 1
+        }
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "hit"
+            },
+            "zone": "exile"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "kept"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "kept"
+        },
+        "to": {
+          "zone": "hand"
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "all"
+            },
+            "not": {
+              "is": {
+                "ref": "bound",
+                "name": "hit"
+              }
+            },
+            "zone": "exile"
+          }
+        },
+        "to": {
+          "zone": "library",
+          "position": "bottom",
+          "order": "random"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "until",
+      "may",
+      "then",
+      "random",
+      "other",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "{T}: Exile cards from the top of your library until you exile two creature cards. You may cast one of those two cards without paying its mana cost. Put one of them into your hand. Then put the other cards exiled this way on the bottom of your library in a random order."
+      },
+      {
+        "text": "When ~ dies, exile cards from the top of your library until you exile two creature cards. You may cast one of those two cards without paying its mana cost. Put one of them into your hand. Then put the other cards exiled this way on the bottom of your library in a random order."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Exile cards from the top of your library until you exile two creature cards. You may cast one of those two cards without paying its mana cost. Put one of them into your hand. Then put the other cards exiled this way on top of your library in a random order.",
+      "{T}: Exile cards from the top of your library until you exile two creature cards. You may cast both of those cards without paying their mana costs. Put one of them into your hand. Then put the other cards exiled this way on the bottom of your library in a random order.",
+      "{T}: Exile cards from the top of your library until you exile two creature cards. You may cast one of those two cards without paying its mana cost. Put one of them onto the battlefield. Then put the other cards exiled this way on the bottom of your library in a random order."
+    ]
+  },
+  {
+    "id": "eff.edhk27.distribute.three.counters.oneTwoOrThree",
+    "kind": "effect",
+    "since": 27,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 122.1",
+      "CR 601.2d"
+    ],
+    "pattern": "distribute three {k:CounterKind} counters among one , two , or three {f:Filter}",
+    "build": {
+      "op": "putCounters",
+      "on": {
+        "ref": "each",
+        "filter": "$f"
+      },
+      "kind": "$k",
+      "count": 3,
+      "distribute": true
+    },
+    "subject": "none",
+    "consumes": [
+      "distribute",
+      "one"
+    ],
+    "examples": [
+      {
+        "text": "Distribute three +1/+1 counters among one, two, or three Elves you control."
+      },
+      {
+        "text": "Tap target creature, then distribute three stun counters among one, two, or three tapped creatures your opponents control."
+      }
+    ],
+    "counterExamples": [
+      "Distribute three +1/+1 counters among one, two, or three target Elves you control.",
+      "Distribute two +1/+1 counters among one, two, or three creatures you control.",
+      "Distribute four +1/+1 counters among one, two, or three creatures you control.",
+      "Distribute three +1/+1 counters among one or two creatures you control."
+    ]
+  }
+]

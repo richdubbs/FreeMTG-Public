@@ -1,0 +1,332 @@
+[
+ {
+  "card": "Archangel of Strife",
+  "expect": "full",
+  "verified": "edh-k-5 review, by hand against the Oracle text and CR 614.12a, 101.4, 607.2d, 608.2d, 613.4c: flying; as it enters EACH player (in turn order from the active player) chooses war or peace and the permanent keeps what each chose; creatures controlled by players who chose war get +3/+0 and by players who chose peace +0/+3 (the controller of each creature, now, including the Angel itself for its controller's choice); templates kw.line, sta.edhk5.asEnters.eachPlayerChooses.words, sta.edhk5.creaturesControlledByPlayersWhoChose.pt",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "keyword": "flying",
+      "kind": "keyword"
+     },
+     {
+      "effects": [
+       {
+        "body": {
+         "b": "enters",
+         "choose": [
+          {
+           "chooser": "eachPlayer",
+           "link": "namedOption",
+           "options": [
+            "war",
+            "peace"
+           ],
+           "what": "option"
+          }
+         ]
+        },
+        "replaces": {
+         "ev": "zoneChange",
+         "subject": {
+          "self": true
+         },
+         "to": "battlefield"
+        },
+        "s": "replace"
+       }
+      ],
+      "kind": "static",
+      "zone": [
+       "battlefield",
+       "stack"
+      ]
+     },
+     {
+      "effects": [
+       {
+        "affects": {
+         "filter": {
+          "controller": {
+           "link": "namedOption",
+           "ref": "chose",
+           "value": "war"
+          },
+          "types": [
+           "Creature"
+          ]
+         },
+         "ref": "each"
+        },
+        "mods": [
+         {
+          "layer": "7c",
+          "power": 3,
+          "toughness": 0
+         }
+        ],
+        "s": "continuous"
+       }
+      ],
+      "kind": "static"
+     },
+     {
+      "effects": [
+       {
+        "affects": {
+         "filter": {
+          "controller": {
+           "link": "namedOption",
+           "ref": "chose",
+           "value": "peace"
+          },
+          "types": [
+           "Creature"
+          ]
+         },
+         "ref": "each"
+        },
+        "mods": [
+         {
+          "layer": "7c",
+          "power": 0,
+          "toughness": 3
+         }
+        ],
+        "s": "continuous"
+       }
+      ],
+      "kind": "static"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Siren's Call",
+  "expect": "full",
+  "verified": "edh-k-5 review, by hand against the Oracle text, the rulings and CR 601.3, 508.1d, 611.2c, 603.7, 302.6, 701.8a: castable only on an opponent's turn and only before the declare attackers step has begun (this turn); the creatures the active player controls attack this turn if able; at the beginning of the next end step the non-Wall creatures that player controls and has controlled continuously since the turn began, and that did not attack this turn, are destroyed; templates rst.edhk5.cast.self.opponentTurn.beforeAttackers, eff.edhk5.activePlayerAttacksIfAble.nextEnd.destroyIdleNonWalls",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "effects": [
+       {
+        "action": "cast",
+        "mode": "onlyIf",
+        "s": "restrict",
+        "subject": {
+         "ref": "self"
+        },
+        "when": {
+         "cond": "all",
+         "of": [
+          {
+           "cond": "not",
+           "of": {
+            "cond": "happened",
+            "event": {
+             "ev": "step",
+             "step": "declareAttackers"
+            },
+            "scope": "turn"
+           }
+          },
+          {
+           "cond": "turnOf",
+           "step": [
+            "untap",
+            "upkeep",
+            "draw",
+            "main1",
+            "beginCombat"
+           ],
+           "whose": "opponent"
+          }
+         ]
+        }
+       }
+      ],
+      "kind": "static",
+      "zone": [
+       "stack"
+      ]
+     },
+     {
+      "effect": {
+       "steps": [
+        {
+         "duration": {
+          "d": "endOfTurn"
+         },
+         "effects": [
+          {
+           "action": "attack",
+           "mode": "mustIfAble",
+           "s": "restrict",
+           "subject": {
+            "filter": {
+             "controller": {
+              "ref": "active"
+             },
+             "types": [
+              "Creature"
+             ]
+            },
+            "ref": "each"
+           }
+          }
+         ],
+         "op": "effect"
+        },
+        {
+         "do": [
+          {
+           "op": "destroy",
+           "what": {
+            "filter": {
+             "attackedThisTurn": false,
+             "controlledSinceTurnStart": true,
+             "controller": {
+              "ref": "active"
+             },
+             "notSubtypes": [
+              "Wall"
+             ],
+             "types": [
+              "Creature"
+             ]
+            },
+            "ref": "each"
+           }
+          }
+         ],
+         "op": "delay",
+         "when": {
+          "at": "step",
+          "next": true,
+          "step": "end"
+         }
+        }
+       ],
+       "targets": []
+      },
+      "kind": "spell"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Frenetic Sliver",
+  "expect": "full",
+  "verified": "edh-k-5 review, by hand against the Oracle text, the rulings and CR 705.2, 608.2c, 603.7, 400.7, 702 (granting): all Slivers have \"{0}: if this permanent is on the battlefield, flip a coin; if you win the flip, exile it now and return it to the battlefield under its owner's control at the beginning of the next end step (a new object); if you lose the flip, sacrifice it\" -- the results are branches of the flip, which happens only if the permanent is on the battlefield; templates sta.all.grant, cond.if, eff.r3mech.flipCoin, eff.edhk5.exile.andReturnItNextEnd, eff.r3mech.ifFlip.win, eff.r3mech.ifFlip.lose",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "effects": [
+       {
+        "affects": {
+         "filter": {
+          "subtypes": [
+           "Sliver"
+          ]
+         },
+         "ref": "each"
+        },
+        "mods": [
+         {
+          "add": [
+           {
+            "cost": {
+             "mana": [
+              {
+               "amount": 0,
+               "kind": "generic"
+              }
+             ]
+            },
+            "effect": {
+             "steps": [
+              {
+               "cond": {
+                "cond": "exists",
+                "of": {
+                 "ref": "self"
+                }
+               },
+               "op": "if",
+               "then": [
+                {
+                 "onLose": [
+                  {
+                   "op": "sacrifice",
+                   "what": {
+                    "ref": "self"
+                   }
+                  }
+                 ],
+                 "onWin": [
+                  {
+                   "as": "b0",
+                   "op": "move",
+                   "to": {
+                    "zone": "exile"
+                   },
+                   "what": {
+                    "ref": "self"
+                   }
+                  },
+                  {
+                   "capture": [
+                    "b0"
+                   ],
+                   "do": [
+                    {
+                     "op": "move",
+                     "to": {
+                      "controller": "owner",
+                      "zone": "battlefield"
+                     },
+                     "what": {
+                      "name": "b0",
+                      "ref": "bound"
+                     }
+                    }
+                   ],
+                   "op": "delay",
+                   "when": {
+                    "at": "step",
+                    "next": true,
+                    "step": "end"
+                   }
+                  }
+                 ],
+                 "op": "flipCoin",
+                 "who": {
+                  "ref": "you"
+                 }
+                }
+               ]
+              }
+             ],
+             "targets": []
+            },
+            "kind": "activated"
+           }
+          ],
+          "layer": 6
+         }
+        ],
+        "s": "continuous"
+       }
+      ],
+      "kind": "static"
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,2 @@
+# edh-j-165 (Commander EDHREC top 30,000, part 165): each player names a card and reveals the top card of their library. After editing: npm run cards -- fixtures
+Conundrum Sphinx

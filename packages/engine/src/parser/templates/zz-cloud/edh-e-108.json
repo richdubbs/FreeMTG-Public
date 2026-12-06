@@ -1,0 +1,93 @@
+[
+  {
+    "id": "eff.edhe108.player.discards.cardWithChosenName",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.9a",
+      "CR 201.3",
+      "CR 607.2d",
+      "CR 608.2c"
+    ],
+    "pattern": "{p:Player} discard[s] ( a | an ) card with ( that | the chosen ) name",
+    "build": {
+      "op": "discard",
+      "who": "$p",
+      "count": 1,
+      "filter": {
+        "chosen": {
+          "link": "cardName",
+          "quality": "cardName"
+        }
+      },
+      "as": "edhe108Disc"
+    },
+    "subject": "none",
+    "consumes": [
+      "chosen"
+    ],
+    "examples": [
+      {
+        "text": "Choose a nonland card name. Target player reveals their hand. That player discards a card with that name. You gain 1 life."
+      },
+      {
+        "text": "Choose a nonland card name. Target opponent reveals their hand. That player discards a card with the chosen name. You gain 1 life."
+      }
+    ],
+    "counterExamples": [
+      "Choose a nonland card name. Target player reveals their hand. That player discards two cards with that name. You gain 1 life.",
+      "Choose a nonland card name. Target player reveals their hand. That player discards a card with a name. You gain 1 life."
+    ]
+  },
+  {
+    "id": "eff.edhe108.ifTheyCant.youDraw",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "priority": 1,
+    "cr": [
+      "CR 701.9a",
+      "CR 101.3",
+      "CR 608.2c",
+      "CR 121.1"
+    ],
+    "pattern": "if they can't , you draw a card",
+    "build": {
+      "op": "if",
+      "cond": {
+        "cond": "did",
+        "step": "edhe108Disc",
+        "not": true
+      },
+      "then": [
+        {
+          "op": "draw",
+          "who": {
+            "ref": "you"
+          },
+          "count": 1
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "if",
+      "then",
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "Choose a nonland card name. Target player reveals their hand. That player discards a card with that name. If they can't, you draw a card. You lose 1 life."
+      },
+      {
+        "text": "Choose a nonland card name. Target opponent reveals their hand. That player discards a card with the chosen name. If they can't, you draw a card. You gain 1 life."
+      }
+    ],
+    "counterExamples": [
+      "Choose a nonland card name. Target player reveals their hand. That player discards a card with that name. If they can't, you gain 2 life.",
+      "Choose a nonland card name. Target player reveals their hand. That player discards a card with that name. If you can't, you draw a card.",
+      "Target player discards a card. If they can't, you draw a card."
+    ]
+  }
+]

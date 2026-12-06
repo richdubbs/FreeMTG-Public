@@ -1,0 +1,377 @@
+[
+  {
+    "id": "eff.edhj310.sacrificeTheirChoice.thenDiscard",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.21a",
+      "CR 701.9a",
+      "CR 608.2c",
+      "CR 608.2d"
+    ],
+    "pattern": "{p:Player} sacrifice[s] ( a | an ) {f:Filter} of their choice , then discard[s] {n:Qty} card[s]",
+    "build": [
+      {
+        "op": "sacrificeChoice",
+        "who": "$p",
+        "filter": "$f",
+        "count": 1
+      },
+      {
+        "op": "discard",
+        "who": "$p",
+        "count": "$n"
+      }
+    ],
+    "subject": "player",
+    "consumes": [
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "Each opponent sacrifices a creature or planeswalker of their choice, then discards a card."
+      },
+      {
+        "text": "Target player sacrifices an artifact of their choice, then discards two cards."
+      }
+    ],
+    "counterExamples": [
+      "Each opponent sacrifices a creature of their choice, then you discard a card.",
+      "Each opponent discards a card, then sacrifices a creature of their choice."
+    ]
+  },
+  {
+    "id": "eff.edhj310.you.return.graveyardToHand.thenDraw",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 400.3",
+      "CR 121.1"
+    ],
+    "pattern": "you return ( a | an ) {f:Filter} card from your graveyard to your hand , then draw {n:Qty} card[s]",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$f"
+            ],
+            "zone": "graveyard",
+            "owner": "you",
+            "isCard": true
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "regrow"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "regrow"
+        },
+        "to": {
+          "zone": "hand"
+        }
+      },
+      {
+        "op": "draw",
+        "who": {
+          "ref": "you"
+        },
+        "count": "$n"
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "Each opponent discards a card. You return a creature card from your graveyard to your hand, then draw a card."
+      },
+      {
+        "text": "Each opponent loses 2 life. You return an artifact or enchantment card from your graveyard to your hand, then draw two cards."
+      }
+    ],
+    "counterExamples": [
+      "Each opponent discards a card. You return a creature card from a graveyard to your hand, then draw a card.",
+      "Each opponent discards a card. You return a creature card from your graveyard to the battlefield, then draw a card.",
+      "Each opponent discards a card. You may return a creature card from your graveyard to your hand, then draw a card."
+    ]
+  },
+  {
+    "id": "eff.edhj310.castSpell.planeswalker.entersWith.additionalLoyalty",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1c",
+      "CR 614.12",
+      "CR 306.5b",
+      "CR 122.6"
+    ],
+    "pattern": "that planeswalker enters with an additional loyalty counter on it",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "permanent"
+      },
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "is": {
+                "ref": "event",
+                "role": "spell"
+              }
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "counters": [
+              {
+                "kind": "loyalty",
+                "count": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "additional"
+    ],
+    "examples": [
+      {
+        "text": "Whenever you cast a planeswalker spell, that planeswalker enters with an additional loyalty counter on it."
+      },
+      {
+        "text": "Whenever you cast a Bolas planeswalker spell, that planeswalker enters with an additional loyalty counter on it."
+      }
+    ],
+    "counterExamples": [
+      "Whenever you cast a planeswalker spell, that planeswalker enters with two additional loyalty counters on it.",
+      "Whenever you cast a planeswalker spell, that creature enters with an additional loyalty counter on it.",
+      "Whenever you cast a planeswalker spell, that planeswalker enters with an additional +1/+1 counter on it."
+    ]
+  },
+  {
+    "id": "eff.edhj310.eachReveals.creatureTokenCopies.else.returnSelf",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 608.2c",
+      "CR 707.2",
+      "CR 111.2",
+      "CR 400.7"
+    ],
+    "pattern": "each player reveals the top card of their library . for each creature card revealed this way , create a token that's a copy of that card , except it's {pt:BasePT} , it's a spirit in addition to its other types , and it has flying . if no creature cards were revealed this way , return ~ to its owner 's hand",
+    "build": [
+      {
+        "op": "reveal",
+        "who": {
+          "ref": "each",
+          "who": "player"
+        },
+        "what": {
+          "ref": "topCards",
+          "player": {
+            "ref": "each",
+            "who": "player"
+          },
+          "count": 1
+        },
+        "as": "shown"
+      },
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "shown"
+            },
+            "types": [
+              "Creature"
+            ],
+            "zone": "library"
+          }
+        },
+        "as": "each",
+        "do": [
+          {
+            "op": "copy",
+            "what": {
+              "ref": "bound",
+              "name": "each"
+            },
+            "result": "token",
+            "who": {
+              "ref": "you"
+            },
+            "except": [
+              {
+                "layer": "7b",
+                "power": "$pt.p",
+                "toughness": "$pt.t"
+              },
+              {
+                "layer": 4,
+                "subtypes": {
+                  "add": [
+                    "Spirit"
+                  ]
+                }
+              },
+              {
+                "layer": 6,
+                "add": [
+                  {
+                    "kind": "keyword",
+                    "keyword": "flying",
+                    "text": "flying"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "not",
+          "of": {
+            "cond": "exists",
+            "of": {
+              "ref": "each",
+              "filter": {
+                "is": {
+                  "ref": "bound",
+                  "name": "shown"
+                },
+                "types": [
+                  "Creature"
+                ],
+                "zone": "library"
+              }
+            }
+          }
+        },
+        "then": [
+          {
+            "op": "move",
+            "what": {
+              "ref": "self"
+            },
+            "to": {
+              "zone": "hand"
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "for each",
+      "that",
+      "except",
+      "if",
+      "their",
+      "its",
+      "this way",
+      "in addition",
+      "other",
+      "no"
+    ],
+    "examples": [
+      {
+        "text": "Each player reveals the top card of their library. For each creature card revealed this way, create a token that's a copy of that card, except it's 2/2, it's a Spirit in addition to its other types, and it has flying. If no creature cards were revealed this way, return ~ to its owner's hand."
+      },
+      {
+        "text": "Each player reveals the top card of their library. For each creature card revealed this way, create a token that's a copy of that card, except it's 3/3, it's a Spirit in addition to its other types, and it has flying. If no creature cards were revealed this way, return ~ to its owner's hand."
+      }
+    ],
+    "counterExamples": [
+      "Each player reveals the top card of their library. For each creature card revealed this way, create a token that's a copy of that card, except it's a 1/1 white, it's a Spirit in addition to its other types, and it has flying. If no creature cards were revealed this way, return ~ to its owner's hand.",
+      "Each player reveals the top card of their library. For each creature card revealed this way, create a token that's a copy of that card, except it's 2/2, it's a Spirit in addition to its other types, and it has flying. If no creature cards were revealed this way, return ~ to your hand.",
+      "Each opponent reveals the top card of their library. For each creature card revealed this way, create a token that's a copy of that card, except it's 2/2, it's a Spirit in addition to its other types, and it has flying. If no creature cards were revealed this way, return ~ to its owner's hand."
+    ]
+  },
+  {
+    "id": "eff.edhj310.search.libraryGraveyardOutside.reveal.hand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.23a",
+      "CR 701.23b",
+      "CR 400.11b",
+      "CR 701.20a"
+    ],
+    "pattern": "search your library , graveyard , and/or outside the game for ( a | an ) {f:Filter} card you own , reveal it , and put it into your hand",
+    "build": [
+      {
+        "op": "search",
+        "who": {
+          "ref": "you"
+        },
+        "zone": "library",
+        "alsoZones": [
+          "graveyard"
+        ],
+        "alsoOutside": true,
+        "filter": "$f",
+        "max": 1,
+        "as": "search",
+        "reveal": true
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "search"
+        },
+        "to": {
+          "zone": "hand"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "and/or",
+      "outside"
+    ],
+    "examples": [
+      {
+        "text": "Search your library, graveyard, and/or outside the game for an instant or sorcery card you own, reveal it, and put it into your hand."
+      },
+      {
+        "text": "Search your library, graveyard, and/or outside the game for a creature card you own, reveal it, and put it into your hand."
+      }
+    ],
+    "counterExamples": [
+      "Search your library, graveyard, and/or outside the game for an instant or sorcery card you own and put it into your hand.",
+      "Search your library, hand, and/or outside the game for an instant or sorcery card you own, reveal it, and put it into your hand.",
+      "Search your library, graveyard, and/or outside the game for an instant or sorcery card you own, reveal it, and put it onto the battlefield."
+    ]
+  }
+]

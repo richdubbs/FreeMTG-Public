@@ -1,0 +1,135 @@
+[
+  {
+    "id": "eff.edhj664.roll.store",
+    "kind": "effect",
+    "since": 664,
+    "status": "stable",
+    "cr": [
+      "CR 706.1",
+      "CR 706.2"
+    ],
+    "pattern": "roll {n:Count} six-sided dice and store those results on it",
+    "build": {
+      "op": "rollStore",
+      "who": {
+        "ref": "you"
+      },
+      "sides": 6,
+      "count": "$n",
+      "on": {
+        "ref": "self"
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "store"
+    ],
+    "examples": [
+      {
+        "text": "When this creature enters, roll five six-sided dice and store those results on it."
+      },
+      {
+        "text": "At the beginning of your upkeep, roll three six-sided dice and store those results on it."
+      }
+    ],
+    "counterExamples": [
+      "Roll five six-sided dice and store those results on target creature.",
+      "Roll five six-sided dice and store those results on a land.",
+      "Roll five six-sided dice and ignore the lowest roll.",
+      "Roll five d20 and store those results on it."
+    ]
+  },
+  {
+    "id": "eff.edhj664.reroll.stored",
+    "kind": "effect",
+    "since": 664,
+    "status": "stable",
+    "cr": [
+      "CR 706.2",
+      "CR 706.6"
+    ],
+    "pattern": "reroll any number of ~ 's stored results",
+    "build": {
+      "op": "rerollStored",
+      "who": {
+        "ref": "you"
+      },
+      "on": {
+        "ref": "self"
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "reroll",
+      "stored",
+      "any number"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of combat on your turn, you may reroll any number of this creature's stored results."
+      },
+      {
+        "text": "Whenever this creature attacks, you may reroll any number of this creature's stored results."
+      }
+    ],
+    "counterExamples": [
+      "Reroll all of this creature's stored results.",
+      "You may reroll any number of target creature's stored results.",
+      "Reroll any number of dice you rolled this turn."
+    ]
+  },
+  {
+    "id": "sta.edhj664.self.pump.storedDiceSame",
+    "kind": "static",
+    "since": 664,
+    "status": "stable",
+    "cr": [
+      "CR 706.2",
+      "CR 613.4c",
+      "CR 611.3a"
+    ],
+    "pattern": "~ gets +x/+x , where x is the greatest number of stored results on it of the same value",
+    "build": {
+      "s": "continuous",
+      "affects": {
+        "ref": "self"
+      },
+      "mods": [
+        {
+          "layer": "7c",
+          "power": {
+            "q": "storedDiceSame",
+            "of": {
+              "ref": "self"
+            }
+          },
+          "toughness": {
+            "q": "storedDiceSame",
+            "of": {
+              "ref": "self"
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "greatest",
+      "stored",
+      "same"
+    ],
+    "examples": [
+      {
+        "text": "~ gets +X/+X, where X is the greatest number of stored results on it of the same value."
+      },
+      {
+        "text": "Flying\n~ gets +X/+X, where X is the greatest number of stored results on it of the same value."
+      }
+    ],
+    "counterExamples": [
+      "~ gets +X/+X until end of turn, where X is the greatest number of stored results on it of the same value.",
+      "~ gets -X/-X, where X is the greatest number of stored results on it of the same value.",
+      "~ gets +X/+X, where X is the greatest number of stored results on target creature of the same value.",
+      "~ gets +X/+X, where X is the number of stored results on it."
+    ]
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "cm.edhf39.additionalCost.chooseCreatureType",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 601.2b",
+      "CR 118.8",
+      "CR 607.2d",
+      "CR 205.3m"
+    ],
+    "pattern": "as an additional cost to cast ~ , choose ( a | one ) creature type",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack"
+      ],
+      "effects": [
+        {
+          "s": "additionalCost",
+          "chooseType": {
+            "what": "creatureType",
+            "link": "type"
+          },
+          "cost": {}
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "As an additional cost to cast ~, choose one creature type.\n~ gets +1/+1 for each creature of the chosen type on the battlefield."
+      },
+      {
+        "text": "As an additional cost to cast ~, choose one creature type.\nCreatures of the chosen type have menace."
+      }
+    ],
+    "counterExamples": [
+      "As an additional cost to cast ~, choose one color.",
+      "As an additional cost to cast ~, you may choose one creature type.",
+      "As ~ enters, choose one creature type and one color."
+    ],
+    "consumes": [
+      "additional"
+    ]
+  }
+]

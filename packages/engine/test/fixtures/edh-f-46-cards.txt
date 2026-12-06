@@ -1,0 +1,2 @@
+# edh-f-46 (group F, round edh-f-46): the cards the round made fully automated (Inniaz, the Gale Force is already listed in test-cards.txt)
+Cultural Exchange

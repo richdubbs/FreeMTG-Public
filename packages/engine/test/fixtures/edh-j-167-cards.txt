@@ -1,0 +1,2 @@
+# edh-j-167 (Commander effort, round edh-j-167; test/cloud/edh-j-167, golden edh-j-167-review.json): a foretold-card filter
+Niko Defies Destiny

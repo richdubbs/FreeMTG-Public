@@ -1,0 +1,248 @@
+[
+  {
+    "id": "eff.edhf32.flipCoin.lose.chosenOpponentGainsControlOfSelf",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 705.1",
+      "CR 705.2",
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 108.4",
+      "CR 611.2a"
+    ],
+    "pattern": "flip a coin . if you lose the flip , choose one of your opponents . that player gains control of ~",
+    "build": {
+      "op": "flipCoin",
+      "who": {
+        "ref": "you"
+      },
+      "onLose": [
+        {
+          "op": "effect",
+          "duration": {
+            "d": "permanent"
+          },
+          "effects": [
+            {
+              "s": "continuous",
+              "affects": {
+                "ref": "self"
+              },
+              "mods": [
+                {
+                  "layer": 2,
+                  "controller": {
+                    "ref": "anOpponent"
+                  }
+                }
+              ]
+            }
+          ],
+          "as": "festival"
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "that",
+      "flip",
+      "lose"
+    ],
+    "examples": [
+      {
+        "text": "{2}: ~ deals 1 damage to any target. Flip a coin. If you lose the flip, choose one of your opponents. That player gains control of ~."
+      },
+      {
+        "text": "{T}: Draw a card. Flip a coin. If you lose the flip, choose one of your opponents. That player gains control of ~."
+      }
+    ],
+    "counterExamples": [
+      "{2}: ~ deals 1 damage to any target. Flip a coin. If you win the flip, choose one of your opponents. That player gains control of ~.",
+      "{2}: ~ deals 1 damage to any target. Flip a coin. If you lose the flip, an opponent gains control of ~.",
+      "{2}: ~ deals 1 damage to any target. Flip a coin."
+    ]
+  },
+  {
+    "id": "eff.edhf32.eachPlayer.shufflesHandAndOwnedPermanents.drawsThatMany",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.24a",
+      "CR 108.3",
+      "CR 121.1",
+      "CR 608.2e",
+      "CR 111.8",
+      "CR 400.3"
+    ],
+    "pattern": "each player shuffles all cards from their hand and all permanents they own into their library , then draws that many cards",
+    "build": [
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand"
+          }
+        },
+        "to": {
+          "zone": "library"
+        },
+        "as": "auroraA"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {}
+        },
+        "to": {
+          "zone": "library"
+        },
+        "as": "auroraB"
+      },
+      {
+        "op": "shuffle",
+        "who": {
+          "ref": "each",
+          "who": "player"
+        }
+      },
+      {
+        "op": "draw",
+        "who": {
+          "ref": "each",
+          "who": "player"
+        },
+        "count": {
+          "q": "math",
+          "op": "+",
+          "args": [
+            {
+              "q": "resultCount",
+              "step": "auroraA",
+              "which": {
+                "owner": {
+                  "ref": "iterating"
+                }
+              }
+            },
+            {
+              "q": "resultCount",
+              "step": "auroraB",
+              "which": {
+                "owner": {
+                  "ref": "iterating"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "consumes": [
+      "each",
+      "all",
+      "then",
+      "that many",
+      "their"
+    ],
+    "examples": [
+      {
+        "text": "Each player shuffles all cards from their hand and all permanents they own into their library, then draws that many cards. You gain 1 life."
+      },
+      {
+        "text": "Draw a card. Each player shuffles all cards from their hand and all permanents they own into their library, then draws that many cards."
+      }
+    ],
+    "counterExamples": [
+      "Each player shuffles all cards from their hand and all permanents they own into their library. You gain 1 life.",
+      "Each player shuffles all cards from their hand and all permanents they control into their library, then draws that many cards. You gain 1 life.",
+      "Each player shuffles all cards from their graveyard and all permanents they own into their library, then draws that many cards. You gain 1 life."
+    ]
+  },
+  {
+    "id": "eff.edhf32.revealTopTen.millPerBlueSymbol.revealedToBottom",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.20a",
+      "CR 107.4",
+      "CR 202.1",
+      "CR 701.17a",
+      "CR 401.4",
+      "CR 207.2c"
+    ],
+    "pattern": "reveal the top ten cards of your library . for each blue mana symbol in the mana costs of the revealed cards , {p:Player} mills a card . then put the cards you revealed this way on the bottom of your library in any order",
+    "build": [
+      {
+        "op": "reveal",
+        "who": {
+          "ref": "you"
+        },
+        "what": {
+          "ref": "topCards",
+          "player": {
+            "ref": "you"
+          },
+          "count": 10
+        },
+        "as": "grind"
+      },
+      {
+        "op": "mill",
+        "who": "$p",
+        "count": {
+          "q": "symbolsAmong",
+          "of": {
+            "ref": "bound",
+            "name": "grind"
+          },
+          "color": "U"
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "grind"
+            },
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "library",
+          "position": "bottom",
+          "order": "chosen"
+        }
+      }
+    ],
+    "consumes": [
+      "each",
+      "then",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "Reveal the top ten cards of your library. For each blue mana symbol in the mana costs of the revealed cards, target player mills a card. Then put the cards you revealed this way on the bottom of your library in any order."
+      },
+      {
+        "text": "Reveal the top ten cards of your library. For each blue mana symbol in the mana costs of the revealed cards, target opponent mills a card. Then put the cards you revealed this way on the bottom of your library in any order. Draw a card."
+      }
+    ],
+    "counterExamples": [
+      "Reveal the top ten cards of your library. For each blue mana symbol in the mana costs of the revealed cards, target opponent mills a card.",
+      "Reveal the top ten cards of your library. For each red mana symbol in the mana costs of the revealed cards, target opponent mills a card. Then put the cards you revealed this way on the bottom of your library in any order.",
+      "Reveal the top ten cards of your library. For each blue mana symbol in the mana costs of the revealed cards, target opponent draws a card. Then put the cards you revealed this way on the bottom of your library in any order."
+    ]
+  }
+]

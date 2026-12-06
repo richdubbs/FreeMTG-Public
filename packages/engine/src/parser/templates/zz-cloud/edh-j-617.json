@@ -1,0 +1,111 @@
+[
+  {
+    "id": "eff.edhj617.eachPlayer.revealsChosenHandCard.lowestCreaturePutsOntoBattlefield",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 202.3",
+      "CR 110.2a",
+      "CR 701.20a"
+    ],
+    "pattern": "each player chooses a card in their hand . then each player reveals their chosen card . the owner of each creature card revealed this way with the lowest mana value puts it onto the battlefield",
+    "build": [
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "each",
+          "who": "player"
+        },
+        "as": "gambitChooser",
+        "gather": "gambitCard",
+        "revealChoices": true,
+        "do": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "iterating"
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "zone": "hand",
+                "owner": {
+                  "ref": "iterating"
+                }
+              }
+            },
+            "min": 1,
+            "max": 1,
+            "as": "gambitCard",
+            "secret": true
+          }
+        ]
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "types": [
+              "Creature"
+            ],
+            "is": {
+              "ref": "bound",
+              "name": "gambitCard"
+            },
+            "manaValue": {
+              "op": "==",
+              "value": {
+                "q": "stat",
+                "stat": "manaValue",
+                "of": {
+                  "ref": "each",
+                  "filter": {
+                    "zone": "hand",
+                    "types": [
+                      "Creature"
+                    ],
+                    "is": {
+                      "ref": "bound",
+                      "name": "gambitCard"
+                    }
+                  }
+                },
+                "agg": "min"
+              }
+            }
+          }
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": "owner"
+        }
+      }
+    ],
+    "consumes": [
+      "each",
+      "then",
+      "this way",
+      "chosen",
+      "lowest"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, each player chooses a card in their hand. Then each player reveals their chosen card. The owner of each creature card revealed this way with the lowest mana value puts it onto the battlefield."
+      },
+      {
+        "text": "Whenever ~ attacks, each player chooses a card in their hand. Then each player reveals their chosen card. The owner of each creature card revealed this way with the lowest mana value puts it onto the battlefield."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, each player chooses a card in their hand. Then each player reveals their chosen card. The owner of each creature card revealed this way with the highest mana value puts it onto the battlefield.",
+      "When ~ enters, each opponent chooses a card in their hand. Then each opponent reveals their chosen card. The owner of each creature card revealed this way with the lowest mana value puts it onto the battlefield.",
+      "When ~ enters, each player chooses a card in their hand. Then each player reveals their chosen card. The owner of each creature card revealed this way with the lowest mana value puts it into their graveyard."
+    ]
+  }
+]

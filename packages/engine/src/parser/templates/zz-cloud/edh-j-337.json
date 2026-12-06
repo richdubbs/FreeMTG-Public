@@ -1,0 +1,154 @@
+[
+  {
+    "id": "sta.edhj337.pregame.mulliganExile.hand",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 103.5",
+      "CR 113.6",
+      "CR 121.1",
+      "CR 406.3"
+    ],
+    "pattern": "any time you could mulligan and ~ is in your hand , you may exile all the cards from your hand , then draw that many cards",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "hand"
+      ],
+      "effects": [
+        {
+          "s": "pregame",
+          "action": "mulliganExile",
+          "optional": true
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "all",
+      "that many",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "Any time you could mulligan and ~ is in your hand, you may exile all the cards from your hand, then draw that many cards."
+      },
+      {
+        "text": "Any time you could mulligan and this card is in your hand, you may exile all the cards from your hand, then draw that many cards."
+      }
+    ],
+    "counterExamples": [
+      "Any time you could mulligan and ~ is in your graveyard, you may exile all the cards from your hand, then draw that many cards.",
+      "Any time you could mulligan and ~ is in your hand, exile all the cards from your hand, then draw that many cards.",
+      "Any time you could mulligan and ~ is in your hand, you may exile all the cards from your graveyard, then draw that many cards."
+    ]
+  },
+  {
+    "id": "eff.edhj337.mayHave.thatAttacker.basePT.become",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 508.1",
+      "CR 506.4",
+      "CR 608.2d",
+      "CR 611.2a",
+      "CR 613.4b",
+      "CR 208.1"
+    ],
+    "pattern": "you may have that creature 's base power and toughness become {pt:BasePT} {d:Dur}",
+    "build": {
+      "op": "may",
+      "who": {
+        "ref": "you"
+      },
+      "do": [
+        {
+          "op": "effect",
+          "duration": "$d",
+          "effects": [
+            {
+              "s": "continuous",
+              "affects": {
+                "ref": "otherAttacker"
+              },
+              "mods": [
+                {
+                  "layer": "7b",
+                  "power": "$pt.p",
+                  "toughness": "$pt.t"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, if you attacked with exactly one other creature this combat, you may have that creature's base power and toughness become 6/1 until end of turn."
+      },
+      {
+        "text": "Whenever ~ attacks, if you attacked with exactly two other creatures this combat, you may have that creature's base power and toughness become 0/9 until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, if you attacked with exactly one other creature this combat, you may have that creature's base power and toughness become 6/1.",
+      "Whenever ~ attacks, if you attacked with exactly one other creature this combat, you may have that creature's base power become 6 until end of turn.",
+      "Whenever ~ attacks, if you attacked with exactly one other creature this combat, that creature's base power and toughness become 6/1 until end of turn.",
+      "Whenever a creature enters the battlefield under your control, you may have that creature's base power and toughness become 6/1 until end of turn.",
+      "Whenever ~ blocks a creature, you may have that creature's base power and toughness become 6/1 until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhj337.mana.oneOrTwo.cumulativeUpkeepOnly",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 106.1",
+      "CR 106.4",
+      "CR 106.6",
+      "CR 605.1a",
+      "CR 702.24a"
+    ],
+    "pattern": "add {u} or {c} {u}",
+    "build": {
+      "op": "addMana",
+      "who": {
+        "ref": "you"
+      },
+      "dynamic": {
+        "kind": "oneOf",
+        "options": [
+          [
+            "U"
+          ],
+          [
+            "C",
+            "U"
+          ]
+        ]
+      }
+    },
+    "examples": [
+      {
+        "text": "{T}: Add {U} or {C}{U}."
+      },
+      {
+        "text": "{T}, Sacrifice ~: Add {U} or {C}{U}."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Add {U} or {C}.",
+      "{T}: Add {U}{U} or {C}{U}.",
+      "{T}: Add {U} and {C}{U}."
+    ]
+  }
+]

@@ -1,0 +1,450 @@
+[
+  {
+    "id": "eff.edhh27.ifCardWithChosenName.gainLife.itsManaValue",
+    "kind": "effect",
+    "since": 9,
+    "priority": 1,
+    "status": "stable",
+    "cr": [
+      "CR 701.17a",
+      "CR 608.2c",
+      "CR 202.3",
+      "CR 119.3"
+    ],
+    "pattern": "if {c:Cond} , you gain life equal to its mana value",
+    "build": {
+      "op": "if",
+      "cond": "$c",
+      "then": [
+        {
+          "op": "gainLife",
+          "who": {
+            "ref": "you"
+          },
+          "amount": {
+            "q": "stat",
+            "stat": "manaValue",
+            "of": "$c.of"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "Choose a card name, then target opponent mills a card. If a card with the chosen name was milled this way, you gain life equal to its mana value."
+      },
+      {
+        "text": "Choose a card name, then you mill a card. If a card with the chosen name was milled this way, you gain life equal to its mana value."
+      }
+    ],
+    "counterExamples": [
+      "Choose a card name, then target opponent mills a card. If a card with the chosen name was milled this way, you gain life equal to its power.",
+      "Choose a card name, then target opponent mills a card. If you control a Wizard, you gain life equal to its mana value.",
+      "Choose a card name, then target opponent mills three cards. If a card with the chosen name was milled this way, you gain life equal to its mana value."
+    ]
+  },
+  {
+    "id": "eff.edhh27.damageTo.cantBePreventedOrRedirected.dur",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 615.12",
+      "CR 614.9",
+      "CR 614.17",
+      "CR 611.2a"
+    ],
+    "pattern": "damage that would be dealt to {o:Obj} {d:Dur} can't be prevented or dealt instead to another permanent or player",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": "$o",
+          "mode": "cant",
+          "action": "preventDamage"
+        },
+        {
+          "s": "restrict",
+          "subject": "$o",
+          "mode": "cant",
+          "action": "redirectDamage"
+        }
+      ]
+    },
+    "consumes": [
+      "can't",
+      "another",
+      "instead",
+      "would"
+    ],
+    "examples": [
+      {
+        "text": "Damage that would be dealt to target creature this turn can't be prevented or dealt instead to another permanent or player."
+      },
+      {
+        "text": "Damage that would be dealt to target artifact this turn can't be prevented or dealt instead to another permanent or player."
+      }
+    ],
+    "counterExamples": [
+      "Damage that would be dealt to target creature this turn can't be prevented.",
+      "Damage that would be dealt by target creature this turn can't be prevented or dealt instead to another permanent or player."
+    ]
+  },
+  {
+    "id": "eff.edhh27.chooseNameAndNumber.revealLibrary.exactCount.damage.shuffle",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 201.3",
+      "CR 107.1",
+      "CR 701.20a",
+      "CR 120.3",
+      "CR 701.24a"
+    ],
+    "pattern": "choose a nonland card name and a number greater than 0 . target player reveals their library . if that library contains exactly the chosen number of cards with the chosen name , ~ deals {n:Qty} damage to that player . then that player shuffles",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "cardName",
+        "as": "chosenCardName",
+        "link": "cardName",
+        "cardKind": "nonland"
+      },
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "number",
+        "min": 1,
+        "as": "chosenNumber",
+        "link": "chosenNumber"
+      },
+      {
+        "op": "reveal",
+        "who": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "player",
+            "players": {
+              "who": "any"
+            },
+            "min": 1,
+            "max": 1,
+            "text": "target player"
+          }
+        },
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "library",
+            "owner": {
+              "ref": "target",
+              "id": "",
+              "$target": {
+                "kind": "player",
+                "players": {
+                  "who": "any"
+                },
+                "min": 1,
+                "max": 1,
+                "text": "target player"
+              }
+            }
+          }
+        }
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "compare",
+          "left": {
+            "q": "count",
+            "of": {
+              "ref": "each",
+              "filter": {
+                "chosen": {
+                  "link": "cardName",
+                  "quality": "cardName"
+                },
+                "zone": "library",
+                "owner": {
+                  "ref": "target",
+                  "id": "",
+                  "$target": {
+                    "kind": "player",
+                    "players": {
+                      "who": "any"
+                    },
+                    "min": 1,
+                    "max": 1,
+                    "text": "target player"
+                  }
+                },
+                "isCard": true
+              }
+            }
+          },
+          "op": "==",
+          "right": {
+            "q": "chosenNumber",
+            "link": "chosenNumber"
+          }
+        },
+        "then": [
+          {
+            "op": "damage",
+            "source": {
+              "ref": "self"
+            },
+            "to": {
+              "ref": "target",
+              "id": "",
+              "$target": {
+                "kind": "player",
+                "players": {
+                  "who": "any"
+                },
+                "min": 1,
+                "max": 1,
+                "text": "target player"
+              }
+            },
+            "amount": "$n"
+          }
+        ]
+      },
+      {
+        "op": "shuffle",
+        "who": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "player",
+            "players": {
+              "who": "any"
+            },
+            "min": 1,
+            "max": 1,
+            "text": "target player"
+          }
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "chosen",
+      "if",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "Choose a nonland card name and a number greater than 0. Target player reveals their library. If that library contains exactly the chosen number of cards with the chosen name, ~ deals 5 damage to that player. Then that player shuffles."
+      },
+      {
+        "text": "Choose a nonland card name and a number greater than 0. Target player reveals their library. If that library contains exactly the chosen number of cards with the chosen name, ~ deals 3 damage to that player. Then that player shuffles."
+      }
+    ],
+    "counterExamples": [
+      "Choose a nonland card name and a number greater than 0. Target player reveals their library. If that library contains exactly the chosen number of cards with the chosen name, ~ deals 5 damage to that player.",
+      "Choose a nonland card name and a number greater than 0. Target player reveals their hand. If that library contains exactly the chosen number of cards with the chosen name, ~ deals 5 damage to that player. Then that player shuffles."
+    ]
+  },
+  {
+    "id": "sta.edhh27.enchanted.untapstep.if",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 502.3",
+      "CR 303.4",
+      "CR 604.1",
+      "CR 101.2"
+    ],
+    "pattern": "enchanted creature doesn't untap during your untap step if {c:Cond}",
+    "build": {
+      "s": "restrict",
+      "subject": {
+        "ref": "attachedTo"
+      },
+      "mode": "cant",
+      "action": "untapDuringUntapStep",
+      "when": "$c"
+    },
+    "consumes": [
+      "if",
+      "during"
+    ],
+    "examples": [
+      {
+        "text": "Enchanted creature doesn't untap during your untap step if you control a Wizard."
+      },
+      {
+        "text": "Enchanted creature doesn't untap during your untap step if ~ has a charge counter on it."
+      }
+    ],
+    "counterExamples": [
+      "Enchanted creature doesn't untap during your untap step unless you control a Wizard.",
+      "Enchanted creature doesn't untap during your untap step."
+    ]
+  },
+  {
+    "id": "eff.edhh27.removeCounter.ifCant.sacrifice.counterAndFlyingOnEnchanted",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 122.1",
+      "CR 608.2c",
+      "CR 701.21a",
+      "CR 611.2a",
+      "CR 303.4"
+    ],
+    "pattern": "remove a {k:CounterKind} counter from ~ . if you can't , sacrifice it , put a +1/+1 counter on enchanted creature , and that creature gains flying",
+    "build": {
+      "op": "if",
+      "cond": {
+        "cond": "compare",
+        "left": {
+          "q": "counters",
+          "on": {
+            "ref": "self"
+          },
+          "kind": "$k"
+        },
+        "op": ">=",
+        "right": 1
+      },
+      "then": [
+        {
+          "op": "removeCounters",
+          "from": {
+            "ref": "self"
+          },
+          "kind": "$k",
+          "count": 1
+        }
+      ],
+      "else": [
+        {
+          "op": "sacrifice",
+          "what": {
+            "ref": "self"
+          }
+        },
+        {
+          "op": "putCounters",
+          "on": {
+            "ref": "attachedTo"
+          },
+          "kind": "+1/+1",
+          "count": 1
+        },
+        {
+          "op": "effect",
+          "duration": {
+            "d": "permanent"
+          },
+          "effects": [
+            {
+              "s": "continuous",
+              "affects": {
+                "ref": "attachedTo"
+              },
+              "mods": [
+                {
+                  "layer": 6,
+                  "add": [
+                    {
+                      "kind": "keyword",
+                      "keyword": "flying",
+                      "text": "flying"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your end step, remove a charge counter from ~. If you can't, sacrifice it, put a +1/+1 counter on enchanted creature, and that creature gains flying."
+      },
+      {
+        "text": "At the beginning of each upkeep, remove a husk counter from ~. If you can't, sacrifice it, put a +1/+1 counter on enchanted creature, and that creature gains flying."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your end step, remove a charge counter from ~. If you can't, sacrifice it.",
+      "At the beginning of your end step, remove a charge counter from ~. If you do, sacrifice it, put a +1/+1 counter on enchanted creature, and that creature gains flying."
+    ],
+    "priority": 1
+  },
+  {
+    "id": "eff.edhh27.sacrificeSelf.whenThatLeaves",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 603.7",
+      "CR 603.7c",
+      "CR 603.10a",
+      "CR 701.21a"
+    ],
+    "pattern": "sacrifice ~ when {o:Obj} leaves the battlefield",
+    "build": {
+      "op": "delay",
+      "when": {
+        "at": "event",
+        "event": {
+          "ev": "zoneChange",
+          "subject": {
+            "is": "$o"
+          },
+          "from": "battlefield"
+        }
+      },
+      "do": [
+        {
+          "op": "sacrifice",
+          "what": {
+            "ref": "self"
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "when"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, create a 2/2 green Bear creature token. Sacrifice ~ when that token leaves the battlefield."
+      },
+      {
+        "text": "When ~ enters, create a 1/1 white Soldier creature token. Sacrifice ~ when that token leaves the battlefield."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, create a 2/2 green Bear creature token. Sacrifice ~ when that token attacks.",
+      "When ~ enters, create a 2/2 green Bear creature token. Sacrifice that token when ~ leaves the battlefield."
+    ]
+  }
+]

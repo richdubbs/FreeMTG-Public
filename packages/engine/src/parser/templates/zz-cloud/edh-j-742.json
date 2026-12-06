@@ -1,0 +1,250 @@
+[
+  {
+    "id": "eff.edhj742.note.nameOf.putFaceDown",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 607.2d",
+      "CR 201.3",
+      "CR 708.3",
+      "CR 708.2a"
+    ],
+    "pattern": "note the name of {o:Obj} and put it onto the battlefield face down",
+    "build": {
+      "op": "move",
+      "what": "$o",
+      "to": {
+        "zone": "battlefield",
+        "faceDown": true,
+        "controller": {
+          "ref": "you"
+        }
+      },
+      "remember": {
+        "link": "notedName",
+        "what": {
+          "ref": "self"
+        },
+        "nameOfMoved": true
+      }
+    },
+    "subject": "object",
+    "consumes": [
+      "note",
+      "name"
+    ],
+    "examples": [
+      {
+        "text": "{1}{B}{R}: Note the name of target instant or sorcery card in your graveyard and put it onto the battlefield face down."
+      },
+      {
+        "text": "{2}: Note the name of target creature card in your graveyard and put it onto the battlefield face down."
+      }
+    ],
+    "counterExamples": [
+      "{1}{B}{R}: Note the name of target instant or sorcery card in your graveyard and put it onto the battlefield.",
+      "{1}{B}{R}: Choose the name of target instant or sorcery card in your graveyard and put it onto the battlefield face down.",
+      "{1}{B}{R}: Note the name of target instant or sorcery card in your graveyard and put it into your hand face down."
+    ]
+  },
+  {
+    "id": "eff.edhj742.itIs.faceDownCreature.with",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 708.2a",
+      "CR 613.2b",
+      "CR 613.1f",
+      "CR 611.2a"
+    ],
+    "pattern": "( it's | it is ) a 3/3 creature with {a:Abilities}",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "permanent"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "bound",
+            "name": "",
+            "$anaphor": {
+              "sort": "object",
+              "number": "singular",
+              "head": "card",
+              "text": "it"
+            }
+          },
+          "mods": [
+            {
+              "layer": "1b",
+              "faceDown": true,
+              "profile": "set:Creature||3/3"
+            },
+            {
+              "layer": 6,
+              "add": "$a"
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "it's"
+    ],
+    "examples": [
+      {
+        "text": "{1}{B}{R}: Note the name of target instant or sorcery card in your graveyard and put it onto the battlefield face down. It's a 3/3 creature with \"Whenever this creature deals combat damage to a player, draw a card.\""
+      },
+      {
+        "text": "{2}: Note the name of target creature card in your graveyard and put it onto the battlefield face down. It is a 3/3 creature with \"{T}: Add {G}.\""
+      }
+    ],
+    "counterExamples": [
+      "{1}{B}{R}: Note the name of target instant or sorcery card in your graveyard and put it onto the battlefield face down. It's a 4/4 creature with \"{T}: Add {G}.\"",
+      "{1}{B}{R}: Note the name of target instant or sorcery card in your graveyard and put it onto the battlefield face down. It's a 3/3 artifact creature with \"{T}: Add {G}.\"",
+      "{1}{B}{R}: Note the name of target instant or sorcery card in your graveyard and put it onto the battlefield face down. It's a 3/3 creature."
+    ]
+  },
+  {
+    "id": "eff.edhj742.mayCreateCopyNoted.mayCastFree",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 707.12",
+      "CR 707.10a",
+      "CR 201.3",
+      "CR 607.2d",
+      "CR 118.9"
+    ],
+    "pattern": "you may create a copy of the card with the noted name . you may cast the copy without paying its mana cost",
+    "build": {
+      "op": "cast",
+      "who": {
+        "ref": "you"
+      },
+      "what": {
+        "ref": "self"
+      },
+      "copyIn": "exile",
+      "optional": true,
+      "free": true,
+      "namedCard": "notedName"
+    },
+    "subject": "none",
+    "consumes": [
+      "noted",
+      "may",
+      "its"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ deals combat damage to a player, you may create a copy of the card with the noted name. You may cast the copy without paying its mana cost."
+      },
+      {
+        "text": "At the beginning of your upkeep, you may create a copy of the card with the noted name. You may cast the copy without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ deals combat damage to a player, you may create a copy of the card with the chosen name. You may cast the copy without paying its mana cost.",
+      "Whenever ~ deals combat damage to a player, you may create a copy of the card with the noted name. You may cast the copy.",
+      "Whenever ~ deals combat damage to a player, you may create a token that's a copy of the card with the noted name. You may cast the copy without paying its mana cost."
+    ]
+  },
+  {
+    "id": "rep.edhj742.assemble.doubled",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 614.5",
+      "CR 701.45a"
+    ],
+    "pattern": "if ( a | an ) {f:Filter} would assemble a contraption , it assembles two contraptions instead",
+    "build": {
+      "s": "replace",
+      "replaces": {
+        "ev": "action",
+        "verb": "assemble",
+        "object": "$f"
+      },
+      "body": {
+        "b": "instead",
+        "do": [
+          {
+            "op": "action",
+            "action": "assemble",
+            "subject": {
+              "ref": "event",
+              "role": "subject"
+            },
+            "who": {
+              "ref": "you"
+            },
+            "n": 2
+          }
+        ]
+      }
+    },
+    "consumes": [
+      "if",
+      "would",
+      "instead",
+      "assembles"
+    ],
+    "examples": [
+      {
+        "text": "If a Rigger you control would assemble a Contraption, it assembles two Contraptions instead."
+      },
+      {
+        "text": "If a Goblin you control would assemble a Contraption, it assembles two Contraptions instead."
+      }
+    ],
+    "counterExamples": [
+      "If a Rigger you control would assemble a Contraption, it assembles three Contraptions instead.",
+      "If a Rigger you control would assemble a Contraption, it assembles a Contraption instead.",
+      "If a Rigger you control would open an Attraction, it opens two Attractions instead."
+    ]
+  },
+  {
+    "id": "eff.edhj742.assemble.aContraption",
+    "kind": "effect",
+    "since": 9,
+    "status": "experimental",
+    "cr": [
+      "CR 701.45a",
+      "CR 309"
+    ],
+    "pattern": "assemble a contraption",
+    "build": {
+      "op": "action",
+      "action": "assemble",
+      "who": {
+        "ref": "you"
+      }
+    },
+    "subject": "none",
+    "needs": [
+      "action:assemble"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, assemble a Contraption."
+      },
+      {
+        "text": "{T}: Assemble a Contraption."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your upkeep, assemble two Contraptions.",
+      "At the beginning of your upkeep, open an Attraction.",
+      "At the beginning of your upkeep, assemble a Vehicle."
+    ]
+  }
+]

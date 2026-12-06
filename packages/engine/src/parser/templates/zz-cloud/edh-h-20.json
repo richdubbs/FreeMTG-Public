@@ -1,0 +1,53 @@
+[
+  {
+    "id": "eff.edhh20.anyPlayerMayExileThreeFromGraveyard.ifPlayerDoes",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 118.12",
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 406.3"
+    ],
+    "pattern": "any player may exile three cards from their graveyard . if a player does , {e:Effects}",
+    "build": {
+      "op": "pay",
+      "everyPlayer": true,
+      "who": {
+        "ref": "each",
+        "who": "player"
+      },
+      "cost": {
+        "other": [
+          {
+            "kind": "exileFrom",
+            "zone": "graveyard",
+            "count": 3
+          }
+        ]
+      },
+      "then": "$e"
+    },
+    "consumes": [
+      "any player",
+      "may",
+      "if",
+      "their"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, any player may exile three cards from their graveyard. If a player does, ~ gets +2/+2 until end of turn."
+      },
+      {
+        "text": "When ~ enters, any player may exile three cards from their graveyard. If a player does, draw a card."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, each player may exile three cards from their graveyard. If a player does, draw a card.",
+      "When ~ enters, any player may exile three cards from their graveyard. If you do, draw a card.",
+      "When ~ enters, any player may exile three cards from their library. If a player does, draw a card."
+    ]
+  }
+]

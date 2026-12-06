@@ -1,0 +1,4 @@
+# edh-j-169 (Commander group B/D, round 169; test/cloud/edh-j-169, golden edh-j-169-review.json): play a card exiled with ~ by any player, up to N cards from library and/or graveyard with a kicked battlefield instead, reveal a hand and exile a chosen card with a cast trigger on a shared color or mana value
+Prowl, Stoic Strategist // Prowl, Pursuit Vehicle
+The Five Doctors
+Thought Prison

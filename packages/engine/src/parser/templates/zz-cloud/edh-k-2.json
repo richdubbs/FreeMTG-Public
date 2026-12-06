@@ -1,0 +1,168 @@
+[
+  {
+    "id": "sta.edhk2.divideCombatDamage.defenders",
+    "kind": "static",
+    "since": 2,
+    "status": "stable",
+    "cr": [
+      "CR 510.1a",
+      "CR 510.1c",
+      "CR 609.4",
+      "CR 604.1"
+    ],
+    "pattern": "you may assign ~ 's combat damage divided as you choose among defending player and/or any number of creatures they control",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "divideCombatDamage"
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "and/or",
+      "as you choose",
+      "any number"
+    ],
+    "examples": [
+      {
+        "text": "You may assign Example Relic's combat damage divided as you choose among defending player and/or any number of creatures they control."
+      },
+      {
+        "text": "You may assign this permanent's combat damage divided as you choose among defending player and/or any number of creatures they control."
+      }
+    ],
+    "counterExamples": [
+      "You may assign this creature's combat damage divided as you choose among defending player and/or any number of creatures you control.",
+      "You may assign this creature's combat damage divided as you choose among target player and/or any number of creatures they control.",
+      "You may assign this creature's combat damage divided as you choose among defending player.",
+      "You may assign this creature's combat damage divided as you choose among any number of creatures they control."
+    ]
+  },
+  {
+    "id": "sta.edhk2.crew.altCost.removeLoyalty",
+    "kind": "static",
+    "since": 2,
+    "status": "stable",
+    "cr": [
+      "CR 118.9",
+      "CR 602.2b",
+      "CR 702.122a",
+      "CR 604.1"
+    ],
+    "pattern": "you may remove a loyalty counter from a planeswalker you control rather than pay ~ 's crew cost",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "activateAlternative",
+          "abilityKeyword": "crew",
+          "costChange": {
+            "kind": "set",
+            "cost": {
+              "other": [
+                {
+                  "kind": "removeCounters",
+                  "counter": "loyalty",
+                  "count": 1,
+                  "filter": {
+                    "types": [
+                      "Planeswalker"
+                    ],
+                    "controller": "you"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "rather than"
+    ],
+    "examples": [
+      {
+        "text": "You may remove a loyalty counter from a planeswalker you control rather than pay Example Relic's crew cost."
+      },
+      {
+        "text": "You may remove a loyalty counter from a planeswalker you control rather than pay this permanent's crew cost."
+      }
+    ],
+    "counterExamples": [
+      "You may remove a loyalty counter from a planeswalker you control rather than pay this Vehicle's equip cost.",
+      "You may remove a loyalty counter from a planeswalker an opponent controls rather than pay this Vehicle's crew cost.",
+      "You may remove two loyalty counters from a planeswalker you control rather than pay this Vehicle's crew cost.",
+      "You may remove a loyalty counter from a planeswalker you control rather than pay the crew cost of Vehicles you control."
+    ]
+  },
+  {
+    "id": "eff.edhk2.play.exile.counter.thisTurn",
+    "kind": "effect",
+    "since": 2,
+    "status": "stable",
+    "cr": [
+      "CR 601.3",
+      "CR 305.1",
+      "CR 122.1",
+      "CR 611.2a",
+      "CR 400.7"
+    ],
+    "pattern": "you may play ( a | an ) card from exile with ( a | an ) {k:CounterKind} counter on it this turn",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "play",
+          "of": {
+            "is": {
+              "ref": "each",
+              "filter": {
+                "zone": "exile",
+                "isCard": true,
+                "counters": {
+                  "kind": "$k"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "Exile target card from a graveyard and put a quest counter on it. You may play a card from exile with a quest counter on it this turn."
+      },
+      {
+        "text": "You may play a card from exile with a wish counter on it this turn."
+      }
+    ],
+    "counterExamples": [
+      "You may play a card from exile with a quest counter on it.",
+      "You may play a card from your hand with a quest counter on it this turn.",
+      "You may play two cards from exile with a quest counter on it this turn.",
+      "You may play a card from exile without a quest counter on it this turn."
+    ]
+  }
+]

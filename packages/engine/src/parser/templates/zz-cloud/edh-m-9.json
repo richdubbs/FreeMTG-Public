@@ -1,0 +1,184 @@
+[
+ {
+  "id": "rid.edhm9.changeTarget.newTargetIsFilter",
+  "kind": "rider",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 115.7",
+   "CR 115.7a",
+   "CR 115.9c"
+  ],
+  "pattern": "the new target must be ( a | an ) {f:Filter}",
+  "build": {
+   "$patchPrevious": {
+    "@into": true,
+    "newTarget": {
+     "ref": "each",
+     "filter": "$f"
+    }
+   }
+  },
+  "attachTo": "changeTarget",
+  "consumes": [
+   "must"
+  ],
+  "examples": [
+   {
+    "text": "Change the target of target spell that targets only ~. The new target must be a creature."
+   },
+   {
+    "text": "Change the target of target spell or ability that targets only ~. The new target must be an artifact creature."
+   }
+  ],
+  "counterExamples": [
+   "The new target must be a creature.",
+   "Change the target of target spell that targets only ~. The new target must be creatures.",
+   "Change the target of target spell that targets only ~. The new target must be a creature you control or a player."
+  ]
+ },
+ {
+  "id": "eff.edhm9.attach.allAuras.toAnotherSameController",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 701.3a",
+   "CR 701.3b",
+   "CR 303.4a",
+   "CR 303.4d",
+   "CR 608.2d",
+   "CR 109.4",
+   "CR 115.1"
+  ],
+  "pattern": "attach all auras ( attached to | enchanting ) {o:Obj} to another permanent with the same controller",
+  "build": [
+   {
+    "op": "chooseObjects",
+    "who": {
+     "ref": "you"
+    },
+    "from": {
+     "ref": "each",
+     "filter": {
+      "attachableFromAll": {
+       "ref": "each",
+       "filter": {
+        "subtypes": [
+         "Aura"
+        ],
+        "attachedToObject": "$o"
+       }
+      },
+      "controller": {
+       "ref": "controllerOf",
+       "object": "$o"
+      }
+     }
+    },
+    "min": 1,
+    "max": 1,
+    "as": "attachTo"
+   },
+   {
+    "op": "attach",
+    "what": {
+     "ref": "each",
+     "filter": {
+      "subtypes": [
+       "Aura"
+      ],
+      "attachedToObject": "$o"
+     }
+    },
+    "to": {
+     "ref": "bound",
+     "name": "attachTo"
+    }
+   }
+  ],
+  "subject": "none",
+  "consumes": [
+   "all",
+   "another",
+   "with",
+   "the",
+   "same",
+   "controller"
+  ],
+  "examples": [
+   {
+    "text": "When ~ enters, attach all Auras attached to target permanent to another permanent with the same controller."
+   },
+   {
+    "text": "When ~ enters, attach all Auras enchanting target creature to another permanent with the same controller."
+   }
+  ],
+  "counterExamples": [
+   "When ~ enters, attach all Auras attached to target permanent to another permanent.",
+   "When ~ enters, attach all Equipment attached to target creature to another permanent with the same controller.",
+   "When ~ enters, attach all Auras attached to target permanent to another creature with the same controller.",
+   "When ~ enters, attach all Auras you control to another permanent with the same controller."
+  ]
+ },
+ {
+  "id": "eff.edhm9.choose.preventDamageFromSpellsTargetingIt",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 115.1",
+   "CR 120.3",
+   "CR 614.1a",
+   "CR 615.1a",
+   "CR 611.2a"
+  ],
+  "pattern": "choose {o:Obj} . if a spell or ability that targets that creature would cause a source to deal damage to that creature {d:Dur} , prevent that damage",
+  "build": {
+   "op": "effect",
+   "duration": "$d",
+   "effects": [
+    {
+     "s": "replace",
+     "replaces": {
+      "ev": "damage",
+      "recipient": {
+       "object": {
+        "is": "$o"
+       }
+      },
+      "byTargeting": true
+     },
+     "body": {
+      "b": "prevent",
+      "amount": "all"
+     }
+    }
+   ]
+  },
+  "needs": [
+   "feature:ev.damage.byTargeting"
+  ],
+  "subject": "none",
+  "consumes": [
+   "choose",
+   "if",
+   "would",
+   "prevent"
+  ],
+  "examples": [
+   {
+    "text": "Choose target creature you control. If a spell or ability that targets that creature would cause a source to deal damage to that creature until end of turn, prevent that damage."
+   },
+   {
+    "text": "Choose target nonblack creature. If a spell or ability that targets that creature would cause a source to deal damage to that creature this turn, prevent that damage."
+   }
+  ],
+  "counterExamples": [
+   "Choose target creature. If a spell or ability that targets that creature would cause a source to deal damage to that creature, prevent that damage.",
+   "Choose target creature. If a spell or ability that targets that creature would cause a source to deal damage to that creature this turn, prevent half that damage.",
+   "Choose target creature. If a spell or ability that targets that creature would cause a source to deal damage to you this turn, prevent that damage.",
+   "Choose target land. If a spell or ability that targets that creature would cause a source to deal damage to that creature this turn, prevent that damage."
+  ]
+ }
+]

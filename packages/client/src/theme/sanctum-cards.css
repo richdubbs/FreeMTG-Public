@@ -1,0 +1,235 @@
+/*
+ * Arcane Sanctum card frames (cards/CardFrame.tsx): colored stone bound in black leather and burnished gold, vellum name plates, a double gilt art
+ * window, a parchment rules box and a forged power/toughness plaque. Legendary cards carry a gold crest. Only the frame is dressed: nothing is added
+ * over a card's picture, and a card's outer size does not change.
+ */
+
+:root[data-ui='sanctum'] .card-frame {
+  position: relative;
+  gap: 0.3em;
+  padding: 0.64em 0.68em 0.68em;
+  border: max(1px, 0.2em) solid #0a0604;
+  background:
+    url('/sanctum/stone-grain.png') 0 0 / 10em 10em repeat,
+    radial-gradient(130% 55% at 18% 0%, rgba(255, 244, 214, 0.34), rgba(255, 244, 214, 0) 62%),
+    radial-gradient(90% 40% at 82% 100%, rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0) 70%),
+    linear-gradient(168deg, var(--tone-bright) 0%, var(--tone) 34%, var(--tone) 62%, var(--tone-dark) 100%);
+  box-shadow:
+    inset 0 0 0 max(1px, 0.06em) #e3bb6b,
+    inset 0 0 0 max(1px, 0.11em) rgba(38, 22, 4, 0.9),
+    inset 0 0.22em 0.4em rgba(255, 238, 200, 0.22),
+    inset 0 -0.35em 0.7em rgba(0, 0, 0, 0.5);
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+}
+
+:root[data-ui='sanctum'] .tone-W { --tone: #cdbd8c; --tone-bright: #f6edd0; --tone-dark: #6f6038; --tone-light: #f9f3e0; }
+:root[data-ui='sanctum'] .tone-U { --tone: #245f9e; --tone-bright: #6fb0e8; --tone-dark: #0d2749; --tone-light: #e1eef9; }
+:root[data-ui='sanctum'] .tone-B { --tone: #3b3045; --tone-bright: #776488; --tone-dark: #110c17; --tone-light: #e7e1ec; }
+:root[data-ui='sanctum'] .tone-R { --tone: #a23622; --tone-bright: #ee8a5c; --tone-dark: #4a1208; --tone-light: #f9e6da; }
+:root[data-ui='sanctum'] .tone-G { --tone: #246a3d; --tone-bright: #68ba80; --tone-dark: #0b2c18; --tone-light: #e3f1e2; }
+:root[data-ui='sanctum'] .tone-multi { --tone: #bb9030; --tone-bright: #f9e497; --tone-dark: #583f0c; --tone-light: #f9f0d6; }
+:root[data-ui='sanctum'] .tone-artifact { --tone: #6c7a87; --tone-bright: #c4d1dc; --tone-dark: #28323b; --tone-light: #e9eff3; }
+:root[data-ui='sanctum'] .tone-land { --tone: #83694a; --tone-bright: #cdb189; --tone-dark: #382a18; --tone-light: #f2e9da; }
+:root[data-ui='sanctum'] .tone-colorless { --tone: #8e8981; --tone-bright: #d8d3ca; --tone-dark: #403c37; --tone-light: #f0eeea; }
+
+/* Gilded corner clasps, drawn inside the frame's margin. */
+:root[data-ui='sanctum'] .card-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0.1em;
+  z-index: 6;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1 23V8Q1 1 8 1H23' fill='none' stroke='%23f2d189' stroke-width='1.7'/%3E%3Cpath d='M1.5 1.5L8.5 3.2L5.4 5.4L3.2 8.5Z' fill='%23ffe9ad' stroke='%233a2405' stroke-width='.7'/%3E%3C/svg%3E") left top / 1.35em 1.35em no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M23 23V8Q23 1 16 1H1' fill='none' stroke='%23f2d189' stroke-width='1.7'/%3E%3Cpath d='M22.5 1.5L15.5 3.2L18.6 5.4L20.8 8.5Z' fill='%23ffe9ad' stroke='%233a2405' stroke-width='.7'/%3E%3C/svg%3E") right top / 1.35em 1.35em no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1 1V16Q1 23 8 23H23' fill='none' stroke='%23b98a38' stroke-width='1.7'/%3E%3Cpath d='M1.5 22.5L8.5 20.8L5.4 18.6L3.2 15.5Z' fill='%23d9ab52' stroke='%233a2405' stroke-width='.7'/%3E%3C/svg%3E") left bottom / 1.35em 1.35em no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M23 1V16Q23 23 16 23H1' fill='none' stroke='%23b98a38' stroke-width='1.7'/%3E%3Cpath d='M22.5 22.5L15.5 20.8L18.6 18.6L20.8 15.5Z' fill='%23d9ab52' stroke='%233a2405' stroke-width='.7'/%3E%3C/svg%3E") right bottom / 1.35em 1.35em no-repeat;
+}
+
+/* Legendary: a brighter gold binding and a jewelled crest over the name plate. */
+:root[data-ui='sanctum'] .card-frame[data-legendary] {
+  box-shadow:
+    inset 0 0 0 max(1px, 0.1em) #ffdf8f,
+    inset 0 0 0 max(1px, 0.18em) rgba(38, 22, 4, 0.92),
+    inset 0 0 0 max(1px, 0.24em) rgba(255, 214, 120, 0.55),
+    inset 0 0.5em 0.8em rgba(255, 214, 120, 0.3),
+    inset 0 -0.35em 0.7em rgba(0, 0, 0, 0.5);
+}
+
+:root[data-ui='sanctum'] .card-frame[data-legendary]::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 7;
+  width: 8.6em;
+  height: 0.9em;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 12' preserveAspectRatio='none'%3E%3Cpath d='M0 0H128C112 1 106 3 98 6C90 9 82 7 76 5L70 8L64 12L58 8L52 5C46 7 38 9 30 6C22 3 16 1 0 0Z' fill='%23f6d27a' stroke='%23402706' stroke-width='1'/%3E%3Cpath d='M64 1.5L69 5L64 9.5L59 5Z' fill='%23ff8a3c' stroke='%23402706' stroke-width='.9'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* ---- Name plate and type line: vellum on a gold mount --------------------------------------------------------------------------------- */
+
+:root[data-ui='sanctum'] .card-frame .frame-title,
+:root[data-ui='sanctum'] .card-frame .frame-type {
+  border: max(1px, 0.06em) solid #231404;
+  border-radius: 0.78em / 0.9em;
+  background:
+    url('/sanctum/parchment-grain.png') 0 0 / 9em 9em repeat,
+    linear-gradient(180deg, #fffdf6 0%, var(--tone-light) 52%, color-mix(in srgb, var(--tone-light) 68%, var(--tone)) 100%);
+  box-shadow:
+    0 0 0 max(1px, 0.08em) #cf9f47,
+    0 0 0 max(1px, 0.13em) rgba(34, 19, 3, 0.9),
+    0 0.2em 0.28em rgba(0, 0, 0, 0.55),
+    inset 0 0.08em 0 rgba(255, 255, 255, 0.9),
+    inset 0 -0.14em 0.22em rgba(96, 58, 10, 0.3);
+  color: #1a1006;
+}
+
+:root[data-ui='sanctum'] .card-frame .frame-name {
+  letter-spacing: 0;
+  text-shadow: 0 0.05em 0 rgba(255, 255, 255, 0.75);
+}
+
+:root[data-ui='sanctum'] .card-frame .type-medal {
+  color: var(--tone-dark);
+  filter: drop-shadow(0 0.05em 0 rgba(255, 255, 255, 0.8));
+}
+
+/* ---- The art window: a double gilt moulding around the picture ---------------------------------------------------------------------- */
+
+:root[data-ui='sanctum'] .card-frame .frame-art {
+  border: max(1px, 0.05em) solid #120a02;
+  border-radius: 0.18em;
+  box-shadow:
+    0 0 0 max(1px, 0.09em) #f0cd82,
+    0 0 0 max(1px, 0.16em) #9a6f26,
+    0 0 0 max(1px, 0.22em) #1e1103,
+    0 0.22em 0.4em 0.12em rgba(0, 0, 0, 0.55);
+}
+
+/* ---- Rules text: aged parchment ------------------------------------------------------------------------------------------------------ */
+
+:root[data-ui='sanctum'] .card-frame .frame-text {
+  border: max(1px, 0.06em) solid #2a1805;
+  border-radius: 0.28em;
+  background:
+    url('/sanctum/parchment-grain.png') 0 0 / 11em 11em repeat,
+    radial-gradient(85% 75% at 50% 42%, #fffcf2 0%, rgba(255, 252, 242, 0) 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--tone-light) 45%, #fdf6e3) 0%, color-mix(in srgb, var(--tone-light) 60%, #efe0bd) 100%);
+  box-shadow:
+    0 0 0 max(1px, 0.08em) #b58a3c,
+    0 0 0 max(1px, 0.12em) rgba(34, 19, 3, 0.85),
+    0 0.16em 0.26em rgba(0, 0, 0, 0.45),
+    inset 0 0 1em rgba(128, 84, 28, 0.28);
+  color: #170e05;
+}
+
+:root[data-ui='sanctum'] .card-frame .text-reminder {
+  color: #4a3b2a;
+}
+
+:root[data-ui='sanctum'] .card-frame .frame-inset {
+  border-color: #231404;
+  background:
+    url('/sanctum/stone-grain.png') 0 0 / 10em 10em repeat,
+    color-mix(in srgb, var(--tone) 40%, #f6ead0);
+  box-shadow: inset 0 0 0 max(1px, 0.07em) rgba(224, 179, 90, 0.85);
+}
+
+:root[data-ui='sanctum'] .card-frame .frame-other-side {
+  border-color: #6d4c18;
+}
+
+/* ---- Power/toughness, loyalty and defense: forged plaques ---------------------------------------------------------------------------- */
+
+:root[data-ui='sanctum'] .card-frame .frame-stat {
+  border: max(1px, 0.07em) solid #251503;
+  border-radius: 0.3em 0.8em;
+  box-shadow:
+    0 0 0 max(1px, 0.1em) #e6bb62,
+    0 0 0 max(1px, 0.16em) #251503,
+    0 0.22em 0.42em rgba(0, 0, 0, 0.7),
+    inset 0 0.08em 0 rgba(255, 255, 255, 0.85),
+    inset 0 -0.16em 0.24em rgba(96, 58, 10, 0.32);
+}
+
+:root[data-ui='sanctum'] .card-frame .frame-pt {
+  background:
+    url('/sanctum/parchment-grain.png') 0 0 / 7em 7em repeat,
+    linear-gradient(180deg, #fffdf4 0%, var(--tone-light) 48%, color-mix(in srgb, var(--tone-light) 58%, var(--tone)) 100%);
+  color: #160d04;
+  text-shadow: 0 0.05em 0 rgba(255, 255, 255, 0.7);
+}
+
+:root[data-ui='sanctum'] .card-frame .frame-loyalty {
+  border-radius: 0.6em 0.6em 50% 50% / 0.6em 0.6em 75% 75%;
+  background:
+    url('/sanctum/stone-grain.png') 0 0 / 7em 7em repeat,
+    linear-gradient(180deg, #43394f 0%, #17111d 100%);
+  color: #fff6df;
+}
+
+:root[data-ui='sanctum'] .card-frame .frame-defense {
+  background:
+    url('/sanctum/stone-grain.png') 0 0 / 7em 7em repeat,
+    linear-gradient(180deg, #9b2f26 0%, #4a0f0b 100%);
+  color: #fff3e6;
+}
+
+:root[data-ui='sanctum'] .card-frame .loyalty-cost,
+:root[data-ui='sanctum'] .card-frame .saga-mark {
+  border-color: #e0b358;
+  background: linear-gradient(180deg, #46394f, #1b1320);
+  color: #fff6df;
+}
+
+/* ---- Mana symbols: cut gems in gold settings ----------------------------------------------------------------------------------------- */
+
+:root[data-ui='sanctum'] .card-frame .mana-glyph {
+  border-color: rgba(30, 16, 2, 0.9);
+  box-shadow:
+    0 0 0 max(1px, 0.07em) rgba(232, 191, 104, 0.95),
+    0 0.12em 0.2em rgba(0, 0, 0, 0.6),
+    inset 0 -0.22em 0.3em rgba(0, 0, 0, 0.38),
+    inset 0 0.12em 0.14em rgba(255, 255, 255, 0.6);
+}
+
+:root[data-ui='sanctum'] .card-frame .frame-title .mana-cost {
+  gap: 0.13em;
+  padding-right: 0.04em;
+}
+
+/* Board-sized frames keep the room they had and drop the fine work that would only turn to noise. */
+@container card-frame (max-width: 119px) {
+  :root[data-ui='sanctum'] .card-frame .frame-face,
+  :root[data-ui='sanctum'] .card-frame .frame-split,
+  :root[data-ui='sanctum'] .card-frame .frame-flip {
+    margin: -0.14em -0.16em -0.12em;
+  }
+
+  :root[data-ui='sanctum'] .card-frame::before {
+    display: none;
+  }
+
+  :root[data-ui='sanctum'] .card-frame .frame-art {
+    box-shadow:
+      0 0 0 1px #d9ac55,
+      0 0 0 2px rgba(30, 17, 3, 0.85);
+  }
+
+  :root[data-ui='sanctum'] .card-frame .frame-title {
+    border-radius: 0.55em;
+    box-shadow:
+      0 0 0 1px #c99a43,
+      0 0.12em 0.2em rgba(0, 0, 0, 0.55);
+  }
+
+  :root[data-ui='sanctum'] .card-frame .frame-stat {
+    box-shadow:
+      0 0 0 1px #e6bb62,
+      0 0 0 2px #251503,
+      0 0.16em 0.3em rgba(0, 0, 0, 0.65);
+  }
+}

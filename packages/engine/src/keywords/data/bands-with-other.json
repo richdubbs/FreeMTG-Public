@@ -1,0 +1,22 @@
+{
+  "name": "bands with other",
+  "rule": "702.22",
+  "params": [
+    {
+      "name": "filter",
+      "type": "filter"
+    }
+  ],
+  "mechanisms": [
+    "flag"
+  ],
+  "reminder": "Any {quality} can attack in a band as long as at least one has \"bands with other {quality}.\" Bands are blocked as a group. If at least two {quality} you control, one of which has \"bands with other {quality},\" are blocking or being blocked by the same creature, you divide that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.",
+  "multiple": "redundantPerParam",
+  "status": "implemented",
+  "readers": [
+    "rules/combat-rules.ts#bandingAmong",
+    "core/combat.ts#declareAttackers",
+    "core/combat-damage.ts#assignAttacker",
+    "core/combat-damage.ts#assignBlocker"
+  ]
+}

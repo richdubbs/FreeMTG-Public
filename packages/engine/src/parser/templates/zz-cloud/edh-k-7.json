@@ -1,0 +1,45 @@
+[
+  {
+    "id": "eff.edhk7.choose.listedKinds",
+    "kind": "effect",
+    "since": 7,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 205.2a",
+      "CR 607.2d",
+      "CR 303.4"
+    ],
+    "pattern": "{p:Player} choose[s] artifact , creature , land , or non-aura enchantment",
+    "build": {
+      "op": "chooseValue",
+      "who": "$p",
+      "what": "cardType",
+      "options": [
+        "Artifact",
+        "Creature",
+        "Land",
+        "Non-Aura Enchantment"
+      ],
+      "as": "chosenCardType",
+      "link": "cardType"
+    },
+    "subject": "player",
+    "consumes": [
+      "or"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, you choose artifact, creature, land, or non-Aura enchantment. All nontoken permanents of that type phase out."
+      },
+      {
+        "text": "When ~ enters, target opponent chooses artifact, creature, land, or non-Aura enchantment. All nontoken permanents of that type phase out."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your upkeep, you choose artifact, creature, or land. All nontoken permanents of that type phase out.",
+      "At the beginning of your upkeep, you choose artifact, creature, land, or enchantment. All nontoken permanents of that type phase out.",
+      "At the beginning of your upkeep, you choose artifact, creature, land, or non-Aura enchantment."
+    ]
+  }
+]

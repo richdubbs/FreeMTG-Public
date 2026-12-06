@@ -1,0 +1,485 @@
+[
+  {
+    "id": "eff.edhh23.pump.cantBeBlockedBy.thisTurn",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 611.2a",
+      "CR 613.4c",
+      "CR 509.1b",
+      "CR 514.2"
+    ],
+    "pattern": "{o:Obj} gets {pt:PT} {d:Dur} and can't be blocked by {f:Filter} this turn",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": "7c",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            }
+          ]
+        },
+        {
+          "s": "restrict",
+          "subject": "$o",
+          "mode": "cant",
+          "action": "beBlockedBy",
+          "other": "$f"
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "Target creature gets +2/+0 until end of turn and can't be blocked by creatures with power 3 or less this turn."
+      },
+      {
+        "text": "Whenever ~ attacks, it gets +1/+1 until end of turn and can't be blocked by Walls this turn."
+      }
+    ],
+    "counterExamples": [
+      "Target creature gets +2/+3 until end of turn and can't be blocked by more than one creature this turn.",
+      "Target creature gets +2/+0 until end of turn and can't block creatures with power 3 or less this turn.",
+      "Target creature gets +2/+0 and can't be blocked by creatures with power 3 or less this turn."
+    ]
+  },
+  {
+    "id": "eff.edhh23.nextSourceOfChoice.youAndCreatures.prevent.colorSource.gainLife",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 615.1",
+      "CR 615.8",
+      "CR 609.7a",
+      "CR 615.5",
+      "CR 119.3"
+    ],
+    "pattern": "the next time a source of your choice would deal damage to you and/or creatures you control {d:Dur} , prevent that damage . if damage from ( a | an ) {c:Color} source is prevented this way , you gain that much life",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "zone": [
+              "battlefield",
+              "stack",
+              "command"
+            ]
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "damageSource": true,
+        "as": "damageSource"
+      },
+      {
+        "op": "effect",
+        "duration": "$d",
+        "effects": [
+          {
+            "s": "replace",
+            "replaces": {
+              "ev": "damage",
+              "source": {
+                "is": {
+                  "ref": "bound",
+                  "name": "damageSource"
+                }
+              },
+              "recipient": {
+                "player": "you",
+                "object": {
+                  "types": [
+                    "Creature"
+                  ],
+                  "controller": "you"
+                }
+              }
+            },
+            "body": {
+              "b": "prevent",
+              "amount": "all",
+              "then": [
+                {
+                  "op": "if",
+                  "cond": {
+                    "cond": "matches",
+                    "object": {
+                      "ref": "event",
+                      "role": "source"
+                    },
+                    "filter": {
+                      "colors": [
+                        "$c"
+                      ]
+                    }
+                  },
+                  "then": [
+                    {
+                      "op": "gainLife",
+                      "who": {
+                        "ref": "you"
+                      },
+                      "amount": {
+                        "q": "preventedAmount"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "shield": {
+              "uses": 1
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "next",
+      "would",
+      "if",
+      "and/or",
+      "this way",
+      "that much"
+    ],
+    "examples": [
+      {
+        "text": "The next time a source of your choice would deal damage to you and/or creatures you control this turn, prevent that damage. If damage from a red source is prevented this way, you gain that much life."
+      },
+      {
+        "text": "{1}{W}: The next time a source of your choice would deal damage to you and/or creatures you control this turn, prevent that damage. If damage from a green source is prevented this way, you gain that much life."
+      }
+    ],
+    "counterExamples": [
+      "The next time a source of your choice would deal damage to you and/or creatures you control this turn, prevent that damage. If damage from a red source is prevented this way, you lose that much life.",
+      "The next time a source of your choice would deal damage to you and/or permanents you control this turn, prevent that damage. If damage from a red source is prevented this way, you gain that much life.",
+      "The next time a source of your choice would deal damage to you this turn, prevent that damage. If damage from a red source is prevented this way, you gain that much life."
+    ]
+  },
+  {
+    "id": "eff.edhh23.counterOnSelf.orSelfGains.oneOfThree",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 122.1",
+      "CR 611.2a",
+      "CR 613.1f"
+    ],
+    "pattern": "put a +1/+1 counter on ~ or ~ gains {k1:Keyword} , {k2:Keyword} , or {k3:Keyword}",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "option",
+        "as": "counterOrKeyword",
+        "link": "counterOrKeyword",
+        "options": [
+          "+1/+1 counter",
+          "$k1.text",
+          "$k2.text",
+          "$k3.text"
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "counterOrKeyword",
+          "equals": "+1/+1 counter"
+        },
+        "then": [
+          {
+            "op": "putCounters",
+            "on": {
+              "ref": "self"
+            },
+            "kind": "+1/+1",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "counterOrKeyword",
+          "equals": "$k1.text"
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": {
+              "d": "permanent"
+            },
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": {
+                  "ref": "self"
+                },
+                "mods": [
+                  {
+                    "layer": 6,
+                    "add": [
+                      "$k1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "counterOrKeyword",
+          "equals": "$k2.text"
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": {
+              "d": "permanent"
+            },
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": {
+                  "ref": "self"
+                },
+                "mods": [
+                  {
+                    "layer": 6,
+                    "add": [
+                      "$k2"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "counterOrKeyword",
+          "equals": "$k3.text"
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": {
+              "d": "permanent"
+            },
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": {
+                  "ref": "self"
+                },
+                "mods": [
+                  {
+                    "layer": 6,
+                    "add": [
+                      "$k3"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "examples": [
+      {
+        "text": "{2}: Put a +1/+1 counter on ~ or ~ gains reach, vigilance, or menace."
+      },
+      {
+        "text": "Whenever ~ attacks, put a +1/+1 counter on ~ or ~ gains haste, deathtouch, or lifelink."
+      }
+    ],
+    "counterExamples": [
+      "{2}: Put a +1/+1 counter on ~ and ~ gains reach, vigilance, or menace.",
+      "{2}: Put a -1/-1 counter on ~ or ~ gains reach, vigilance, or menace.",
+      "{2}: Put a +1/+1 counter on ~ or ~ gains reach, vigilance, and menace."
+    ]
+  },
+  {
+    "id": "eff.edhh23.counterOnTarget.orThatCreatureGains.oneOfThree",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 122.1",
+      "CR 611.2a",
+      "CR 613.1f",
+      "CR 115.1"
+    ],
+    "pattern": "put a +1/+1 counter on {o:Obj} or that creature gains {k1:Keyword} , {k2:Keyword} , or {k3:Keyword}",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "option",
+        "as": "counterOrKeyword",
+        "link": "counterOrKeyword",
+        "options": [
+          "+1/+1 counter",
+          "$k1.text",
+          "$k2.text",
+          "$k3.text"
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "counterOrKeyword",
+          "equals": "+1/+1 counter"
+        },
+        "then": [
+          {
+            "op": "putCounters",
+            "on": "$o",
+            "kind": "+1/+1",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "counterOrKeyword",
+          "equals": "$k1.text"
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": {
+              "d": "permanent"
+            },
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": "$o",
+                "mods": [
+                  {
+                    "layer": 6,
+                    "add": [
+                      "$k1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "counterOrKeyword",
+          "equals": "$k2.text"
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": {
+              "d": "permanent"
+            },
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": "$o",
+                "mods": [
+                  {
+                    "layer": 6,
+                    "add": [
+                      "$k2"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "counterOrKeyword",
+          "equals": "$k3.text"
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": {
+              "d": "permanent"
+            },
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": "$o",
+                "mods": [
+                  {
+                    "layer": 6,
+                    "add": [
+                      "$k3"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "examples": [
+      {
+        "text": "{2}: Put a +1/+1 counter on target creature or that creature gains reach, vigilance, or menace."
+      },
+      {
+        "text": "Put a +1/+1 counter on target creature you control or that creature gains haste, deathtouch, or lifelink."
+      }
+    ],
+    "counterExamples": [
+      "{2}: Put a +1/+1 counter on target creature and that creature gains reach, vigilance, or menace.",
+      "{2}: Put a +1/+1 counter on target creature or another target creature gains reach, vigilance, or menace.",
+      "{2}: Put a +1/+1 counter on target creature or that creature gains reach or menace."
+    ]
+  }
+]

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "eff.edhj103.cant.beblocked.byMoreThanOne.eachCombat",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "object",
+    "cr": [
+      "CR 611.2a",
+      "CR 509.1b",
+      "CR 101.2"
+    ],
+    "pattern": "{o:Obj} can't be blocked by more than one creature each combat {d:Dur}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": "$o",
+          "mode": "cant",
+          "action": "beBlocked",
+          "max": 1
+        }
+      ]
+    },
+    "consumes": [
+      "each",
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "Target Golem can't be blocked by more than one creature each combat this turn."
+      },
+      {
+        "text": "Target artifact creature can't be blocked by more than one creature each combat this turn."
+      }
+    ],
+    "counterExamples": [
+      "Target creature can be blocked by more than one creature each combat this turn.",
+      "Target creature can't be blocked by more than one creature each combat.",
+      "Target creature can't be blocked by two creatures each combat this turn."
+    ]
+  },
+  {
+    "id": "rid.edhj103.cast.upToInstead.revealed",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 614.15",
+      "CR 701.20a",
+      "CR 601.2"
+    ],
+    "pattern": "if {c:Cond} , you may cast up to {n:Qty} instant and/or sorcery spells from among the revealed cards instead of one",
+    "build": {
+      "$patchPrevious": {
+        "@unit": -2,
+        "@step": -2,
+        "@names": true,
+        "@replace": true,
+        "@require": {
+          "op": "chooseObjects",
+          "who": {
+            "ref": "you"
+          },
+          "min": 0,
+          "max": 1,
+          "from.filter.anyOf": [
+            {
+              "types": [
+                "Instant",
+                "Sorcery"
+              ]
+            }
+          ]
+        },
+        "op": "if",
+        "cond": "$c",
+        "then": [
+          {
+            "@previousWith": {
+              "max": "$n"
+            }
+          }
+        ],
+        "else": [
+          "@previous"
+        ]
+      }
+    },
+    "attachTo": "chooseObjects",
+    "consumes": [
+      "if",
+      "instead",
+      "may",
+      "up to"
+    ],
+    "examples": [
+      {
+        "text": "Target opponent reveals the top six cards of their library. You may cast an instant or sorcery spell from among them without paying its mana cost. Then that player puts the rest into their graveyard.\nIf there are three or more instant and/or sorcery cards in your graveyard, you may cast up to three instant and/or sorcery spells from among the revealed cards instead of one."
+      },
+      {
+        "text": "Target opponent reveals the top five cards of their library. You may cast an instant or sorcery spell from among them without paying its mana cost. Then that player puts the rest into their graveyard.\nIf you have 10 or less life, you may cast up to three instant and/or sorcery spells from among the revealed cards instead of one."
+      }
+    ],
+    "counterExamples": [
+      "Target opponent reveals the top six cards of their library. You may cast an instant or sorcery spell from among them without paying its mana cost. Then that player puts the rest into their graveyard.\nIf there are three or more instant and/or sorcery cards in your graveyard, you may cast up to three creature spells from among the revealed cards instead of one.",
+      "Target opponent reveals the top six cards of their library. You may cast a creature spell from among them without paying its mana cost. Then that player puts the rest into their graveyard.\nIf there are three or more instant and/or sorcery cards in your graveyard, you may cast up to three instant and/or sorcery spells from among the revealed cards instead of one.",
+      "If there are three or more instant and/or sorcery cards in your graveyard, you may cast up to three instant and/or sorcery spells from among the revealed cards instead of one."
+    ]
+  }
+]

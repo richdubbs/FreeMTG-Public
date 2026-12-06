@@ -1,0 +1,244 @@
+[
+  {
+    "id": "rid.edhd113.thatCostNotPaid",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 118.9",
+      "CR 608.2c"
+    ],
+    "pattern": "if that cost wasn't paid , {e:Effects}",
+    "build": {
+      "$patchPrevious": {
+        "@require": {
+          "cond.cond": "wasCast",
+          "cond.via": "alternative"
+        },
+        "else": {
+          "@new": "$e"
+        }
+      }
+    },
+    "attachTo": "if",
+    "consumes": [
+      "if",
+      "wasn't"
+    ],
+    "examples": [
+      {
+        "text": "You may pay {1}{U}{U} rather than pay this spell's mana cost.\nIf the {1}{U}{U} cost was paid, you draw two cards, then an opponent creates a Treasure token and they scry 1. If that cost wasn't paid, you draw four cards."
+      },
+      {
+        "text": "You may pay {4}{B} rather than pay this spell's mana cost.\nIf the {4}{B} cost was paid, an opponent loses 3 life. If that cost wasn't paid, you gain 3 life."
+      }
+    ],
+    "counterExamples": [
+      "If that cost wasn't paid, you draw X cards.",
+      "Draw a card. If that cost wasn't paid, you draw X cards.",
+      "If you control an Elf, draw two cards. If that cost wasn't paid, draw a card."
+    ]
+  },
+  {
+    "id": "eff.edhd113.player.choosesUpTo.returnsThem",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 400.3",
+      "CR 109.4"
+    ],
+    "pattern": "{p:Player} choose[s] up to {n:Qty} {f:Filter} and return[s] them to their owner 's hand",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": "$p",
+        "from": {
+          "ref": "each",
+          "filter": "$f"
+        },
+        "min": 0,
+        "max": "$n",
+        "as": "bounce"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "bounce"
+        },
+        "to": {
+          "zone": "hand"
+        }
+      }
+    ],
+    "subject": "player",
+    "consumes": [
+      "and",
+      "up to"
+    ],
+    "examples": [
+      {
+        "text": "You may pay {4}{W}{W} rather than pay this spell's mana cost.\nIf the {4}{W}{W} cost was paid, an opponent chooses up to three nonland permanents they control and returns them to their owner's hand."
+      },
+      {
+        "text": "When ~ enters, target opponent chooses up to two creatures they control and returns them to their owner's hand."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, target opponent chooses two creatures they control and returns them to their owner's hand.",
+      "When ~ enters, target opponent chooses up to two creatures they control and returns them to your hand.",
+      "When ~ enters, target opponent chooses up to two creatures they control and exiles them."
+    ]
+  },
+  {
+    "id": "eff.edhd113.search.giftIfPaid.twoTapped.restHand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.23a",
+      "CR 701.20a",
+      "CR 118.9",
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 110.2a"
+    ],
+    "pattern": "search your library for up to {n:Qty} {f:Filter} cards and reveal them . put one of them onto the battlefield tapped under an opponent 's control if {k:Cond} . put two of them onto the battlefield tapped under your control and the rest into your hand . then shuffle",
+    "build": [
+      {
+        "op": "search",
+        "who": {
+          "ref": "you"
+        },
+        "zone": "library",
+        "filter": "$f",
+        "min": 0,
+        "max": "$n",
+        "reveal": true,
+        "as": "search"
+      },
+      {
+        "op": "if",
+        "cond": "$k",
+        "then": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "you"
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "is": {
+                  "ref": "bound",
+                  "name": "search"
+                },
+                "zone": "library"
+              }
+            },
+            "min": 1,
+            "max": 1,
+            "as": "gift"
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "gift"
+            },
+            "to": {
+              "zone": "battlefield",
+              "controller": {
+                "ref": "anOpponent"
+              },
+              "tapped": true
+            }
+          }
+        ]
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "search"
+            },
+            "zone": "library"
+          }
+        },
+        "min": 2,
+        "max": 2,
+        "as": "kept"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "kept"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          },
+          "tapped": true
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "search"
+            },
+            "not": {
+              "is": {
+                "ref": "bound",
+                "name": "kept"
+              }
+            },
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "hand"
+        }
+      },
+      {
+        "op": "shuffle",
+        "who": {
+          "ref": "you"
+        }
+      }
+    ],
+    "consumes": [
+      "if",
+      "up to",
+      "rest",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "You may pay {4}{G}{G} rather than pay this spell's mana cost.\nSearch your library for up to four basic land cards and reveal them. Put one of them onto the battlefield tapped under an opponent's control if the {4}{G}{G} cost was paid. Put two of them onto the battlefield tapped under your control and the rest into your hand. Then shuffle."
+      },
+      {
+        "text": "You may pay {2}{G}{G} rather than pay this spell's mana cost.\nSearch your library for up to three basic Forest cards and reveal them. Put one of them onto the battlefield tapped under an opponent's control if the {2}{G}{G} cost was paid. Put two of them onto the battlefield tapped under your control and the rest into your hand. Then shuffle."
+      }
+    ],
+    "counterExamples": [
+      "You may pay {4}{G}{G} rather than pay this spell's mana cost.\nSearch your library for up to four basic land cards and reveal them. Put one of them onto the battlefield tapped under an opponent's control if the {4}{G}{G} cost was paid. Put two of them onto the battlefield tapped under your control and the rest into your graveyard. Then shuffle.",
+      "You may pay {4}{G}{G} rather than pay this spell's mana cost.\nSearch your library for up to four basic land cards and reveal them. Put one of them onto the battlefield under an opponent's control if the {4}{G}{G} cost was paid. Put two of them onto the battlefield tapped under your control and the rest into your hand. Then shuffle.",
+      "Search your library for up to four basic land cards and reveal them. Put one of them onto the battlefield tapped under an opponent's control if the {4}{G}{G} cost was paid. Put two of them onto the battlefield tapped under your control and the rest into your hand. Then shuffle."
+    ],
+    "subject": "none"
+  }
+]

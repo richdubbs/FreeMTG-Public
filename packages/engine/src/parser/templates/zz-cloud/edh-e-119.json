@@ -1,0 +1,194 @@
+[
+  {
+    "id": "rep.edhe119.dies.orCardElsewhere.exile",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 614.6",
+      "CR 700.4",
+      "CR 400.3"
+    ],
+    "pattern": "if {f:Filter} would die or a creature card not on the battlefield would be put into an opponent 's graveyard , exile that card instead",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": "$f",
+            "from": "battlefield",
+            "to": "graveyard"
+          },
+          "body": {
+            "b": "modify",
+            "destination": {
+              "zone": "exile"
+            }
+          }
+        },
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "types": [
+                "Creature"
+              ],
+              "isCard": true,
+              "zone": "any",
+              "owner": "opponent"
+            },
+            "from": [
+              "hand",
+              "library",
+              "exile",
+              "stack",
+              "command"
+            ],
+            "to": "graveyard"
+          },
+          "body": {
+            "b": "modify",
+            "destination": {
+              "zone": "exile"
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "would",
+      "instead",
+      "not"
+    ],
+    "examples": [
+      {
+        "text": "If a green creature an opponent owns would die or a creature card not on the battlefield would be put into an opponent's graveyard, exile that card instead."
+      },
+      {
+        "text": "If a nontoken Elf an opponent owns would die or a creature card not on the battlefield would be put into an opponent's graveyard, exile that card instead."
+      }
+    ],
+    "counterExamples": [
+      "If a green creature an opponent owns would die or a creature card not on the battlefield would be put into your graveyard, exile that card instead.",
+      "If a green creature an opponent owns would die or a creature card would be put into an opponent's graveyard, exile that card instead."
+    ]
+  },
+  {
+    "id": "sta.edhe119.lands.battlefieldAndGraveyard.cantBeTargetedByOpponents",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 115.1",
+      "CR 604.1",
+      "CR 101.2"
+    ],
+    "pattern": "{f:Filter} and {g:Filter} can't be the targets of spells or abilities your opponents control",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "each",
+            "filter": "$f"
+          },
+          "mode": "cant",
+          "action": "beTargeted",
+          "other": {
+            "controller": "opponent"
+          }
+        },
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "each",
+            "filter": "$g"
+          },
+          "mode": "cant",
+          "action": "beTargeted",
+          "other": {
+            "controller": "opponent"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "can't",
+      "on",
+      "in"
+    ],
+    "examples": [
+      {
+        "text": "Artifacts on the battlefield and artifact cards in graveyards can't be the targets of spells or abilities your opponents control."
+      },
+      {
+        "text": "Creatures on the battlefield and creature cards in graveyards can't be the targets of spells or abilities your opponents control."
+      }
+    ],
+    "counterExamples": [
+      "Artifacts on the battlefield and artifact cards in graveyards can't be the targets of spells your opponents control.",
+      "Artifacts on the battlefield can't be the targets of spells or abilities your opponents control."
+    ]
+  },
+  {
+    "id": "sta.edhe119.players.cantPlayLandCardsFromGraveyards",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 305.1",
+      "CR 305.2",
+      "CR 604.1",
+      "CR 101.2"
+    ],
+    "pattern": "{p:Player} can't play land cards from graveyards",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": "$p",
+          "mode": "cant",
+          "action": "playLand",
+          "other": {
+            "types": [
+              "Land"
+            ],
+            "zone": "graveyard"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "can't",
+      "from"
+    ],
+    "examples": [
+      {
+        "text": "You can't play land cards from graveyards."
+      },
+      {
+        "text": "Each player can't play land cards from graveyards."
+      }
+    ],
+    "counterExamples": [
+      "Your opponents can't play land cards from exile.",
+      "Your opponents can't play lands."
+    ]
+  }
+]

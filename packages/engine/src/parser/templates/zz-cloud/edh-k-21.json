@@ -1,0 +1,142 @@
+[
+  {
+    "id": "sta.edhk21.self.castFromExile.asLongAs",
+    "kind": "static",
+    "since": 21,
+    "status": "stable",
+    "weak": 1,
+    "cr": [
+      "CR 601.3",
+      "CR 113.6",
+      "CR 611.3a",
+      "CR 406.1",
+      "CR 113.6k"
+    ],
+    "pattern": "you may cast ~ from exile as long as {c:Cond}",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "exile"
+      ],
+      "condition": "$c",
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "cast",
+          "of": {
+            "self": true
+          },
+          "from": "exile"
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "as long as"
+    ],
+    "examples": [
+      {
+        "text": "You may cast this card from exile as long as you control a Zombie."
+      },
+      {
+        "text": "You may cast this permanent from exile as long as you control a planeswalker."
+      }
+    ],
+    "counterExamples": [
+      "You may cast this card from your library as long as you control a Zombie.",
+      "You may cast this card from exile as long as an opponent controls a Zombie and you control a Zombie token.",
+      "You may cast this card from exile at the beginning of the next upkeep."
+    ]
+  },
+  {
+    "id": "eff.edhk21.mayGiveControl.joinAttack",
+    "kind": "effect",
+    "since": 21,
+    "status": "stable",
+    "cr": [
+      "CR 508.4",
+      "CR 506.3",
+      "CR 508.4d",
+      "CR 608.2d",
+      "CR 613.1b"
+    ],
+    "pattern": "you may have that opponent gain control of ~ until end of combat . if you do , choose a player or planeswalker that opponent is attacking . ~ is attacking that player or planeswalker",
+    "build": [
+      {
+        "op": "may",
+        "who": {
+          "ref": "you"
+        },
+        "do": [
+          {
+            "op": "effect",
+            "duration": {
+              "d": "endOfCombat"
+            },
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": {
+                  "ref": "self"
+                },
+                "mods": [
+                  {
+                    "layer": 2,
+                    "controller": {
+                      "ref": "event",
+                      "role": "player"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "as": "did"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "did",
+          "step": "did"
+        },
+        "then": [
+          {
+            "op": "joinAttack",
+            "what": {
+              "ref": "self"
+            },
+            "whom": {
+              "ref": "event",
+              "role": "player"
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "may",
+      "if",
+      "choose",
+      "until"
+    ],
+    "examples": [
+      {
+        "text": "Whenever an opponent attacks with one or more creatures, you may have that opponent gain control of ~ until end of combat. If you do, choose a player or planeswalker that opponent is attacking. ~ is attacking that player or planeswalker."
+      },
+      {
+        "text": "Whenever an opponent attacks with one or more creatures, if ~ is untapped, you may have that opponent gain control of ~ until end of combat. If you do, choose a player or planeswalker that opponent is attacking. ~ is attacking that player or planeswalker."
+      }
+    ],
+    "counterExamples": [
+      "Whenever an opponent attacks with one or more creatures, you may have that opponent gain control of ~ until end of combat. If you do, choose a player or planeswalker that opponent is attacking. ~ is attacking that player.",
+      "Whenever an opponent attacks with one or more creatures, you may have that opponent gain control of ~ until end of turn. If you do, choose a player or planeswalker that opponent is attacking. ~ is attacking that player or planeswalker.",
+      "Whenever an opponent attacks with one or more creatures, you may have that opponent gain control of ~ until end of combat. If you do, choose a player that opponent is attacking. ~ is attacking that player or planeswalker.",
+      "Whenever an opponent attacks with one or more creatures, you may have that opponent gain control of ~ until end of combat. Choose a player or planeswalker that opponent is attacking. ~ is attacking that player or planeswalker."
+    ]
+  }
+]

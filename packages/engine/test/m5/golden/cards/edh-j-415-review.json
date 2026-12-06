@@ -1,0 +1,3 @@
+[
+ {"card":"Benthic Explorers","expect":"full","verified":"edh-j-415 review (Commander effort, EDHREC rank 28,130, held-out half), by hand against the Oracle text: {T}, Untap a tapped land an opponent controls: Add one mana of any type that land could produce (untapTapped cost part with an opponent's land; couldProduce among the untapped land, a mana ability) (CR 701.26b, 605.3b, 106.7; eff.edhj415.mana.couldProduce.untapped)","faces":[{"abilities":[{"kind":"activated","cost":{"tap":true,"other":[{"kind":"untapTapped","filter":{"types":["Land"],"controller":"opponent"},"count":1}]},"effect":{"targets":[],"steps":[{"op":"addMana","who":{"ref":"you"},"dynamic":{"kind":"couldProduce","count":1,"among":{"ref":"costUntapped"}}}]},"isMana":true}]}]}
+]

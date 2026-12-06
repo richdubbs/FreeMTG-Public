@@ -1,0 +1,429 @@
+[
+  {
+    "id": "eff.edhh9.sacrificeSelf.unlessRemoveCountersFromIt",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 118.12",
+      "CR 118.12a",
+      "CR 118.3",
+      "CR 122.1",
+      "CR 701.21a"
+    ],
+    "pattern": "sacrifice ~ unless you remove {n:Qty} {k:CounterKind} ( counter | counters ) from it",
+    "build": {
+      "op": "pay",
+      "who": {
+        "ref": "you"
+      },
+      "cost": {
+        "other": [
+          {
+            "kind": "removeCounters",
+            "counter": "$k",
+            "count": "$n",
+            "self": true
+          }
+        ]
+      },
+      "else": [
+        {
+          "op": "sacrifice",
+          "what": {
+            "ref": "self"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "unless",
+      "it"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your end step, sacrifice ~ unless you remove a fuse counter from it."
+      },
+      {
+        "text": "At the beginning of your upkeep, sacrifice ~ unless you remove two time counters from it."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your end step, sacrifice ~ unless you remove a fuse counter from target creature.",
+      "At the beginning of your end step, sacrifice ~ if you remove a fuse counter from it.",
+      "At the beginning of your end step, exile ~ unless you remove a fuse counter from it."
+    ]
+  },
+  {
+    "id": "eff.edhh9.changeAnyTargets",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 115.7",
+      "CR 115.7a",
+      "CR 115.7c",
+      "CR 115.7d"
+    ],
+    "pattern": "you may change any targets of {o:Obj}",
+    "build": {
+      "op": "chooseNewTargets",
+      "who": {
+        "ref": "you"
+      },
+      "what": "$o"
+    },
+    "subject": "none",
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "You may change any targets of target red spell."
+      },
+      {
+        "text": "You may change any targets of target instant spell."
+      }
+    ],
+    "counterExamples": [
+      "You may change any targets of target creature.",
+      "Change any targets of target red spell.",
+      "You may change any target of target red spell."
+    ]
+  },
+  {
+    "id": "eff.edhh9.dur.objs.each.basept.gain.becomeColorSubtypes",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 613.1d",
+      "CR 613.1e",
+      "CR 613.1f",
+      "CR 613.4b",
+      "CR 205.1b",
+      "CR 105.3",
+      "CR 611.2a"
+    ],
+    "pattern": "{d:Dur} , {o:Objs} each have base power and toughness {pt:BasePT} , gain {a:Abilities} , and become {c:Color} {st:PluralSubtype} in addition to their other colors and types",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "subtypes": {
+                "add": "$st"
+              }
+            },
+            {
+              "layer": 5,
+              "colors": {
+                "add": [
+                  "$c"
+                ]
+              }
+            },
+            {
+              "layer": 6,
+              "add": "$a"
+            },
+            {
+              "layer": "7b",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "until",
+      "each",
+      "in addition",
+      "other"
+    ],
+    "subject": "object",
+    "examples": [
+      {
+        "text": "Until end of turn, up to three target creatures each have base power and toughness 2/2, gain reach, and become green Spiders in addition to their other colors and types."
+      },
+      {
+        "text": "Until your next turn, up to two target creatures each have base power and toughness 4/4, gain trample, and become red Beasts in addition to their other colors and types."
+      }
+    ],
+    "counterExamples": [
+      "Until end of turn, up to three target creatures each have base power and toughness 2/2, gain reach, and become green Spiders.",
+      "Until end of turn, up to three target creatures each have base power and toughness 2/2, lose reach, and become green Spiders in addition to their other colors and types.",
+      "Until end of turn, up to three target creatures each get +2/+2, gain reach, and become green Spiders in addition to their other colors and types."
+    ]
+  },
+  {
+    "id": "eff.edhh9.exile.targetCard.sameNameInGraveyards.permanentsWithThatName",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 201.2",
+      "CR 201.2a",
+      "CR 406.1",
+      "CR 608.2c",
+      "CR 400.7"
+    ],
+    "pattern": "exile {t:Obj} , all other cards from graveyards with the same name as that card , and all permanents with that name",
+    "priority": 1,
+    "build": {
+      "op": "move",
+      "what": {
+        "ref": "union",
+        "of": [
+          "$t",
+          {
+            "ref": "each",
+            "filter": {
+              "zone": "graveyard",
+              "isCard": true,
+              "sharesWith": {
+                "with": "$t",
+                "quality": "name"
+              }
+            }
+          },
+          {
+            "ref": "each",
+            "filter": {
+              "sharesWith": {
+                "with": "$t",
+                "quality": "name"
+              }
+            }
+          }
+        ]
+      },
+      "to": {
+        "zone": "exile"
+      }
+    },
+    "consumes": [
+      "all",
+      "other",
+      "same",
+      "that"
+    ],
+    "examples": [
+      {
+        "text": "Exile target creature card from a graveyard, all other cards from graveyards with the same name as that card, and all permanents with that name."
+      },
+      {
+        "text": "{3}, {T}: Exile target artifact card from a graveyard, all other cards from graveyards with the same name as that card, and all permanents with that name."
+      }
+    ],
+    "counterExamples": [
+      "Exile target creature card from a graveyard, all other cards from graveyards with the same name as that card, and all creatures with that name.",
+      "Exile target creature card from a graveyard and all permanents with that name.",
+      "Destroy target creature card from a graveyard, all other cards from graveyards with the same name as that card, and all permanents with that name."
+    ]
+  },
+  {
+    "id": "eff.edhh9.player.discards.unlessPutsCardFromHandOnTop",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 118.12",
+      "CR 118.12a",
+      "CR 701.9a",
+      "CR 401.4",
+      "CR 608.2d"
+    ],
+    "pattern": "{p:Player} discards a card unless they put a card from their hand on top of their library",
+    "build": {
+      "op": "pay",
+      "who": "$p",
+      "cost": {
+        "other": [
+          {
+            "kind": "moveCards",
+            "from": "hand",
+            "count": 1,
+            "to": "libraryTop"
+          }
+        ]
+      },
+      "else": [
+        {
+          "op": "discard",
+          "who": "$p",
+          "count": 1
+        }
+      ]
+    },
+    "consumes": [
+      "unless"
+    ],
+    "examples": [
+      {
+        "text": "Target opponent discards a card unless they put a card from their hand on top of their library."
+      },
+      {
+        "text": "{2}, {T}: Target player discards a card unless they put a card from their hand on top of their library."
+      }
+    ],
+    "counterExamples": [
+      "Target opponent discards a card unless they put a card from their hand on the bottom of their library.",
+      "Target opponent discards two cards unless they put a card from their hand on top of their library.",
+      "Target opponent discards a card if they put a card from their hand on top of their library.",
+      "Each opponent discards a card unless they put a card from their hand on top of their library.",
+      "Each player discards a card unless they put a card from their hand on top of their library."
+    ]
+  },
+  {
+    "id": "eff.edhh9.obj.becomes.creature.protectionFromThatSpellsColors",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 613.1d",
+      "CR 613.1f",
+      "CR 613.4b",
+      "CR 702.16a",
+      "CR 608.2h",
+      "CR 611.2a",
+      "CR 205.1a"
+    ],
+    "pattern": "{o:Obj} becomes ( a | an ) {pt:BasePT} {st:Subtypes} creature with protection from each of that spell 's colors",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "permanent"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "types": {
+                "set": [
+                  "Creature"
+                ]
+              },
+              "subtypes": {
+                "set": "$st"
+              }
+            },
+            {
+              "layer": 6,
+              "protectionFromColorsOf": {
+                "ref": "event",
+                "role": "spell"
+              }
+            },
+            {
+              "layer": "7b",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "each",
+      "that"
+    ],
+    "subject": "object",
+    "examples": [
+      {
+        "text": "When an opponent casts an artifact spell, if ~ is an enchantment, it becomes a 3/3 Golem creature with protection from each of that spell's colors."
+      },
+      {
+        "text": "When an opponent casts a creature spell, if ~ is an enchantment, it becomes a 2/5 Wall creature with protection from each of that spell's colors."
+      }
+    ],
+    "counterExamples": [
+      "When an opponent casts an artifact spell, if ~ is an enchantment, it becomes a 3/3 Golem creature with protection from each of that spell's types.",
+      "When an opponent casts an artifact spell, if ~ is an enchantment, it becomes a 3/3 Golem creature with protection from each color.",
+      "When an opponent casts an artifact spell, if ~ is an enchantment, it becomes a 3/3 Golem artifact with protection from each of that spell's colors."
+    ]
+  },
+  {
+    "id": "eff.edhh9.youMayHave.self.becomeColorOrColorsOfChoice",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 105.3",
+      "CR 613.1e",
+      "CR 611.2a",
+      "CR 608.2d"
+    ],
+    "pattern": "you may have ~ become the color or colors of your choice",
+    "build": {
+      "op": "may",
+      "who": {
+        "ref": "you"
+      },
+      "do": [
+        {
+          "op": "chooseValue",
+          "who": {
+            "ref": "you"
+          },
+          "what": "color",
+          "min": 1,
+          "max": 5,
+          "as": "chosenColors",
+          "link": "chosenColors"
+        },
+        {
+          "op": "effect",
+          "duration": {
+            "d": "permanent"
+          },
+          "effects": [
+            {
+              "s": "continuous",
+              "affects": {
+                "ref": "self"
+              },
+              "mods": [
+                {
+                  "layer": 5,
+                  "colors": {
+                    "chosen": "chosenColors"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "or",
+      "colors",
+      "choice"
+    ],
+    "subject": "none",
+    "examples": [
+      {
+        "text": "At the beginning of your end step, you may have ~ become the color or colors of your choice."
+      },
+      {
+        "text": "Whenever ~ attacks, you may have ~ become the color or colors of your choice."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your end step, you may have ~ become the color of your choice.",
+      "At the beginning of your end step, you may have ~ become the creature type of your choice.",
+      "At the beginning of your end step, have ~ become the color or colors of your choice."
+    ]
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "sta.edhf59.losesAll.isCreature.ptLoyalty",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 613.1d",
+      "CR 613.1f",
+      "CR 613.4b",
+      "CR 306.5b",
+      "CR 122.1"
+    ],
+    "pattern": "{o:Objs} lose[s] all abilities and is a creature with power and toughness each equal to the number of loyalty counters on it",
+    "build": {
+      "s": "continuous",
+      "affects": "$o",
+      "mods": [
+        {
+          "layer": 4,
+          "types": {
+            "add": [
+              "Creature"
+            ]
+          }
+        },
+        {
+          "layer": 6,
+          "removeAll": true
+        },
+        {
+          "layer": "7b",
+          "power": {
+            "q": "counters",
+            "on": {
+              "ref": "subject"
+            },
+            "kind": "loyalty"
+          },
+          "toughness": {
+            "q": "counters",
+            "on": {
+              "ref": "subject"
+            },
+            "kind": "loyalty"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "each",
+      "all"
+    ],
+    "examples": [
+      {
+        "text": "Each planeswalker you control loses all abilities and is a creature with power and toughness each equal to the number of loyalty counters on it."
+      },
+      {
+        "text": "Each planeswalker your opponents control loses all abilities and is a creature with power and toughness each equal to the number of loyalty counters on it."
+      }
+    ],
+    "counterExamples": [
+      "Each planeswalker you control loses all abilities and is a creature with power and toughness each equal to the number of +1/+1 counters on it.",
+      "Each planeswalker you control is a creature with power and toughness each equal to the number of loyalty counters on it.",
+      "Each planeswalker you control loses all abilities and is a creature with power and toughness each equal to the number of loyalty counters on ~."
+    ]
+  }
+]

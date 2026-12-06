@@ -1,0 +1,237 @@
+[
+  {
+    "id": "eff.edhk31.secretNumberGuess",
+    "kind": "effect",
+    "since": 31,
+    "status": "stable",
+    "cr": [
+      "CR 607.2d",
+      "CR 608.2d",
+      "CR 119.3",
+      "CR 701.21a",
+      "CR 121.1"
+    ],
+    "pattern": "secretly choose a number between 1 and 5 that hasn't been chosen . if you do , an opponent guesses which number you chose , then you reveal the number you chose . if they guessed wrong , they lose life equal to the number they guessed and you draw a card . if they guessed right , sacrifice ~",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "number",
+        "min": 1,
+        "max": 5,
+        "secret": true,
+        "keepEarlier": true,
+        "link": "toymakerNumber",
+        "as": "secretNumber"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "did",
+          "step": "secretNumber"
+        },
+        "then": [
+          {
+            "op": "chooseValue",
+            "who": {
+              "ref": "you"
+            },
+            "what": "opponent",
+            "as": "guesser"
+          },
+          {
+            "op": "chooseValue",
+            "who": {
+              "ref": "bound",
+              "name": "guesser"
+            },
+            "what": "number",
+            "min": 1,
+            "max": 5,
+            "link": "toymakerGuess",
+            "as": "guess"
+          },
+          {
+            "op": "revealChoice",
+            "link": "toymakerNumber"
+          },
+          {
+            "op": "if",
+            "cond": {
+              "cond": "compare",
+              "left": {
+                "q": "chosenNumber",
+                "link": "toymakerGuess"
+              },
+              "op": "==",
+              "right": {
+                "q": "chosenNumber",
+                "link": "toymakerNumber"
+              }
+            },
+            "then": [
+              {
+                "op": "sacrifice",
+                "what": {
+                  "ref": "self"
+                }
+              }
+            ],
+            "else": [
+              {
+                "op": "loseLife",
+                "who": {
+                  "ref": "bound",
+                  "name": "guesser"
+                },
+                "amount": {
+                  "q": "chosenNumber",
+                  "link": "toymakerGuess"
+                }
+              },
+              {
+                "op": "draw",
+                "who": {
+                  "ref": "you"
+                },
+                "count": 1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "needs": [
+      "op:chooseValue.keepEarlier.number",
+      "op:revealChoice"
+    ],
+    "consumes": [
+      "if",
+      "then",
+      "equal",
+      "chosen"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your end step, secretly choose a number between 1 and 5 that hasn't been chosen. If you do, an opponent guesses which number you chose, then you reveal the number you chose. If they guessed wrong, they lose life equal to the number they guessed and you draw a card. If they guessed right, sacrifice ~."
+      },
+      {
+        "text": "Whenever ~ attacks, secretly choose a number between 1 and 5 that hasn't been chosen. If you do, an opponent guesses which number you chose, then you reveal the number you chose. If they guessed wrong, they lose life equal to the number they guessed and you draw a card. If they guessed right, sacrifice ~."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your upkeep, secretly choose a number between 1 and 5. If you do, an opponent guesses which number you chose, then you reveal the number you chose. If they guessed wrong, they lose life equal to the number they guessed and you draw a card. If they guessed right, sacrifice ~.",
+      "At the beginning of your upkeep, secretly choose a number between 1 and 6 that hasn't been chosen. If you do, an opponent guesses which number you chose, then you reveal the number you chose. If they guessed wrong, they lose life equal to the number they guessed and you draw a card. If they guessed right, sacrifice ~.",
+      "At the beginning of your upkeep, secretly choose a number between 1 and 5 that hasn't been chosen. If you do, an opponent guesses which number you chose, then you reveal the number you chose. If they guessed wrong, they lose life equal to the number they guessed and you draw a card. If they guessed right, draw a card.",
+      "At the beginning of your upkeep, secretly choose a number between 1 and 5 that hasn't been chosen. If you do, each opponent guesses which number you chose, then you reveal the number you chose. If they guessed wrong, they lose life equal to the number they guessed and you draw a card. If they guessed right, sacrifice ~."
+    ]
+  },
+  {
+    "id": "eff.edhk31.goblinGame",
+    "kind": "effect",
+    "since": 31,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 119.3",
+      "CR 119.1"
+    ],
+    "pattern": "each player hides at least one item , then all players reveal them simultaneously . each player loses life equal to the number of items they revealed . the player who revealed the fewest items then loses half their life , rounded up . if two or more players are tied for fewest , each loses half their life , rounded up",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "each",
+          "who": "player"
+        },
+        "what": "number",
+        "min": 1,
+        "secret": true,
+        "reveal": true,
+        "as": "items",
+        "link": "goblinGameItems"
+      },
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "each",
+          "who": "player"
+        },
+        "as": "eachPlayer",
+        "do": [
+          {
+            "op": "loseLife",
+            "who": {
+              "ref": "iterating"
+            },
+            "amount": {
+              "q": "chosenNumber",
+              "link": "goblinGameItems",
+              "of": {
+                "ref": "iterating"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "choseNumber",
+          "link": "goblinGameItems",
+          "extreme": "lowest"
+        },
+        "as": "fewest",
+        "do": [
+          {
+            "op": "loseLife",
+            "who": {
+              "ref": "iterating"
+            },
+            "amount": {
+              "q": "math",
+              "op": "ceilDiv",
+              "args": [
+                {
+                  "q": "life",
+                  "of": {
+                    "ref": "iterating"
+                  }
+                },
+                2
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "all",
+      "then",
+      "if",
+      "equal",
+      "at least",
+      "half"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, each player hides at least one item, then all players reveal them simultaneously. Each player loses life equal to the number of items they revealed. The player who revealed the fewest items then loses half their life, rounded up. If two or more players are tied for fewest, each loses half their life, rounded up."
+      },
+      {
+        "text": "When ~ enters, each player hides at least one item, then all players reveal them simultaneously. Each player loses life equal to the number of items they revealed. The player who revealed the fewest items then loses half their life, rounded up. If two or more players are tied for fewest, each loses half their life, rounded up."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, each player hides at least two items, then all players reveal them simultaneously. Each player loses life equal to the number of items they revealed. The player who revealed the fewest items then loses half their life, rounded up. If two or more players are tied for fewest, each loses half their life, rounded up.",
+      "When ~ enters, each opponent hides at least one item, then all players reveal them simultaneously. Each player loses life equal to the number of items they revealed. The player who revealed the fewest items then loses half their life, rounded up. If two or more players are tied for fewest, each loses half their life, rounded up.",
+      "When ~ enters, each player hides at least one item, then all players reveal them simultaneously. Each player loses life equal to the number of items they revealed. The player who revealed the fewest items then loses half their life, rounded down. If two or more players are tied for fewest, each loses half their life, rounded down.",
+      "When ~ enters, each player hides at least one item, then all players reveal them simultaneously. Each player gains life equal to the number of items they revealed. The player who revealed the fewest items then loses half their life, rounded up. If two or more players are tied for fewest, each loses half their life, rounded up."
+    ]
+  }
+]

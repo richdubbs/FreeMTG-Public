@@ -1,0 +1,75 @@
+[
+  {
+    "id": "sta.edhh68.onceTop.playHistoricLandOrCast.whenYouDo",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "priority": 1,
+    "cr": [
+      "CR 305.1",
+      "CR 601.3",
+      "CR 401.5",
+      "CR 603.12",
+      "CR 700.6"
+    ],
+    "pattern": "once each turn , you may play a historic land or cast a historic spell from the top of your library . when you do , {e:Effects}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "play",
+          "of": {
+            "anyOf": [
+              {
+                "types": [
+                  "Artifact"
+                ]
+              },
+              {
+                "supertypes": [
+                  "Legendary"
+                ]
+              },
+              {
+                "subtypes": [
+                  "Saga"
+                ]
+              }
+            ]
+          },
+          "fromTop": true,
+          "oncePerTurn": true,
+          "onUse": {
+            "steps": "$e"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "once",
+      "each",
+      "may",
+      "when",
+      "historic"
+    ],
+    "examples": [
+      {
+        "text": "Once each turn, you may play a historic land or cast a historic spell from the top of your library. When you do, create a Treasure token."
+      },
+      {
+        "text": "Once each turn, you may play a historic land or cast a historic spell from the top of your library. When you do, you gain 2 life."
+      }
+    ],
+    "counterExamples": [
+      "Once each turn, you may play a historic land or cast a historic spell from the top of your library.",
+      "Once each turn, you may play a land or cast a spell from the top of your library. When you do, create a Treasure token.",
+      "Once each turn, you may play a historic land or cast a historic spell from your graveyard. When you do, create a Treasure token.",
+      "Once during each of your turns, you may play a historic land or cast a historic spell from the top of your library. When you do, create a Treasure token.",
+      "Once each turn, you may play a historic land or cast a historic spell from the top of your library. If you do, create a Treasure token."
+    ]
+  }
+]

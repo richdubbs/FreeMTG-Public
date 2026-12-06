@@ -1,0 +1,75 @@
+[
+  {
+    "id": "sta.edhj422.asTransforms.attachToPlayer",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 712.20",
+      "CR 614.1e",
+      "CR 303.4",
+      "CR 701.3a",
+      "CR 102.1"
+    ],
+    "pattern": "as ~ transforms into ~ , attach it to a player",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "becomes",
+            "what": "transformed",
+            "object": {
+              "self": true
+            }
+          },
+          "body": {
+            "b": "during",
+            "do": [
+              {
+                "op": "chooseValue",
+                "who": {
+                  "ref": "you"
+                },
+                "what": "player",
+                "as": "auraPlayer"
+              },
+              {
+                "op": "attach",
+                "what": {
+                  "ref": "self"
+                },
+                "to": {
+                  "ref": "bound",
+                  "name": "auraPlayer"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "needs": [
+      "body:during",
+      "feature:replace.on.transform"
+    ],
+    "consumes": [
+      "attach",
+      "player"
+    ],
+    "examples": [
+      {
+        "text": "Enchant player\nAs this permanent transforms into ~, attach it to a player.\nAt the beginning of enchanted player's upkeep, they lose 1 life and you gain 1 life.\nDaybound"
+      },
+      {
+        "text": "Enchant player\nAs this Aura transforms into ~, attach it to a player.\nEnchanted player can't gain life.\nDaybound"
+      }
+    ],
+    "counterExamples": [
+      "Enchant player\nAs this permanent transforms into ~, attach it to an opponent.\nEnchanted player can't gain life.\nDaybound",
+      "Enchant player\nWhen this permanent transforms into ~, attach it to a player.\nEnchanted player can't gain life.\nDaybound",
+      "Enchant player\nAs this permanent transforms into ~, attach it to target player.\nEnchanted player can't gain life.\nDaybound"
+    ]
+  }
+]

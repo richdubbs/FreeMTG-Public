@@ -1,0 +1,123 @@
+[
+  {
+    "id": "eff.edhb54.eachPlayer.mayPut.fromHand.repeat",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 101.4",
+      "CR 608.2c",
+      "CR 110.2a",
+      "CR 400.7"
+    ],
+    "pattern": "starting with you , each player may put ( a | an ) {f:Filter} card from their hand onto the battlefield . repeat this process until no one puts a card onto the battlefield",
+    "build": {
+      "op": "putInTurn",
+      "startingWith": {
+        "ref": "you"
+      },
+      "filter": "$f"
+    },
+    "consumes": [
+      "each",
+      "may",
+      "until",
+      "their"
+    ],
+    "examples": [
+      {
+        "text": "Starting with you, each player may put a creature card from their hand onto the battlefield. Repeat this process until no one puts a card onto the battlefield."
+      },
+      {
+        "text": "When ~ enters, starting with you, each player may put an artifact or land card from their hand onto the battlefield. Repeat this process until no one puts a card onto the battlefield."
+      }
+    ],
+    "counterExamples": [
+      "Starting with you, each player may put a creature card from their hand onto the battlefield.",
+      "Starting with you, each player may put a creature card from their graveyard onto the battlefield. Repeat this process until no one puts a card onto the battlefield.",
+      "Starting with you, each player puts a creature card from their hand onto the battlefield. Repeat this process until no one puts a card onto the battlefield."
+    ]
+  },
+  {
+    "id": "eff.edhb54.damage.eachOpponentControlsMore.theDifference",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 120.3",
+      "CR 608.2c",
+      "CR 608.2h",
+      "CR 107.1b",
+      "CR 120.8"
+    ],
+    "pattern": "~ deal[s] damage to each opponent who controls more {f:Filter} than you equal to the difference",
+    "build": {
+      "op": "damage",
+      "source": {
+        "ref": "self"
+      },
+      "to": {
+        "ref": "each",
+        "who": "opponent"
+      },
+      "amount": {
+        "q": "math",
+        "op": "max",
+        "args": [
+          0,
+          {
+            "q": "math",
+            "op": "-",
+            "args": [
+              {
+                "q": "count",
+                "of": {
+                  "ref": "each",
+                  "filter": {
+                    "anyOf": [
+                      "$f"
+                    ],
+                    "controller": {
+                      "ref": "iterating"
+                    }
+                  }
+                }
+              },
+              {
+                "q": "count",
+                "of": {
+                  "ref": "each",
+                  "filter": {
+                    "anyOf": [
+                      "$f"
+                    ],
+                    "controller": "you"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "consumes": [
+      "each",
+      "more"
+    ],
+    "examples": [
+      {
+        "text": "{2}, {T}: ~ deals damage to each opponent who controls more artifacts than you equal to the difference."
+      },
+      {
+        "text": "At the beginning of your upkeep, ~ deals damage to each opponent who controls more creatures than you equal to the difference."
+      }
+    ],
+    "counterExamples": [
+      "{2}, {T}: ~ deals damage to each opponent who controls fewer artifacts than you equal to the difference.",
+      "{2}, {T}: ~ deals damage to each opponent who controls more artifacts than you equal to the number of artifacts you control.",
+      "{2}, {T}: ~ deals damage to each player who controls more artifacts than you equal to the difference."
+    ]
+  }
+]

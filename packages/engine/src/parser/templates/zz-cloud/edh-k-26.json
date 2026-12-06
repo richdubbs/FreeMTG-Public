@@ -1,0 +1,53 @@
+[
+  {
+    "id": "eff.edhk26.player.guessesManaValueGreater",
+    "kind": "effect",
+    "since": 26,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 202.3"
+    ],
+    "pattern": "{p:Player} guesses whether {o:Obj} 's mana value is greater than {q:Qty}",
+    "build": {
+      "op": "guess",
+      "chooser": {
+        "ref": "you"
+      },
+      "guesser": "$p",
+      "card": "$o",
+      "kinds": [
+        {
+          "filter": {
+            "manaValue": {
+              "op": ">",
+              "value": "$q"
+            }
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "needs": [
+      "op:guess"
+    ],
+    "consumes": [
+      "guesses"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ deals combat damage to a player, choose a card in your hand. Defending player guesses whether that card's mana value is greater than the number of artifacts you control. If they guessed wrong, you may cast it without paying its mana cost. If you don't cast a spell this way, investigate."
+      },
+      {
+        "text": "Whenever ~ attacks, choose a card in your hand. Target opponent guesses whether that card's mana value is greater than the number of creatures you control. If they guessed wrong, you may cast it without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, choose a card in your hand. Defending player guesses whether that card's mana value is less than the number of artifacts you control. If they guessed wrong, you may cast it without paying its mana cost.",
+      "Whenever ~ attacks, choose a card in your hand. Defending player guesses whether that card's power is greater than the number of artifacts you control. If they guessed wrong, you may cast it without paying its mana cost.",
+      "Whenever ~ attacks, choose a card in your hand. Defending player guesses the number of artifacts you control. If they guessed wrong, you may cast it without paying its mana cost.",
+      "Whenever ~ attacks, choose a card in your hand. You guess whether that card's mana value is greater than the number of artifacts you control. If you guessed wrong, you may cast it without paying its mana cost."
+    ]
+  }
+]

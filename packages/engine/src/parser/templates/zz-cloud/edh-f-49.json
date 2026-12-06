@@ -1,0 +1,102 @@
+[
+  {
+    "id": "eff.edhf49.sacrifice.aOrA.theirChoice.forEach",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.21a",
+      "CR 608.2d",
+      "CR 608.2e",
+      "CR 107.3"
+    ],
+    "pattern": "{p:Player} sacrifice[s] ( a | an ) {f:Filter} or ( a | an ) {h:Filter} of their choice for each {g:Filter}",
+    "build": {
+      "op": "sacrificeChoice",
+      "who": "$p",
+      "filter": {
+        "anyOf": [
+          "$f",
+          "$h"
+        ]
+      },
+      "count": {
+        "q": "count",
+        "of": {
+          "ref": "each",
+          "filter": "$g"
+        }
+      }
+    },
+    "subject": "player",
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "Each player sacrifices a Forest or a green permanent of their choice for each green permanent they control."
+      },
+      {
+        "text": "Each opponent sacrifices a Swamp or a black creature of their choice for each artifact you control."
+      }
+    ],
+    "counterExamples": [
+      "Each player sacrifices a Forest or a green permanent of your choice for each green permanent they control.",
+      "Each player sacrifices a Forest or two green permanents of their choice for each green permanent they control.",
+      "Each player sacrifices a Forest or a green permanent of their choice."
+    ]
+  },
+  {
+    "id": "eff.edhf49.whenever.dealtDamageBy.dies.thisTurn",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 603.7",
+      "CR 603.7c",
+      "CR 603.10a",
+      "CR 700.4",
+      "CR 120.1"
+    ],
+    "pattern": "whenever ( a | an ) {f:Filter} dealt damage by {o:Obj} dies this turn , {x:Effects}",
+    "build": {
+      "op": "delay",
+      "when": {
+        "at": "event",
+        "event": {
+          "ev": "zoneChange",
+          "subject": {
+            "anyOf": [
+              "$f"
+            ],
+            "dealtDamageByThisTurn": "$o"
+          },
+          "from": "battlefield",
+          "to": "graveyard"
+        }
+      },
+      "do": "$x",
+      "duration": {
+        "d": "endOfTurn"
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "whenever",
+      "this turn"
+    ],
+    "examples": [
+      {
+        "text": "Target creature gets +2/+0 until end of turn. Whenever a creature dealt damage by that creature dies this turn, you gain 1 life."
+      },
+      {
+        "text": "Target creature you control gains first strike until end of turn. Whenever a creature dealt damage by that creature dies this turn, draw a card."
+      }
+    ],
+    "counterExamples": [
+      "Target creature gets +2/+0 until end of turn. Whenever a creature dealt damage by that creature dies, you gain 1 life.",
+      "Target creature gets +2/+0 until end of turn. Whenever a creature dealt damage this turn dies this turn, you gain 1 life.",
+      "Target creature gets +2/+0 until end of turn. When a creature dealt damage by that creature dies this turn, you gain 1 life."
+    ]
+  }
+]

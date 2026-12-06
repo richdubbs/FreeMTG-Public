@@ -1,0 +1,129 @@
+[
+  {
+    "id": "eff.edhe82.manifest.oneOfThose.otherTopOrBottom",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.40a",
+      "CR 701.40e",
+      "CR 401.4",
+      "CR 608.2c",
+      "CR 701.20a"
+    ],
+    "pattern": "manifest one of {g:Seen} , then put the other on the top or bottom of your library",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": "$g",
+            "zone": "library"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "manifested"
+      },
+      {
+        "op": "action",
+        "action": "manifest",
+        "who": {
+          "ref": "you"
+        },
+        "subject": {
+          "ref": "bound",
+          "name": "manifested"
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": "$g",
+            "not": {
+              "is": {
+                "ref": "bound",
+                "name": "manifested"
+              }
+            },
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "library",
+          "endChosenBy": {
+            "ref": "you"
+          }
+        }
+      }
+    ],
+    "consumes": [
+      "other",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "Look at the top two cards of your library. Manifest one of those cards, then put the other on the top or bottom of your library."
+      },
+      {
+        "text": "When this creature enters, look at the top two cards of your library. Manifest one of those cards, then put the other on the top or bottom of your library."
+      }
+    ],
+    "counterExamples": [
+      "Look at the top two cards of your library. Manifest one of those cards, then put the other on the bottom of your library.",
+      "Look at the top two cards of your library. Manifest one of those cards, then put the other into your hand."
+    ]
+  },
+  {
+    "id": "eff.edhe82.wish.reveal.negatedType",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 400.11b",
+      "CR 701.20a",
+      "CR 712.8a"
+    ],
+    "pattern": "you may reveal ( a | an ) {f:NegCardDesc} you own from outside the game and put it into your hand",
+    "build": {
+      "op": "may",
+      "who": {
+        "ref": "you"
+      },
+      "do": [
+        {
+          "op": "fromOutside",
+          "who": {
+            "ref": "you"
+          },
+          "reveal": true,
+          "filter": "$f"
+        }
+      ]
+    },
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "You may reveal a nonland card you own from outside the game and put it into your hand."
+      },
+      {
+        "text": "You may reveal a nonartifact card you own from outside the game and put it into your hand. Draw a card."
+      }
+    ],
+    "counterExamples": [
+      "You may reveal a noncreature card you own from your graveyard and put it into your hand.",
+      "Reveal a noncreature card you own from outside the game and put it into your hand.",
+      "You may reveal a noncreature card you own from outside the game and put it onto the battlefield."
+    ]
+  }
+]

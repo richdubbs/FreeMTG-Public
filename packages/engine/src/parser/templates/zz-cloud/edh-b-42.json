@@ -1,0 +1,91 @@
+[
+  {
+    "id": "eff.edhb42.spells.playerCasts.thisTurn.costMore",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 601.2f",
+      "CR 118.7",
+      "CR 611.2a"
+    ],
+    "pattern": "spells {p:Player} cast[s] this turn cost {m:ManaCost} more to cast",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "effects": [
+        {
+          "s": "costMod",
+          "applies": {
+            "spells": {},
+            "caster": "$p"
+          },
+          "change": {
+            "kind": "increase",
+            "mana": "$m"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "more"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of each player's upkeep, spells that player casts this turn cost {3} more to cast."
+      },
+      {
+        "text": "Whenever an opponent draws a card, spells that player casts this turn cost {1} more to cast."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of each player's upkeep, spells that player casts this turn cost {3} less to cast.",
+      "At the beginning of each player's upkeep, spells that player casts cost {3} more to cast.",
+      "At the beginning of each player's upkeep, creature spells that player casts this turn cost {3} more to cast."
+    ]
+  },
+  {
+    "id": "eff.edhb42.player.mayDraw.additional",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 121.1",
+      "CR 504.1",
+      "CR 608.2d"
+    ],
+    "pattern": "{p:Player} may draw an additional card",
+    "build": {
+      "op": "may",
+      "who": "$p",
+      "do": [
+        {
+          "op": "draw",
+          "who": "$p",
+          "count": 1
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "additional"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of each opponent's draw step, that player may draw an additional card."
+      },
+      {
+        "text": "At the beginning of each player's draw step, that player may draw an additional card. If they do, they lose 1 life."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of each opponent's draw step, that player may draw two additional cards.",
+      "At the beginning of each opponent's upkeep, that player may discard a card.",
+      "At the beginning of each opponent's draw step, that player may draw an additional card if they control no lands."
+    ]
+  }
+]

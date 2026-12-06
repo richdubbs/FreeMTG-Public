@@ -1,0 +1,198 @@
+[
+ {
+  "id": "sta.edhh37.aslong.pump.color.grant.andHas",
+  "kind": "static",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 604.1",
+   "CR 613.1",
+   "CR 105.3",
+   "CR 113.3"
+  ],
+  "pattern": "as long as {c:Cond} , {o:Obj} gets {pt:PT} , is {col:Color} , has {a:Abilities} , and has {b:Abilities}",
+  "build": {
+   "kind": "static",
+   "condition": "$c",
+   "effects": [
+    {
+     "s": "continuous",
+     "affects": "$o",
+     "mods": [
+      {
+       "layer": 5,
+       "colors": {
+        "set": [
+         "$col"
+        ]
+       }
+      },
+      {
+       "layer": "7c",
+       "power": "$pt.p",
+       "toughness": "$pt.t"
+      },
+      {
+       "layer": 6,
+       "add": {
+        "$concat": [
+         "$a",
+         "$b"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "consumes": [
+   "as long as"
+  ],
+  "examples": [
+   {
+    "text": "As long as there are five or more cards in your graveyard, ~ gets +2/+2, is green, has reach, and has \"At the beginning of your upkeep, you lose 1 life.\""
+   },
+   {
+    "text": "As long as you control a Swamp, ~ gets +1/+0, is black, has menace, and has \"{1}{B}, {T}: Target player loses 1 life.\""
+   }
+  ],
+  "counterExamples": [
+   "As long as there are five or more cards in your graveyard, ~ gets +2/+2, is a Zombie, has reach, and has \"At the beginning of your upkeep, you lose 1 life.\"",
+   "As long as there are five or more cards in your graveyard, ~ gets +2/+2, is green, has reach, and loses \"At the beginning of your upkeep, you lose 1 life.\"",
+   "As long as there are five or more cards in your graveyard, ~ gets +2/+2, has reach, and has \"At the beginning of your upkeep, you lose 1 life.\""
+  ]
+ },
+ {
+  "id": "sta.edhh37.attached.pump.cantBeBlocked.unlessAttackingItsOwner",
+  "kind": "static",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 509.1b",
+   "CR 506.2",
+   "CR 108.3",
+   "CR 613.4c"
+  ],
+  "pattern": "enchanted creature gets {pt:PT} and can't be blocked unless it's attacking its owner or a permanent its owner controls",
+  "build": {
+   "kind": "static",
+   "effects": [
+    {
+     "s": "continuous",
+     "affects": {
+      "ref": "attachedTo"
+     },
+     "mods": [
+      {
+       "layer": "7c",
+       "power": "$pt.p",
+       "toughness": "$pt.t"
+      }
+     ]
+    },
+    {
+     "s": "restrict",
+     "subject": {
+      "ref": "attachedTo"
+     },
+     "mode": "cant",
+     "action": "beBlocked",
+     "when": {
+      "cond": "not",
+      "of": {
+       "cond": "exists",
+       "of": {
+        "ref": "each",
+        "filter": {
+         "is": {
+          "ref": "attachedTo"
+         },
+         "attacking": {
+          "defender": {
+           "ref": "ownerOf",
+           "object": {
+            "ref": "attachedTo"
+           }
+          },
+          "orPlaneswalker": true
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "consumes": [
+   "can't",
+   "unless",
+   "its"
+  ],
+  "examples": [
+   {
+    "text": "Enchanted creature gets +1/+1 and can't be blocked unless it's attacking its owner or a permanent its owner controls."
+   },
+   {
+    "text": "Enchant nonblue creature\nEnchanted creature gets +3/+0 and can't be blocked unless it's attacking its owner or a permanent its owner controls."
+   }
+  ],
+  "counterExamples": [
+   "Enchanted creature gets +1/+1 and can't be blocked unless it's attacking its controller or a permanent its controller controls.",
+   "Enchanted creature gets +1/+1 and can't be blocked if it's attacking its owner or a permanent its owner controls.",
+   "Enchanted creature gets +1/+1 and can't block unless it's attacking its owner or a permanent its owner controls."
+  ]
+ },
+ {
+  "id": "sta.edhh37.altCost.spendOnlyManaFrom.thisWay",
+  "kind": "static",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 118.9",
+   "CR 601.2f",
+   "CR 601.2h",
+   "CR 106.6"
+  ],
+  "pattern": "you may pay {m:ManaCost} rather than pay ~ 's mana cost . spend only mana produced by {f:Filter} to cast it this way",
+  "build": {
+   "kind": "static",
+   "zone": [
+    "stack"
+   ],
+   "effects": [
+    {
+     "s": "alternativeCost",
+     "cost": {
+      "mana": "$m"
+     },
+     "name": "alternativeSpendOnly"
+    },
+    {
+     "s": "rule",
+     "rule": "spendManaOnlyFrom",
+     "of": "$f",
+     "viaAlt": "alternativeSpendOnly"
+    }
+   ]
+  },
+  "consumes": [
+   "may",
+   "rather than",
+   "only",
+   "this way"
+  ],
+  "examples": [
+   {
+    "text": "You may pay {1}{U} rather than pay ~'s mana cost. Spend only mana produced by artifacts to cast it this way."
+   },
+   {
+    "text": "You may pay {B}{B} rather than pay ~'s mana cost. Spend only mana produced by snow lands to cast it this way."
+   }
+  ],
+  "counterExamples": [
+   "You may pay {1}{U} rather than pay ~'s mana cost. Spend only mana produced by artifacts to cast ~.",
+   "You may pay {1}{U} in addition to ~'s mana cost. Spend only mana produced by artifacts to cast it this way.",
+   "You may pay {1}{U} rather than pay ~'s mana cost. Spend only blue mana to cast it this way."
+  ]
+ }
+]

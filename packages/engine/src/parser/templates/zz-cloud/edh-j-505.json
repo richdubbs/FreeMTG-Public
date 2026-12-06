@@ -1,0 +1,46 @@
+[
+ {
+  "id": "sta.edhj505.rule.countsAsNamed",
+  "kind": "static",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 201.2",
+   "CR 201.3",
+   "CR 400.7"
+  ],
+  "pattern": "if ~ is in a graveyard , effects from spells named {nm:Name} count it as a card named {nm2:Name}",
+  "build": {
+   "kind": "static",
+   "effects": [
+    {
+     "s": "rule",
+     "rule": "countsAsNamed",
+     "asNamed": "$nm"
+    }
+   ]
+  },
+  "consumes": [
+   "if",
+   "graveyard",
+   "effects",
+   "spells",
+   "named",
+   "count",
+   "card"
+  ],
+  "examples": [
+   {
+    "text": "If ~ is in a graveyard, effects from spells named Test Surge count it as a card named Test Surge."
+   },
+   {
+    "text": "If ~ is in a graveyard, effects from spells named Test Bolt count it as a card named Test Bolt."
+   }
+  ],
+  "counterExamples": [
+   "If ~ is in a graveyard, effects from spells named Test Surge count it as a card named Test Bolt.",
+   "If ~ is in a graveyard, effects from abilities named Test Surge count it as a card named Test Surge.",
+   "If ~ is on the battlefield, effects from spells named Test Surge count it as a card named Test Surge."
+  ]
+ }
+]

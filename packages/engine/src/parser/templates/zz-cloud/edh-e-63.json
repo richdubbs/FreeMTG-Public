@@ -1,0 +1,140 @@
+[
+  {
+    "id": "eff.edhe63.exile.top.faceDown.perOpponent",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 406.3",
+      "CR 406.3a",
+      "CR 607.2a",
+      "CR 102.3",
+      "CR 608.2h"
+    ],
+    "pattern": "exile a card from the top of your library face down for each opponent you have",
+    "build": {
+      "op": "move",
+      "what": {
+        "ref": "topCards",
+        "player": {
+          "ref": "you"
+        },
+        "count": {
+          "q": "countPlayers",
+          "of": {
+            "ref": "each",
+            "who": "opponent"
+          }
+        }
+      },
+      "to": {
+        "zone": "exile",
+        "faceDown": true
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, exile a card from the top of your library face down for each opponent you have."
+      },
+      {
+        "text": "At the beginning of your end step, exile a card from the top of your library face down for each opponent you have."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, exile a card from the top of your library face up for each opponent you have.",
+      "Whenever ~ attacks, exile a card from the top of your library face down for each player.",
+      "Whenever ~ attacks, exile a card from the bottom of your library face down for each opponent you have."
+    ]
+  },
+  {
+    "id": "eff.edhe63.exile.them.fromYourGraveyard",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 603.2c",
+      "CR 701.13a",
+      "CR 608.2c",
+      "CR 400.7",
+      "CR 404.1"
+    ],
+    "pattern": "exile {o:Objs} from your graveyard",
+    "build": {
+      "op": "move",
+      "what": {
+        "ref": "each",
+        "filter": {
+          "is": "$o",
+          "zone": "graveyard",
+          "owner": "you"
+        }
+      },
+      "to": {
+        "zone": "exile"
+      }
+    },
+    "subject": "none",
+    "weak": 1,
+    "consumes": [
+      "exile"
+    ],
+    "examples": [
+      {
+        "text": "Whenever you discard one or more nonland cards, exile them from your graveyard."
+      },
+      {
+        "text": "Whenever you discard one or more creature cards, exile them from your graveyard."
+      }
+    ],
+    "counterExamples": [
+      "Whenever you discard one or more nonland cards, exile them from your hand.",
+      "Whenever an opponent discards one or more nonland cards, exile them from their graveyard.",
+      "Whenever you discard a nonland card, exile them from your graveyard."
+    ]
+  },
+  {
+    "id": "eff.edhe63.linked.theCards.ownersHand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 607.2a",
+      "CR 607.1",
+      "CR 400.7",
+      "CR 400.3"
+    ],
+    "pattern": "put the cards exiled with ( ~ | it ) into their owner 's hand",
+    "build": {
+      "op": "move",
+      "what": {
+        "ref": "linked",
+        "link": "exiled"
+      },
+      "to": {
+        "zone": "hand"
+      }
+    },
+    "subject": "none",
+    "priority": 1,
+    "consumes": [
+      "the"
+    ],
+    "examples": [
+      {
+        "text": "Whenever you discard one or more nonland cards, exile them from your graveyard.\nWhenever ~ attacks, put the cards exiled with ~ into their owner's hand."
+      },
+      {
+        "text": "Whenever you discard one or more nonland cards, exile them from your graveyard.\nWhenever ~ attacks, put the cards exiled with it into their owner's hand."
+      }
+    ],
+    "counterExamples": [
+      "Whenever you discard one or more nonland cards, exile them from your graveyard.\nWhenever ~ attacks, put the cards exiled with ~ into your hand.",
+      "Whenever ~ attacks, put the cards exiled with ~ into their owner's hand.",
+      "Whenever you discard one or more nonland cards, exile them from your graveyard.\nWhenever ~ attacks, put a card exiled with ~ into their owner's hand."
+    ]
+  }
+]

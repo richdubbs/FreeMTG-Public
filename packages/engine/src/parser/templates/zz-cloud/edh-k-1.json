@@ -1,0 +1,154 @@
+[
+  {
+    "id": "eff.edhk1.targetControllerRevealsRandom.damageBothMv",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.16a",
+      "CR 608.2c",
+      "CR 120.3",
+      "CR 202.3",
+      "CR 603.7c"
+    ],
+    "pattern": "~ deal[s] damage to {o:Obj} and that player equal to the revealed card 's mana value",
+    "build": [
+      {
+        "op": "damage",
+        "source": {
+          "ref": "self"
+        },
+        "to": "$o",
+        "amount": {
+          "q": "stat",
+          "stat": "manaValue",
+          "of": {
+            "ref": "bound",
+            "name": "picked"
+          }
+        },
+        "also": [
+          {
+            "to": {
+              "ref": "controllerOf",
+              "object": "$o"
+            },
+            "amount": {
+              "q": "stat",
+              "stat": "manaValue",
+              "of": {
+                "ref": "bound",
+                "name": "picked"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "at random",
+      "revealed",
+      "mana value"
+    ],
+    "examples": [
+      {
+        "text": "Target creature's controller reveals a card at random from their hand. This spell deals damage to that creature and that player equal to the revealed card's mana value."
+      },
+      {
+        "text": "Target attacking creature's controller reveals a card at random from their hand. This spell deals damage to that creature and that player equal to the revealed card's mana value."
+      }
+    ],
+    "counterExamples": [
+      "Target creature's controller reveals a card at random from their hand. This spell deals damage to that creature equal to the revealed card's mana value.",
+      "Target creature's controller reveals a card at random from their hand. This spell deals damage to that creature and each opponent equal to the revealed card's mana value.",
+      "Target creature's controller reveals a card at random from their hand. This spell deals damage to that creature and that player equal to the revealed card's power."
+    ]
+  },
+  {
+    "id": "eff.edhk1.ifChosenName.thatPlayerHand.otherwiseGraveyardDamage",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 701.20a",
+      "CR 120.3",
+      "CR 400.3"
+    ],
+    "pattern": "if that card has the chosen name , that player put[s] it into their hand . otherwise , they put it into their graveyard and ~ deal[s] {n:Qty} damage to them",
+    "build": [
+      {
+        "op": "if",
+        "cond": {
+          "cond": "matches",
+          "object": {
+            "ref": "bound",
+            "name": "picked"
+          },
+          "filter": {
+            "chosen": {
+              "link": "chosenCardName",
+              "quality": "cardName"
+            }
+          }
+        },
+        "then": [
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "picked"
+            },
+            "to": {
+              "zone": "hand"
+            }
+          }
+        ],
+        "else": [
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "picked"
+            },
+            "to": {
+              "zone": "graveyard"
+            }
+          },
+          {
+            "op": "damage",
+            "source": {
+              "ref": "self"
+            },
+            "to": {
+              "ref": "ownerOf",
+              "object": {
+                "ref": "bound",
+                "name": "picked"
+              }
+            },
+            "amount": "$n"
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "if",
+      "otherwise",
+      "chosen"
+    ],
+    "examples": [
+      {
+        "text": "{1}, {T}: Target player chooses a card name, then reveals the top card of their library. If that card has the chosen name, that player puts it into their hand. Otherwise, they put it into their graveyard and this artifact deals 2 damage to them."
+      },
+      {
+        "text": "{2}, {T}: Target opponent chooses a card name, then reveals the top card of their library. If that card has the chosen name, that player puts it into their hand. Otherwise, they put it into their graveyard and this artifact deals 3 damage to them."
+      }
+    ],
+    "counterExamples": [
+      "{1}, {T}: Target player chooses a card name, then reveals the top card of their library. If that card has the chosen name, that player puts it into their hand. Otherwise, they put it into their graveyard.",
+      "{1}, {T}: Target player chooses a card name, then reveals the top card of their library. If that card has the chosen name, that player puts it into their hand. Otherwise, they put it into their graveyard and this artifact deals 2 damage to you.",
+      "{1}, {T}: Target player chooses a card name, then reveals the top card of their library. If that card has the chosen name, that player puts it into their graveyard. Otherwise, they put it into their graveyard and this artifact deals 2 damage to them."
+    ]
+  }
+]

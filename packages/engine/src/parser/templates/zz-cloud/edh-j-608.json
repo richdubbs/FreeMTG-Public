@@ -1,0 +1,57 @@
+[
+  {
+    "id": "eff.edhj608.otherPlayers.cantPlayLandsCastFromOwnGraveyards.eot",
+    "kind": "effect",
+    "since": 608,
+    "status": "stable",
+    "cr": ["CR 305.1", "CR 601.3", "CR 404.1", "CR 611.2a", "CR 101.2"],
+    "pattern": "other players can't play lands or cast spells from their graveyards this turn",
+    "build": {
+      "op": "effect",
+      "duration": { "d": "endOfTurn" },
+      "effects": [
+        { "s": "restrict", "subject": { "ref": "each", "who": "opponent" }, "mode": "cant", "action": "playLand", "other": { "types": ["Land"], "zone": "graveyard", "owner": "you" }, "relativeToSubject": true },
+        { "s": "restrict", "subject": { "ref": "each", "who": "opponent" }, "mode": "cant", "action": "castFromZone", "other": { "owner": "you" }, "relativeToSubject": true }
+      ]
+    },
+    "subject": "none",
+    "consumes": ["can't", "other", "this turn"],
+    "examples": [
+      { "text": "Other players can't play lands or cast spells from their graveyards this turn." },
+      { "text": "Draw a card. Other players can't play lands or cast spells from their graveyards this turn." }
+    ],
+    "counterExamples": [
+      "Other players can't play lands or cast spells from their hands this turn.",
+      "Other players can't play lands or cast spells from their graveyards until your next turn.",
+      "Players can't play lands or cast spells from their graveyards this turn.",
+      "Other players can't cast spells from their graveyards this turn."
+    ]
+  },
+  {
+    "id": "eff.edhj608.you.mayPlayCardsFromOtherPlayersGraveyards.eot",
+    "kind": "effect",
+    "since": 608,
+    "status": "stable",
+    "cr": ["CR 305.1", "CR 601.3", "CR 404.1", "CR 400.3", "CR 611.2a"],
+    "pattern": "you may play lands and cast spells from other players' graveyards this turn as though those cards were in your graveyard",
+    "build": {
+      "op": "effect",
+      "duration": { "d": "endOfTurn" },
+      "effects": [
+        { "s": "permit", "who": { "ref": "you" }, "action": "play", "from": "graveyard", "anyGraveyard": true, "otherGraveyards": true }
+      ]
+    },
+    "subject": "none",
+    "consumes": ["may", "other", "this turn", "as though"],
+    "examples": [
+      { "text": "You may play lands and cast spells from other players' graveyards this turn as though those cards were in your graveyard." },
+      { "text": "Draw a card. You may play lands and cast spells from other players' graveyards this turn as though those cards were in your graveyard." }
+    ],
+    "counterExamples": [
+      "You may play lands and cast spells from other players' graveyards this turn.",
+      "You may play lands and cast spells from your graveyard this turn as though those cards were in your graveyard.",
+      "You may cast spells from other players' graveyards this turn as though those cards were in your graveyard.",
+      "You may play lands and cast spells from other players' graveyards until end of turn as though those cards were in your graveyard."
+    ]
+  }
+]

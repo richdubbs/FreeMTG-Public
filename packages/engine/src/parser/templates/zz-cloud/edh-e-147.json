@@ -1,0 +1,308 @@
+[
+  {
+    "id": "eff.edhe147.thisTurn.player.gainNone",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 611.2a",
+      "CR 119.3",
+      "CR 615.1"
+    ],
+    "pattern": "if {p:Player} would gain life this turn , that player gains no life instead",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "life",
+            "change": "gain",
+            "player": "$p"
+          },
+          "body": {
+            "b": "modify",
+            "amount": {
+              "set": 0
+            }
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "if",
+      "would",
+      "no",
+      "instead"
+    ],
+    "examples": [
+      {
+        "text": "~ deals 5 damage to target player or planeswalker. If that player or that planeswalker's controller would gain life this turn, that player gains no life instead."
+      },
+      {
+        "text": "~ deals 2 damage to target player or planeswalker. That damage can't be prevented. If that player or that planeswalker's controller would gain life this turn, that player gains no life instead."
+      }
+    ],
+    "counterExamples": [
+      "If you would gain life this turn, that player gains no life instead.",
+      "~ deals 5 damage to target player or planeswalker. If that player or that planeswalker's controller would lose life this turn, that player gains no life instead.",
+      "~ deals 5 damage to target player or planeswalker. If that player or that planeswalker's controller would gain life this turn, that player gains 2 life instead.",
+      "~ deals 5 damage to target player. If that player would gain life this turn, that player gains no life instead."
+    ]
+  },
+  {
+    "id": "eff.edhe147.sacrifice.theirChoice.attackedOrBlocked",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.21a",
+      "CR 508.1",
+      "CR 509.1",
+      "CR 109.1"
+    ],
+    "pattern": "{p:Player} sacrifice[s] {n:Qty} {f:Filter} of their choice that attacked or blocked this turn",
+    "build": {
+      "op": "sacrificeChoice",
+      "who": "$p",
+      "filter": {
+        "$merge": [
+          "$f",
+          {
+            "anyOf": [
+              {
+                "attackedThisTurn": true
+              },
+              {
+                "blockedThisTurn": true
+              }
+            ]
+          }
+        ]
+      },
+      "count": "$n"
+    },
+    "subject": "none",
+    "consumes": [
+      "of",
+      "or"
+    ],
+    "examples": [
+      {
+        "text": "Target opponent sacrifices a creature of their choice that attacked or blocked this turn."
+      },
+      {
+        "text": "Each opponent sacrifices two creatures of their choice that attacked or blocked this turn."
+      }
+    ],
+    "counterExamples": [
+      "Target opponent sacrifices a creature of their choice that attacked this turn.",
+      "Target opponent sacrifices a creature of their choice that attacked or was blocked this turn.",
+      "Target opponent sacrifices a creature of their choice that blocked or attacked this turn."
+    ]
+  },
+  {
+    "id": "eff.edhe147.sacrifice.ofThoseCreatures.attackedOrBlocked",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.21a",
+      "CR 608.2c",
+      "CR 508.1",
+      "CR 509.1"
+    ],
+    "pattern": "{p:Player} sacrifice[s] {n:Qty} of those creatures of their choice",
+    "build": {
+      "op": "sacrificeChoice",
+      "who": "$p",
+      "filter": {
+        "types": [
+          "Creature"
+        ],
+        "anyOf": [
+          {
+            "attackedThisTurn": true
+          },
+          {
+            "blockedThisTurn": true
+          }
+        ]
+      },
+      "count": "$n"
+    },
+    "subject": "none",
+    "consumes": [
+      "of"
+    ],
+    "examples": [
+      {
+        "text": "Target opponent sacrifices a creature of their choice that attacked or blocked this turn. If you control an Elf, that player sacrifices two of those creatures of their choice instead."
+      },
+      {
+        "text": "Target opponent sacrifices a creature of their choice that attacked or blocked this turn. If you control a Gideon planeswalker, that player sacrifices three of those creatures of their choice instead."
+      }
+    ],
+    "counterExamples": [
+      "Target opponent sacrifices a creature of their choice that attacked this turn. If you control an Elf, that player sacrifices two of those creatures of their choice instead.",
+      "If you control an Elf, that player sacrifices two of those permanents of their choice instead."
+    ]
+  },
+  {
+    "id": "rst.edhe147.cast.self.afterCombat",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 601.3",
+      "CR 101.2",
+      "CR 500.1",
+      "CR 505.1",
+      "CR 506.1"
+    ],
+    "pattern": "cast ~ only after combat",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack"
+      ],
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "self"
+          },
+          "mode": "onlyIf",
+          "action": "cast",
+          "when": {
+            "cond": "turnOf",
+            "whose": "any",
+            "step": [
+              "main2",
+              "end"
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "only"
+    ],
+    "examples": [
+      {
+        "text": "Cast Example Subject only after combat."
+      },
+      {
+        "text": "Cast Example Subject only after combat.\nExample Subject deals 6 damage to target creature."
+      }
+    ],
+    "counterExamples": [
+      "Cast Example Subject only before combat.",
+      "Cast Example Subject only during combat.\nExample Subject deals 6 damage to target creature.",
+      "Cast Example Subject only after the combat damage step."
+    ]
+  },
+  {
+    "id": "sta.edhe147.spell.cantSpendMana",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 601.2h",
+      "CR 106.6",
+      "CR 101.2",
+      "CR 702.51",
+      "CR 702.66"
+    ],
+    "pattern": "you can't spend mana to cast ~",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack"
+      ],
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "spendManaOnlyFrom"
+        }
+      ]
+    },
+    "consumes": [
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "You can't spend mana to cast Example Subject."
+      },
+      {
+        "text": "Example Subject has hexproof from green.\nYou can't spend mana to cast Example Subject."
+      }
+    ],
+    "counterExamples": [
+      "You can't spend mana to activate Example Subject.",
+      "You can't spend mana to cast spells.",
+      "You can't spend black mana to cast Example Subject."
+    ]
+  },
+  {
+    "id": "eff.edhe147.may.put.bf.tapped.ifCond",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 110.2",
+      "CR 614.1c"
+    ],
+    "pattern": "^ you may put {o:Obj} onto the battlefield tapped if {c:Cond}",
+    "build": {
+      "op": "if",
+      "cond": "$c",
+      "then": [
+        {
+          "op": "may",
+          "who": {
+            "ref": "you"
+          },
+          "do": [
+            {
+              "op": "move",
+              "what": "$o",
+              "to": {
+                "zone": "battlefield",
+                "controller": {
+                  "ref": "you"
+                },
+                "tapped": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "may",
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "Search your library for an artifact or land card and reveal it. You may put it onto the battlefield tapped if you control a Forest. Otherwise, put it into your hand. Then shuffle."
+      },
+      {
+        "text": "Search your library for a basic land card and reveal it. You may put that card onto the battlefield tapped if it's your turn. Otherwise, put that card into your hand. Then shuffle."
+      }
+    ],
+    "counterExamples": [
+      "Search your library for an artifact or land card and reveal it. You may put it onto the battlefield tapped unless you control a Forest. Otherwise, put it into your hand. Then shuffle.",
+      "Search your library for an artifact or land card and reveal it. You may put it onto the battlefield if you control a Forest. Otherwise, put it into your hand. Then shuffle.",
+      "Search your library for an artifact or land card and reveal it. You may put it into your hand tapped if you control a Forest. Otherwise, put it onto the battlefield. Then shuffle."
+    ]
+  }
+]

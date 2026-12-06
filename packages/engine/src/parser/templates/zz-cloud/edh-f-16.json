@@ -1,0 +1,635 @@
+[
+  {
+    "id": "eff.edhf16.eachPlayer.keepsUpTo.shufflesRest",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 101.4",
+      "CR 608.2d",
+      "CR 701.24a",
+      "CR 402.1"
+    ],
+    "pattern": "each player chooses up to {n:Qty} cards in their hand , then shuffles the rest into their library",
+    "build": {
+      "op": "forEach",
+      "over": {
+        "ref": "each",
+        "who": "player"
+      },
+      "as": "keeper",
+      "do": [
+        {
+          "op": "chooseObjects",
+          "who": {
+            "ref": "iterating"
+          },
+          "from": {
+            "ref": "each",
+            "filter": {
+              "zone": "hand",
+              "owner": {
+                "ref": "iterating"
+              }
+            }
+          },
+          "min": 0,
+          "max": "$n",
+          "as": "kept"
+        },
+        {
+          "op": "move",
+          "what": {
+            "ref": "each",
+            "filter": {
+              "zone": "hand",
+              "owner": {
+                "ref": "iterating"
+              },
+              "not": {
+                "is": {
+                  "ref": "bound",
+                  "name": "kept"
+                }
+              }
+            }
+          },
+          "to": {
+            "zone": "library"
+          }
+        },
+        {
+          "op": "shuffle",
+          "who": {
+            "ref": "iterating"
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "up to",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "Each player chooses up to three cards in their hand, then shuffles the rest into their library."
+      },
+      {
+        "text": "When ~ enters, each player chooses up to two cards in their hand, then shuffles the rest into their library."
+      }
+    ],
+    "counterExamples": [
+      "Each player chooses three cards in their hand, then shuffles the rest into their library.",
+      "Each player chooses up to three cards in their hand, then discards the rest.",
+      "Each opponent chooses up to three cards in their hand, then shuffles the rest into their library."
+    ]
+  },
+  {
+    "id": "eff.edhf16.revealTop.eachToHandUnlessOpponentPaysLife.exileRest",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 118.12",
+      "CR 119.4",
+      "CR 101.4",
+      "CR 406.1"
+    ],
+    "pattern": "reveal the top {n:Qty} cards of your library . for each of those cards , put that card into your hand unless any opponent pays {m:Qty} life . then exile the rest",
+    "build": [
+      {
+        "op": "reveal",
+        "who": {
+          "ref": "you"
+        },
+        "what": {
+          "ref": "topCards",
+          "player": {
+            "ref": "you"
+          },
+          "count": "$n"
+        },
+        "as": "revealed"
+      },
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "revealed"
+            },
+            "zone": "library"
+          }
+        },
+        "as": "eachRevealed",
+        "do": [
+          {
+            "op": "pay",
+            "who": {
+              "ref": "each",
+              "who": "opponent"
+            },
+            "cost": {
+              "other": [
+                {
+                  "kind": "payLife",
+                  "amount": "$m"
+                }
+              ]
+            },
+            "else": [
+              {
+                "op": "move",
+                "what": {
+                  "ref": "bound",
+                  "name": "eachRevealed"
+                },
+                "to": {
+                  "zone": "hand"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "revealed"
+            },
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "exile"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "unless",
+      "any opponent",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "Reveal the top two cards of your library. For each of those cards, put that card into your hand unless any opponent pays 2 life. Then exile the rest."
+      },
+      {
+        "text": "When ~ enters, reveal the top four cards of your library. For each of those cards, put that card into your hand unless any opponent pays 5 life. Then exile the rest."
+      }
+    ],
+    "counterExamples": [
+      "Reveal the top two cards of your library. For each of those cards, put that card into your hand unless any opponent pays 2 life.",
+      "Reveal the top two cards of your library. For each of those cards, put that card into your hand unless you pay 2 life. Then exile the rest.",
+      "Reveal the top two cards of your library. For each of those cards, put that card into your graveyard unless any opponent pays 2 life. Then exile the rest."
+    ]
+  },
+  {
+    "id": "eff.edhf16.opponentHandOnLibrary.searchThatMany.theirHand.shuffle",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 401.4",
+      "CR 701.23a",
+      "CR 400.3",
+      "CR 701.24a",
+      "CR 608.2c"
+    ],
+    "pattern": "target opponent puts the cards from their hand on top of their library . search that player 's library for that many cards . the player puts those cards into their hand , then shuffles",
+    "build": [
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": {
+              "ref": "target",
+              "id": "",
+              "$target": {
+                "kind": "player",
+                "players": {
+                  "who": "opponent"
+                },
+                "min": 1,
+                "max": 1,
+                "text": "target opponent"
+              }
+            }
+          }
+        },
+        "to": {
+          "zone": "library",
+          "position": "top"
+        },
+        "as": "putBack"
+      },
+      {
+        "op": "search",
+        "who": {
+          "ref": "you"
+        },
+        "zone": "library",
+        "owner": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "player",
+            "players": {
+              "who": "opponent"
+            },
+            "min": 1,
+            "max": 1,
+            "text": "target opponent"
+          }
+        },
+        "filter": {},
+        "min": {
+          "q": "resultCount",
+          "step": "putBack",
+          "which": {}
+        },
+        "max": {
+          "q": "resultCount",
+          "step": "putBack",
+          "which": {}
+        },
+        "as": "found"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "found"
+        },
+        "to": {
+          "zone": "hand"
+        }
+      },
+      {
+        "op": "shuffle",
+        "who": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "player",
+            "players": {
+              "who": "opponent"
+            },
+            "min": 1,
+            "max": 1,
+            "text": "target opponent"
+          }
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "that many",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, target opponent puts the cards from their hand on top of their library. Search that player's library for that many cards. The player puts those cards into their hand, then shuffles."
+      },
+      {
+        "text": "{4}, {T}: Target opponent puts the cards from their hand on top of their library. Search that player's library for that many cards. The player puts those cards into their hand, then shuffles."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, target opponent puts the cards from their hand on top of their library. Search that player's library for that many cards.",
+      "When ~ enters, target opponent puts the cards from their hand on the bottom of their library. Search that player's library for that many cards. The player puts those cards into their hand, then shuffles.",
+      "When ~ enters, target opponent puts the cards from their hand on top of their library. Search your library for that many cards. The player puts those cards into their hand, then shuffles."
+    ]
+  },
+  {
+    "id": "eff.edhf16.revealLibrary.opponentChoosesThreeKinds.hand.shuffle",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 701.24a",
+      "CR 205.2a"
+    ],
+    "pattern": "reveal the cards in your library . an opponent chooses from among them a creature card , a land card , and a noncreature , nonland card . you put the chosen cards into your hand . then shuffle",
+    "build": [
+      {
+        "op": "reveal",
+        "who": {
+          "ref": "you"
+        },
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "library",
+            "owner": "you"
+          }
+        }
+      },
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "opponent",
+        "as": "chosenPlayer"
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "bound",
+          "name": "chosenPlayer"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "zone": "library",
+            "owner": "you",
+            "types": [
+              "Creature"
+            ]
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "chosenCreature"
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "bound",
+          "name": "chosenPlayer"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "zone": "library",
+            "owner": "you",
+            "types": [
+              "Land"
+            ]
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "chosenLand"
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "bound",
+          "name": "chosenPlayer"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "zone": "library",
+            "owner": "you",
+            "notTypes": [
+              "Creature",
+              "Land"
+            ]
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "chosenOther"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "union",
+          "of": [
+            {
+              "ref": "bound",
+              "name": "chosenCreature"
+            },
+            {
+              "ref": "bound",
+              "name": "chosenLand"
+            },
+            {
+              "ref": "bound",
+              "name": "chosenOther"
+            }
+          ]
+        },
+        "to": {
+          "zone": "hand"
+        }
+      },
+      {
+        "op": "shuffle",
+        "who": {
+          "ref": "you"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "then",
+      "chosen"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, reveal the cards in your library. An opponent chooses from among them a creature card, a land card, and a noncreature, nonland card. You put the chosen cards into your hand. Then shuffle."
+      },
+      {
+        "text": "{6}, {T}: Reveal the cards in your library. An opponent chooses from among them a creature card, a land card, and a noncreature, nonland card. You put the chosen cards into your hand. Then shuffle."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, reveal the cards in your library. An opponent chooses from among them a creature card, a land card, and a noncreature, nonland card. Then shuffle.",
+      "When ~ enters, reveal the cards in your library. You choose from among them a creature card, a land card, and a noncreature, nonland card. You put the chosen cards into your hand. Then shuffle.",
+      "When ~ enters, reveal the cards in your library. An opponent chooses from among them a creature card, a land card, and a noncreature, nonland card. You put the chosen cards onto the battlefield. Then shuffle."
+    ]
+  },
+  {
+    "id": "eff.edhf16.discardAnyNumber.targetReveals.chooseThatManyNonland.discards",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.9a",
+      "CR 701.20a",
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 402.3"
+    ],
+    "pattern": "discard any number of cards . target player reveals their hand , then you choose a nonland card from it for each card discarded this way . that player discards those cards",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": "you"
+          }
+        },
+        "min": 0,
+        "max": "any",
+        "as": "toDiscard"
+      },
+      {
+        "op": "discard",
+        "who": {
+          "ref": "you"
+        },
+        "count": {
+          "q": "count",
+          "of": {
+            "ref": "bound",
+            "name": "toDiscard"
+          }
+        },
+        "filter": {
+          "is": {
+            "ref": "bound",
+            "name": "toDiscard"
+          }
+        },
+        "as": "discarded"
+      },
+      {
+        "op": "reveal",
+        "who": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "player",
+            "players": {
+              "who": "any"
+            },
+            "min": 1,
+            "max": 1,
+            "text": "target player"
+          }
+        },
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": {
+              "ref": "target",
+              "id": "",
+              "$target": {
+                "kind": "player",
+                "players": {
+                  "who": "any"
+                },
+                "min": 1,
+                "max": 1,
+                "text": "target player"
+              }
+            }
+          }
+        }
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": {
+              "ref": "target",
+              "id": "",
+              "$target": {
+                "kind": "player",
+                "players": {
+                  "who": "any"
+                },
+                "min": 1,
+                "max": 1,
+                "text": "target player"
+              }
+            },
+            "notTypes": [
+              "Land"
+            ]
+          }
+        },
+        "min": {
+          "q": "resultCount",
+          "step": "discarded"
+        },
+        "max": {
+          "q": "resultCount",
+          "step": "discarded"
+        },
+        "as": "picked"
+      },
+      {
+        "op": "discard",
+        "who": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "player",
+            "players": {
+              "who": "any"
+            },
+            "min": 1,
+            "max": 1,
+            "text": "target player"
+          }
+        },
+        "count": {
+          "q": "count",
+          "of": {
+            "ref": "bound",
+            "name": "picked"
+          }
+        },
+        "filter": {
+          "is": {
+            "ref": "bound",
+            "name": "picked"
+          }
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "any number",
+      "then",
+      "each",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, discard any number of cards. Target player reveals their hand, then you choose a nonland card from it for each card discarded this way. That player discards those cards."
+      },
+      {
+        "text": "{2}, {T}: Discard any number of cards. Target player reveals their hand, then you choose a nonland card from it for each card discarded this way. That player discards those cards."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, discard any number of cards. Target player reveals their hand, then you choose a nonland card from it for each card discarded this way.",
+      "When ~ enters, discard two cards. Target player reveals their hand, then you choose a nonland card from it for each card discarded this way. That player discards those cards.",
+      "When ~ enters, discard any number of cards. Target player reveals their hand, then you choose a nonland card from it for each card discarded this way. That player exiles those cards."
+    ]
+  }
+]

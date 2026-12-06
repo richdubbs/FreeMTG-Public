@@ -1,0 +1,3 @@
+[
+{"card":"Lava Burst","expect":"full","verified":"edh-h-69 review, by hand against the Oracle text and the rules: Lava Burst deals X damage to any target; to a creature that damage can't be prevented and can't be dealt to another permanent or player instead, to a player it is dealt as usual (CR 615.12, 614.9, 120.3, 107.3) (eff.edhh69.selfDealsDamage.fixedOnCreature).","faces":[{"abilities":[{"effect":{"steps":[{"amount":{"q":"X"},"fixedOnCreature":true,"op":"damage","source":{"ref":"self"},"to":{"id":"t0","ref":"target"}}],"targets":[{"id":"t0","kind":"anyTarget","max":1,"min":1}]},"kind":"spell"}]}]}
+]

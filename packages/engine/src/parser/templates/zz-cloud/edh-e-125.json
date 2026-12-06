@@ -1,0 +1,149 @@
+[
+  {
+    "id": "eff.edhe125.eachPlayerWhoDiscardedGreatestMv.loses",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.9a",
+      "CR 608.2c",
+      "CR 608.2h",
+      "CR 202.3",
+      "CR 119.3"
+    ],
+    "pattern": "each player who discarded ( a | an ) card with the greatest mana value among {f:Filter} lose[s] life equal to that mana value",
+    "build": {
+      "op": "forEach",
+      "over": {
+        "ref": "each",
+        "who": "player"
+      },
+      "as": "each",
+      "do": [
+        {
+          "op": "if",
+          "cond": {
+            "cond": "compare",
+            "left": {
+              "q": "stat",
+              "stat": "manaValue",
+              "agg": "max",
+              "of": {
+                "ref": "each",
+                "filter": {
+                  "$merge": [
+                    "$f",
+                    {
+                      "owner": {
+                        "ref": "bound",
+                        "name": "each"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "op": "==",
+            "right": {
+              "q": "stat",
+              "stat": "manaValue",
+              "agg": "max",
+              "of": {
+                "ref": "each",
+                "filter": "$f"
+              }
+            }
+          },
+          "then": [
+            {
+              "op": "loseLife",
+              "who": {
+                "ref": "bound",
+                "name": "each"
+              },
+              "amount": {
+                "q": "stat",
+                "stat": "manaValue",
+                "agg": "max",
+                "of": {
+                  "ref": "each",
+                  "filter": "$f"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "Each opponent discards a card. Each player who discarded a card with the greatest mana value among cards discarded this way loses life equal to that mana value."
+      },
+      {
+        "text": "Each player discards a card. Each player who discarded a card with the greatest mana value among cards discarded this way loses life equal to that mana value."
+      }
+    ],
+    "counterExamples": [
+      "Each opponent discards a card. Each player who discarded a card with the least mana value among cards discarded this way loses life equal to that mana value.",
+      "Each opponent discards a card. Each player who discarded a card with the greatest mana value among cards discarded this turn loses life equal to that mana value."
+    ]
+  },
+  {
+    "id": "eff.edhe125.eachOpponentWhoDiscardedSharing.loses",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.9a",
+      "CR 205.2a",
+      "CR 608.2c",
+      "CR 608.2h",
+      "CR 119.3"
+    ],
+    "pattern": "each opponent who discarded {c:SharesTypeWithYourDiscard} lose[s] {l:Qty} life",
+    "build": {
+      "op": "forEach",
+      "over": {
+        "ref": "each",
+        "who": "opponent"
+      },
+      "as": "each",
+      "do": [
+        {
+          "op": "if",
+          "cond": "$c",
+          "then": [
+            {
+              "op": "loseLife",
+              "who": {
+                "ref": "bound",
+                "name": "each"
+              },
+              "amount": "$l"
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "Each player discards a card. Each opponent who discarded a card that shares a card type with the card you discarded loses 3 life."
+      },
+      {
+        "text": "Each player discards a card. Each opponent who discarded a card that shares a card type with the card you discarded loses 2 life."
+      }
+    ],
+    "counterExamples": [
+      "Each player discards a card. Each opponent who discarded a card that shares a color with the card you discarded loses 3 life.",
+      "Each player discards a card. Each opponent who discarded a card that shares a card type with the card an opponent discarded loses 3 life."
+    ]
+  }
+]

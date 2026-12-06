@@ -1,0 +1,4 @@
+# edh-j-7 (Commander effort, worker J7; test/cloud/edh-j-7, golden edh-j-7-review.json): play a card exiled with ~, divided prevention with a counted amount, the next damage of a source of your choice dealt as it would be and dealt back, a land named Moon
+Voltaic Visionary // Volt-Charged Berserker
+Serra's Hymn
+Princess Yue

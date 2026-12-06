@@ -1,0 +1,94 @@
+[
+  {
+    "id": "eff.edhj106.opponentMay.gainControl.yourChoice",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 611.2a",
+      "CR 613.1b",
+      "CR 608.2d",
+      "CR 102.1"
+    ],
+    "pattern": "an opponent may gain control of ( a | an ) {f:Filter} you control of their choice {d:Dur}",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "opponent",
+        "as": "takerOpp"
+      },
+      {
+        "op": "may",
+        "who": {
+          "ref": "bound",
+          "name": "takerOpp"
+        },
+        "do": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "bound",
+              "name": "takerOpp"
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "anyOf": [
+                  "$f"
+                ],
+                "controller": "you"
+              }
+            },
+            "min": 1,
+            "max": 1,
+            "as": "takenPick"
+          },
+          {
+            "op": "effect",
+            "duration": "$d",
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": {
+                  "ref": "bound",
+                  "name": "takenPick"
+                },
+                "mods": [
+                  {
+                    "layer": 2,
+                    "controller": {
+                      "ref": "bound",
+                      "name": "takerOpp"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "opponent",
+      "may",
+      "choice"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, an opponent may gain control of a creature you control of their choice for as long as ~ remains on the battlefield."
+      },
+      {
+        "text": "{T}: An opponent may gain control of an artifact you control of their choice until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your upkeep, an opponent gains control of a creature you control of their choice for as long as ~ remains on the battlefield.",
+      "At the beginning of your upkeep, an opponent may gain control of a creature you control of your choice for as long as ~ remains on the battlefield.",
+      "At the beginning of your upkeep, an opponent may gain control of a creature you control for as long as ~ remains on the battlefield."
+    ]
+  }
+]

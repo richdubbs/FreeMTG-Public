@@ -1,0 +1,42 @@
+[
+  {
+    "id": "eff.edhe69.endOfCombat.thisTurnsNext",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 603.7",
+      "CR 603.7a",
+      "CR 511.1"
+    ],
+    "pattern": "at this turn 's next end of combat , {e:Effects}",
+    "build": {
+      "op": "delay",
+      "when": {
+        "at": "endOfCombat"
+      },
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "once": true,
+      "do": "$e"
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "Draw a card. At this turn's next end of combat, draw two cards."
+      },
+      {
+        "text": "You gain 2 life. At this turn's next end of combat, you gain 3 life."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of combat, draw a card.",
+      "At end of turn, draw a card.",
+      "At the end of next turn's combat, draw a card."
+    ],
+    "consumes": [
+      "next"
+    ]
+  }
+]

@@ -1,0 +1,44 @@
+[
+ {
+  "id": "eff.edhj334.putOfEachKind.eitherOfThose",
+  "kind": "effect",
+  "since": 8,
+  "status": "stable",
+  "cr": [
+   "CR 122.1",
+   "CR 122.6",
+   "CR 608.2d"
+  ],
+  "pattern": "for each kind of counter among {o:Objs} , put a counter of that kind on either of {t:Objs}",
+  "build": {
+   "op": "action",
+   "action": "putOfEachKind",
+   "subject": "$o",
+   "onto": "$t",
+   "who": {
+    "ref": "you"
+   },
+   "arg": "kind"
+  },
+  "subject": "none",
+  "consumes": [
+   "each",
+   "either",
+   "kind"
+  ],
+  "counterExamples": [
+   "Create two 1/1 blue Ape creature tokens. Then for each kind of counter among artifacts you control, put two counters of that kind on either of those tokens.",
+   "Create two 1/1 blue Ape creature tokens. Then for each kind of counter among artifacts you control, you may put a counter of that kind on either of those tokens.",
+   "Create two 1/1 blue Ape creature tokens. Then for each counter among artifacts you control, put a counter of that kind on either of those tokens.",
+   "Create two 1/1 blue Ape creature tokens. Then for each kind of counter among artifacts you control, put a counter of that kind on each of those tokens."
+  ],
+  "examples": [
+   {
+    "text": "Create two 2/2 green Ape creature tokens. Then for each kind of counter among artifacts you control, put a counter of that kind on either of those tokens."
+   },
+   {
+    "text": "Create two 1/1 white Cat creature tokens. Then for each kind of counter among permanents you control, put a counter of that kind on either of those tokens."
+   }
+  ]
+ }
+]

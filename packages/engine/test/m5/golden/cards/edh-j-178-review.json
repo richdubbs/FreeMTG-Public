@@ -1,0 +1,3 @@
+[
+{"card":"Grip of Chaos","expect":"full","verified":"edh-j-178, by hand against the Oracle text (no rulings available; CR 405.1, 603.4, 115.7, 115.9a, 608.2d cites unverified): the trigger is any spell or ability put onto the stack, whoever controls it, with exactly one target as announced; the effect makes the stack object reselect its target at random among its legal targets (its current one included); templates trg.edhj178.stackPut.singleTarget, eff.edhj178.reselectItsTargetAtRandom.","faces":[{"abilities":[{"effect":{"steps":[{"op":"chooseNewTargets","random":true,"what":{"ref":"event","role":"spell"},"who":{"ref":"you"}}],"targets":[]},"kind":"triggered","trigger":{"on":[{"ev":"stackPut","spell":{"targetCount":{"op":"==","value":1}}}]}}]}]}
+]

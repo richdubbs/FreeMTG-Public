@@ -1,0 +1,104 @@
+[
+  {
+    "id": "eff.edhj506.playOneOutside.thisTurn",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 400.11",
+      "CR 400.11a",
+      "CR 400.11b",
+      "CR 305.1",
+      "CR 601.3",
+      "CR 611.2a"
+    ],
+    "pattern": "you may play a card you own from outside the game this turn",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "play",
+          "from": "graveyard",
+          "alsoOutside": true,
+          "outsideOnly": true,
+          "single": true
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "this turn"
+    ],
+    "examples": [
+      {
+        "text": "When this creature enters, you may play a card you own from outside the game this turn."
+      },
+      {
+        "text": "Whenever this creature attacks, you may play a card you own from outside the game this turn."
+      }
+    ],
+    "counterExamples": [
+      "You may play a card from outside the game this turn.",
+      "You may play a card you own from your graveyard this turn.",
+      "You may play a card you own from outside the game.",
+      "You may cast a card you own from outside the game this turn."
+    ]
+  },
+  {
+    "id": "eff.edhj506.copy.forEach.abilityCouldTarget",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 707.10",
+      "CR 707.10c",
+      "CR 115.1",
+      "CR 115.9c",
+      "CR 603.2"
+    ],
+    "pattern": "copy {o:Obj} for each {f:Filter} that ( the ability | ability ) could target",
+    "build": {
+      "op": "copy",
+      "what": "$o",
+      "result": "spell",
+      "who": {
+        "ref": "you"
+      },
+      "retargetEach": {
+        "ref": "each",
+        "filter": "$f"
+      }
+    },
+    "consumes": [
+      "each",
+      "each other",
+      "other",
+      "could"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ becomes the target of an ability that targets only it, copy that ability for each other creature you control that ability could target. Each copy targets a different one of those creatures."
+      },
+      {
+        "text": "Whenever ~ becomes the target of an ability that targets only it, you may pay {2}. If you do, copy that ability for each other creature you control that ability could target. Each copy targets a different one of those creatures."
+      },
+      {
+        "text": "Whenever ~ becomes the target of an ability that targets only it, copy that ability for each other creature you control that the ability could target. Each copy targets a different one of those creatures."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ becomes the target of an ability that targets only it, copy that ability for each other creature you control that ability could target.",
+      "Whenever ~ becomes the target of an ability that targets only it, copy that ability for each other creature you control that you could target. Each copy targets a different one of those creatures.",
+      "Whenever ~ becomes the target of an ability that targets only it, copy that ability for each other creature you control that ability could target. Each copy targets one of those creatures."
+    ]
+  }
+]

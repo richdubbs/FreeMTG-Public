@@ -1,0 +1,304 @@
+[
+ {
+  "id": "eff.edhe148.changeTarget.onlyOne.toAnother",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 115.7",
+   "CR 115.7a",
+   "CR 115.9a",
+   "CR 608.2b"
+  ],
+  "pattern": "if {o:Obj} has only one target and that target is ( a | an ) {f:Filter} , change that spell 's target to another {g:Filter}",
+  "build": {
+   "op": "changeTarget",
+   "who": {
+    "ref": "you"
+   },
+   "what": "$o",
+   "onlyTarget": {
+    "ref": "each",
+    "filter": "$f"
+   },
+   "newTarget": {
+    "ref": "each",
+    "filter": "$g"
+   }
+  },
+  "subject": "none",
+  "consumes": [
+   "if",
+   "only",
+   "another"
+  ],
+  "examples": [
+   {
+    "text": "If target instant spell has only one target and that target is a land, change that spell's target to another land."
+   },
+   {
+    "text": "If target spell has only one target and that target is a nonland permanent, change that spell's target to another nonland permanent."
+   }
+  ],
+  "counterExamples": [
+   "If target spell has two targets and that target is a creature, change that spell's target to another creature.",
+   "If target spell has only one target and that target is a creature, change that spell's target to a creature.",
+   "If target spell has only one target and that target is a creature, change the targets of that spell to another creature."
+  ]
+ },
+ {
+  "id": "eff.edhe148.changeTarget.onlyOne.self.toAnother",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 115.7",
+   "CR 115.7a",
+   "CR 115.9a",
+   "CR 608.2b"
+  ],
+  "pattern": "if {o:Obj} has only one target and that target is ~ , change that spell 's target to another {g:Filter}",
+  "build": {
+   "op": "changeTarget",
+   "who": {
+    "ref": "you"
+   },
+   "what": "$o",
+   "onlyTarget": {
+    "ref": "self"
+   },
+   "newTarget": {
+    "ref": "each",
+    "filter": "$g"
+   }
+  },
+  "subject": "none",
+  "consumes": [
+   "if",
+   "only",
+   "another"
+  ],
+  "examples": [
+   {
+    "text": "If target sorcery spell has only one target and that target is this spell, change that spell's target to another creature."
+   },
+   {
+    "text": "If target instant spell has only one target and that target is this spell, change that spell's target to another artifact."
+   }
+  ],
+  "counterExamples": [
+   "If target spell has only one target and that target is this spell, change that spell's target to this spell.",
+   "If target spell has two targets and that target is this spell, change that spell's target to another creature."
+  ]
+ },
+ {
+  "id": "eff.edhe148.changeTarget.newTargetIsPlayer",
+  "kind": "rider",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 115.7",
+   "CR 115.7a",
+   "CR 115.9c"
+  ],
+  "pattern": "the new target must be a player",
+  "build": {
+   "$patchPrevious": {
+    "@into": true,
+    "newTarget": {
+     "ref": "each",
+     "who": "player"
+    }
+   }
+  },
+  "attachTo": "changeTarget",
+  "consumes": [
+   "must"
+  ],
+  "examples": [
+   {
+    "text": "Change the target of target instant spell that targets only a player. The new target must be a player."
+   },
+   {
+    "text": "Change the target of target sorcery spell that targets only a player. The new target must be a player."
+   }
+  ],
+  "counterExamples": [
+   "The new target must be a player.",
+   "Change the target of target spell that targets only a player. The new target must be a creature."
+  ]
+ },
+ {
+  "id": "sta.edhe148.opponents.mustChooseFlagbearer",
+  "kind": "static",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 601.2c",
+   "CR 602.2b",
+   "CR 115.1",
+   "CR 603.3d"
+  ],
+  "pattern": "while an opponent is choosing targets as part of casting a spell they control or activating an ability they control , that player must choose at least one flagbearer on the battlefield if able",
+  "build": {
+   "kind": "static",
+   "effects": [
+    {
+     "s": "rule",
+     "rule": "mustTargetOf",
+     "player": {
+      "ref": "each",
+      "who": "opponent"
+     },
+     "of": {
+      "zone": "battlefield",
+      "subtypes": [
+       "Flagbearer"
+      ]
+     }
+    }
+   ]
+  },
+  "consumes": [
+   "if",
+   "while",
+   "must",
+   "at least",
+   "if able"
+  ],
+  "examples": [
+   {
+    "text": "While an opponent is choosing targets as part of casting a spell they control or activating an ability they control, that player must choose at least one Flagbearer on the battlefield if able. (This is a rule about choosing targets.)"
+   },
+   {
+    "text": "While an opponent is choosing targets as part of casting a spell they control or activating an ability they control, that player must choose at least one Flagbearer on the battlefield if able. (It binds only spells and activated abilities.)"
+   }
+  ],
+  "counterExamples": [
+   "While an opponent is choosing targets as part of casting a spell they control, that player must choose at least one Flagbearer on the battlefield if able.",
+   "While an opponent is choosing targets as part of casting a spell they control or activating an ability they control, that player must choose at least one creature on the battlefield if able.",
+   "While you are choosing targets as part of casting a spell you control or activating an ability you control, you must choose at least one Flagbearer on the battlefield if able."
+  ]
+ },
+ {
+  "id": "rid.edhe148.unlessDamage.thenTapSelf",
+  "kind": "rider",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 608.2c",
+   "CR 118.12",
+   "CR 120.1",
+   "CR 701.26a"
+  ],
+  "pattern": "if ( ~ | it ) deals damage to you this way , tap ( it | ~ )",
+  "build": {
+   "$patchPrevious": {
+    "@require": {
+     "otherwise": null,
+     "else.0.op": "damage",
+     "else.0.source.ref": "self",
+     "else.0.to.ref": "you",
+     "else.1": null,
+     "else.0.as": null,
+     "else.0.guard": null,
+     "else.0.also": null,
+     "else.0.divided": null,
+     "else.0.unpreventable": null,
+     "else.0.excessToController": null,
+     "else.0.prevent": null,
+     "else.0.orPlaneswalker": null,
+     "else.0.perSource": null
+    },
+    "else": [
+     {
+      "op": "damage",
+      "source": "@previous.else.0.source",
+      "to": "@previous.else.0.to",
+      "amount": "@previous.else.0.amount",
+      "as": "edhe148Damage"
+     },
+     {
+      "op": "tap",
+      "what": {
+       "ref": "self"
+      },
+      "guard": {
+       "cond": "did",
+       "step": "edhe148Damage"
+      }
+     }
+    ]
+   }
+  },
+  "attachTo": "pay",
+  "consumes": [
+   "if",
+   "this way"
+  ],
+  "examples": [
+   {
+    "text": "At the beginning of your upkeep, ~ deals 2 damage to you unless you discard a card. If it deals damage to you this way, tap it."
+   },
+   {
+    "text": "At the beginning of your upkeep, ~ deals 4 damage to you unless you sacrifice a land. If ~ deals damage to you this way, tap ~."
+   }
+  ],
+  "counterExamples": [
+   "At the beginning of your upkeep, ~ deals 3 damage to you unless you discard a card. If it deals damage to you this way, untap it.",
+   "At the beginning of your upkeep, ~ deals 3 damage to target player unless you discard a card. If it deals damage to that player this way, tap it.",
+   "Draw a card. If ~ deals damage to you this way, tap it."
+  ]
+ },
+ {
+  "id": "eff.edhe148.chooseNewTargets.anyNumberOfOthers",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 115.7",
+   "CR 115.7d",
+   "CR 115.5"
+  ],
+  "pattern": "you may choose new targets for any number of other spells and/or abilities",
+  "build": {
+   "op": "chooseNewTargets",
+   "who": {
+    "ref": "you"
+   },
+   "what": {
+    "ref": "each",
+    "filter": {
+     "zone": "stack",
+     "anyOf": [
+      {
+       "stackKind": "spell"
+      },
+      {
+       "stackKind": "ability"
+      }
+     ]
+    }
+   }
+  },
+  "subject": "none",
+  "consumes": [
+   "may",
+   "any number",
+   "other"
+  ],
+  "examples": [
+   {
+    "text": "Whenever you cast a spell, you may choose new targets for any number of other spells and/or abilities."
+   },
+   {
+    "text": "At the beginning of your upkeep, you may choose new targets for any number of other spells and/or abilities."
+   }
+  ],
+  "counterExamples": [
+   "When this creature is turned face up, you may choose new targets for any number of other spells.",
+   "When this creature is turned face up, choose new targets for any number of other spells and/or abilities.",
+   "When this creature is turned face up, you may choose new targets for all other spells and/or abilities."
+  ]
+ }
+]

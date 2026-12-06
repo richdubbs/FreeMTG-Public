@@ -1,0 +1,318 @@
+[
+  {
+    "id": "trg.edhe56.spellYouCast.countered",
+    "kind": "trigger",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 603.1",
+      "CR 603.2",
+      "CR 701.6a",
+      "CR 707.10"
+    ],
+    "pattern": "whenever a spell you've cast is countered",
+    "build": {
+      "on": [
+        {
+          "ev": "action",
+          "verb": "counter",
+          "object": {
+            "stackKind": "spell",
+            "controller": "you",
+            "not": {
+              "uncast": true
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "whenever"
+    ],
+    "examples": [
+      {
+        "text": "Whenever a spell you've cast is countered, you gain 2 life."
+      },
+      {
+        "text": "Whenever a spell you've cast is countered, scry 1."
+      }
+    ],
+    "counterExamples": [
+      "Whenever a spell you've cast is countered, draw a card unless it has flash.",
+      "Whenever a spell an opponent has cast is countered, draw a card.",
+      "Whenever a spell you've cast counters a spell, draw a card.",
+      "Whenever an ability you've cast is countered, draw a card."
+    ]
+  },
+  {
+    "id": "eff.edhe56.untap.thenTransformIt",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.26b",
+      "CR 701.27a",
+      "CR 701.27c",
+      "CR 712.9"
+    ],
+    "pattern": "untap {o:Obj} , then transform it",
+    "build": [
+      {
+        "op": "untap",
+        "what": "$o"
+      },
+      {
+        "op": "changeFace",
+        "what": "$o",
+        "to": "transform"
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "untap",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "Untap target creature you control, then transform it."
+      },
+      {
+        "text": "Untap target Human you control, then transform it."
+      }
+    ],
+    "counterExamples": [
+      "Untap target creature you control, then transform another creature.",
+      "Untap each creature you control, then transform it.",
+      "Untap target creature you control, then transform each creature you control.",
+      "Untap target creature you control, then tap it."
+    ],
+    "priority": 1
+  },
+  {
+    "id": "eff.edhe56.player.mayHave.damageToAnotherChosen",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 120.3",
+      "CR 608.2d",
+      "CR 608.2b",
+      "CR 603.5"
+    ],
+    "pattern": "{p:Player} may have {src:Obj} deal {n:Qty} damage to another {f:Filter}",
+    "build": {
+      "op": "may",
+      "who": "$p",
+      "do": [
+        {
+          "op": "chooseObjects",
+          "who": "$p",
+          "from": {
+            "ref": "each",
+            "filter": {
+              "other": true,
+              "anyOf": [
+                "$f"
+              ]
+            }
+          },
+          "min": 1,
+          "max": 1,
+          "as": "anotherChosen"
+        },
+        {
+          "op": "damage",
+          "source": "$src",
+          "to": {
+            "ref": "bound",
+            "name": "anotherChosen"
+          },
+          "amount": "$n"
+        }
+      ]
+    },
+    "subject": "player",
+    "consumes": [
+      "may",
+      "have",
+      "another"
+    ],
+    "examples": [
+      {
+        "text": "When this creature enters, you may have it deal 2 damage to another creature you control."
+      },
+      {
+        "text": "Whenever this creature attacks, you may have it deal 1 damage to another creature you control. If you do, draw a card."
+      }
+    ],
+    "counterExamples": [
+      "When this creature enters, you may have it deal 2 damage to another target creature you control.",
+      "When this creature enters, you may have it deal 2 damage to each other creature you control.",
+      "When this creature enters, you may have it deal 2 damage to target creature you control.",
+      "When this creature enters, you may have it deal 2 damage to another creature you control at random."
+    ]
+  },
+  {
+    "id": "eff.edhe56.may.sacrifice.orDiscardCreature",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 118.12",
+      "CR 701.21a",
+      "CR 701.9a",
+      "CR 608.2d"
+    ],
+    "pattern": "you may sacrifice ( a | an ) {f:Filter} or discard a creature card",
+    "build": {
+      "op": "pay",
+      "who": {
+        "ref": "you"
+      },
+      "cost": {
+        "other": [
+          {
+            "kind": "sacrifice",
+            "filter": "$f",
+            "count": 1
+          }
+        ]
+      },
+      "else": [
+        {
+          "op": "pay",
+          "who": {
+            "ref": "you"
+          },
+          "cost": {
+            "other": [
+              {
+                "kind": "discard",
+                "filter": {
+                  "types": [
+                    "Creature"
+                  ]
+                },
+                "count": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "You may sacrifice a creature or discard a creature card."
+      },
+      {
+        "text": "You may sacrifice an artifact or discard a creature card. If you do, draw a card."
+      }
+    ],
+    "counterExamples": [
+      "You may sacrifice a creature and discard a creature card.",
+      "You may sacrifice a creature or discard two creature cards.",
+      "You may sacrifice another creature or discard a creature card.",
+      "You may sacrifice a creature or discard a land card."
+    ]
+  },
+  {
+    "id": "eff.edhe56.milled.put.eitherOr.hand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.17a",
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 400.7j"
+    ],
+    "pattern": "you may put ( a | an ) {f:Filter} card and/or ( a | an ) {g:Filter} card from among {s:Milled} into your hand",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$f"
+            ],
+            "is": "$s",
+            "zone": "any"
+          }
+        },
+        "min": 0,
+        "max": 1,
+        "as": "chosen"
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$g"
+            ],
+            "is": "$s",
+            "zone": "any",
+            "not": {
+              "is": {
+                "ref": "bound",
+                "name": "chosen"
+              }
+            }
+          }
+        },
+        "min": 0,
+        "max": 1,
+        "as": "chosenOther"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "union",
+          "of": [
+            {
+              "ref": "bound",
+              "name": "chosen"
+            },
+            {
+              "ref": "bound",
+              "name": "chosenOther"
+            }
+          ]
+        },
+        "to": {
+          "zone": "hand"
+        }
+      }
+    ],
+    "consumes": [
+      "may",
+      "and/or"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, mill five cards. You may put a creature card and/or a land card from among them into your hand."
+      },
+      {
+        "text": "Mill five cards. You may put an artifact card and/or a land card from among them into your hand."
+      }
+    ],
+    "counterExamples": [
+      "Mill five cards. You may put a creature card and/or an enchantment card from among them onto the battlefield.",
+      "Mill five cards. Put a creature card and/or an enchantment card from among them into your hand.",
+      "Mill five cards. You may put a creature card or an enchantment card from among them into your hand.",
+      "Look at the top five cards of your library. You may put a creature card and/or an enchantment card from among the milled cards into your hand."
+    ]
+  }
+]

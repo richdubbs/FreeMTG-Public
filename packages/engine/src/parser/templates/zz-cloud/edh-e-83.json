@@ -1,0 +1,167 @@
+[
+  {
+    "id": "eff.edhe83.anyPlayerMaySacrificeCreature.ifPlayerDoes",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 118.12",
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 701.21a"
+    ],
+    "pattern": "any player may sacrifice a creature of their choice . if a player does , {e:Effects}",
+    "build": {
+      "op": "pay",
+      "everyPlayer": true,
+      "who": {
+        "ref": "each",
+        "who": "player"
+      },
+      "cost": {
+        "other": [
+          {
+            "kind": "sacrifice",
+            "filter": {
+              "types": [
+                "Creature"
+              ]
+            },
+            "count": 1
+          }
+        ]
+      },
+      "then": "$e"
+    },
+    "consumes": [
+      "any player",
+      "may",
+      "if",
+      "their"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, any player may sacrifice a creature of their choice. If a player does, draw a card."
+      },
+      {
+        "text": "Whenever ~ attacks, any player may sacrifice a creature of their choice. If a player does, ~ gets +2/+2 until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, each player may sacrifice a creature of their choice. If a player does, draw a card.",
+      "When ~ enters, any player may sacrifice a creature of their choice. If you do, draw a card.",
+      "When ~ enters, any opponent may sacrifice a creature of their choice. If a player does, draw a card."
+    ]
+  },
+  {
+    "id": "eff.edhe83.anyPlayerMayDiscardThree.ifPlayerDoes",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 118.12",
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 701.9a"
+    ],
+    "pattern": "any player may discard three cards . if a player does , {e:Effects}",
+    "build": {
+      "op": "pay",
+      "everyPlayer": true,
+      "who": {
+        "ref": "each",
+        "who": "player"
+      },
+      "cost": {
+        "other": [
+          {
+            "kind": "discard",
+            "count": 3
+          }
+        ]
+      },
+      "then": "$e"
+    },
+    "consumes": [
+      "any player",
+      "may",
+      "if",
+      "three"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, any player may discard three cards. If a player does, draw a card."
+      },
+      {
+        "text": "Whenever ~ attacks, any player may discard three cards. If a player does, ~ gets +2/+2 until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, each player may discard three cards. If a player does, draw a card.",
+      "When ~ enters, any player may discard three cards. If you do, draw a card.",
+      "When ~ enters, any opponent may discard three cards. If a player does, draw a card."
+    ]
+  },
+  {
+    "id": "eff.edhe83.anyOtherPlayerMayPayThatSpellsCost.ifPlayerDoes",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 118.12",
+      "CR 608.2c",
+      "CR 101.4",
+      "CR 202.1",
+      "CR 601.2i"
+    ],
+    "pattern": "any other player may pay that spell 's mana cost . if a player does , counter the spell",
+    "build": {
+      "op": "pay",
+      "everyPlayer": true,
+      "who": {
+        "ref": "each",
+        "who": "otherPlayer",
+        "than": {
+          "ref": "event",
+          "role": "player"
+        }
+      },
+      "cost": {},
+      "manaCostOf": {
+        "ref": "event",
+        "role": "spell"
+      },
+      "then": [
+        {
+          "op": "counter",
+          "what": {
+            "ref": "event",
+            "role": "spell"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "any player",
+      "other",
+      "may",
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "Whenever a player casts a spell, any other player may pay that spell's mana cost. If a player does, counter the spell."
+      },
+      {
+        "text": "Whenever a player casts a creature spell, any other player may pay that spell's mana cost. If a player does, counter the spell."
+      }
+    ],
+    "counterExamples": [
+      "Whenever a player casts a spell, any player may pay that spell's mana cost. If a player does, counter the spell.",
+      "Whenever a player casts a spell, any other player may pay that spell's mana cost. If you do, counter the spell.",
+      "Whenever a player casts a spell, each other player may pay that spell's mana cost. If a player does, counter the spell.",
+      "Whenever a player casts a spell, any other player may pay that spell's mana cost. If a player does, that player draws a card."
+    ]
+  }
+]

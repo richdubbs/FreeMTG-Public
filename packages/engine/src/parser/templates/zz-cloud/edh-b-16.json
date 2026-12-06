@@ -1,0 +1,263 @@
+[
+  {
+    "id": "eff.edhb16.maxhand.your.reduced.restofgame",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 402.2",
+      "CR 514.1",
+      "CR 611.2a"
+    ],
+    "pattern": "your maximum hand size is reduced by {n:Count} for the rest of the game",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "permanent"
+      },
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "maxHandSize",
+          "player": {
+            "ref": "you"
+          },
+          "value": "$n",
+          "delta": "reduce"
+        }
+      ]
+    },
+    "consumes": [
+      "reduced"
+    ],
+    "examples": [
+      {
+        "text": "Draw two cards. Your maximum hand size is reduced by two for the rest of the game."
+      },
+      {
+        "text": "You gain 4 life. Your maximum hand size is reduced by one for the rest of the game."
+      }
+    ],
+    "counterExamples": [
+      "Draw two cards. Your maximum hand size is reduced by two for the rest of the turn.",
+      "Draw two cards. Your minimum hand size is reduced by two for the rest of the game.",
+      "Draw two cards. Your maximum hand size is reduced to two for the rest of the game."
+    ]
+  },
+  {
+    "id": "eff.edhb16.discard.equal.you",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.9a",
+      "CR 107.3",
+      "CR 608.2h"
+    ],
+    "pattern": "discard cards equal to {n:Qty}",
+    "build": {
+      "op": "discard",
+      "who": {
+        "ref": "you"
+      },
+      "count": "$n"
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "Discard cards equal to the number of creatures you control."
+      },
+      {
+        "text": "Draw three cards, then discard cards equal to the number of lands you control."
+      }
+    ],
+    "counterExamples": [
+      "Discard cards equal to the number of creatures you control at random.",
+      "Discard lands equal to the number of creatures you control.",
+      "Discard cards equal to."
+    ]
+  },
+  {
+    "id": "cm.edhb16.payToCast.asLongAs",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 118.9",
+      "CR 118.6",
+      "CR 601.2b",
+      "CR 601.2f"
+    ],
+    "pattern": "as long as {w:Cond} , you may pay {m:ManaCost} to cast ~",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack"
+      ],
+      "effects": [
+        {
+          "s": "alternativeCost",
+          "cost": {
+            "mana": "$m"
+          },
+          "name": "alternative",
+          "when": "$w"
+        }
+      ]
+    },
+    "consumes": [
+      "as long as",
+      "may",
+      "to cast"
+    ],
+    "examples": [
+      {
+        "text": "As long as you control a Forest, you may pay {G} to cast ~."
+      },
+      {
+        "text": "As long as you have 5 or less life, you may pay {2}{R} to cast ~."
+      }
+    ],
+    "counterExamples": [
+      "As long as you control a Forest, pay {G} to cast ~.",
+      "Unless you control a Forest, you may pay {G} to cast ~.",
+      "As long as you control a Forest, you may pay {G} to copy ~.",
+      "As long as you control a Forest, you may pay 2 life to cast ~."
+    ]
+  },
+  {
+    "id": "eff.edhb16.draw.ifNoHandAtTurnStart.elseDamage",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 402.1",
+      "CR 500.1",
+      "CR 608.2c",
+      "CR 120.3"
+    ],
+    "pattern": "draw a card if you had no cards in hand at the beginning of this turn . if you had a card in hand , ~ deals {n:Count} damage to you",
+    "build": [
+      {
+        "op": "draw",
+        "who": {
+          "ref": "you"
+        },
+        "count": 1,
+        "guard": {
+          "cond": "compare",
+          "left": {
+            "q": "zoneSize",
+            "zone": "hand",
+            "of": {
+              "ref": "you"
+            },
+            "atTurnStart": true
+          },
+          "op": "==",
+          "right": 0
+        }
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "compare",
+          "left": {
+            "q": "zoneSize",
+            "zone": "hand",
+            "of": {
+              "ref": "you"
+            },
+            "atTurnStart": true
+          },
+          "op": ">=",
+          "right": 1
+        },
+        "then": [
+          {
+            "op": "damage",
+            "source": {
+              "ref": "self"
+            },
+            "to": {
+              "ref": "you"
+            },
+            "amount": "$n"
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "if",
+      "had",
+      "beginning"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, draw a card if you had no cards in hand at the beginning of this turn. If you had a card in hand, ~ deals 2 damage to you."
+      },
+      {
+        "text": "At the beginning of your end step, draw a card if you had no cards in hand at the beginning of this turn. If you had a card in hand, ~ deals 1 damage to you."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your upkeep, draw a card if you had no cards in hand at the beginning of this turn. If you had a card in hand, ~ deals 2 damage to each opponent.",
+      "At the beginning of your upkeep, draw a card if you had no cards in hand at the beginning of the game. If you had a card in hand, ~ deals 2 damage to you.",
+      "At the beginning of your upkeep, draw a card if you had no cards in hand at the beginning of this turn. If you had a card in your library, ~ deals 2 damage to you."
+    ]
+  },
+  {
+    "id": "sta.edhb16.group.has.loyaltyOfSelf",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 606.1",
+      "CR 606.3",
+      "CR 613.1f",
+      "CR 201.5"
+    ],
+    "pattern": "each {f:Filter} has the loyalty abilities of ~",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "each",
+            "filter": "$f"
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "addActivatedOf": {
+                "ref": "self"
+              },
+              "loyaltyOnly": true
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "each",
+      "each other",
+      "loyalty"
+    ],
+    "examples": [
+      {
+        "text": "Each other planeswalker you control has the loyalty abilities of ~."
+      },
+      {
+        "text": "Each other legendary planeswalker you control has the loyalty abilities of ~."
+      }
+    ],
+    "counterExamples": [
+      "Each other planeswalker you control has the static abilities of ~.",
+      "Each other planeswalker you control has no loyalty abilities of ~.",
+      "Each other planeswalker you control has the loyalty abilities of target planeswalker.",
+      "Each other planeswalker you control loses the loyalty abilities of ~."
+    ]
+  }
+]

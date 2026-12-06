@@ -1,0 +1,577 @@
+[
+ {
+  "card": "Surtland Flinger",
+  "expect": "full",
+  "verified": "edh-e-117 review, by hand against the Oracle text (local index) and the Comprehensive Rules (cites from memory, unverified): attack trigger; optional sacrifice of another creature as the reflexive trigger waits for it (CR 603.12); damage equal to the sacrificed creature's power as it last existed (CR 608.2h) to any target; if the sacrificed creature was a Giant the damage is twice that much instead (CR 614.15) (rid.edhe117.instead.twice.damage).",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "triggered",
+      "src": [
+       0
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "trigger": {
+       "on": [
+        {
+         "ev": "attacks",
+         "attacker": {
+          "self": true
+         }
+        }
+       ]
+      },
+      "effect": {
+       "targets": [],
+       "steps": [
+        {
+         "op": "pay",
+         "who": {
+          "ref": "you"
+         },
+         "cost": {
+          "other": [
+           {
+            "kind": "sacrifice",
+            "filter": {
+             "anyOf": [
+              {
+               "types": [
+                "Creature"
+               ]
+              }
+             ],
+             "other": true
+            },
+            "count": 1
+           }
+          ]
+         },
+         "as": "paid"
+        },
+        {
+         "op": "reflexive",
+         "when": {
+          "did": "paid"
+         },
+         "targets": [
+          {
+           "id": "t0",
+           "kind": "anyTarget",
+           "min": 1,
+           "max": 1
+          }
+         ],
+         "do": [
+          {
+           "op": "if",
+           "cond": {
+            "cond": "matches",
+            "object": {
+             "ref": "costSacrificed"
+            },
+            "filter": {
+             "subtypes": [
+              "Giant"
+             ]
+            }
+           },
+           "then": [
+            {
+             "op": "damage",
+             "source": {
+              "ref": "self"
+             },
+             "to": {
+              "ref": "target",
+              "id": "t0"
+             },
+             "amount": {
+              "q": "math",
+              "op": "*",
+              "args": [
+               2,
+               {
+                "q": "stat",
+                "stat": "power",
+                "of": {
+                 "ref": "costSacrificed"
+                }
+               }
+              ]
+             }
+            }
+           ],
+           "else": [
+            {
+             "op": "damage",
+             "source": {
+              "ref": "self"
+             },
+             "to": {
+              "ref": "target",
+              "id": "t0"
+             },
+             "amount": {
+              "q": "stat",
+              "stat": "power",
+              "of": {
+               "ref": "costSacrificed"
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Gideon Jura",
+  "expect": "full",
+  "verified": "edh-e-117 review, by hand against the Oracle text and the Comprehensive Rules (cites from memory, unverified): +2 lasts through the target opponent's next turn, their creatures attack Gideon if able (CR 508.1d; eff.edhe117.duringTheirNextTurn.creaturesAttackSelf); -2 destroy target tapped creature; 0 until end of turn a 6/6 Human Soldier creature that is still a planeswalker (CR 205.1b, 613; eff.edhe117.becomes.pt.subtype.creature.thatsStillPlaneswalker) and damage to him is prevented this turn.",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "activated",
+      "src": [
+       0
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "cost": {
+       "loyalty": 2
+      },
+      "isLoyalty": true,
+      "effect": {
+       "targets": [
+        {
+         "id": "t0",
+         "kind": "player",
+         "min": 1,
+         "max": 1,
+         "players": {
+          "who": "opponent"
+         }
+        }
+       ],
+       "steps": [
+        {
+         "op": "effect",
+         "duration": {
+          "d": "duringNextTurn",
+          "whose": {
+           "ref": "target",
+           "id": "t0"
+          }
+         },
+         "effects": [
+          {
+           "s": "restrict",
+           "subject": {
+            "ref": "each",
+            "filter": {
+             "types": [
+              "Creature"
+             ],
+             "controller": {
+              "ref": "target",
+              "id": "t0"
+             }
+            }
+           },
+           "mode": "mustIfAble",
+           "action": "attack",
+           "other": {
+            "self": true
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "kind": "activated",
+      "src": [
+       1
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "cost": {
+       "loyalty": -2
+      },
+      "isLoyalty": true,
+      "effect": {
+       "targets": [
+        {
+         "id": "t0",
+         "kind": "object",
+         "min": 1,
+         "max": 1,
+         "filter": {
+          "tapped": true,
+          "types": [
+           "Creature"
+          ]
+         }
+        }
+       ],
+       "steps": [
+        {
+         "op": "destroy",
+         "what": {
+          "ref": "target",
+          "id": "t0"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "kind": "activated",
+      "src": [
+       2
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "cost": {
+       "loyalty": 0
+      },
+      "isLoyalty": true,
+      "effect": {
+       "targets": [],
+       "steps": [
+        {
+         "op": "effect",
+         "duration": {
+          "d": "endOfTurn"
+         },
+         "effects": [
+          {
+           "s": "continuous",
+           "affects": {
+            "ref": "self"
+           },
+           "mods": [
+            {
+             "layer": 4,
+             "types": {
+              "add": [
+               "Creature"
+              ]
+             },
+             "subtypes": {
+              "add": [
+               "Human",
+               "Soldier"
+              ]
+             }
+            },
+            {
+             "layer": "7b",
+             "power": 6,
+             "toughness": 6
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "op": "effect",
+         "duration": {
+          "d": "endOfTurn"
+         },
+         "effects": [
+          {
+           "s": "replace",
+           "replaces": {
+            "ev": "damage",
+            "recipient": {
+             "object": {
+              "is": {
+               "ref": "self"
+              }
+             }
+            }
+           },
+           "body": {
+            "b": "prevent",
+            "amount": "all"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Eye of Yawgmoth",
+  "expect": "full",
+  "verified": "edh-e-117 review, by hand against the Oracle text and the Comprehensive Rules (cites from memory, unverified): cost {3}, {T}, sacrifice a creature; reveal as many cards from the top of your library as the sacrificed creature's power (CR 701.20a, 608.2h; eff.edhe117.reveal.numberOfCards.equalTo); put one into your hand, exile the rest (eff.edhe117.dig.putOneHand.rest.exile).",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "activated",
+      "src": [
+       0
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "cost": {
+       "mana": [
+        {
+         "kind": "generic",
+         "amount": 3
+        }
+       ],
+       "tap": true,
+       "other": [
+        {
+         "kind": "sacrifice",
+         "filter": {
+          "types": [
+           "Creature"
+          ]
+         },
+         "count": 1
+        }
+       ]
+      },
+      "effect": {
+       "targets": [],
+       "steps": [
+        {
+         "op": "reveal",
+         "who": {
+          "ref": "you"
+         },
+         "what": {
+          "ref": "topCards",
+          "player": {
+           "ref": "you"
+          },
+          "count": {
+           "q": "stat",
+           "stat": "power",
+           "of": {
+            "ref": "costSacrificed"
+           }
+          }
+         },
+         "as": "them"
+        },
+        {
+         "op": "chooseObjects",
+         "who": {
+          "ref": "you"
+         },
+         "from": {
+          "ref": "each",
+          "filter": {
+           "is": {
+            "ref": "bound",
+            "name": "them"
+           },
+           "zone": "library"
+          }
+         },
+         "min": 1,
+         "max": 1,
+         "as": "chosen"
+        },
+        {
+         "op": "move",
+         "what": {
+          "ref": "bound",
+          "name": "chosen"
+         },
+         "to": {
+          "zone": "hand"
+         }
+        },
+        {
+         "op": "move",
+         "what": {
+          "ref": "each",
+          "filter": {
+           "is": {
+            "ref": "bound",
+            "name": "them"
+           },
+           "not": {
+            "is": {
+             "ref": "bound",
+             "name": "chosen"
+            }
+           },
+           "zone": "library"
+          }
+         },
+         "to": {
+          "zone": "exile"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Myriad Construct",
+  "expect": "full",
+  "verified": "edh-e-117 review, by hand against the Oracle text and the Comprehensive Rules (cites from memory, unverified): kicker {3}; if kicked it enters with a +1/+1 counter for each nonbasic land your opponents control (CR 702.33d, 614.12; rep.edhd8.kicked.enters.forEach, made stable on this one hand-verified card: the 6.9 deviation); when targeted by a spell sacrifice it and create tokens equal to its power as it last existed (CR 701.21a, 608.2h; eff.edhe117.sacrificeSelf.thenTokensEqualItsPower).",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "keyword",
+      "keyword": "kicker",
+      "cost": {
+       "mana": [
+        {
+         "kind": "generic",
+         "amount": 3
+        }
+       ]
+      },
+      "src": [
+       0
+      ],
+      "prov": {
+       "by": "keyword",
+       "id": "kicker"
+      }
+     },
+     {
+      "kind": "static",
+      "src": [
+       1
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "condition": {
+       "cond": "wasCast",
+       "kicked": true
+      },
+      "effects": [
+       {
+        "s": "replace",
+        "replaces": {
+         "ev": "zoneChange",
+         "subject": {
+          "self": true
+         },
+         "to": "battlefield"
+        },
+        "body": {
+         "b": "enters",
+         "counters": [
+          {
+           "kind": "+1/+1",
+           "count": {
+            "q": "count",
+            "of": {
+             "ref": "each",
+             "filter": {
+              "notSupertypes": [
+               "Basic"
+              ],
+              "types": [
+               "Land"
+              ],
+              "controller": "opponent"
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "kind": "triggered",
+      "src": [
+       2
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "trigger": {
+       "on": [
+        {
+         "ev": "becomes",
+         "what": "targeted",
+         "object": {
+          "self": true
+         },
+         "by": {
+          "stackKind": "spell"
+         }
+        }
+       ]
+      },
+      "effect": {
+       "targets": [],
+       "steps": [
+        {
+         "op": "sacrifice",
+         "what": {
+          "ref": "self"
+         }
+        },
+        {
+         "op": "createToken",
+         "who": {
+          "ref": "you"
+         },
+         "count": {
+          "q": "stat",
+          "stat": "power",
+          "of": {
+           "ref": "self"
+          }
+         },
+         "token": {
+          "colors": [],
+          "types": [
+           "Artifact",
+           "Creature"
+          ],
+          "subtypes": [
+           "Construct"
+          ],
+          "power": 1,
+          "toughness": 1
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

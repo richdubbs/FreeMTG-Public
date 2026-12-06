@@ -1,0 +1,2 @@
+# edh-j-346 (Commander replacement worker; test/cloud/edh-j-346, golden edh-j-346-review.json): a card exiled at random from a hand that may be played this turn and is put into the graveyard if it was not
+Elkin Lair

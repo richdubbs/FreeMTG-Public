@@ -1,0 +1,49 @@
+[
+  {
+    "id": "cm.edhf19.buyback.costsLess",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 702.27a",
+      "CR 601.2b",
+      "CR 601.2f",
+      "CR 118.8"
+    ],
+    "pattern": "buyback costs cost {m:ManaCost} less",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "costMod",
+          "applies": {
+            "spells": {},
+            "additional": "buyback",
+            "caster": "any"
+          },
+          "change": {
+            "kind": "reduce",
+            "mana": "$m"
+          }
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "Buyback costs cost {1} less."
+      },
+      {
+        "text": "Buyback costs cost {4} less."
+      }
+    ],
+    "counterExamples": [
+      "Buyback costs cost {1} more.",
+      "Buyback costs you pay cost {1} less.",
+      "Kicker costs cost {1} less.",
+      "Buyback costs cost {U} less."
+    ]
+  }
+]

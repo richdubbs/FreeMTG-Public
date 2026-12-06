@@ -1,0 +1,179 @@
+[
+  {
+    "id": "rep.edhj420.self.dies.returnHand.holdRevealed",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 700.4",
+      "CR 400.3",
+      "CR 402.3",
+      "CR 601.3",
+      "CR 305.1"
+    ],
+    "pattern": "if ~ would die , return it to its owner 's hand instead . until that player 's next turn , that player plays with that card revealed in their hand and can't play it",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "from": "battlefield",
+            "to": "graveyard"
+          },
+          "body": {
+            "b": "modify",
+            "destination": {
+              "zone": "hand"
+            },
+            "then": {
+              "as": "heldCard",
+              "do": [
+                {
+                  "op": "holdRevealed",
+                  "what": {
+                    "ref": "bound",
+                    "name": "heldCard"
+                  },
+                  "whose": {
+                    "ref": "ownerOf",
+                    "object": {
+                      "ref": "bound",
+                      "name": "heldCard"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "would",
+      "instead",
+      "until",
+      "next",
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "If this permanent would die, return it to its owner's hand instead. Until that player's next turn, that player plays with that card revealed in their hand and can't play it."
+      },
+      {
+        "text": "If Example Plan would die, return it to its owner's hand instead. Until that player's next turn, that player plays with that card revealed in their hand and can't play it."
+      }
+    ],
+    "counterExamples": [
+      "If this creature would die, return it to its owner's hand instead. Until that player's next turn, that player plays with that card revealed in their hand.",
+      "If this creature would die, return it to its owner's hand instead. Until end of turn, that player plays with that card revealed in their hand and can't play it.",
+      "If this creature would die, exile it instead. Until that player's next turn, that player plays with that card revealed in their hand and can't play it."
+    ]
+  },
+  {
+    "id": "eff.edhj420.player.searches.libraryGraveyard.named.hand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.23a",
+      "CR 701.23b",
+      "CR 701.20a",
+      "CR 201.2",
+      "CR 400.3",
+      "CR 608.2c"
+    ],
+    "pattern": "{p:Player} searches their library and/or graveyard for a card named {n:Name} , reveals it , and puts it into their hand",
+    "build": [
+      {
+        "op": "search",
+        "who": "$p",
+        "zone": "library",
+        "alsoZones": [
+          "graveyard"
+        ],
+        "filter": {
+          "name": "$n"
+        },
+        "max": 1,
+        "reveal": true,
+        "as": "search"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "search"
+        },
+        "to": {
+          "zone": "hand"
+        }
+      }
+    ],
+    "subject": "player",
+    "needs": [
+      "op:search.alsoZones"
+    ],
+    "examples": [
+      {
+        "text": "Target player searches their library and/or graveyard for a card named Test Cinder Fowl, reveals it, and puts it into their hand."
+      },
+      {
+        "text": "Target opponent searches their library and/or graveyard for a card named Test Plain Ogre, reveals it, and puts it into their hand."
+      }
+    ],
+    "counterExamples": [
+      "Target player searches their library or graveyard for a card named Test Cinder Fowl, reveals it, and puts it into their hand.",
+      "Target player searches their library and/or graveyard for a card named Test Cinder Fowl, reveals it, and puts it onto the battlefield.",
+      "Target player searches your library and/or graveyard for a card named Test Cinder Fowl, reveals it, and puts it into their hand.",
+      "Target player searches their library and/or graveyard for a card not named Test Cinder Fowl, reveals it, and puts it into their hand."
+    ],
+    "consumes": [
+      "and"
+    ]
+  },
+  {
+    "id": "eff.edhj420.shuffle.theyIfSearchedLibrary",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.23a",
+      "CR 701.24a",
+      "CR 608.2c"
+    ],
+    "pattern": "if {p:Player} search their library this way , they shuffle",
+    "build": {
+      "op": "shuffle",
+      "who": "$p",
+      "ifSearched": true
+    },
+    "subject": "none",
+    "needs": [
+      "op:shuffle.ifSearched"
+    ],
+    "examples": [
+      {
+        "text": "Target player searches their library and/or graveyard for a card named Test Cinder Fowl, reveals it, and puts it into their hand. If they search their library this way, they shuffle."
+      },
+      {
+        "text": "Target opponent searches their library and/or graveyard for a card named Test Plain Ogre, reveals it, and puts it into their hand. If they search their library this way, they shuffle."
+      }
+    ],
+    "counterExamples": [
+      "Target player searches their library and/or graveyard for a card named Test Cinder Fowl, reveals it, and puts it into their hand. If they search their library this way, you shuffle.",
+      "Target player searches their library and/or graveyard for a card named Test Cinder Fowl, reveals it, and puts it into their hand. If they search their graveyard this way, they shuffle.",
+      "Target player searches their library and/or graveyard for a card named Test Cinder Fowl, reveals it, and puts it into their hand. If they don't search their library this way, they shuffle."
+    ],
+    "consumes": [
+      "if",
+      "this way"
+    ]
+  }
+]

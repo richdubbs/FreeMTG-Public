@@ -1,0 +1,285 @@
+[
+ {
+  "id": "eff.edhe102.redirect.next.fromSourceOfChoice.youAndCreatures",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 609.7a",
+   "CR 614.9",
+   "CR 615.7",
+   "CR 611.2a"
+  ],
+  "pattern": "the next {n:Qty} damage that a source of your choice would deal to you and/or creatures you control {d:Dur} is dealt to {t:Recipient} instead",
+  "build": [
+   {
+    "op": "chooseObjects",
+    "who": {
+     "ref": "you"
+    },
+    "from": {
+     "ref": "each",
+     "filter": {
+      "zone": [
+       "battlefield",
+       "stack",
+       "command"
+      ]
+     }
+    },
+    "min": 1,
+    "max": 1,
+    "damageSource": true,
+    "as": "damageSource"
+   },
+   {
+    "op": "effect",
+    "duration": "$d",
+    "effects": [
+     {
+      "s": "replace",
+      "replaces": {
+       "ev": "damage",
+       "source": {
+        "is": {
+         "ref": "bound",
+         "name": "damageSource"
+        }
+       },
+       "recipient": {
+        "player": "you",
+        "object": {
+         "controller": "you",
+         "types": [
+          "Creature"
+         ]
+        }
+       }
+      },
+      "body": {
+       "b": "redirect",
+       "to": "$t",
+       "amount": "$n"
+      },
+      "shield": {
+       "uses": "all",
+       "amount": "$n"
+      }
+     }
+    ]
+   }
+  ],
+  "subject": "none",
+  "consumes": [
+   "next",
+   "would",
+   "instead",
+   "choice"
+  ],
+  "examples": [
+   {
+    "text": "The next 3 damage that a source of your choice would deal to you and/or creatures you control this turn is dealt to any target instead."
+   },
+   {
+    "text": "The next 2 damage that a source of your choice would deal to you and/or creatures you control this turn is dealt to target creature instead."
+   }
+  ],
+  "counterExamples": [
+   "The next 3 damage that a source of your choice would deal to you and/or creatures you control is dealt to any target instead.",
+   "The next 3 damage that a source of your choice would deal to you and/or permanents you control this turn is dealt to any target instead.",
+   "The next 3 damage that a source you control would deal to you and/or creatures you control this turn is dealt to any target instead."
+  ]
+ },
+ {
+  "id": "eff.edhe102.reveal.top.targetPlayer",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 701.20a"
+  ],
+  "pattern": "reveal the top card of {p:Player} 's library",
+  "build": {
+   "op": "reveal",
+   "who": {
+    "ref": "you"
+   },
+   "what": {
+    "ref": "topCards",
+    "player": "$p",
+    "count": 1
+   }
+  },
+  "subject": "none",
+  "consumes": [],
+  "examples": [
+   {
+    "text": "Reveal the top card of target opponent's library. If it's a land card, you gain 1 life."
+   },
+   {
+    "text": "Reveal the top card of target player's library. Draw a card."
+   }
+  ],
+  "counterExamples": [
+   "Reveal the top card of your library. You gain 1 life.",
+   "Target opponent reveals the top card of their library and you gain 1 life.",
+   "Reveal the top two cards of target opponent's library. Draw a card."
+  ]
+ },
+ {
+  "id": "eff.edhe102.damage.leastToughness.youChooseTie",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 120.3",
+   "CR 208.1",
+   "CR 608.2d",
+   "CR 701.8a"
+  ],
+  "pattern": "~ deals {n:Qty} damage to the creature with the least toughness . if two or more creatures are tied for least toughness , you choose one of them",
+  "build": [
+   {
+    "op": "chooseObjects",
+    "who": {
+     "ref": "you"
+    },
+    "from": {
+     "ref": "each",
+     "filter": {
+      "types": [
+       "Creature"
+      ],
+      "toughness": {
+       "op": "<=",
+       "value": {
+        "q": "stat",
+        "stat": "toughness",
+        "agg": "min",
+        "of": {
+         "ref": "each",
+         "filter": {
+          "types": [
+           "Creature"
+          ]
+         }
+        }
+       }
+      }
+     }
+    },
+    "min": 1,
+    "max": 1,
+    "as": "leastToughness"
+   },
+   {
+    "op": "damage",
+    "source": {
+     "ref": "self"
+    },
+    "to": {
+     "ref": "bound",
+     "name": "leastToughness"
+    },
+    "amount": "$n"
+   }
+  ],
+  "subject": "none",
+  "consumes": [
+   "it",
+   "if",
+   "least",
+   "them"
+  ],
+  "examples": [
+   {
+    "text": "At the beginning of your upkeep, this artifact deals 3 damage to the creature with the least toughness. If two or more creatures are tied for least toughness, you choose one of them."
+   },
+   {
+    "text": "At the beginning of each end step, ~ deals 1 damage to the creature with the least toughness. If two or more creatures are tied for least toughness, you choose one of them."
+   }
+  ],
+  "counterExamples": [
+   "At the beginning of your upkeep, this artifact deals 2 damage to the creature with the least power. If two or more creatures are tied for least power, you choose one of them.",
+   "At the beginning of your upkeep, this artifact deals 2 damage to the creature with the least toughness.",
+   "At the beginning of your upkeep, this artifact deals 2 damage to the creature with the least toughness. If two or more creatures are tied for least toughness, an opponent chooses one of them."
+  ]
+ },
+ {
+  "id": "eff.edhe102.look.faceDownObjs",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 708.2",
+   "CR 701.20e"
+  ],
+  "pattern": "look at {o:Objs}",
+  "build": {
+   "op": "look",
+   "who": {
+    "ref": "you"
+   },
+   "at": "$o"
+  },
+  "subject": "none",
+  "consumes": [],
+  "examples": [
+   {
+    "text": "{2}{U}: Look at target face-down creature."
+   },
+   {
+    "text": "{3}, {T}: Look at target face-down creature an opponent controls."
+   }
+  ],
+  "counterExamples": [
+   "{2}{U}: Look at target player's hand.",
+   "{2}{U}: Look at the top card of target player's library.",
+   "{2}{U}: Reveal target face-down creature."
+  ],
+  "weak": 1
+ },
+ {
+  "id": "sta.edhe102.untapLimit.opponents",
+  "kind": "static",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 502.3"
+  ],
+  "pattern": "your opponents can't untap more than {n:Qty} {f:Filter} during their untap steps",
+  "build": {
+   "kind": "static",
+   "effects": [
+    {
+     "s": "rule",
+     "rule": "untapLimit",
+     "player": {
+      "ref": "each",
+      "who": "opponent"
+     },
+     "value": "$n",
+     "of": "$f"
+    }
+   ]
+  },
+  "subject": "none",
+  "consumes": [
+   "can't",
+   "during"
+  ],
+  "examples": [
+   {
+    "text": "Your opponents can't untap more than two lands during their untap steps."
+   },
+   {
+    "text": "Your opponents can't untap more than one creature during their untap steps."
+   }
+  ],
+  "counterExamples": [
+   "Players can't untap more than two lands during their untap steps.",
+   "Your opponents can't untap more than two lands during your untap step.",
+   "Your opponents can't untap lands during their untap steps."
+  ]
+ }
+]

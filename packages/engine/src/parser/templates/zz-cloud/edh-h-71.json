@@ -1,0 +1,68 @@
+[
+  {
+    "id": "sta.edhh71.attached.cantAttackBlock.loseAll.has",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 613.1f",
+      "CR 508.1c",
+      "CR 509.1b",
+      "CR 604.1",
+      "CR 113.1a"
+    ],
+    "pattern": "( enchanted | equipped ) creature can't attack or block . it loses all abilities and has {a:Abilities}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "attachedTo"
+          },
+          "mode": "cant",
+          "action": "attack"
+        },
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "attachedTo"
+          },
+          "mode": "cant",
+          "action": "block"
+        },
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "attachedTo"
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "removeAll": true,
+              "add": "$a"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "all",
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "Enchanted creature can't attack or block. It loses all abilities and has \"{T}: You gain 1 life.\""
+      },
+      {
+        "text": "Equipped creature can't attack or block. It loses all abilities and has \"{T}: Draw a card.\""
+      }
+    ],
+    "counterExamples": [
+      "Enchanted creature can't attack or block. It loses all abilities and has \"{T}: You gain 1 life.\" until end of turn.",
+      "Enchanted creature can't attack. It loses all abilities and has \"{T}: You gain 1 life.\"",
+      "Enchanted creature can't attack or block. It loses flying and has \"{T}: You gain 1 life.\"",
+      "Enchanted creature can't attack or block. It loses all abilities and gains \"{T}: You gain 1 life.\""
+    ]
+  }
+]

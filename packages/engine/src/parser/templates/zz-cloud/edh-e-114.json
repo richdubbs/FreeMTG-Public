@@ -1,0 +1,54 @@
+[
+  {
+    "id": "eff.edhe114.put.obj.battlefield.attached.thenRestBottomRandom",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 303.4f",
+      "CR 401.4",
+      "CR 608.2c"
+    ],
+    "pattern": "put {o:Obj} onto the battlefield attached to {g:Obj} , then put {r:Rest} on the bottom of your library in a random order",
+    "build": [
+      {
+        "op": "move",
+        "what": "$o",
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          },
+          "attachedTo": "$g"
+        }
+      },
+      {
+        "op": "move",
+        "what": "$r",
+        "to": {
+          "zone": "library",
+          "position": "bottom",
+          "order": "random"
+        }
+      }
+    ],
+    "examples": [
+      {
+        "text": "Reveal cards from the top of your library until you reveal an Equipment card. Put that card onto the battlefield attached to target creature you control, then put the rest on the bottom of your library in a random order."
+      },
+      {
+        "text": "Reveal cards from the top of your library until you reveal an Aura card. Put that card onto the battlefield attached to target creature, then put the rest on the bottom of your library in a random order."
+      }
+    ],
+    "counterExamples": [
+      "Put that card onto the battlefield attached to target creature you control.",
+      "Put that card onto the battlefield, then put the rest on the bottom of your library in a random order."
+    ],
+    "subject": "none",
+    "consumes": [
+      "random",
+      "then"
+    ]
+  }
+]

@@ -1,0 +1,847 @@
+[
+ {
+  "id": "sta.edhnn8.draftOnly.ba8693",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "draft ~ face up",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "draft ~ face up"
+  },
+  "examples": [
+   {
+    "text": "Draft ~ face up."
+   },
+   {
+    "text": "Draft ~ face up.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "Draft ~ face up twice.",
+   "Flying\nDraft ~ face up."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.ebc8a8",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "reveal ~ as you draft it",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "reveal ~ as you draft it"
+  },
+  "examples": [
+   {
+    "text": "Reveal ~ as you draft it."
+   },
+   {
+    "text": "Reveal ~ as you draft it.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "Reveal ~ as you draft it twice.",
+   "Flying\nReveal ~ as you shuffle it."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.4f8c1e",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "after you draft ~ , you may add a booster pack to the draft",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "after you draft ~, you may add a booster pack to the draft"
+  },
+  "consumes": [
+   "may"
+  ],
+  "examples": [
+   {
+    "text": "After you draft ~, you may add a booster pack to the draft."
+   },
+   {
+    "text": "After you draft ~, you may add a booster pack to the draft.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "After you draft ~, you may add a booster pack to the draft twice.",
+   "Flying\nAfter you shuffle ~, you may add a booster pack to the draft."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.b770b8",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "you may look at the next card drafted from this booster pack",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "you may look at the next card drafted from this booster pack"
+  },
+  "consumes": [
+   "may",
+   "next"
+  ],
+  "examples": [
+   {
+    "text": "You may look at the next card drafted from this booster pack."
+   },
+   {
+    "text": "You may look at the next card drafted from this booster pack.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "You may look at the next card drafted from this booster pack twice.",
+   "Flying\nYou may look at the next card drafted from this booster pack."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.9990ff",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "as you draft a card , you may draft an additional card from that booster pack",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "as you draft a card, you may draft an additional card from that booster pack"
+  },
+  "consumes": [
+   "may",
+   "additional"
+  ],
+  "examples": [
+   {
+    "text": "As you draft a card, you may draft an additional card from that booster pack."
+   },
+   {
+    "text": "As you draft a card, you may draft an additional card from that booster pack.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "As you draft a card, you may draft an additional card from that booster pack twice.",
+   "Flying\nAs you shuffle a card, you may draft an additional card from that booster pack."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.c186bf",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "if you do , put ~ into that booster pack",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "if you do, put ~ into that booster pack"
+  },
+  "consumes": [
+   "if"
+  ],
+  "examples": [
+   {
+    "text": "If you do, put ~ into that booster pack."
+   },
+   {
+    "text": "If you do, put ~ into that booster pack.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "If you do, put ~ into that booster pack twice.",
+   "Flying\nIf you do, put ~ into that booster pack."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.605a66",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "if you do , turn ~ face down , then pass the next booster pack without drafting a card from it",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "if you do, turn ~ face down, then pass the next booster pack without drafting a card from it"
+  },
+  "consumes": [
+   "if",
+   "next",
+   "then"
+  ],
+  "examples": [
+   {
+    "text": "If you do, turn ~ face down, then pass the next booster pack without drafting a card from it."
+   },
+   {
+    "text": "If you do, turn ~ face down, then pass the next booster pack without drafting a card from it.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "If you do, turn ~ face down, then pass the next booster pack without drafting a card from it twice.",
+   "Flying\nIf you do, turn ~ face down, then pass the next booster pack without drafting a card from it."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.d57c3f",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "during the draft , you may turn ~ face down",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "during the draft, you may turn ~ face down"
+  },
+  "consumes": [
+   "may"
+  ],
+  "examples": [
+   {
+    "text": "During the draft, you may turn ~ face down."
+   },
+   {
+    "text": "During the draft, you may turn ~ face down.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "During the draft, you may turn ~ face down twice.",
+   "Flying\nDuring the shuffle, you may turn ~ face down."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.8772d4",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "if you do , look at the next card drafted by a player of your choice",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "if you do, look at the next card drafted by a player of your choice"
+  },
+  "consumes": [
+   "if",
+   "next"
+  ],
+  "examples": [
+   {
+    "text": "If you do, look at the next card drafted by a player of your choice."
+   },
+   {
+    "text": "If you do, look at the next card drafted by a player of your choice.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "If you do, look at the next card drafted by a player of your choice twice.",
+   "Flying\nIf you do, look at the next card drafted by a player of your choice."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.e53a7e",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "instead of drafting a card from a booster pack , you may draft each card in that booster pack , one at a time",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "instead of drafting a card from a booster pack, you may draft each card in that booster pack, one at a time"
+  },
+  "consumes": [
+   "each",
+   "may",
+   "instead"
+  ],
+  "examples": [
+   {
+    "text": "Instead of drafting a card from a booster pack, you may draft each card in that booster pack, one at a time."
+   },
+   {
+    "text": "Instead of drafting a card from a booster pack, you may draft each card in that booster pack, one at a time.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "Instead of drafting a card from a booster pack, you may draft each card in that booster pack, one at a time twice.",
+   "Flying\nInstead of drafting a card from a booster pack, you may shuffle each card in that booster pack, one at a time."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.016e1a",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "if you do , turn ~ face down and you can't draft cards for the rest of this draft round",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "if you do, turn ~ face down and you can't draft cards for the rest of this draft round"
+  },
+  "consumes": [
+   "if",
+   "can't"
+  ],
+  "examples": [
+   {
+    "text": "If you do, turn ~ face down and you can't draft cards for the rest of this draft round."
+   },
+   {
+    "text": "If you do, turn ~ face down and you can't draft cards for the rest of this draft round.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "If you do, turn ~ face down and you can't draft cards for the rest of this draft round twice.",
+   "Flying\nIf you do, turn ~ face down and you can't shuffle cards for the rest of this draft round."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.db5f1d",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "if you do , look at any unopened booster pack in the draft or any booster pack not being looked at by another player",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "if you do, look at any unopened booster pack in the draft or any booster pack not being looked at by another player"
+  },
+  "consumes": [
+   "another",
+   "if",
+   "any",
+   "not"
+  ],
+  "examples": [
+   {
+    "text": "If you do, look at any unopened booster pack in the draft or any booster pack not being looked at by another player."
+   },
+   {
+    "text": "If you do, look at any unopened booster pack in the draft or any booster pack not being looked at by another player.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "If you do, look at any unopened booster pack in the draft or any booster pack not being looked at by another player twice.",
+   "Flying\nIf you do, look at any unopened booster pack in the shuffle or any booster pack not being looked at by another player."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.5389d9",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "as long as ~ is face up during the draft , you can't look at booster packs and must draft cards at random",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "as long as ~ is face up during the draft, you can't look at booster packs and must draft cards at random"
+  },
+  "consumes": [
+   "must",
+   "random",
+   "can't"
+  ],
+  "examples": [
+   {
+    "text": "As long as ~ is face up during the draft, you can't look at booster packs and must draft cards at random."
+   },
+   {
+    "text": "As long as ~ is face up during the draft, you can't look at booster packs and must draft cards at random.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "As long as ~ is face up during the draft, you can't look at booster packs and must draft cards at random twice.",
+   "Flying\nAs long as ~ is face up during the shuffle, you can't look at booster packs and must draft cards at random."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.4c5f63",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "after you draft three cards this way , turn ~ face down",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "after you draft three cards this way, turn ~ face down"
+  },
+  "consumes": [
+   "this way"
+  ],
+  "examples": [
+   {
+    "text": "After you draft three cards this way, turn ~ face down."
+   },
+   {
+    "text": "After you draft three cards this way, turn ~ face down.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "After you draft three cards this way, turn ~ face down twice.",
+   "Flying\nAfter you shuffle three cards this way, turn ~ face down."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.507024",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "reveal ~ as you draft it and note how many cards you've drafted this draft round , including ~",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "reveal ~ as you draft it and note how many cards you've drafted this draft round, including ~"
+  },
+  "examples": [
+   {
+    "text": "Reveal ~ as you draft it and note how many cards you've drafted this draft round, including ~."
+   },
+   {
+    "text": "Reveal ~ as you draft it and note how many cards you've drafted this draft round, including ~.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "Reveal ~ as you draft it and note how many cards you've drafted this draft round, including ~ twice.",
+   "Flying\nReveal ~ as you shuffle it and note how many cards you've drafted this draft round, including ~."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.f4d451",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "as you draft a card , you may remove it from the draft face down",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "as you draft a card, you may remove it from the draft face down"
+  },
+  "consumes": [
+   "may"
+  ],
+  "examples": [
+   {
+    "text": "As you draft a card, you may remove it from the draft face down."
+   },
+   {
+    "text": "As you draft a card, you may remove it from the draft face down.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "As you draft a card, you may remove it from the draft face down twice.",
+   "Flying\nAs you shuffle a card, you may remove it from the draft face down."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.cac41f",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "as you draft a card , you may remove it from the draft face up",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "as you draft a card, you may remove it from the draft face up"
+  },
+  "consumes": [
+   "may"
+  ],
+  "examples": [
+   {
+    "text": "As you draft a card, you may remove it from the draft face up."
+   },
+   {
+    "text": "As you draft a card, you may remove it from the draft face up.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "As you draft a card, you may remove it from the draft face up twice.",
+   "Flying\nAs you shuffle a card, you may remove it from the draft face up."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.63a037",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "as you draft a creature card , you may reveal it , note its name , then turn ~ face down",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "as you draft a creature card, you may reveal it, note its name, then turn ~ face down"
+  },
+  "consumes": [
+   "may",
+   "then"
+  ],
+  "examples": [
+   {
+    "text": "As you draft a creature card, you may reveal it, note its name, then turn ~ face down."
+   },
+   {
+    "text": "As you draft a creature card, you may reveal it, note its name, then turn ~ face down.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "As you draft a creature card, you may reveal it, note its name, then turn ~ face down twice.",
+   "Flying\nAs you shuffle a creature card, you may reveal it, note its name, then turn ~ face down."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.591131",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "as long as you control one or more creatures with a name you noted for cards named ( ~ | {nm:Name} ) , ~ and those creatures get +1/+1 and have lifelink",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "as long as you control one or more creatures with a name you noted for cards named ~, ~ and those creatures get +1/+1 and have lifelink"
+  },
+  "examples": [
+   {
+    "text": "As long as you control one or more creatures with a name you noted for cards named ~, ~ and those creatures get +1/+1 and have lifelink."
+   },
+   {
+    "text": "As long as you control one or more creatures with a name you noted for cards named ~, ~ and those creatures get +1/+1 and have lifelink.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "As long as you control one or more creatures with a name you noted for cards named ~, ~ and those creatures get +1/+1 and have lifelink twice.",
+   "Flying\nAs long as you control one or more creatures with a name you noted for cards named ~, ~ and those creatures get +1/+1 and have lifelink."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.461d48",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "as you draft a creature card , you may reveal it , note its creature types , then turn ~ face down",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "as you draft a creature card, you may reveal it, note its creature types, then turn ~ face down"
+  },
+  "consumes": [
+   "may",
+   "then"
+  ],
+  "examples": [
+   {
+    "text": "As you draft a creature card, you may reveal it, note its creature types, then turn ~ face down."
+   },
+   {
+    "text": "As you draft a creature card, you may reveal it, note its creature types, then turn ~ face down.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "As you draft a creature card, you may reveal it, note its creature types, then turn ~ face down twice.",
+   "Flying\nAs you shuffle a creature card, you may reveal it, note its creature types, then turn ~ face down."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.cdca91",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "other creatures you control of a type you noted for cards named ( ~ | {nm:Name} ) get +1/+1",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "other creatures you control of a type you noted for cards named ~ get +1/+1"
+  },
+  "consumes": [
+   "other"
+  ],
+  "examples": [
+   {
+    "text": "Other creatures you control of a type you noted for cards named ~ get +1/+1."
+   },
+   {
+    "text": "Other creatures you control of a type you noted for cards named ~ get +1/+1.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "Other creatures you control of a type you noted for cards named ~ get +1/+1 twice.",
+   "Flying\nOther creatures you control of a type you noted for cards named ~ get +1/+1."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.054b31",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "if you removed a creature card with flying from the draft with cards named ( ~ | {nm:Name} ) , ~ has flying",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "if you removed a creature card with flying from the draft with cards named ~, ~ has flying"
+  },
+  "consumes": [
+   "if"
+  ],
+  "examples": [
+   {
+    "text": "If you removed a creature card with flying from the draft with cards named ~, ~ has flying."
+   },
+   {
+    "text": "If you removed a creature card with flying from the draft with cards named ~, ~ has flying.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "If you removed a creature card with flying from the draft with cards named ~, ~ has flying twice.",
+   "Flying\nIf you removed a creature card with flying from the shuffle with cards named ~, ~ has flying."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.eec05a",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "the same is true for first strike , double strike , deathtouch , haste , hexproof , indestructible , lifelink , menace , reach , and vigilance",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "the same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, reach, and vigilance"
+  },
+  "consumes": [
+   "double",
+   "same"
+  ],
+  "examples": [
+   {
+    "text": "The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, reach, and vigilance."
+   },
+   {
+    "text": "The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, reach, and vigilance.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, reach, and vigilance twice.",
+   "Flying\nThe same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, reach, and vigilance."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.5d2e4f",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "immediately after the draft , you may reveal a card in your card pool",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "immediately after the draft, you may reveal a card in your card pool"
+  },
+  "consumes": [
+   "may"
+  ],
+  "examples": [
+   {
+    "text": "Immediately after the draft, you may reveal a card in your card pool."
+   },
+   {
+    "text": "Immediately after the draft, you may reveal a card in your card pool.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "Immediately after the draft, you may reveal a card in your card pool twice.",
+   "Flying\nImmediately after the shuffle, you may reveal a card in your card pool."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.e61fc4",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "each other player may offer you one card in their card pool in exchange",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "each other player may offer you one card in their card pool in exchange"
+  },
+  "consumes": [
+   "each",
+   "other",
+   "may",
+   "each other"
+  ],
+  "examples": [
+   {
+    "text": "Each other player may offer you one card in their card pool in exchange."
+   },
+   {
+    "text": "Each other player may offer you one card in their card pool in exchange.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "Each other player may offer you one card in their card pool in exchange twice.",
+   "Flying\nEach other player may offer you one card in their card pool in exchange."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.d420eb",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "you may accept any one offer",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "you may accept any one offer"
+  },
+  "consumes": [
+   "may",
+   "any"
+  ],
+  "examples": [
+   {
+    "text": "You may accept any one offer."
+   },
+   {
+    "text": "You may accept any one offer.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "You may accept any one offer twice.",
+   "Flying\nYou may accept any one offer."
+  ]
+ },
+ {
+  "id": "sta.edhnn8.draftOnly.f44bc1",
+  "kind": "static",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 113.6n",
+   "CR 905.1"
+  ],
+  "pattern": "each player passes the last card from each booster pack to a player who drafted a card named ( ~ | {nm:Name} )",
+  "build": {
+   "s": "deckConstruction",
+   "rule": "draftOnly",
+   "text": "each player passes the last card from each booster pack to a player who drafted a card named ~"
+  },
+  "consumes": [
+   "each"
+  ],
+  "examples": [
+   {
+    "text": "Each player passes the last card from each booster pack to a player who drafted a card named ~."
+   },
+   {
+    "text": "Each player passes the last card from each booster pack to a player who drafted a card named ~.\nFlying"
+   }
+  ],
+  "counterExamples": [
+   "Each player passes the last card from each booster pack to a player who drafted a card named ~ twice.",
+   "Flying\nEach player passes the last card from each booster pack to a player who drafted a card named ~."
+  ]
+ }
+]

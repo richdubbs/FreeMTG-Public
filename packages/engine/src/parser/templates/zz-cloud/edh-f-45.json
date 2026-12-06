@@ -1,0 +1,22 @@
+[
+  {
+    "id": "eff.edhf45.removeAllOfThem.fromIt",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": ["CR 122.1", "CR 603.4", "CR 608.2c"],
+    "pattern": "remove all of them from it",
+    "build": {"op": "removeCounters", "from": {"ref": "self"}, "kind": "of-the-condition", "count": "all"},
+    "subject": "none",
+    "consumes": ["all"],
+    "examples": [
+      {"text": "At the beginning of your upkeep, if ~ has five or more charge counters on it, remove all of them from it and draw a card."},
+      {"text": "At the beginning of your end step, if ~ has three or more quest counters on it, remove all of them from it and create that many 1/1 white Soldier creature tokens."}
+    ],
+    "counterExamples": [
+      "At the beginning of your upkeep, remove all of them from it and draw a card.",
+      "At the beginning of your upkeep, if you control five or more lands, remove all of them from it and draw a card.",
+      "At the beginning of your upkeep, if ~ has five or more charge counters on it, remove one of them from it and draw a card."
+    ]
+  }
+]

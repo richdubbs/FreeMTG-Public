@@ -1,0 +1,116 @@
+[
+  {
+    "id": "eff.edhj330.becomes.plural.color.lead",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 205.1b",
+      "CR 611.2a",
+      "CR 611.2c",
+      "CR 613.1d",
+      "CR 613.1e",
+      "CR 613.1f",
+      "CR 613.4b"
+    ],
+    "pattern": "{d:Dur} , ( {o:Objs} | {o:They} ) become {pt:BasePT} {c:Color} {st:Subtypes} creatures with {a:Abilities}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "types": {
+                "set": [
+                  "Creature"
+                ]
+              },
+              "subtypes": {
+                "set": "$st"
+              }
+            },
+            {
+              "layer": 5,
+              "colors": {
+                "set": [
+                  "$c"
+                ]
+              }
+            },
+            {
+              "layer": 6,
+              "add": "$a"
+            },
+            {
+              "layer": "7b",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "examples": [
+      {
+        "text": "Until end of turn, any number of target lands you control become 2/2 green Elemental creatures with haste and vigilance."
+      },
+      {
+        "text": "Until end of turn, up to two target artifacts you control become 3/3 white Golem creatures with trample."
+      },
+      {
+        "text": "Choose any number of target lands you control. Until end of turn, they become 2/2 green Elemental creatures with haste."
+      }
+    ],
+    "counterExamples": [
+      "Any number of target lands you control become 2/2 green Elemental creatures with haste.",
+      "Until end of turn, any number of target lands you control become 2/2 green and white Elemental creatures with haste.",
+      "Until end of turn, any number of target lands you control become 2/2 green Elemental artifact creatures with haste.",
+      "Until end of turn, any number of target lands you control become 2/2 green Elemental creatures with haste unless it is tapped."
+    ]
+  },
+  {
+    "id": "trg.edhj330.self.putIntoExile",
+    "kind": "trigger",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 603.6c",
+      "CR 603.10a",
+      "CR 406.1",
+      "CR 400.7"
+    ],
+    "pattern": "when ~ is put into exile",
+    "build": {
+      "on": [
+        {
+          "ev": "zoneChange",
+          "subject": {
+            "self": true
+          },
+          "to": "exile"
+        }
+      ]
+    },
+    "consumes": [
+      "when"
+    ],
+    "examples": [
+      {
+        "text": "When this creature is put into exile, draw a card."
+      },
+      {
+        "text": "When this artifact is put into exile, create a Treasure token."
+      }
+    ],
+    "counterExamples": [
+      "When this creature is put into a graveyard, draw a card.",
+      "When this creature is put into exile from the battlefield, draw a card.",
+      "When another creature is put into exile, draw a card."
+    ]
+  }
+]

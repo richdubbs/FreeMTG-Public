@@ -1,0 +1,158 @@
+[
+  {
+    "id": "eff.edhj352.exile.upToOneOtherCreatureOrCreatureCardGraveyard",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 115.1",
+      "CR 601.2c",
+      "CR 406.3",
+      "CR 607.2a"
+    ],
+    "pattern": "exile up to one other target creature from the battlefield or creature card from a graveyard",
+    "build": {
+      "op": "move",
+      "what": {
+        "ref": "target",
+        "id": "",
+        "$target": {
+          "kind": "object",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "other": true,
+            "zone": [
+              "battlefield",
+              "graveyard"
+            ]
+          },
+          "min": 0,
+          "max": 1,
+          "text": "up to one other target creature from the battlefield or creature card from a graveyard"
+        }
+      },
+      "to": {
+        "zone": "exile"
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "up to",
+      "other"
+    ],
+    "examples": [
+      {
+        "text": "Whenever this creature attacks, exile up to one other target creature from the battlefield or creature card from a graveyard."
+      },
+      {
+        "text": "When ~ enters, exile up to one other target creature from the battlefield or creature card from a graveyard."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, exile up to one target creature from the battlefield or creature card from a graveyard.",
+      "When ~ enters, exile up to one other target creature from the battlefield or artifact card from a graveyard.",
+      "When ~ enters, exile up to two other target creatures from the battlefield or creature cards from a graveyard."
+    ]
+  },
+  {
+    "id": "eff.edhj352.linked.putOntoBattlefield.owners",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 607.2a",
+      "CR 400.7",
+      "CR 110.2"
+    ],
+    "pattern": "put the exiled cards onto the battlefield under their ( owner 's | owners' ) control",
+    "build": {
+      "op": "move",
+      "what": {
+        "ref": "linked",
+        "link": "exiled"
+      },
+      "to": {
+        "zone": "battlefield",
+        "controller": "owner"
+      }
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "When ~ enters, exile up to three target enchantments.\nWhen ~ dies, put the exiled cards onto the battlefield under their owner's control."
+      },
+      {
+        "text": "When ~ enters, exile three target planeswalkers.\nWhen ~ leaves the battlefield, put the exiled cards onto the battlefield under their owners' control."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, exile three target planeswalkers.\nWhen ~ leaves the battlefield, put the exiled cards onto the battlefield under your control.",
+      "When ~ enters, exile three target planeswalkers.\nWhen ~ leaves the battlefield, put the exiled card onto the battlefield under their owners' control.",
+      "When ~ enters, exile three target planeswalkers.\nWhen ~ leaves the battlefield, put the exiled cards into their owners' graveyards."
+    ],
+    "priority": 1
+  },
+  {
+    "id": "eff.edhj352.tap.each.andItDoesntUntap",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.26a",
+      "CR 502.3",
+      "CR 611.2a",
+      "CR 611.2c"
+    ],
+    "pattern": "tap each {f:Filter} and it doesn't untap during its controller 's next untap step",
+    "build": [
+      {
+        "op": "tap",
+        "what": {
+          "ref": "each",
+          "filter": "$f"
+        },
+        "as": "them"
+      },
+      {
+        "op": "effect",
+        "duration": {
+          "d": "throughNextUntap"
+        },
+        "effects": [
+          {
+            "s": "restrict",
+            "subject": {
+              "ref": "bound",
+              "name": "them"
+            },
+            "mode": "cant",
+            "action": "untapDuringUntapStep"
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "not",
+      "next",
+      "during"
+    ],
+    "priority": 1,
+    "examples": [
+      {
+        "text": "When ~ enters, tap each creature target player controls and it doesn't untap during its controller's next untap step."
+      },
+      {
+        "text": "Whenever ~ attacks, tap each creature defending player controls and it doesn't untap during its controller's next untap step."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, tap each creature target player controls and it doesn't untap during its controller's untap step.",
+      "When ~ enters, untap each creature target player controls and it doesn't untap during its controller's next untap step.",
+      "When ~ enters, tap each creature target player controls and it doesn't untap during its controller's next upkeep."
+    ]
+  }
+]

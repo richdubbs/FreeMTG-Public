@@ -1,0 +1,213 @@
+[
+  {
+    "id": "eff.edhj105.createThreeTokens.auraEach",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "weak": 1,
+    "cr": [
+      "CR 111.1",
+      "CR 608.2c",
+      "CR 303.4f",
+      "CR 110.2"
+    ],
+    "note": "edh-j-105 (Liberated Livestock): three tokens, then for each of them the controller may put an Aura card from hand and/or graveyard onto the battlefield attached to it (one choice per token, in the order they were made).",
+    "pattern": "create {n:Qty} {t:TokenDesc} , {m:Qty} {u:TokenDesc} , and {p:Qty} {v:TokenDesc} . for each of those tokens , you may put an aura card from your hand and/or graveyard onto the battlefield attached to it",
+    "build": [
+      {
+        "op": "createToken",
+        "who": {
+          "ref": "you"
+        },
+        "count": "$n",
+        "token": "$t",
+        "as": "tokA"
+      },
+      {
+        "op": "createToken",
+        "who": {
+          "ref": "you"
+        },
+        "count": "$m",
+        "token": "$u",
+        "as": "tokB"
+      },
+      {
+        "op": "createToken",
+        "who": {
+          "ref": "you"
+        },
+        "count": "$p",
+        "token": "$v",
+        "as": "tokC"
+      },
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "bound",
+          "name": "tokA"
+        },
+        "as": "ittokA",
+        "do": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "you"
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "subtypes": [
+                  "Aura"
+                ],
+                "zone": [
+                  "hand",
+                  "graveyard"
+                ],
+                "owner": "you",
+                "isCard": true
+              }
+            },
+            "min": 0,
+            "max": 1,
+            "as": "put"
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "put"
+            },
+            "to": {
+              "zone": "battlefield",
+              "controller": {
+                "ref": "you"
+              },
+              "attachedTo": {
+                "ref": "bound",
+                "name": "ittokA"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "bound",
+          "name": "tokB"
+        },
+        "as": "ittokB",
+        "do": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "you"
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "subtypes": [
+                  "Aura"
+                ],
+                "zone": [
+                  "hand",
+                  "graveyard"
+                ],
+                "owner": "you",
+                "isCard": true
+              }
+            },
+            "min": 0,
+            "max": 1,
+            "as": "put"
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "put"
+            },
+            "to": {
+              "zone": "battlefield",
+              "controller": {
+                "ref": "you"
+              },
+              "attachedTo": {
+                "ref": "bound",
+                "name": "ittokB"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "bound",
+          "name": "tokC"
+        },
+        "as": "ittokC",
+        "do": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "you"
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "subtypes": [
+                  "Aura"
+                ],
+                "zone": [
+                  "hand",
+                  "graveyard"
+                ],
+                "owner": "you",
+                "isCard": true
+              }
+            },
+            "min": 0,
+            "max": 1,
+            "as": "put"
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "put"
+            },
+            "to": {
+              "zone": "battlefield",
+              "controller": {
+                "ref": "you"
+              },
+              "attachedTo": {
+                "ref": "bound",
+                "name": "ittokC"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "examples": [
+      {
+        "text": "When ~ dies, create a 1/1 black Rat creature token with deathtouch, a 1/1 red Goblin creature token with haste, and a 2/3 green Elk creature token. For each of those tokens, you may put an Aura card from your hand and/or graveyard onto the battlefield attached to it."
+      },
+      {
+        "text": "When ~ dies, create a 1/1 white Spirit creature token with flying, a 2/2 green Bear creature token with reach, and a 3/3 blue Octopus creature token with hexproof. For each of those tokens, you may put an Aura card from your hand and/or graveyard onto the battlefield attached to it."
+      }
+    ],
+    "counterExamples": [
+      "When ~ dies, create a 1/1 white Cat creature token with lifelink, a 1/1 white Bird creature token with flying, and a 2/4 white Ox creature token. For each of those tokens, you may put an Aura card from your hand onto the battlefield attached to it.",
+      "When ~ dies, create a 1/1 white Cat creature token with lifelink, a 1/1 white Bird creature token with flying, and a 2/4 white Ox creature token. For each of those tokens, put an Aura card from your hand and/or graveyard onto the battlefield attached to it."
+    ],
+    "consumes": [
+      "each",
+      "may"
+    ]
+  }
+]

@@ -1,0 +1,220 @@
+[
+ {
+  "id": "eff.edhh17.preventNext.eachCreatureYouControl",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 615.1a",
+   "CR 615.7",
+   "CR 611.2c"
+  ],
+  "pattern": "prevent the next {n:Qty} damage that would be dealt to each creature you control {d:Dur}",
+  "build": {
+   "op": "effect",
+   "duration": "$d",
+   "effects": [
+    {
+     "s": "replace",
+     "replaces": {
+      "ev": "damage",
+      "recipient": {
+       "object": {
+        "types": [
+         "Creature"
+        ],
+        "controller": "you"
+       }
+      }
+     },
+     "body": {
+      "b": "prevent",
+      "amount": "$n"
+     },
+     "shield": {
+      "uses": "all",
+      "each": true
+     }
+    }
+   ]
+  },
+  "subject": "none",
+  "consumes": [
+   "would",
+   "next",
+   "each"
+  ],
+  "examples": [
+   {
+    "text": "{T}: Prevent the next 2 damage that would be dealt to each creature you control this turn."
+   },
+   {
+    "text": "Prevent the next 3 damage that would be dealt to each creature you control this turn."
+   }
+  ],
+  "counterExamples": [
+   "Prevent the next 3 damage that would be dealt to each creature this turn.",
+   "Prevent the next 3 damage that would be dealt to each creature you control.",
+   "Prevent all damage that would be dealt to each creature you control this turn.",
+   "Prevent the next 3 damage that would be dealt to each creature an opponent controls this turn."
+  ]
+ },
+ {
+  "id": "rst.edhh17.attached.cantBlock.powerAtLeastItsToughness",
+  "kind": "static",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 604.1",
+   "CR 509.1b",
+   "CR 101.2",
+   "CR 208.1"
+  ],
+  "pattern": "enchanted ( creature | permanent ) can't block creatures with power equal to or greater than the enchanted ( creature | permanent ) 's toughness",
+  "build": {
+   "s": "restrict",
+   "subject": {
+    "ref": "attachedTo"
+   },
+   "mode": "cant",
+   "action": "block",
+   "other": {
+    "types": [
+     "Creature"
+    ],
+    "power": {
+     "op": ">=",
+     "value": {
+      "q": "stat",
+      "stat": "toughness",
+      "of": {
+       "ref": "attachedTo"
+      }
+     }
+    }
+   }
+  },
+  "consumes": [
+   "can't"
+  ],
+  "examples": [
+   {
+    "text": "Enchanted permanent can't block creatures with power equal to or greater than the enchanted permanent's toughness."
+   },
+   {
+    "text": "Enchant nonwhite creature\nEnchanted permanent can't block creatures with power equal to or greater than the enchanted permanent's toughness."
+   }
+  ],
+  "counterExamples": [
+   "Enchanted permanent can't block creatures with power equal to or greater than the enchanted permanent's power.",
+   "Enchanted permanent can't block creatures with toughness equal to or greater than the enchanted permanent's toughness.",
+   "Enchanted permanent can't block creatures with power greater than the enchanted permanent's toughness.",
+   "Enchanted permanent can't be blocked by creatures with power equal to or greater than the enchanted permanent's toughness."
+  ]
+ },
+ {
+  "id": "eff.edhh17.anyPlayerMaySacrificeTwoCreatures.ifPlayerDoes",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 701.21a",
+   "CR 101.4",
+   "CR 608.2c"
+  ],
+  "pattern": "any player may sacrifice two creatures of their choice . if a player does , {e:Effects}",
+  "build": {
+   "op": "pay",
+   "everyPlayer": true,
+   "who": {
+    "ref": "each",
+    "who": "player"
+   },
+   "cost": {
+    "other": [
+     {
+      "kind": "sacrifice",
+      "filter": {
+       "types": [
+        "Creature"
+       ]
+      },
+      "count": 2
+     }
+    ]
+   },
+   "then": "$e"
+  },
+  "consumes": [
+   "may",
+   "if"
+  ],
+  "examples": [
+   {
+    "text": "When ~ enters, any player may sacrifice two creatures of their choice. If a player does, draw a card."
+   },
+   {
+    "text": "Whenever ~ attacks, any player may sacrifice two creatures of their choice. If a player does, ~ gets +2/+2 until end of turn."
+   }
+  ],
+  "counterExamples": [
+   "When ~ enters, each player may sacrifice two creatures of their choice. If a player does, draw a card.",
+   "When ~ enters, any player may sacrifice two creatures of their choice. If you do, draw a card.",
+   "When ~ enters, any opponent may sacrifice two creatures of their choice. If a player does, draw a card.",
+   "When ~ enters, any player may sacrifice two lands of their choice. If a player does, draw a card."
+  ]
+ },
+ {
+  "id": "eff.edhh17.discardAll.nonland.sameNameAsAnotherInHand",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 701.9a",
+   "CR 201.2",
+   "CR 608.2c"
+  ],
+  "pattern": "{p:Player} discards all nonland cards with the same name as another card in their hand",
+  "build": {
+   "op": "discard",
+   "who": "$p",
+   "count": "hand",
+   "filter": {
+    "notTypes": [
+     "Land"
+    ],
+    "sharesWith": {
+     "with": {
+      "ref": "each",
+      "filter": {
+       "zone": "hand",
+       "owner": "$p"
+      }
+     },
+     "quality": "name",
+     "other": true
+    }
+   }
+  },
+  "consumes": [
+   "all",
+   "same",
+   "another",
+   "their"
+  ],
+  "examples": [
+   {
+    "text": "Target player discards all nonland cards with the same name as another card in their hand."
+   },
+   {
+    "text": "Target opponent reveals their hand. That player discards all nonland cards with the same name as another card in their hand."
+   }
+  ],
+  "counterExamples": [
+   "Target player discards all land cards with the same name as another card in their hand.",
+   "Target player discards all nonland cards with the same name as another card in your hand.",
+   "Target player discards all nonland cards with the same name as another card in their graveyard.",
+   "Target player discards a nonland card with the same name as another card in their hand."
+  ]
+ }
+]

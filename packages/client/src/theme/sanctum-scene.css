@@ -1,0 +1,133 @@
+/*
+ * The Arcane Sanctum's places and finer surfaces, on top of sanctum.css: the round stone hall behind every screen (a still picture of it,
+ * public/sanctum/sanctum-hall.jpg; on Home screens/SanctumHallScene.tsx turns the room itself), the carved spell table under the battlefield (public/sanctum/
+ * sanctum-table.jpg), and richer glass and gilding on panels. With the background scene switched off (data-scene="off") the pictures go too.
+ */
+
+/* ---- The hall ------------------------------------------------------------------------------------------------------------------------- */
+
+/* Menus read over the hall: it sits well back, brightest toward its edges' firelight. */
+:root[data-ui='sanctum'] .app::after {
+  background:
+    radial-gradient(ellipse 72% 70% at 50% 46%, color-mix(in srgb, var(--as-deep) 78%, transparent), color-mix(in srgb, var(--as-deep) 52%, transparent) 62%, color-mix(in srgb, var(--as-deep) 40%, transparent)),
+    url('/sanctum/sanctum-hall.jpg') center / cover no-repeat,
+    var(--as-deep);
+}
+
+:root[data-ui='sanctum'] .app::before {
+  display: none;
+}
+
+/* Home shows the hall in full, with only a soft shade where the title and buttons stand. */
+:root[data-ui='sanctum']:not([data-scene='off']) .app:has(.sanctum-hall-scene.is-live)::after,
+:root[data-ui='sanctum']:not([data-scene='off']) .app:has(.screen.home)::after {
+  display: block;
+  background:
+    url('/sanctum/sanctum-hall.jpg') center / cover no-repeat,
+    var(--as-deep);
+}
+
+:root[data-ui='sanctum'][data-scene='off'] .app::after {
+  display: none;
+}
+
+:root[data-ui='sanctum'] .sanctum-scene.sanctum-hall-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+/* The turning room fades in over its still picture once it has loaded. */
+:root[data-ui='sanctum'] .sanctum-scene.sanctum-hall-scene.is-live {
+  opacity: 1;
+  transition: opacity 900ms ease;
+}
+
+:root[data-ui='sanctum'] .screen.home::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 30% 34% at 50% 58%, rgba(6, 3, 2, 0.46), rgba(6, 3, 2, 0) 100%),
+    linear-gradient(180deg, rgba(6, 3, 2, 0.28) 0%, rgba(6, 3, 2, 0) 16%, rgba(6, 3, 2, 0) 84%, rgba(6, 3, 2, 0.42) 100%);
+}
+
+:root[data-ui='sanctum'][data-scene='off'] .screen.home::after {
+  display: none;
+}
+
+/* The title stands against stained glass and firelight: give it an edge of shadow. */
+:root[data-ui='sanctum'] .screen.home .home-title {
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.9)) drop-shadow(0 0 10px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 22px color-mix(in srgb, var(--as-ember) 40%, transparent));
+}
+
+:root[data-ui='sanctum'] .screen.home .home-secondary button,
+:root[data-ui='sanctum'] .screen.home .home-music-toggle {
+  backdrop-filter: blur(6px) saturate(1.2);
+}
+
+/* ---- Reliquary glass: panels let a little of the hall through ------------------------------------------------------------------------- */
+
+:root[data-ui='sanctum'] .hud-panel {
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 color-mix(in srgb, var(--as-gold-bright) 30%, transparent),
+    inset 0 0 0 4px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 5px color-mix(in srgb, var(--as-gilt) 22%, transparent),
+    inset 0 0 40px color-mix(in srgb, var(--as-ember) 6%, transparent);
+}
+
+/* ---- The spell table ------------------------------------------------------------------------------------------------------------------ */
+
+:root[data-ui='sanctum'] .arena-room {
+  background:
+    radial-gradient(70% 34% at 50% 12%, color-mix(in srgb, var(--as-aether) 11%, transparent), transparent 72%),
+    radial-gradient(84% 48% at 50% 100%, color-mix(in srgb, var(--as-ember) 10%, transparent), transparent 72%),
+    url('/sanctum/sanctum-table.jpg') center / 100% 100% no-repeat,
+    var(--as-deep);
+}
+
+:root[data-ui='sanctum'][data-scene='off'] .arena-room {
+  background: var(--as-stone);
+}
+
+/* With the carved table showing, the flagstone lines and light columns would only hide it. */
+:root[data-ui='sanctum']:not([data-scene='off']) .arena-floor-grid,
+:root[data-ui='sanctum']:not([data-scene='off']) .arena-pillar {
+  display: none;
+}
+
+/* The two playing fields are inlaid panes over the table rather than solid slabs. */
+:root[data-ui='sanctum']:not([data-scene='off']) .arena-mat .mat-plate {
+  fill-opacity: 0.2;
+}
+
+:root[data-ui='sanctum']:not([data-scene='off']) .arena-mat-far .mat-plate {
+  fill-opacity: 0.24;
+}
+
+:root[data-ui='sanctum'] .arena-fog {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--as-deep) 78%, transparent) 0%, transparent 16%);
+}
+
+/* ---- Choices on the stage: the second choice is forged dark bronze rather than Neon Grid's violet. -------------------------------------- */
+
+:root[data-ui='sanctum'] .prompt-actions.prompt-on-stage button:not(.button-primary) {
+  border-color: color-mix(in srgb, var(--as-gilt) 82%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--as-gilt) 26%, var(--as-slate)) 0%, var(--as-slate) 46%, var(--as-deep) 100%);
+  color: var(--as-text);
+  box-shadow:
+    0 0 18px color-mix(in srgb, var(--as-gilt) 30%, transparent),
+    0 6px 16px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 color-mix(in srgb, var(--as-gold-bright) 40%, transparent);
+}
+
+:root[data-ui='sanctum'] .prompt-on-stage .prompt-mulligan-hint {
+  color: color-mix(in srgb, var(--as-text) 88%, var(--as-gilt));
+}

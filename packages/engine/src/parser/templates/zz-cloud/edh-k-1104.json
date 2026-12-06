@@ -1,0 +1,53 @@
+[
+  {
+    "id": "sta.edhk1104.enchanted.noUntap.ifSourceHasCounter",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 502.3",
+      "CR 303.4",
+      "CR 604.1",
+      "CR 122.1",
+      "CR 101.2"
+    ],
+    "pattern": "enchanted creature doesn't untap during its controller 's untap step if ~ has a {k:CounterKind} counter on it",
+    "build": {
+      "s": "restrict",
+      "subject": {
+        "ref": "attachedTo"
+      },
+      "mode": "cant",
+      "action": "untapDuringUntapStep",
+      "when": {
+        "cond": "matches",
+        "object": {
+          "ref": "self"
+        },
+        "filter": {
+          "counters": {
+            "kind": "$k"
+          }
+        }
+      }
+    },
+    "consumes": [
+      "if",
+      "during"
+    ],
+    "examples": [
+      {
+        "text": "Enchanted creature doesn't untap during its controller's untap step if ~ has a doom counter on it."
+      },
+      {
+        "text": "Enchanted creature doesn't untap during its controller's untap step if ~ has a cobweb counter on it."
+      }
+    ],
+    "counterExamples": [
+      "Enchanted creature doesn't untap during its controller's untap step unless ~ has a doom counter on it.",
+      "Enchanted creature doesn't untap during its controller's untap step.",
+      "Enchanted creature doesn't untap during its controller's untap step if ~ has a doom counter on it and you control a Wizard.",
+      "Enchanted creature doesn't untap during its controller's untap step if it has a doom counter on it."
+    ]
+  }
+]

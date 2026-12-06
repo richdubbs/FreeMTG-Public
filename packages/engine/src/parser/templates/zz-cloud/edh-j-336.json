@@ -1,0 +1,83 @@
+[
+  {
+    "id": "trg.edhj336.oneOrMore.exiledFromHandOrByYourEffect",
+    "kind": "trigger",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 603.2c",
+      "CR 603.10a",
+      "CR 400.7",
+      "CR 608.2"
+    ],
+    "pattern": "whenever one or more cards are put into exile from your hand or a spell or ability you control exiles one or more permanents from the battlefield",
+    "build": {
+      "on": [
+        {
+          "ev": "zoneChange",
+          "subject": {
+            "isCard": true,
+            "owner": "you"
+          },
+          "from": "hand",
+          "to": "exile"
+        },
+        {
+          "ev": "zoneChange",
+          "subject": {},
+          "from": "battlefield",
+          "to": "exile",
+          "causedBy": "you"
+        }
+      ],
+      "batch": true
+    },
+    "consumes": [
+      "whenever"
+    ],
+    "examples": [
+      {
+        "text": "Whenever one or more cards are put into exile from your hand or a spell or ability you control exiles one or more permanents from the battlefield, draw a card."
+      },
+      {
+        "text": "Whenever one or more cards are put into exile from your hand or a spell or ability you control exiles one or more permanents from the battlefield, put that many +1/+1 counters on this creature."
+      }
+    ],
+    "counterExamples": [
+      "Whenever one or more cards are put into exile from your hand, draw a card.",
+      "Whenever one or more cards are put into exile from your graveyard or a spell or ability you control exiles one or more permanents from the battlefield, draw a card.",
+      "Whenever one or more cards are put into exile from your hand or a spell or ability an opponent controls exiles one or more permanents from the battlefield, draw a card."
+    ]
+  },
+  {
+    "id": "sta.edhj336.foretell.firstFree",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 702.143a",
+      "CR 116.2h",
+      "CR 118.7",
+      "CR 604.1"
+    ],
+    "pattern": "the first card you foretell each turn costs {0} to foretell",
+    "build": {
+      "s": "rule",
+      "rule": "foretellFirstFree"
+    },
+    "consumes": [
+      "each",
+      "first"
+    ],
+    "examples": [
+      {
+        "text": "The first card you foretell each turn costs {0} to foretell."
+      }
+    ],
+    "counterExamples": [
+      "The first card you foretell each turn costs {1} to foretell.",
+      "The first card you cast each turn costs {0} to foretell.",
+      "Each card you foretell costs {0} to foretell."
+    ]
+  }
+]

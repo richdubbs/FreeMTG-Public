@@ -1,0 +1,2 @@
+# edh-j-341 (Commander EDHREC top 30,000, part 341): choose a land type and a basic land type; lands of the first become the second. After editing: npm run cards -- fixtures
+Triumph of Saint Katherine

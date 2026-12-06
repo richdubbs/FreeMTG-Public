@@ -1,0 +1,101 @@
+// Ureni of the Unwritten — Temur Roar Upgraded
+// Format: Commander
+// Cover: Ureni of the Unwritten
+// Notes: Ramps aggressively to cast Ureni and exploit enter-and-attack triggers that cheat colossal legendary Dragons directly onto the battlefield. Devastating haste enablers and trigger multipliers overwhelm the table in a single turn of airborne Dragon fury.
+
+Commander
+1 Ureni of the Unwritten
+
+Main
+1 An Offer You Can't Refuse
+1 Ancient Bronze Dragon
+1 Ancient Copper Dragon
+1 Ancient Silver Dragon
+1 Arcane Signet
+1 Atarka, World Render
+1 Atsushi, the Blazing Sky
+1 Bala Ged Recovery // Bala Ged Sanctuary
+1 Balefire Dragon
+1 Beast Within
+1 Birds of Paradise
+1 Blasphemous Act
+1 Bonehoard Dracosaur
+1 Boseiju, Who Endures
+1 Breeding Pool
+1 Bridgeworks Battle // Tanglespan Bridgeworks
+1 Carnelian Orb of Dragonkind
+1 Cavern of Souls
+1 Chaos Warp
+1 Command Tower
+1 Counterspell
+1 Cultivate
+1 Delighted Halfling
+1 Disciple of Freyalise // Garden of Freyalise
+1 Dragon Broodmother
+1 Dragon Tempest
+1 Dragon's Hoard
+1 Dragonlord Atarka
+1 Dragonlord's Servant
+1 Drakuseth, Maw of Flames
+1 Dreamroot Cascade
+1 Earthquake Dragon
+1 Elemental Bond
+1 Exotic Orchard
+1 Farseek
+5 Forest
+1 Ganax, Astral Hunter
+1 Garruk's Uprising
+1 Goldspan Dragon
+1 Haven of the Spirit Dragon
+1 Hellkite Courser
+1 Hellkite Tyrant
+1 Heroic Intervention
+2 Island
+1 Jade Orb of Dragonkind
+1 Karplusan Forest
+1 Ketria Triome
+1 Klauth, Unrivaled Ancient
+1 Kodama's Reach
+1 Lathliss, Dragon Queen
+1 Lightning Greaves
+1 Miirym, Sentinel Wyrm
+1 Misty Rainforest
+3 Mountain
+1 Nature's Lore
+1 Old Gnawbone
+1 Otawara, Soaring City
+1 Pongify
+1 Rapid Hybridization
+1 Reflecting Pool
+1 Rejuvenating Springs
+1 Return of the Wildspeaker
+1 Rhythm of the Wild
+1 Rishkar's Expertise
+1 Roaming Throne
+1 Rockfall Vale
+1 Sarkhan, Soul Aflame
+1 Savage Ventmaw
+1 Scalding Tarn
+1 Scourge of the Throne
+1 Scourge of Valkas
+1 Shatterskull Smashing // Shatterskull, the Hammer Pass
+1 Shivan Reef
+1 Sink into Stupor // Soporific Springs
+1 Sol Ring
+1 Spire Garden
+1 Steam Vents
+1 Steel Hellkite
+1 Stomping Ground
+1 Stormcarved Coast
+1 Stubborn Denial
+1 Swan Song
+1 Temur Ascendancy
+1 Terror of the Peaks
+1 Thassa, Deep-Dwelling
+1 Three Visits
+1 Thrakkus the Butcher
+1 Training Center
+1 Utvara Hellkite
+1 Wooded Foothills
+1 Wrathful Red Dragon
+1 Yavimaya Coast

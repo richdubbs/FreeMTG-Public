@@ -1,0 +1,184 @@
+[
+  {
+    "id": "rid.edhe115.reveal.mayCopyCardInIt",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 707.12",
+      "CR 608.2c",
+      "CR 608.2d"
+    ],
+    "pattern": "you may copy ( a | an ) {f:Filter} card in it",
+    "build": {
+      "$patchPrevious": {
+        "@after": [
+          {
+            "op": "cast",
+            "who": {
+              "ref": "you"
+            },
+            "what": {
+              "ref": "each",
+              "filter": {
+                "anyOf": [
+                  "$f"
+                ],
+                "zone": "hand",
+                "owner": "@previous.who",
+                "isCard": true
+              }
+            },
+            "optional": true,
+            "copyIn": "exile",
+            "copyOrigin": "theirHand",
+            "select": {
+              "max": 1
+            }
+          }
+        ],
+        "@require": {
+          "op": "reveal",
+          "who.ref": "target"
+        }
+      }
+    },
+    "attachTo": "reveal",
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "Target opponent reveals their hand. You may copy a creature card in it. If you do, you may cast the copy without paying its mana cost."
+      },
+      {
+        "text": "Target player reveals their hand. You may copy an artifact or enchantment card in it. If you do, you may cast the copy without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "Target opponent reveals their hand. You may copy a creature card in it.",
+      "Target opponent discards their hand. You may copy a creature card in it. If you do, you may cast the copy without paying its mana cost.",
+      "Target opponent reveals their hand. You may copy each creature card in it. If you do, you may cast the copy without paying its mana cost."
+    ]
+  },
+  {
+    "id": "eff.edhe115.exile.nCardsAtRandom.fromYourGraveyard",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 406.1",
+      "CR 608.2c",
+      "CR 701.13a"
+    ],
+    "pattern": "exile {n:Qty} cards at random from your graveyard",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "zone": "graveyard",
+            "owner": "you",
+            "isCard": true
+          }
+        },
+        "min": "$n",
+        "max": "$n",
+        "random": true,
+        "as": "chosen"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "chosen"
+        },
+        "to": {
+          "zone": "exile"
+        },
+        "as": "exiledAtRandom"
+      }
+    ],
+    "consumes": [
+      "random"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, exile two cards at random from your graveyard."
+      },
+      {
+        "text": "When ~ enters, exile four cards at random from your graveyard."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, exile a card at random from your graveyard.",
+      "When ~ enters, exile three cards at random from target player's graveyard.",
+      "When ~ enters, exile three cards from your graveyard."
+    ]
+  },
+  {
+    "id": "eff.edhe115.chooseFromAmongThem.thenCopy",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2d",
+      "CR 707.12",
+      "CR 608.2c"
+    ],
+    "pattern": "choose {f:CardDescNoZone} from among {g:ExiledRandom} and copy it",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$f"
+            ],
+            "is": "$g",
+            "zone": "exile"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "chosenCopy"
+      },
+      {
+        "op": "copy",
+        "what": {
+          "ref": "bound",
+          "name": "chosenCopy"
+        },
+        "result": "spell",
+        "who": {
+          "ref": "you"
+        }
+      }
+    ],
+    "consumes": [],
+    "examples": [
+      {
+        "text": "When ~ enters, exile two cards at random from your graveyard. Choose an artifact card from among them and copy it. You may cast the copy without paying its mana cost."
+      },
+      {
+        "text": "When ~ enters, exile five cards at random from your graveyard. Choose a noncreature card from among them and copy it. You may cast the copy without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, exile two cards at random from your graveyard. Choose an artifact card from among them and copy it twice. You may cast the copy without paying its mana cost.",
+      "When ~ enters, exile two cards at random from your graveyard. Choose an artifact card from among them. You may cast the copy without paying its mana cost.",
+      "When ~ enters, exile two cards at random from your graveyard. Choose an artifact card from among them and copy it."
+    ]
+  }
+]

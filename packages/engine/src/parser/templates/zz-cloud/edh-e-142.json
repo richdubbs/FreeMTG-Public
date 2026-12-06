@@ -1,0 +1,117 @@
+[
+  {
+    "id": "eff.edhe142.dur.becomes.color.gets.gains",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 611.2a",
+      "CR 613.1e",
+      "CR 613.1f",
+      "CR 613.4c",
+      "CR 105.3"
+    ],
+    "pattern": "{d:Dur} , {o:Obj} becomes {c:Color} , gets {pt:PT} , and gains {a:Abilities}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 5,
+              "colors": {
+                "set": [
+                  "$c"
+                ]
+              }
+            },
+            {
+              "layer": "7c",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            },
+            {
+              "layer": 6,
+              "add": "$a"
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "{1}{B}: Until end of turn, target creature becomes red, gets +2/-1, and gains trample."
+      },
+      {
+        "text": "{2}: Until end of turn, ~ becomes blue, gets +1/+1, and gains flying and haste."
+      }
+    ],
+    "counterExamples": [
+      "{1}{B}: Target creature becomes red, gets +2/-1, and gains trample.",
+      "{1}{B}: Until end of turn, target creature becomes red, gets +2/-1, or gains trample.",
+      "{1}{B}: Until end of turn, target creature becomes red, gets +2/-1, and loses trample."
+    ]
+  },
+  {
+    "id": "eff.edhe142.each.becomes.color.subtype.gains",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 611.2a",
+      "CR 613.1d",
+      "CR 613.1e",
+      "CR 613.1f",
+      "CR 205.1a"
+    ],
+    "pattern": "{d:Dur} , {o:Objs} become[s] ( a | an ) {c:Color} {st:Subtypes} and gain[s] {a:Abilities}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "subtypes": {
+                "set": "$st"
+              }
+            },
+            {
+              "layer": 5,
+              "colors": {
+                "set": [
+                  "$c"
+                ]
+              }
+            },
+            {
+              "layer": 6,
+              "add": "$a"
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "{1}: Until end of turn, each creature you control becomes a black Shade and gains flying."
+      },
+      {
+        "text": "{1}: Until end of turn, target creature becomes a green Elf and gains haste."
+      }
+    ],
+    "counterExamples": [
+      "{1}: Each creature you control becomes a black Shade and gains flying.",
+      "{1}: Until end of turn, each creature you control becomes a black Shade or gains flying.",
+      "{1}: Until end of turn, each creature you control becomes a Shade and gains flying."
+    ]
+  }
+]

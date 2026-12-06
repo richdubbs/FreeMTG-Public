@@ -1,0 +1,53 @@
+[
+  {
+    "id": "eff.edhj161.eot.cast.fromTopOfGraveyard",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 404.1",
+      "CR 601.3",
+      "CR 601.3e",
+      "CR 611.2a",
+      "CR 514.2"
+    ],
+    "pattern": "until end of turn , you may cast {f:Filter} from the top of your graveyard",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "cast",
+          "of": "$f",
+          "from": "graveyard",
+          "graveyardTop": true
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "until",
+      "may",
+      "top"
+    ],
+    "examples": [
+      {
+        "text": "Until end of turn, you may cast instant and sorcery spells from the top of your graveyard."
+      },
+      {
+        "text": "Draw a card. Until end of turn, you may cast creature spells from the top of your graveyard."
+      }
+    ],
+    "counterExamples": [
+      "Until end of turn, you may cast creature spells from your graveyard.",
+      "Until end of turn, you may cast creature spells from the top of your library.",
+      "Until end of turn, you may cast creature spells from the top of an opponent's graveyard."
+    ]
+  }
+]

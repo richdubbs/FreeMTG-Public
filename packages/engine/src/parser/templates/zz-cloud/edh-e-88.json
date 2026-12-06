@@ -1,0 +1,140 @@
+[
+  {
+    "id": "eff.edhe88.copyToken.thatCard.typesSet",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 707.2",
+      "CR 707.9b",
+      "CR 205.1a",
+      "CR 205.3d",
+      "CR 111.1"
+    ],
+    "pattern": "create a token that's a copy of that card , except {x:CopyExceptTokenSet}",
+    "build": {
+      "op": "copy",
+      "what": {
+        "ref": "bound",
+        "name": "",
+        "$anaphor": {
+          "sort": "object",
+          "number": "singular",
+          "head": "card",
+          "text": "that card"
+        }
+      },
+      "result": "token",
+      "who": {
+        "ref": "you"
+      },
+      "except": "$x"
+    },
+    "subject": "none",
+    "consumes": [
+      "except"
+    ],
+    "examples": [
+      {
+        "text": "Whenever another creature you control dies, you may exile it. If you do, create a token that's a copy of that card, except it's an enchantment and loses all other card types."
+      },
+      {
+        "text": "Whenever a creature an opponent controls dies, you may exile it. If you do, create a token that's a copy of that card, except it's an artifact and loses all other card types."
+      }
+    ],
+    "counterExamples": [
+      "Whenever another creature you control dies, you may exile it. If you do, create a token that's a copy of that card, except it's an enchantment.",
+      "Whenever another creature you control dies, you may exile it. If you do, create a token that's a copy of that card, except it's an artifact and it has flying."
+    ]
+  },
+  {
+    "id": "eff.edhe88.copyEachExiledOwnedWithCounter",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 707.12",
+      "CR 707.10a",
+      "CR 122.1"
+    ],
+    "pattern": "copy each exiled card you own with ( a | an ) {k:CounterKind} counter on it",
+    "build": {
+      "op": "copy",
+      "what": {
+        "ref": "each",
+        "filter": {
+          "zone": "exile",
+          "isCard": true,
+          "owner": "you",
+          "counters": {
+            "kind": "$k"
+          }
+        }
+      },
+      "result": "spell",
+      "who": {
+        "ref": "you"
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, copy each exiled card you own with a kick counter on it."
+      },
+      {
+        "text": "Whenever ~ attacks, copy each exiled card you own with a time counter on it."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, copy each exiled card with a kick counter on it.",
+      "Whenever ~ attacks, copy each exiled card you own with a kick counter on it and ~."
+    ]
+  },
+  {
+    "id": "rid.edhe88.mayCastCopies.each",
+    "kind": "rider",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 707.12",
+      "CR 707.10a",
+      "CR 608.2c"
+    ],
+    "pattern": "you may cast the copies",
+    "build": {
+      "$patchPrevious": {
+        "op": "cast",
+        "result": null,
+        "copyIn": "exile",
+        "optional": true,
+        "@require": {
+          "what.ref": "each",
+          "result": "spell",
+          "count": null,
+          "newTargets": null,
+          "except": null,
+          "as": null
+        }
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, copy each exiled card you own with a kick counter on it. You may cast the copies."
+      },
+      {
+        "text": "Whenever ~ attacks, copy each exiled card you own with a time counter on it. You may cast the copies."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, copy each exiled card you own with a kick counter on it. You may cast the copy.",
+      "You may cast the copies."
+    ]
+  }
+]

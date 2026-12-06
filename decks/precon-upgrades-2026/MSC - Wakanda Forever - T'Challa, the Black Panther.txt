@@ -1,0 +1,104 @@
+// T'Challa, the Black Panther — Wakanda Forever Upgraded
+// Format: Commander
+// Cover: T'Challa, the Black Panther
+// Notes: T'Challa accelerates mana by forging indestructible Vibranium tokens on entry and attack, turning high-cost artifact spells into massive stat growth. The deck overwhelms opponents with heavy artifact stompy threats, counter-multiplying engines, and explosive power-based card draw.
+
+Commander
+1 T'Challa, the Black Panther
+
+Main
+1 Akroma's Will
+1 Ancestral Communion
+1 Arcane Signet
+1 Bala Ged Recovery // Bala Ged Sanctuary
+1 Bast, Panther Goddess
+1 Beast Within
+1 Birds of Paradise
+1 Boseiju, Who Endures
+1 Bountiful Promenade
+1 Bronze Guardian
+1 Brushland
+1 Buried Ruin
+1 Canopy Vista
+1 City of Brass
+1 Cityscape Leveler
+1 Clever Concealment
+1 Command Tower
+1 Coveted Jewel
+1 Dawn's Truce
+1 Delighted Halfling
+1 Dispatch
+1 Eiganjo, Seat of the Empire
+1 Elemental Bond
+1 Emeria's Call // Emeria, Shattered Skyclave
+1 Exotic Orchard
+1 Fabled Passage
+1 Farseek
+1 Fight for the Throne
+3 Forest
+1 Forsaken Monument
+1 Foundry Inspector
+1 Garruk's Uprising
+1 Generous Gift
+1 Gilded Lotus
+1 Greater Good
+1 Heroic Intervention
+1 Hushwood Verge
+1 Inspiring Call
+1 Inventors' Fair
+1 Jhoira's Familiar
+1 Kimoyo Beads
+1 King Solomon's Frogs
+1 Losheel, Clockwork Scholar
+1 Lush Portico
+1 Mana Confluence
+1 Metalwork Colossus
+1 Meteor Golem
+1 Midnight Angel Armor
+1 Minas Tirith
+1 Mystic Forge
+1 N'Yami-Class Mother Ship
+1 Nakia, Wakandan Operative
+1 Nature's Lore
+1 Okoye, Mighty and Adored
+1 Overgrown Farmland
+1 Panther Habit
+1 Panther Robot
+1 Path of Ancestry
+3 Plains
+1 Prismatic Vista
+1 Razorgrass Ambush // Razorgrass Field
+1 Reflecting Pool
+1 Reliquary Tower
+1 Rishkar's Expertise
+1 Rogue's Passage
+1 Scavenger Grounds
+1 Scourglass
+1 Shuri's Fabricator
+1 Sol Ring
+1 Solemn Simulacrum
+1 Sovereign Okinec Ahau
+1 Storm, Queen of Wakanda
+1 Stroke of Midnight
+1 Sunpetal Grove
+1 Swords to Plowshares
+1 Talisman of Unity
+1 Temple Garden
+1 The Great Henge
+1 The Great Mound
+1 The Spear of Bashenga
+1 Thousand Moons Smithy // Barracks of the Thousand
+1 Three Visits
+1 Thran Dynamo
+1 Triplicate Titan
+1 Unwinding Clock
+1 Up the Beanstalk
+1 Vanquish the Horde
+1 Vibranium Mining Mech
+1 Vibranium Strike Gauntlets
+1 Wakanda Forever!
+1 Windswept Heath
+1 Witch Enchanter // Witch-Blessed Meadow
+1 Wurmcoil Engine
+1 W'Kabi, Shield of the Nation
+1 Zuri, Warrior of Wakanda

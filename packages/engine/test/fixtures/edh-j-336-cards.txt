@@ -1,0 +1,3 @@
+# edh-j-336 (Commander effort, round edh-j-336; test/cloud/edh-j-336, golden edh-j-336-review.json): exile from hand or by your effect; first foretell each turn free
+Hero of Bretagard
+Ranar the Ever-Watchful

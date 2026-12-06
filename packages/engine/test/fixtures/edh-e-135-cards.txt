@@ -1,0 +1,3 @@
+# edh-e-135 (Commander group E): Burn from Within (the exile-instead shield on the creature the damage step damaged) and Showstopping Surprise (turn it face up if it's face down). After editing: npm run cards -- fixtures
+Showstopping Surprise
+Burn from Within

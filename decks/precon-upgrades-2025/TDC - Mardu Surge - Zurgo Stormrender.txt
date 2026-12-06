@@ -1,0 +1,105 @@
+// Zurgo Stormrender — Mardu Surge Upgraded
+// Format: Commander
+// Cover: Zurgo Stormrender
+// Notes: Zurgo turns aggressive combat into relentless card advantage by drawing whenever attacking tokens leave the battlefield, and drains each opponent for 1 life whenever tokens leave outside combat. Mobilize triggers swarm the board with attackers while free sacrifice outlets allow instant-speed cash-ins mid-combat to outdraw opponents and assemble lethal burns with Purphoros and Mirkwood Bats.
+
+Commander
+1 Zurgo Stormrender
+
+Main
+1 Adeline, Resplendent Cathar
+1 Ainok Strike Leader
+1 Akroma's Will
+1 Anguished Unmaking
+1 Anim Pakal, Thousandth Moon
+1 Arcane Signet
+1 Ashnod's Altar
+1 Assemble the Legion
+1 Bartolomé del Presidio
+1 Bastion of Remembrance
+1 Battlefield Forge
+1 Bitterblossom
+1 Blasphemous Act
+1 Blazemire Verge
+1 Bleachbone Verge
+1 Blood Artist
+1 Blood Crypt
+1 Bojuka Bog
+1 Boros Charm
+1 Boros Signet
+1 Caesar, Legion's Emperor
+1 Caretaker's Talent
+1 Castle Ardenvale
+1 Castle Embereth
+1 Caves of Koilos
+1 City of Brass
+1 Clever Concealment
+1 Clifftop Retreat
+1 Command Tower
+1 Cruel Celebrant
+1 Dalkovan Encampment
+1 Dawn's Truce
+1 Deadly Dispute
+1 Den of the Bugbear
+1 Dragonskull Summit
+1 Enduring Innocence
+1 Exotic Orchard
+1 Fell the Profane // Fell Mire
+1 Fellwar Stone
+1 Goblin Bombardment
+1 Goblin Rabblemaster
+1 Godless Shrine
+1 Goldnight Commander
+1 Grand Crescendo
+1 Hanweir Garrison
+1 Hero of Bladehold
+1 High Market
+1 Hour of Reckoning
+1 Impact Tremors
+1 Infantry Shield
+1 Isolated Chapel
+1 Kari Zev, Skyship Raider
+1 Legion Warboss
+1 Luxury Suite
+1 Malakir Rebirth // Malakir Mire
+1 Mana Confluence
+1 Mirkwood Bats
+1 Morbid Opportunist
+2 Mountain
+1 Nomad Outpost
+1 Ophiomancer
+1 Orzhov Signet
+1 Path to Exile
+1 Phyrexian Tower
+2 Plains
+1 Purphoros, God of the Forge
+1 Rakdos Signet
+1 Redoubled Stormsinger
+1 Reflecting Pool
+1 Sacred Foundry
+1 Savai Triome
+1 Secure the Wastes
+1 Skullclamp
+1 Sol Ring
+1 Spectator Seating
+1 Squee, Dubious Monarch
+1 Stadium Headliner
+1 Stroke of Midnight
+1 Sulfurous Springs
+1 Sunbillow Verge
+1 Sundering Eruption // Volcanic Fissure
+2 Swamp
+1 Swords to Plowshares
+1 Talisman of Conviction
+1 Talisman of Hierarchy
+1 Talisman of Indulgence
+1 Tocasia's Welcome
+1 Toxic Deluge
+1 Vault of Champions
+1 Viscera Seer
+1 Voice of Victory
+1 Warren Warleader
+1 Welcoming Vampire
+1 Witch Enchanter // Witch-Blessed Meadow
+1 Yahenni, Undying Partisan
+1 Zurgo, Thunder's Decree

@@ -1,0 +1,118 @@
+[
+  {
+    "id": "eff.edhj721.opponentChoosesCreature.returnAttachedOrNonAuraEnchantment",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2d",
+      "CR 303.4a",
+      "CR 303.4f",
+      "CR 614.1c",
+      "CR 613.1d",
+      "CR 613.1f",
+      "CR 607.2d",
+      "CR 702.5a"
+    ],
+    "pattern": "that creature 's controller chooses a creature that ~ could enchant . if the player does , return ~ to the battlefield under your control attached to that creature . if they don't , return ~ to the battlefield under your control as a non-aura enchantment . it loses {l:EnchantCreatureQuote} and gains {a:ThatPlayerUpkeepQuote}",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {"ref":"controllerOf","object":{"ref":"event","role":"subject"}},
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "enchantableBy": {
+              "ref": "self",
+              "moved": true
+            }
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "chosen"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "compare",
+          "left": {
+            "q": "resultCount",
+            "step": "chosen"
+          },
+          "op": ">=",
+          "right": 1
+        },
+        "then": [
+          {
+            "op": "move",
+            "what": {
+              "ref": "self",
+              "moved": true
+            },
+            "to": {
+              "zone": "battlefield",
+              "controller": {
+                "ref": "you"
+              },
+              "attachedTo": {
+                "ref": "bound",
+                "name": "chosen"
+              }
+            }
+          }
+        ],
+        "else": [
+          {
+            "op": "move",
+            "what": {
+              "ref": "self",
+              "moved": true
+            },
+            "to": {
+              "zone": "battlefield",
+              "controller": {
+                "ref": "you"
+              },
+              "asNonAura": {
+                "abilities": "$a",
+                "link": {
+                  "link": "thatPlayer",
+                  "player": {"ref":"controllerOf","object":{"ref":"event","role":"subject"}}
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "if",
+      "that creature",
+      "chooses",
+      "enchant",
+      "attached",
+      "loses",
+      "gains"
+    ],
+    "examples": [
+      {
+        "text": "When enchanted creature dies, that creature's controller chooses a creature that ~ could enchant. If the player does, return ~ to the battlefield under your control attached to that creature. If they don't, return ~ to the battlefield under your control as a non-Aura enchantment. It loses \"enchant creature\" and gains \"At the beginning of that player's upkeep, ~ deals 3 damage to that player.\""
+      },
+      {
+        "text": "Whenever enchanted creature dies, that creature's controller chooses a creature that ~ could enchant. If the player does, return ~ to the battlefield under your control attached to that creature. If they don't, return ~ to the battlefield under your control as a non-Aura enchantment. It loses \"enchant creature\" and gains \"At the beginning of that player's upkeep, ~ deals 2 damage to that player.\""
+      }
+    ],
+    "counterExamples": [
+      "When enchanted creature dies, that creature's controller chooses a creature that ~ could enchant. If the player does, return ~ to the battlefield under your control attached to that creature. If they don't, return ~ to the battlefield under your control as a non-Aura enchantment. It loses \"enchant creature\" and gains \"At the beginning of your upkeep, ~ deals 1 damage to you.\"",
+      "When enchanted creature dies, that creature's controller chooses a creature that ~ could enchant. If the player does, return ~ to the battlefield under your control attached to that creature. If they don't, return ~ to your hand. It loses \"enchant creature\" and gains \"At the beginning of that player's upkeep, ~ deals 1 damage to that player.\"",
+      "When enchanted creature dies, that creature's controller chooses a creature that ~ could enchant. If the player does, return ~ to the battlefield under your control attached to that creature. If they don't, return ~ to the battlefield under your control as a non-Aura enchantment. It loses \"enchant land\" and gains \"At the beginning of that player's upkeep, ~ deals 1 damage to that player.\"",
+      "When enchanted creature dies, that creature's controller chooses a creature that ~ could enchant. If the player does, return ~ to the battlefield under your control attached to that creature."
+    ],
+    "note": "edh-j-721 (Takklemaggot): the return of an Aura that may go to another creature the dead creature's controller chooses, or else comes back as an enchantment that is not an Aura and hurts that player each upkeep (rulings 2018: if no creature can be chosen it returns as a non-Aura enchantment). Stable on one golden card plus template tests (design 6.9 deviation, owner's)."
+  }
+]

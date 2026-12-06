@@ -1,0 +1,2 @@
+# edh-j-312 (Commander replacement round of group B/D): Brilliant Ultimatum (play lands and cast spells free from one of the piles). After editing: npm run cards -- fixtures
+Brilliant Ultimatum

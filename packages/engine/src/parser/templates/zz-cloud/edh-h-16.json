@@ -1,0 +1,262 @@
+[
+  {
+    "id": "eff.edhh16.unless.pays.forEachOther",
+    "kind": "effect",
+    "priority": 1,
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 118.12",
+      "CR 118.12a",
+      "CR 608.2h",
+      "CR 109.2"
+    ],
+    "pattern": "{e:Effects} unless {p:Player} pay[s] {c:Cost} for each other {f:Filter}",
+    "build": {
+      "op": "pay",
+      "who": "$p",
+      "cost": "$c",
+      "times": {
+        "q": "count",
+        "of": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$f"
+            ],
+            "other": true
+          }
+        }
+      },
+      "else": "$e"
+    },
+    "consumes": [
+      "unless",
+      "each",
+      "each other",
+      "other"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, sacrifice ~ unless you pay {1} for each other artifact you control."
+      },
+      {
+        "text": "At the beginning of your upkeep, sacrifice ~ unless you pay {2} for each other Construct you control."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your upkeep, sacrifice ~ unless you pay {1} for each artifact you control.",
+      "At the beginning of your upkeep, sacrifice ~ unless you pay {1}.",
+      "At the beginning of your upkeep, sacrifice ~ if you pay {1} for each other artifact you control."
+    ]
+  },
+  {
+    "id": "sta.edhh16.self.cantAttackOrBlock.unlessPay.mana",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 508.1h",
+      "CR 509.1d",
+      "CR 118.12a",
+      "CR 604.1"
+    ],
+    "pattern": "~ can't attack or block unless you pay {m:ManaCost}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "attackTax",
+          "of": {
+            "is": {
+              "ref": "self"
+            }
+          },
+          "defenders": "any",
+          "cost": {
+            "mana": "$m"
+          }
+        },
+        {
+          "s": "rule",
+          "rule": "blockTax",
+          "of": {
+            "is": {
+              "ref": "self"
+            }
+          },
+          "cost": {
+            "mana": "$m"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "can't",
+      "unless"
+    ],
+    "examples": [
+      {
+        "text": "~ can't attack or block unless you pay {3}."
+      },
+      {
+        "text": "~ can't attack or block unless you pay {1}{R}."
+      }
+    ],
+    "counterExamples": [
+      "~ can't attack unless you pay {3}.",
+      "~ can't block unless you pay {3}.",
+      "~ can't attack or block unless you pay {1} for each charge counter on it."
+    ]
+  },
+  {
+    "id": "eff.edhh16.pump.power.forEach.thenDur",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 611.2a",
+      "CR 611.2c",
+      "CR 611.2d",
+      "CR 613.4c"
+    ],
+    "pattern": "{o:Obj} gets +1/+0 for each {f:Filter} {d:Dur}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": "7c",
+              "power": {
+                "q": "count",
+                "of": {
+                  "ref": "each",
+                  "filter": "$f"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, ~ gets +1/+0 for each artifact you control until end of turn."
+      },
+      {
+        "text": "Whenever ~ blocks, ~ gets +1/+0 for each land card in your graveyard until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, ~ gets +0/+1 for each artifact you control until end of turn.",
+      "Whenever ~ attacks, ~ gets +1/+0 for each artifact you control.",
+      "Whenever ~ attacks, ~ gets +1/+1 for each artifact you control until end of turn."
+    ]
+  },
+  {
+    "id": "sta.edhh16.players.cantCycle",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 702.29a",
+      "CR 702.29e",
+      "CR 602.5",
+      "CR 101.2"
+    ],
+    "pattern": "( ( players | each player ) can't cycle cards | cycling abilities can't be activated )",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "each",
+            "who": "player"
+          },
+          "mode": "cant",
+          "action": "activate",
+          "abilityKeyword": "cycling"
+        }
+      ]
+    },
+    "consumes": [
+      "can't",
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "Each player can't cycle cards."
+      },
+      {
+        "text": "Cycling abilities can't be activated."
+      }
+    ],
+    "counterExamples": [
+      "Each player can't cycle cards during your turn.",
+      "Your opponents can't cycle cards.",
+      "Each player can't discard cards."
+    ]
+  },
+  {
+    "id": "eff.edhh16.damage.each.andAdditional.each",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 120.1",
+      "CR 120.2b",
+      "CR 120.3e",
+      "CR 608.2c"
+    ],
+    "pattern": "{src:Obj} deal[s] {n:Qty} damage to each {f:Filter} and an additional {m:Qty} damage to each {g:Filter}",
+    "build": {
+      "op": "damage",
+      "source": "$src",
+      "to": {
+        "ref": "each",
+        "filter": "$f"
+      },
+      "amount": "$n",
+      "also": [
+        {
+          "to": {
+            "ref": "each",
+            "filter": "$g"
+          },
+          "amount": "$m",
+          "additional": true
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "each",
+      "additional"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, ~ deals 2 damage to each nonwhite creature and an additional 1 damage to each red creature."
+      },
+      {
+        "text": "When ~ enters, ~ deals 1 damage to each creature without flying and an additional 3 damage to each Goblin creature."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, ~ deals 2 damage to each nonwhite creature and 1 damage to each red creature.",
+      "When ~ enters, ~ deals 2 damage to each nonwhite creature.",
+      "When ~ enters, ~ deals 2 damage to each nonwhite creature and an additional 1 damage to each player."
+    ]
+  }
+]

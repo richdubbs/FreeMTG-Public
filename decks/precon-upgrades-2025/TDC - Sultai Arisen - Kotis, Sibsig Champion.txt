@@ -1,0 +1,103 @@
+// Kotis, Sibsig Champion — Sultai Arisen Upgraded
+// Format: Commander
+// Cover: Kotis, Sibsig Champion
+// Notes: This aggressive graveyard-midrange deck repeatedly casts and reanimates self-recurring creatures to stack massive +1/+1 counters onto Kotis with multipliers like Branching Evolution and Corpsejack Menace. It wins by swinging for unblockable lethal commander damage via Herald of Secret Streams or overwhelming opponents with repeated reanimation loops of Gray Merchant of Asphodel and Archon of Cruelty.
+
+Commander
+1 Kotis, Sibsig Champion
+
+Main
+1 Abrupt Decay
+1 Altar of Dementia
+1 Animate Dead
+1 Archon of Cruelty
+1 Arcane Signet
+1 Assassin's Trophy
+1 Bala Ged Recovery // Bala Ged Sanctuary
+1 Beast Within
+1 Birds of Paradise
+1 Bloodghast
+1 Boseiju, Who Endures
+1 Branching Evolution
+1 Breeding Pool
+1 Bristly Bill, Spine Sower
+1 Chthonian Nightmare
+1 Command Tower
+1 Corpsejack Menace
+1 Counterspell
+1 Deathcap Glade
+1 Deathrite Shaman
+1 Delighted Halfling
+1 Dreamroot Cascade
+1 Elves of Deep Shadow
+1 Exotic Orchard
+1 Fabled Passage
+1 Farseek
+1 Fell the Profane // Fell Mire
+1 Fleshbag Marauder
+3 Forest
+1 Golgari Thug
+1 Gravecrawler
+1 Gray Merchant of Asphodel
+1 Grisly Salvage
+1 Grist, the Hunger Tide
+1 Grist, Voracious Larva // Grist, the Plague Swarm
+1 Hardened Scales
+1 Hedge Maze
+1 Herald of Secret Streams
+1 Heroic Intervention
+1 High Market
+1 Infernal Grasp
+2 Island
+1 Junji, the Midnight Sky
+1 Kami of Whispered Hopes
+1 Living Death
+1 Llanowar Wastes
+1 Malakir Rebirth // Malakir Mire
+1 Massacre Wurm
+1 Meren of Clan Nel Toth
+1 Misty Rainforest
+1 Morphic Pool
+1 Mulldrifter
+1 Nature's Lore
+1 Necromancy
+1 Nether Traitor
+1 Noxious Gearhulk
+1 Nyx Weaver
+1 Otawara, Soaring City
+1 Overgrown Tomb
+1 Phyrexian Tower
+1 Plaguecrafter
+1 Polluted Delta
+1 Prized Amalgam
+1 Reanimate
+1 Rejuvenating Springs
+1 River Kelpie
+1 Sakura-Tribe Elder
+1 Satyr Wayfinder
+1 Shadowspear
+1 Shipwreck Marsh
+1 Shriekmaw
+1 Silversmote Ghoul
+1 Sink into Stupor // Soporific Springs
+1 Skullclamp
+1 Sol Ring
+1 Stinkweed Imp
+1 Stitcher's Supplier
+3 Swamp
+1 Swan Song
+1 Sylvan Library
+1 Syr Konrad, the Grim
+1 Takenuma, Abandoned Mire
+1 Tear Asunder
+1 The Ozolith
+1 Three Visits
+1 Toxic Deluge
+1 Undercity Sewers
+1 Underground Mortuary
+1 Undergrowth Stadium
+1 Underrealm Lich
+1 Verdant Catacombs
+1 Victimize
+1 Watery Grave
+1 Zagoth Triome

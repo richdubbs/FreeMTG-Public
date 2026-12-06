@@ -1,0 +1,2 @@
+# edh-j-414 (Commander EDHREC top 30,000, replacement worker 414): the mana a land produced shares a color with a creature (C.A.M.P.). After editing: npm run cards -- fixtures
+C.A.M.P.

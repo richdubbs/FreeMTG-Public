@@ -1,0 +1,34 @@
+[
+ {
+  "card": "Chorus of the Conclave",
+  "expect": "full",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "keyword": "landwalk",
+      "kind": "keyword",
+      "quality": "forest"
+     },
+     {
+      "effects": [
+       {
+        "counter": "+1/+1",
+        "of": {
+         "types": [
+          "Creature"
+         ],
+         "zone": "stack"
+        },
+        "rule": "payAnyManaForCounters",
+        "s": "rule"
+       }
+      ],
+      "kind": "static"
+     }
+    ]
+   }
+  ],
+  "verified": "edh-j-410 review, by hand against the Oracle text and the rulings of 2005-10-01 (CR 601.2b, 601.2f, 118.8, 614.1c, 122.1; templates sta.edhj410.creatureSpells.payAnyManaCounters, kw.walk.forest): forestwalk; a static rule that lets its controller pay any amount of generic mana besides the cost of each creature spell they cast (only as it is cast, not for a creature put onto the battlefield, and not for Chorus itself), the creature entering with that many more +1/+1 counters; the extra mana is part of the total cost, so convoke can pay it. Card of the owner's Commander effort list (EDHREC top 30,000)."
+ }
+]

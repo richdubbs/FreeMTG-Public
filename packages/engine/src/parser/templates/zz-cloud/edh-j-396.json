@@ -1,0 +1,86 @@
+[
+  {
+    "id": "eff.edhj396.putThatCard.sacrificeItWhenLoseControlOfSelf",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 120.1",
+      "CR 400.7",
+      "CR 700.4",
+      "CR 603.4",
+      "CR 701.21a"
+    ],
+    "pattern": "put that card onto the battlefield under your control . sacrifice it when you lose control of ~",
+    "build": [
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "graveyard",
+            "types": [
+              "Creature"
+            ],
+            "isCard": true,
+            "diedAfterDamageBySourceThisTurn": true
+          }
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          }
+        },
+        "as": "returned"
+      },
+      {
+        "op": "delay",
+        "when": {
+          "at": "event",
+          "event": {
+            "ev": "controlChange",
+            "object": {
+              "self": true
+            },
+            "from": "you"
+          },
+          "or": [
+            {
+              "ev": "zoneChange",
+              "subject": {
+                "self": true,
+                "controller": "you"
+              },
+              "from": "battlefield"
+            }
+          ]
+        },
+        "do": [
+          {
+            "op": "sacrifice",
+            "what": {
+              "ref": "bound",
+              "name": "returned"
+            }
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of each end step, if a creature dealt damage by ~ this turn died, put that card onto the battlefield under your control. Sacrifice it when you lose control of ~."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of each end step, if a creature dealt damage by ~ this turn died, put that card onto the battlefield under your control.",
+      "At the beginning of each end step, if a creature dealt damage by ~ this turn died, put that card onto the battlefield under your control. Sacrifice it when you gain control of ~.",
+      "At the beginning of each end step, if a creature dealt damage by ~ this turn died, put that card onto the battlefield under an opponent's control. Sacrifice it when you lose control of ~."
+    ],
+    "consumes": [
+      "when",
+      "lose control"
+    ]
+  }
+]

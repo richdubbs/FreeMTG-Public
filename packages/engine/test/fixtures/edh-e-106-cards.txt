@@ -1,0 +1,3 @@
+# edh-e-106 (Commander effort, group E, friend or foe groups; EDHREC top 30,000). After editing: npm run cards -- fixtures
+Zndrsplt's Judgment
+Regna's Sanction

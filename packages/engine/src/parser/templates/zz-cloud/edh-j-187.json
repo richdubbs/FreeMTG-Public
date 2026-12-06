@@ -1,0 +1,20 @@
+[
+  {
+    "id": "sta.edhj187.foretell.cheaperAnyTurn",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": ["CR 702.143a", "CR 116.2h", "CR 604.1"],
+    "pattern": "foretelling cards from your hand costs {1} less and can be done on any player 's turn",
+    "build": { "s": "rule", "rule": "foretellEase", "value": 1 },
+    "consumes": ["foretelling", "costs", "less"],
+    "examples": [
+      { "text": "Foretelling cards from your hand costs {1} less and can be done on any player's turn." }
+    ],
+    "counterExamples": [
+      "Foretelling cards from your hand costs {2} less and can be done on any player's turn.",
+      "Foretelling cards from your hand costs {1} less and can be done on your turn.",
+      "Foretelling cards from your hand costs {1} more and can be done on any player's turn."
+    ]
+  }
+]

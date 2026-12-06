@@ -1,0 +1,810 @@
+[
+ {
+  "card": "Awakening of Vitu-Ghazi",
+  "expect": "full",
+  "verified": "edh-e-151 review, by hand against the Oracle text (local index), the Scryfall rulings (2019-05-03: the land loses its name and is just Vitu-Ghazi, keeps its types and abilities, the effect lasts indefinitely) and the Comprehensive Rules (cites from memory, unverified): nine +1/+1 counters on the target land; it becomes a legendary 0/0 Elemental creature with haste named Vitu-Ghazi for good (CR 201.2, 205.4, 613.1d, 613.1f, 613.4b) and is still a land (eff.edhe151.becomes.legendary.pt.subtype.creature.with.named, rid.stillLand).",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "spell",
+      "src": [
+       0
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "effect": {
+       "targets": [
+        {
+         "id": "t0",
+         "kind": "object",
+         "min": 1,
+         "max": 1,
+         "filter": {
+          "types": [
+           "Land"
+          ],
+          "controller": "you"
+         }
+        }
+       ],
+       "steps": [
+        {
+         "op": "putCounters",
+         "on": {
+          "ref": "target",
+          "id": "t0"
+         },
+         "kind": "+1/+1",
+         "count": 9
+        },
+        {
+         "op": "effect",
+         "duration": {
+          "d": "permanent"
+         },
+         "effects": [
+          {
+           "s": "continuous",
+           "affects": {
+            "ref": "target",
+            "id": "t0"
+           },
+           "mods": [
+            {
+             "layer": 4,
+             "types": {
+              "add": [
+               "Creature"
+              ]
+             },
+             "subtypes": {
+              "add": [
+               "Elemental"
+              ]
+             },
+             "supertypes": {
+              "add": [
+               "Legendary"
+              ]
+             },
+             "named": "Vitu-Ghazi"
+            },
+            {
+             "layer": 6,
+             "add": [
+              {
+               "kind": "keyword",
+               "keyword": "haste"
+              }
+             ]
+            },
+            {
+             "layer": "7b",
+             "power": 0,
+             "toughness": 0
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Dancing Sword",
+  "expect": "full",
+  "verified": "edh-e-151 review, by hand against the Oracle text (local index), the Scryfall rulings (2021-07-23: declining leaves it an Equipment) and the Comprehensive Rules (cites from memory, unverified): equipped creature gets +2/+1; when the equipped creature dies, you may have this Equipment become a 2/1 Construct artifact creature with flying and ward {1} for good; if you do (and only then), it isn't an Equipment (eff.edhe151.mayHave.become.pt.subtype.artifactCreature.with, eff.edhe151.obj.isntSubtype, CR 205.1b, 205.3, 608.2c, 613.1d); equip {1}.",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "static",
+      "src": [
+       0
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "effects": [
+       {
+        "s": "continuous",
+        "affects": {
+         "ref": "attachedTo"
+        },
+        "mods": [
+         {
+          "layer": "7c",
+          "power": 2,
+          "toughness": 1
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "triggered",
+      "src": [
+       1
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "trigger": {
+       "on": [
+        {
+         "ev": "zoneChange",
+         "subject": {
+          "types": [
+           "Creature"
+          ],
+          "attachedToSource": true
+         },
+         "from": "battlefield",
+         "to": "graveyard"
+        }
+       ]
+      },
+      "effect": {
+       "targets": [],
+       "steps": [
+        {
+         "op": "may",
+         "who": {
+          "ref": "you"
+         },
+         "do": [
+          {
+           "op": "effect",
+           "duration": {
+            "d": "permanent"
+           },
+           "effects": [
+            {
+             "s": "continuous",
+             "affects": {
+              "ref": "self"
+             },
+             "mods": [
+              {
+               "layer": 4,
+               "types": {
+                "add": [
+                 "Artifact",
+                 "Creature"
+                ]
+               },
+               "subtypes": {
+                "add": [
+                 "Construct"
+                ]
+               }
+              },
+              {
+               "layer": 6,
+               "add": [
+                {
+                 "kind": "keyword",
+                 "keyword": "flying"
+                },
+                {
+                 "kind": "keyword",
+                 "keyword": "ward",
+                 "cost": {
+                  "mana": [
+                   {
+                    "kind": "generic",
+                    "amount": 1
+                   }
+                  ]
+                 }
+                }
+               ]
+              },
+              {
+               "layer": "7b",
+               "power": 2,
+               "toughness": 1
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "as": "did"
+        },
+        {
+         "op": "if",
+         "cond": {
+          "cond": "did",
+          "step": "did"
+         },
+         "then": [
+          {
+           "op": "effect",
+           "duration": {
+            "d": "permanent"
+           },
+           "effects": [
+            {
+             "s": "continuous",
+             "affects": {
+              "ref": "self"
+             },
+             "mods": [
+              {
+               "layer": 4,
+               "subtypes": {
+                "remove": [
+                 "Equipment"
+                ]
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "kind": "keyword",
+      "keyword": "equip",
+      "cost": {
+       "mana": [
+        {
+         "kind": "generic",
+         "amount": 1
+        }
+       ]
+      },
+      "src": [
+       2
+      ],
+      "prov": {
+       "by": "keyword",
+       "id": "equip"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Gideon, Champion of Justice",
+  "expect": "full",
+  "verified": "edh-e-151 review, by hand against the Oracle text (local index), the Scryfall rulings and the Comprehensive Rules (cites from memory, unverified): 0 ability: until end of turn it becomes a Human Soldier creature (card type SET to creature, rid.edhe151.stillPlaneswalker turns it into an added type: it is still a planeswalker, CR 205.1b) with power and toughness each equal to the number of loyalty counters on it, fixed when the ability resolves (ruling 2013-01-24, CR 608.2h, 611.2a, 613.4b), and indestructible; all damage that would be dealt to it this turn is prevented (eff.edhe151.becomes.subtype.creature.eachEqual.gains, rid.edhe151.stillPlaneswalker).",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "activated",
+      "src": [
+       0
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "cost": {
+       "loyalty": 1
+      },
+      "isLoyalty": true,
+      "effect": {
+       "targets": [
+        {
+         "id": "t0",
+         "kind": "player",
+         "min": 1,
+         "max": 1,
+         "players": {
+          "who": "opponent"
+         }
+        }
+       ],
+       "steps": [
+        {
+         "op": "putCounters",
+         "on": {
+          "ref": "self"
+         },
+         "kind": "loyalty",
+         "count": {
+          "q": "count",
+          "of": {
+           "ref": "each",
+           "filter": {
+            "types": [
+             "Creature"
+            ],
+            "controller": {
+             "ref": "target",
+             "id": "t0"
+            }
+           }
+          }
+         }
+        }
+       ]
+      }
+     },
+     {
+      "kind": "activated",
+      "src": [
+       1
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "cost": {
+       "loyalty": 0
+      },
+      "isLoyalty": true,
+      "effect": {
+       "targets": [],
+       "steps": [
+        {
+         "op": "effect",
+         "duration": {
+          "d": "endOfTurn"
+         },
+         "effects": [
+          {
+           "s": "continuous",
+           "affects": {
+            "ref": "self"
+           },
+           "mods": [
+            {
+             "layer": 4,
+             "types": {
+              "add": [
+               "Creature"
+              ]
+             },
+             "subtypes": {
+              "add": [
+               "Human",
+               "Soldier"
+              ]
+             }
+            },
+            {
+             "layer": 6,
+             "add": [
+              {
+               "kind": "keyword",
+               "keyword": "indestructible"
+              }
+             ]
+            },
+            {
+             "layer": "7b",
+             "power": {
+              "q": "counters",
+              "on": {
+               "ref": "self"
+              },
+              "kind": "loyalty"
+             },
+             "toughness": {
+              "q": "counters",
+              "on": {
+               "ref": "self"
+              },
+              "kind": "loyalty"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "op": "effect",
+         "duration": {
+          "d": "endOfTurn"
+         },
+         "effects": [
+          {
+           "s": "replace",
+           "replaces": {
+            "ev": "damage",
+            "recipient": {
+             "object": {
+              "is": {
+               "ref": "self"
+              }
+             }
+            }
+           },
+           "body": {
+            "b": "prevent",
+            "amount": "all"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "kind": "activated",
+      "src": [
+       2
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "cost": {
+       "loyalty": -15
+      },
+      "isLoyalty": true,
+      "effect": {
+       "targets": [],
+       "steps": [
+        {
+         "op": "move",
+         "what": {
+          "ref": "each",
+          "filter": {
+           "other": true
+          }
+         },
+         "to": {
+          "zone": "exile"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Soul Sculptor",
+  "expect": "full",
+  "verified": "edh-e-151 review, by hand against the Oracle text (local index), the Scryfall rulings (2004-10-04: it stops being a creature or any other permanent type and is just an enchantment with no abilities; 2008-04-01: a creature spell is any spell with the creature type) and the Comprehensive Rules (cites from memory, unverified): {1}{W}, {T}: target creature becomes an enchantment and loses all abilities until a player casts a creature spell (eff.edhe151.becomes.enchantment.losesAll.dur, CR 205.1a, 611.2a, 613.1d, 613.1f).",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "activated",
+      "src": [
+       0
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "cost": {
+       "mana": [
+        {
+         "kind": "generic",
+         "amount": 1
+        },
+        {
+         "kind": "colored",
+         "color": "W"
+        }
+       ],
+       "tap": true
+      },
+      "effect": {
+       "targets": [
+        {
+         "id": "t0",
+         "kind": "object",
+         "min": 1,
+         "max": 1,
+         "filter": {
+          "types": [
+           "Creature"
+          ]
+         }
+        }
+       ],
+       "steps": [
+        {
+         "op": "effect",
+         "duration": {
+          "d": "until",
+          "event": {
+           "ev": "cast",
+           "player": "any",
+           "spell": {
+            "types": [
+             "Creature"
+            ]
+           }
+          }
+         },
+         "effects": [
+          {
+           "s": "continuous",
+           "affects": {
+            "ref": "target",
+            "id": "t0"
+           },
+           "mods": [
+            {
+             "layer": 4,
+             "types": {
+              "set": [
+               "Enchantment"
+              ]
+             },
+             "subtypes": {
+              "set": []
+             }
+            },
+            {
+             "layer": 6,
+             "removeAll": true
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Tawnos's Tinkering",
+  "expect": "full",
+  "verified": "edh-e-151 review, by hand against the Oracle text (local index), the Scryfall rulings (2022-10-14: no haste) and the Comprehensive Rules (cites from memory, unverified): two +1/+1 counters on the target artifact, creature or land you control; untap that permanent; if it isn't a creature (checked as the instruction is carried out, after the counters), it becomes a 0/0 creature for good in addition to its other types (eff.edhe151.becomes.pt.creature.inAddition, CR 205.1b, 613.1d, 613.4b, 608.2c).",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "spell",
+      "src": [
+       0
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "effect": {
+       "targets": [
+        {
+         "id": "t0",
+         "kind": "object",
+         "min": 1,
+         "max": 1,
+         "filter": {
+          "types": [
+           "Artifact",
+           "Creature",
+           "Land"
+          ],
+          "controller": "you"
+         }
+        }
+       ],
+       "steps": [
+        {
+         "op": "putCounters",
+         "on": {
+          "ref": "target",
+          "id": "t0"
+         },
+         "kind": "+1/+1",
+         "count": 2
+        },
+        {
+         "op": "untap",
+         "what": {
+          "ref": "target",
+          "id": "t0"
+         }
+        },
+        {
+         "op": "if",
+         "cond": {
+          "cond": "not",
+          "of": {
+           "cond": "matches",
+           "object": {
+            "ref": "target",
+            "id": "t0"
+           },
+           "filter": {
+            "types": [
+             "Creature"
+            ]
+           }
+          }
+         },
+         "then": [
+          {
+           "op": "effect",
+           "duration": {
+            "d": "permanent"
+           },
+           "effects": [
+            {
+             "s": "continuous",
+             "affects": {
+              "ref": "target",
+              "id": "t0"
+             },
+             "mods": [
+              {
+               "layer": 4,
+               "types": {
+                "add": [
+                 "Creature"
+                ]
+               }
+              },
+              {
+               "layer": "7b",
+               "power": 0,
+               "toughness": 0
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Woodcaller Automaton",
+  "expect": "full",
+  "verified": "edh-e-151 review, by hand against the Oracle text (local index), the Scryfall rulings (2022-10-14: the power and toughness of Woodcaller Automaton when the ability resolves, or as it last existed, are the base power and toughness) and the Comprehensive Rules (cites from memory, unverified): prototype keyword; when it enters, if you cast it, untap target land you control; that land becomes a Treefolk creature with haste and base power and toughness equal to this creature's power and toughness, fixed as the effect begins (CR 608.2h, 611.2d, 613.4b), and is still a land (eff.edhe151.becomes.subtype.creature.with.basePT.equalTo.objPowerToughness, rid.stillLand).",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "keyword",
+      "keyword": "prototype",
+      "cost": {
+       "mana": [
+        {
+         "kind": "generic",
+         "amount": 2
+        },
+        {
+         "kind": "colored",
+         "color": "G"
+        },
+        {
+         "kind": "colored",
+         "color": "G"
+        }
+       ]
+      },
+      "src": [
+       0
+      ],
+      "prov": {
+       "by": "keyword",
+       "id": "prototype"
+      }
+     },
+     {
+      "kind": "triggered",
+      "src": [
+       1
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "trigger": {
+       "on": [
+        {
+         "ev": "zoneChange",
+         "subject": {
+          "self": true
+         },
+         "to": "battlefield"
+        }
+       ]
+      },
+      "interveningIf": {
+       "cond": "wasCast",
+       "by": "you"
+      },
+      "effect": {
+       "targets": [
+        {
+         "id": "t0",
+         "kind": "object",
+         "min": 1,
+         "max": 1,
+         "filter": {
+          "types": [
+           "Land"
+          ],
+          "controller": "you"
+         }
+        }
+       ],
+       "steps": [
+        {
+         "op": "untap",
+         "what": {
+          "ref": "target",
+          "id": "t0"
+         }
+        },
+        {
+         "op": "effect",
+         "duration": {
+          "d": "permanent"
+         },
+         "effects": [
+          {
+           "s": "continuous",
+           "affects": {
+            "ref": "target",
+            "id": "t0"
+           },
+           "mods": [
+            {
+             "layer": 4,
+             "types": {
+              "add": [
+               "Creature"
+              ]
+             },
+             "subtypes": {
+              "add": [
+               "Treefolk"
+              ]
+             }
+            },
+            {
+             "layer": 6,
+             "add": [
+              {
+               "kind": "keyword",
+               "keyword": "haste"
+              }
+             ]
+            },
+            {
+             "layer": "7b",
+             "power": {
+              "q": "stat",
+              "stat": "power",
+              "of": {
+               "ref": "self"
+              }
+             },
+             "toughness": {
+              "q": "stat",
+              "stat": "toughness",
+              "of": {
+               "ref": "self"
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

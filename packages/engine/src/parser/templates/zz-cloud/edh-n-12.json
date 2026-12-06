@@ -1,0 +1,253 @@
+[
+  {
+    "id": "eff.edhn12.youChooseUpToQ.fromHand.andExile",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.20a",
+      "CR 402.3",
+      "CR 608.2d",
+      "CR 406.1",
+      "CR 107.3"
+    ],
+    "pattern": "you choose up to {q:Qty} {c:HandCardPlural} and exile them",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": "$c",
+        "min": 0,
+        "max": "$q",
+        "as": "chosen"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "chosen"
+        },
+        "to": {
+          "zone": "exile"
+        }
+      }
+    ],
+    "consumes": [
+      "choose",
+      "up to",
+      "and"
+    ],
+    "examples": [
+      {
+        "text": "Target opponent reveals their hand. You choose up to X creature cards from it and exile them."
+      },
+      {
+        "text": "Target player reveals their hand. You choose up to three artifact cards from it and exile them."
+      }
+    ],
+    "counterExamples": [
+      "Target opponent reveals their hand. You choose up to X creature cards from it and discard them.",
+      "Target opponent reveals their hand. You choose X creature cards from it and exile them.",
+      "Target opponent reveals their library. You choose up to X creature cards from it and exile them."
+    ]
+  },
+  {
+    "id": "eff.edhn12.forEachExiledThisWay.searchSameName.exile",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2c",
+      "CR 608.2h",
+      "CR 400.7",
+      "CR 701.23a",
+      "CR 201.2"
+    ],
+    "pattern": "for each card exiled this way , search {p:Player} 's graveyard , hand , and library for any number of cards with the same name as that card and exile them",
+    "build": {
+      "op": "forEach",
+      "over": {
+        "ref": "bound",
+        "name": "chosen"
+      },
+      "as": "each",
+      "do": [
+        {
+          "op": "search",
+          "who": {
+            "ref": "you"
+          },
+          "owner": "$p",
+          "zone": "graveyard",
+          "alsoZones": [
+            "hand",
+            "library"
+          ],
+          "allZones": true,
+          "filter": {
+            "sharesWith": {
+              "with": {
+                "ref": "bound",
+                "name": "each"
+              },
+              "quality": "name",
+              "asNow": true
+            }
+          },
+          "min": 0,
+          "max": "any",
+          "as": "sameName"
+        },
+        {
+          "op": "move",
+          "what": {
+            "ref": "bound",
+            "name": "sameName"
+          },
+          "to": {
+            "zone": "exile"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "each",
+      "this way",
+      "any number",
+      "same",
+      "and"
+    ],
+    "examples": [
+      {
+        "text": "Target opponent reveals their hand. You choose up to X creature cards from it and exile them. For each card exiled this way, search that player's graveyard, hand, and library for any number of cards with the same name as that card and exile them."
+      },
+      {
+        "text": "Target player reveals their hand. You choose up to two enchantment cards from it and exile them. For each card exiled this way, search that player's graveyard, hand, and library for any number of cards with the same name as that card and exile them."
+      }
+    ],
+    "counterExamples": [
+      "Target opponent reveals their hand. You choose up to X creature cards from it and exile them. For each card exiled this way, search that player's graveyard, hand, and library for one card with the same name as that card and exile it.",
+      "Target opponent reveals their hand. You choose up to X creature cards from it and exile them. For each card exiled this way, search that player's graveyard, hand, and library for any number of cards with the same name as that card and put them into your hand."
+    ]
+  },
+  {
+    "id": "sta.edhn12.self.cantBeDestroyedByLethalDamageUnlessSingleSource",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 704.5g",
+      "CR 120.6",
+      "CR 120.3e",
+      "CR 704.5h"
+    ],
+    "pattern": "~ can't be destroyed by lethal damage unless lethal damage dealt by a single source is marked on it",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "lethalNeedsOneSource"
+        }
+      ]
+    },
+    "consumes": [
+      "can't",
+      "unless"
+    ],
+    "examples": [
+      {
+        "text": "Example Relic can't be destroyed by lethal damage unless lethal damage dealt by a single source is marked on it."
+      },
+      {
+        "text": "Vigilance, trample, hexproof, haste\nExample Relic can't be destroyed by lethal damage unless lethal damage dealt by a single source is marked on it."
+      }
+    ],
+    "counterExamples": [
+      "This creature can't be destroyed by lethal damage.",
+      "This creature can't be destroyed by lethal damage unless lethal damage dealt by two sources is marked on it.",
+      "This creature can't be destroyed by damage unless lethal damage dealt by a single source is marked on it."
+    ]
+  },
+  {
+    "id": "eff.edhn12.destroyAtEndOfCombat.ifDestroyedCounterOnFirstNextEnd",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 603.7",
+      "CR 603.7a",
+      "CR 511.1",
+      "CR 513.1",
+      "CR 608.2c",
+      "CR 701.8a",
+      "CR 122.1"
+    ],
+    "pattern": "destroy {o:Obj} at end of combat . at the beginning of the next end step , if that creature was destroyed this way , put {n:Qty} {k:CounterKind} counter[s] on the first creature",
+    "build": {
+      "op": "delay",
+      "when": {
+        "at": "endOfCombat"
+      },
+      "do": [
+        {
+          "op": "destroy",
+          "what": "$o",
+          "as": "destroyedThisWay"
+        },
+        {
+          "op": "if",
+          "cond": {
+            "cond": "did",
+            "step": "destroyedThisWay"
+          },
+          "then": [
+            {
+              "op": "delay",
+              "when": {
+                "at": "step",
+                "step": "end",
+                "next": true
+              },
+              "do": [
+                {
+                  "op": "putCounters",
+                  "on": {
+                    "ref": "event",
+                    "role": "subject"
+                  },
+                  "kind": "$k",
+                  "count": "$n"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "at",
+      "if",
+      "next",
+      "this way",
+      "first"
+    ],
+    "examples": [
+      {
+        "text": "Whenever enchanted creature blocks or becomes blocked by a creature with toughness 2 or less, destroy the other creature at end of combat. At the beginning of the next end step, if that creature was destroyed this way, put a +1/+1 counter on the first creature."
+      },
+      {
+        "text": "Whenever enchanted creature becomes blocked by a creature with toughness 1 or less, destroy the other creature at end of combat. At the beginning of the next end step, if that creature was destroyed this way, put a +1/+1 counter on the first creature."
+      }
+    ],
+    "counterExamples": [
+      "Whenever enchanted creature blocks or becomes blocked by a creature with toughness 2 or less, destroy the other creature at end of combat. At the beginning of the next end step, put a +1/+1 counter on the first creature.",
+      "Whenever enchanted creature blocks or becomes blocked by a creature with toughness 2 or less, destroy the other creature at end of combat. At the beginning of your next end step, if that creature was destroyed this way, put a +1/+1 counter on the first creature."
+    ]
+  }
+]

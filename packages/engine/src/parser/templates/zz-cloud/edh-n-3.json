@@ -1,0 +1,32 @@
+[
+  {
+    "id": "eff.edhn3.startingWithYou.eachChoosesArtifactCreatureLand.left",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": ["CR 101.4", "CR 608.2d", "CR 205.2a"],
+    "pattern": "starting with you , each player chooses an artifact , a creature , and a land from among the permanents controlled by the player to their left",
+    "build": {
+      "op": "chooseObjects",
+      "who": { "ref": "each", "who": "player" },
+      "startingWith": { "ref": "you" },
+      "from": { "ref": "each", "filter": { "controller": { "ref": "seat", "side": "left", "of": { "ref": "iterating" } } } },
+      "ofTypes": ["Artifact", "Creature", "Land"],
+      "min": 0,
+      "max": 3,
+      "as": "chosen"
+    },
+    "subject": "none",
+    "consumes": ["each", "left"],
+    "examples": [
+      { "text": "Starting with you, each player chooses an artifact, a creature, and a land from among the permanents controlled by the player to their left. Destroy each permanent chosen this way." },
+      { "text": "Draw a card. Starting with you, each player chooses an artifact, a creature, and a land from among the permanents controlled by the player to their left. Exile each permanent chosen this way." }
+    ],
+    "counterExamples": [
+      "Starting with you, each player chooses an artifact, a creature, and a land from among the permanents controlled by the player to their right.",
+      "Starting with you, each player chooses an artifact, a creature, and a land from among the permanents they control.",
+      "Each player chooses an artifact, a creature, and a land from among the permanents controlled by the player to their left.",
+      "Starting with you, each player chooses an artifact and a creature from among the permanents controlled by the player to their left."
+    ]
+  }
+]

@@ -1,0 +1,383 @@
+[
+  {
+    "id": "rep.edhe113.dies.exileWithCounterInstead",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 614.6",
+      "CR 122.1",
+      "CR 700.4",
+      "CR 400.7"
+    ],
+    "pattern": "if {f:Filter} would die , exile that card with ( a | an ) {k:CounterKind} counter on it instead",
+    "build": {
+      "s": "replace",
+      "replaces": {
+        "ev": "zoneChange",
+        "subject": "$f",
+        "from": "battlefield",
+        "to": "graveyard"
+      },
+      "body": {
+        "b": "modify",
+        "destination": {
+          "zone": "exile"
+        },
+        "then": {
+          "as": "exiledCard",
+          "do": [
+            {
+              "op": "putCounters",
+              "on": {
+                "ref": "bound",
+                "name": "exiledCard"
+              },
+              "kind": "$k",
+              "count": 1
+            }
+          ]
+        }
+      }
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "If a nontoken creature an opponent controls would die, exile that card with a frost counter on it instead."
+      },
+      {
+        "text": "If a nontoken creature you control would die, exile that card with a soul counter on it instead."
+      }
+    ],
+    "counterExamples": [
+      "If a creature an opponent controls would die, exile that card with two ice counters on it instead.",
+      "If a creature would die, exile that card with an ice counter on it.",
+      "If a creature would die, exile that card with an ice counter on ~ instead."
+    ],
+    "consumes": [
+      "if",
+      "would",
+      "instead"
+    ]
+  },
+  {
+    "id": "sta.edhe113.asLongAsExiledCreatureCardWithCounterHas.sameFor",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 613.1f",
+      "CR 702.16",
+      "CR 122.1",
+      "CR 611.3a"
+    ],
+    "pattern": "as long as an exiled creature card with ( a | an ) {k:CounterKind} counter on it has flying , ~ has flying . the same is true for first strike , double strike , deathtouch , haste , hexproof , indestructible , lifelink , menace , protection , reach , trample , and vigilance",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "self"
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "keywordsOf": {
+                "ref": "each",
+                "filter": {
+                  "zone": "exile",
+                  "types": [
+                    "Creature"
+                  ],
+                  "counters": {
+                    "kind": "$k"
+                  }
+                }
+              },
+              "keywordsFirst": [
+                {
+                  "kind": "keyword",
+                  "keyword": "flying",
+                  "text": "flying"
+                }
+              ],
+              "keywordsAmong": [
+                {
+                  "kind": "keyword",
+                  "keyword": "first strike",
+                  "text": "first strike"
+                },
+                {
+                  "kind": "keyword",
+                  "keyword": "double strike",
+                  "text": "double strike"
+                },
+                {
+                  "kind": "keyword",
+                  "keyword": "deathtouch",
+                  "text": "deathtouch"
+                },
+                {
+                  "kind": "keyword",
+                  "keyword": "haste",
+                  "text": "haste"
+                },
+                {
+                  "kind": "keyword",
+                  "keyword": "hexproof",
+                  "text": "hexproof"
+                },
+                {
+                  "kind": "keyword",
+                  "keyword": "indestructible",
+                  "text": "indestructible"
+                },
+                {
+                  "kind": "keyword",
+                  "keyword": "lifelink",
+                  "text": "lifelink"
+                },
+                {
+                  "kind": "keyword",
+                  "keyword": "menace",
+                  "text": "menace"
+                },
+                {
+                  "kind": "keyword",
+                  "keyword": "protection",
+                  "text": "protection"
+                },
+                {
+                  "kind": "keyword",
+                  "keyword": "reach",
+                  "text": "reach"
+                },
+                {
+                  "kind": "keyword",
+                  "keyword": "trample",
+                  "text": "trample"
+                },
+                {
+                  "kind": "keyword",
+                  "keyword": "vigilance",
+                  "text": "vigilance"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "as long as",
+      "same",
+      "double"
+    ],
+    "examples": [
+      {
+        "text": "As long as an exiled creature card with a blood counter on it has flying, ~ has flying. The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, protection, reach, trample, and vigilance."
+      },
+      {
+        "text": "As long as an exiled creature card with an ice counter on it has flying, ~ has flying. The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, protection, reach, trample, and vigilance."
+      }
+    ],
+    "counterExamples": [
+      "As long as an exiled creature card with two blood counters on it has flying, ~ has flying. The same is true for first strike, double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, protection, reach, trample, and vigilance.",
+      "As long as an exiled creature card with a blood counter on it has flying, ~ has flying."
+    ]
+  },
+  {
+    "id": "eff.edhe113.chooseBattle.defenseCountersByProtector",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 115.1",
+      "CR 310.1",
+      "CR 310.9",
+      "CR 310.12",
+      "CR 122.1",
+      "CR 608.2c"
+    ],
+    "pattern": "choose target battle . if an opponent protects it , remove {a:Qty} defense counter[s] from it . otherwise , put {b:Qty} defense counter[s] on it",
+    "build": [
+      {
+        "op": "if",
+        "cond": {
+          "cond": "matches",
+          "object": {
+            "ref": "target",
+            "id": "",
+            "$target": {
+              "kind": "object",
+              "filter": {
+                "types": [
+                  "Battle"
+                ]
+              },
+              "min": 1,
+              "max": 1,
+              "text": "target battle"
+            }
+          },
+          "filter": {
+            "protector": "opponent"
+          }
+        },
+        "then": [
+          {
+            "op": "removeCounters",
+            "from": {
+              "ref": "target",
+              "id": "",
+              "$target": {
+                "kind": "object",
+                "filter": {
+                  "types": [
+                    "Battle"
+                  ]
+                },
+                "min": 1,
+                "max": 1,
+                "text": "target battle"
+              }
+            },
+            "kind": "defense",
+            "count": "$a"
+          }
+        ],
+        "else": [
+          {
+            "op": "putCounters",
+            "on": {
+              "ref": "target",
+              "id": "",
+              "$target": {
+                "kind": "object",
+                "filter": {
+                  "types": [
+                    "Battle"
+                  ]
+                },
+                "min": 1,
+                "max": 1,
+                "text": "target battle"
+              }
+            },
+            "kind": "defense",
+            "count": "$b"
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "if",
+      "otherwise"
+    ],
+    "examples": [
+      {
+        "text": "Choose target battle. If an opponent protects it, remove a defense counter from it. Otherwise, put a defense counter on it."
+      },
+      {
+        "text": "Choose target battle. If an opponent protects it, remove three defense counters from it. Otherwise, put three defense counters on it."
+      }
+    ],
+    "counterExamples": [
+      "Choose target battle. If you protect it, remove a defense counter from it. Otherwise, put a defense counter on it.",
+      "Choose target battle. If an opponent protects it, remove a defense counter from it.",
+      "Choose target creature. If an opponent protects it, remove a defense counter from it. Otherwise, put a defense counter on it."
+    ]
+  },
+  {
+    "id": "eff.edhe113.prevent.bySourceOfYourChoice.sharesColorWithExiled",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 615.1",
+      "CR 609.7a",
+      "CR 611.2a",
+      "CR 105.4",
+      "CR 607.2a"
+    ],
+    "pattern": "prevent all damage that would be dealt this turn by a source of your choice that shares a color with the exiled card",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "zone": [
+              "battlefield",
+              "stack",
+              "command"
+            ],
+            "sharesWith": {
+              "with": {
+                "ref": "linked",
+                "link": "exiled"
+              },
+              "quality": "color"
+            }
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "damageSource": true,
+        "as": "damageSource"
+      },
+      {
+        "op": "effect",
+        "duration": {
+          "d": "endOfTurn"
+        },
+        "effects": [
+          {
+            "s": "replace",
+            "replaces": {
+              "ev": "damage",
+              "source": {
+                "is": {
+                  "ref": "bound",
+                  "name": "damageSource"
+                }
+              }
+            },
+            "body": {
+              "b": "prevent",
+              "amount": "all"
+            }
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "prevent",
+      "all",
+      "would",
+      "choice",
+      "shares"
+    ],
+    "examples": [
+      {
+        "text": "When this artifact enters, you may exile target creature card from a graveyard.\n{1}, {T}: Prevent all damage that would be dealt this turn by a source of your choice that shares a color with the exiled card."
+      },
+      {
+        "text": "When this creature enters, you may exile target land card from a graveyard.\n{T}: Prevent all damage that would be dealt this turn by a source of your choice that shares a color with the exiled card."
+      }
+    ],
+    "counterExamples": [
+      "Prevent all damage that would be dealt this turn by a source of your choice that shares a color with the exiled cards.",
+      "Prevent all combat damage that would be dealt this turn by a source of your choice that shares a color with the exiled card.",
+      "Prevent all damage that would be dealt this turn by a source of your choice that shares a creature type with the exiled card."
+    ],
+    "weak": 1
+  }
+]

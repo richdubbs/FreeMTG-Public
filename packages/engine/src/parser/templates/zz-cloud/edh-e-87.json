@@ -1,0 +1,812 @@
+[
+  {
+    "id": "eff.edhe87.reveal.top.putAll.chosenName.hand",
+    "kind": "effect",
+    "cr": [
+      "CR 701.20a",
+      "CR 608.2c",
+      "CR 201.3",
+      "CR 607.2d"
+    ],
+    "pattern": "reveal the top {n:Qty} cards of your library and put all of them with that name into your hand",
+    "build": [
+      {
+        "op": "reveal",
+        "who": {
+          "ref": "you"
+        },
+        "what": {
+          "ref": "topCards",
+          "player": {
+            "ref": "you"
+          },
+          "count": "$n"
+        },
+        "as": "them"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "them"
+            },
+            "zone": "library",
+            "chosen": {
+              "link": "cardName",
+              "quality": "cardName"
+            }
+          }
+        },
+        "to": {
+          "zone": "hand"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "all",
+      "them"
+    ],
+    "examples": [
+      {
+        "text": "Choose a creature card name. Reveal the top four cards of your library and put all of them with that name into your hand."
+      },
+      {
+        "text": "Choose a creature card name. Reveal the top two cards of your library and put all of them with that name into your hand. Put the rest into your graveyard."
+      }
+    ],
+    "counterExamples": [
+      "Reveal the top four cards of your library and put all of them with that name into your hand.",
+      "Choose a creature card name. Reveal the top four cards of your library and put all of them with that name onto the battlefield."
+    ],
+    "status": "stable",
+    "since": 9
+  },
+  {
+    "id": "eff.edhe87.eachPermanentType.return.graveyard.battlefield.loseLife",
+    "kind": "effect",
+    "cr": [
+      "CR 205.2a",
+      "CR 608.2d",
+      "CR 400.7",
+      "CR 404.1"
+    ],
+    "pattern": "for each permanent type , return up to one card of that type from your graveyard to the battlefield . you lose 3 life for each card returned this way",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Artifact",
+              "Battle",
+              "Creature",
+              "Enchantment",
+              "Land",
+              "Planeswalker"
+            ],
+            "zone": "graveyard",
+            "owner": {
+              "ref": "you"
+            },
+            "isCard": true
+          }
+        },
+        "min": 0,
+        "max": "any",
+        "as": "chosen",
+        "eachCardType": true,
+        "permanentTypesOnly": true
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "chosen"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          }
+        },
+        "as": "returned"
+      },
+      {
+        "op": "loseLife",
+        "who": {
+          "ref": "you"
+        },
+        "amount": {
+          "q": "math",
+          "op": "*",
+          "args": [
+            3,
+            {
+              "q": "resultCount",
+              "step": "returned"
+            }
+          ]
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "up to",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "For each permanent type, return up to one card of that type from your graveyard to the battlefield. You lose 3 life for each card returned this way."
+      },
+      {
+        "text": "For each permanent type, return up to one card of that type from your graveyard to the battlefield. You lose 3 life for each card returned this way. Exile this sorcery."
+      }
+    ],
+    "counterExamples": [
+      "For each permanent type, return up to one card of that type from your graveyard to the battlefield. You lose 2 life for each card returned this way.",
+      "For each permanent type, return up to one card of that type from your graveyard to the battlefield. You gain 3 life for each card returned this way.",
+      "For each card type, return up to one card of that type from your graveyard to the battlefield. You lose 3 life for each card returned this way."
+    ],
+    "status": "stable",
+    "since": 9
+  },
+  {
+    "id": "rep.edhe87.enters.exileOne.fromGraveyard",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.12",
+      "CR 614.12a",
+      "CR 614.1c",
+      "CR 607.2a",
+      "CR 406.1"
+    ],
+    "pattern": "as ~ enters , exile ( a | an ) {f:Filter}",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "steps": [
+              {
+                "op": "chooseObjects",
+                "who": {
+                  "ref": "you"
+                },
+                "from": {
+                  "ref": "each",
+                  "filter": "$f"
+                },
+                "min": 1,
+                "max": 1,
+                "as": "exiledPick"
+              },
+              {
+                "op": "move",
+                "what": {
+                  "ref": "bound",
+                  "name": "exiledPick"
+                },
+                "to": {
+                  "zone": "exile"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [],
+    "examples": [
+      {
+        "text": "As this creature enters, exile an instant or sorcery card from your graveyard."
+      },
+      {
+        "text": "As this creature enters, exile a creature card from your graveyard."
+      }
+    ],
+    "counterExamples": [
+      "As this creature enters, exile an instant or sorcery card from an opponent's graveyard.",
+      "As this creature enters, you may exile a creature card from your graveyard.",
+      "When this creature enters, exile a creature card from your graveyard."
+    ]
+  },
+  {
+    "id": "rep.edhe87.enters.exileAnyNumber.fromGraveyard",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.12",
+      "CR 614.12a",
+      "CR 614.1c",
+      "CR 607.2a",
+      "CR 406.1"
+    ],
+    "pattern": "as ~ enters , exile any number of {f:Filter}",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "steps": [
+              {
+                "op": "chooseObjects",
+                "who": {
+                  "ref": "you"
+                },
+                "from": {
+                  "ref": "each",
+                  "filter": "$f"
+                },
+                "min": 0,
+                "max": "any",
+                "as": "exiledPick"
+              },
+              {
+                "op": "move",
+                "what": {
+                  "ref": "bound",
+                  "name": "exiledPick"
+                },
+                "to": {
+                  "zone": "exile"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "any number"
+    ],
+    "examples": [
+      {
+        "text": "As this creature enters, exile any number of creature cards from your graveyard."
+      },
+      {
+        "text": "As this creature enters, exile any number of artifact cards from your graveyard."
+      }
+    ],
+    "counterExamples": [
+      "As this creature enters, exile each creature card from your graveyard.",
+      "As this creature enters, you may exile any number of creature cards from your graveyard.",
+      "When this creature enters, exile any number of creature cards from your graveyard."
+    ]
+  },
+  {
+    "id": "sta.edhe87.cda.totalPowerToughness.exiledCards",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 604.3",
+      "CR 604.3a",
+      "CR 613.4a",
+      "CR 607.2a",
+      "CR 208.1"
+    ],
+    "pattern": "~ 's power is equal to the total power of the exiled cards and its toughness is equal to their total toughness",
+    "build": {
+      "s": "continuous",
+      "cda": true,
+      "affects": {
+        "ref": "self"
+      },
+      "mods": [
+        {
+          "layer": "7a",
+          "power": {
+            "q": "stat",
+            "stat": "power",
+            "of": {
+              "ref": "linked",
+              "link": "exiled"
+            },
+            "sum": true
+          },
+          "toughness": {
+            "q": "stat",
+            "stat": "toughness",
+            "of": {
+              "ref": "linked",
+              "link": "exiled"
+            },
+            "sum": true
+          }
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "As this creature enters, exile any number of creature cards from your graveyard.\nThis creature's power is equal to the total power of the exiled cards and its toughness is equal to their total toughness."
+      },
+      {
+        "text": "Trample\nAs this creature enters, exile any number of creature cards from your graveyard.\nThis creature's power is equal to the total power of the exiled cards and its toughness is equal to their total toughness."
+      }
+    ],
+    "counterExamples": [
+      "As this creature enters, exile any number of creature cards from your graveyard.\nThis creature's power is equal to the total power of the exiled cards.",
+      "As this creature enters, exile any number of creature cards from your graveyard.\nThis creature's power is equal to the total toughness of the exiled cards and its toughness is equal to their total power.",
+      "As this creature enters, exile any number of creature cards from your graveyard.\nThis creature's power is equal to the total power of the exiled cards and its toughness is 3."
+    ]
+  },
+  {
+    "id": "eff.edhe87.choose.creatureMv1.then2and3.returnThose",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 202.3",
+      "CR 400.7",
+      "CR 404.1"
+    ],
+    "pattern": "choose a creature card with mana value 1 in your graveyard , then do the same for creature cards with mana value 2 and 3 . return those cards to the battlefield",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "manaValue": {
+              "op": "==",
+              "value": 1
+            },
+            "zone": "graveyard",
+            "owner": {
+              "ref": "you"
+            },
+            "isCard": true
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "menagerie1"
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "manaValue": {
+              "op": "==",
+              "value": 2
+            },
+            "zone": "graveyard",
+            "owner": {
+              "ref": "you"
+            },
+            "isCard": true
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "menagerie2"
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "manaValue": {
+              "op": "==",
+              "value": 3
+            },
+            "zone": "graveyard",
+            "owner": {
+              "ref": "you"
+            },
+            "isCard": true
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "menagerie3"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "union",
+          "of": [
+            {
+              "ref": "bound",
+              "name": "menagerie1"
+            },
+            {
+              "ref": "bound",
+              "name": "menagerie2"
+            },
+            {
+              "ref": "bound",
+              "name": "menagerie3"
+            }
+          ]
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          }
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "then",
+      "those",
+      "same"
+    ],
+    "examples": [
+      {
+        "text": "Choose a creature card with mana value 1 in your graveyard, then do the same for creature cards with mana value 2 and 3. Return those cards to the battlefield."
+      },
+      {
+        "text": "Draw a card. Choose a creature card with mana value 1 in your graveyard, then do the same for creature cards with mana value 2 and 3. Return those cards to the battlefield."
+      }
+    ],
+    "counterExamples": [
+      "Choose a creature card with mana value 1 in your graveyard, then do the same for creature cards with mana value 2 and 4. Return those cards to the battlefield.",
+      "Choose a creature card with mana value 1 in your graveyard, then do the same for creature cards with mana value 2 and 3. Return those cards to your hand.",
+      "Choose a creature card with mana value 1 in an opponent's graveyard, then do the same for creature cards with mana value 2 and 3. Return those cards to the battlefield."
+    ]
+  },
+  {
+    "id": "eff.edhe87.look.putOneHand.restGraveyard.gainGreatestPower",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20e",
+      "CR 404.1",
+      "CR 120.4",
+      "CR 608.2c",
+      "CR 608.2h",
+      "CR 208.1"
+    ],
+    "pattern": "look at the top {n:Qty} cards of your library . put one of them into your hand and the rest into your graveyard . you gain life equal to the greatest power among creature cards put into your graveyard this way",
+    "build": [
+      {
+        "op": "look",
+        "who": {
+          "ref": "you"
+        },
+        "at": {
+          "ref": "topCards",
+          "player": {
+            "ref": "you"
+          },
+          "count": "$n"
+        },
+        "as": "looked"
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "looked"
+            },
+            "zone": "library"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "picked"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "picked"
+        },
+        "to": {
+          "zone": "hand"
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "looked"
+            },
+            "not": {
+              "is": {
+                "ref": "bound",
+                "name": "picked"
+              }
+            },
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "graveyard"
+        }
+      },
+      {
+        "op": "gainLife",
+        "who": {
+          "ref": "you"
+        },
+        "amount": {
+          "q": "stat",
+          "stat": "power",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "is": {
+                "ref": "bound",
+                "name": "looked"
+              },
+              "zone": "graveyard",
+              "owner": {
+                "ref": "you"
+              },
+              "isCard": true
+            }
+          },
+          "agg": "max"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "the greatest",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "Look at the top four cards of your library. Put one of them into your hand and the rest into your graveyard. You gain life equal to the greatest power among creature cards put into your graveyard this way."
+      },
+      {
+        "text": "Look at the top three cards of your library. Put one of them into your hand and the rest into your graveyard. You gain life equal to the greatest power among creature cards put into your graveyard this way."
+      }
+    ],
+    "counterExamples": [
+      "Look at the top four cards of your library. Put one of them into your hand and the rest into your graveyard. You gain life equal to the greatest toughness among creature cards put into your graveyard this way.",
+      "Look at the top four cards of your library. Put one of them onto the battlefield and the rest into your graveyard. You gain life equal to the greatest power among creature cards put into your graveyard this way.",
+      "Look at the top four cards of your library. Put one of them into your hand and the rest on the bottom of your library. You gain life equal to the greatest power among creature cards put into your graveyard this way."
+    ],
+    "priority": 1
+  },
+  {
+    "id": "eff.edhe87.player.reveals.youChooseTwoGraveyard.restTop",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "priority": 1,
+    "cr": [
+      "CR 701.20a",
+      "CR 701.20e",
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 401.4",
+      "CR 404.1"
+    ],
+    "pattern": "{p:Player} reveal[s] the top {n:Qty} cards of their library . you choose two of those cards and put them into that player 's graveyard . put the rest on top of their library in any order",
+    "build": [
+      {
+        "op": "reveal",
+        "who": "$p",
+        "what": {
+          "ref": "topCards",
+          "player": "$p",
+          "count": "$n"
+        },
+        "as": "bamboozled"
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "bamboozled"
+            },
+            "zone": "library"
+          }
+        },
+        "min": 2,
+        "max": 2,
+        "as": "bamboozlePick"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "bamboozlePick"
+        },
+        "to": {
+          "zone": "graveyard"
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "bamboozled"
+            },
+            "not": {
+              "is": {
+                "ref": "bound",
+                "name": "bamboozlePick"
+              }
+            },
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "library",
+          "position": "top",
+          "order": "chosen",
+          "arrangedBy": {
+            "ref": "you"
+          }
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "rest",
+      "any"
+    ],
+    "examples": [
+      {
+        "text": "Target player reveals the top four cards of their library. You choose two of those cards and put them into that player's graveyard. Put the rest on top of their library in any order."
+      },
+      {
+        "text": "Target opponent reveals the top three cards of their library. You choose two of those cards and put them into that player's graveyard. Put the rest on top of their library in any order."
+      }
+    ],
+    "counterExamples": [
+      "Target player reveals the top four cards of their library. You choose two of those cards and put them into your graveyard. Put the rest on top of their library in any order.",
+      "Target player reveals the top four cards of their library. You choose two of those cards and put them into that player's graveyard. Put the rest on the bottom of their library in any order.",
+      "Target player reveals the top four cards of their library. You choose one of those cards and put it into that player's graveyard. Put the rest on top of their library in any order."
+    ]
+  },
+  {
+    "id": "eff.edhe87.dig.put.bf.indestructibleCounter",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20e",
+      "CR 608.2d",
+      "CR 122.1",
+      "CR 110.2",
+      "CR 400.7"
+    ],
+    "pattern": "you may put ( a | an ) {f:Filter} card from among {g:Seen} onto the battlefield with an indestructible counter on it",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$f"
+            ],
+            "is": "$g",
+            "zone": "library"
+          }
+        },
+        "min": 0,
+        "max": 1,
+        "as": "chosen"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "chosen"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          },
+          "counters": [
+            {
+              "kind": "indestructible",
+              "count": 1
+            }
+          ]
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "Reveal the top six cards of your library. You may put a permanent card from among them onto the battlefield with an indestructible counter on it. Put the rest into your graveyard."
+      },
+      {
+        "text": "Look at the top five cards of your library. You may put a creature card from among them onto the battlefield with an indestructible counter on it. Put the rest on the bottom of your library in a random order."
+      }
+    ],
+    "counterExamples": [
+      "Reveal the top six cards of your library. You may put a permanent card from among them onto the battlefield with a +1/+1 counter on it. Put the rest into your graveyard.",
+      "Reveal the top six cards of your library. You may put a permanent card from among them onto the battlefield tapped with an indestructible counter on it. Put the rest into your graveyard.",
+      "Reveal the top six cards of your library. You may put a permanent card from among them into your hand with an indestructible counter on it. Put the rest into your graveyard.",
+      "Reveal the top six cards of your library. Put a permanent card from among them onto the battlefield with an indestructible counter on it."
+    ]
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "eff.edhj666.getTickets3",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": ["CR 107.17", "CR 122.1"],
+    "pattern": "you get {tk}{tk}{tk}",
+    "build": { "op": "putCounters", "on": { "ref": "you" }, "kind": "ticket", "count": 3 },
+    "examples": [
+      { "text": "When ~ enters, you get {TK}{TK}{TK}. Draw a card." },
+      { "text": "Whenever you attack, you get {TK}{TK}{TK}." }
+    ],
+    "counterExamples": [
+      "You get {TK}{TK}{TK}{TK}{TK}{TK}.",
+      "You get {E}{E}{E}."
+    ]
+  },
+  {
+    "id": "eff.edhj666.getTickets1.bare",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": ["CR 107.17", "CR 122.1"],
+    "pattern": "get {tk}",
+    "build": { "op": "putCounters", "on": { "ref": "you" }, "kind": "ticket", "count": 1 },
+    "examples": [
+      { "text": "When ~ enters, you may get {TK}." },
+      { "text": "At the beginning of your upkeep, you may get {TK}." }
+    ],
+    "counterExamples": [
+      "You may get {TK}{TK}{TK}{TK}{TK}.",
+      "You may get {E}."
+    ]
+  },
+  {
+    "id": "eff.edhj666.youMayEither",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": ["CR 608.2d", "CR 101.4"],
+    "pattern": "you may {a:Effects} or {b:Effects}",
+    "weak": 3,
+    "build": { "op": "may", "who": { "ref": "you" }, "anyOne": true, "do": "$a", "orDo": "$b" },
+    "consumes": ["may", "or"],
+    "examples": [
+      { "text": "At the beginning of your end step, you may get {TK} or create a Treasure token." },
+      { "text": "When ~ enters, you may draw a card or create a Treasure token." }
+    ],
+    "counterExamples": [
+      "At the beginning of your end step, you may get {TK} and create a Treasure token.",
+      "At the beginning of your end step, you may get {TK} or."
+    ]
+  }
+]

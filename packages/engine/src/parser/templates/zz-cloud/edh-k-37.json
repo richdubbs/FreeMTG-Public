@@ -1,0 +1,69 @@
+[
+  {
+    "id": "eff.edhk37.untilEot.whileOnTop.revealTopAndPlayFree",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 611.2a",
+      "CR 611.2b",
+      "CR 401.2",
+      "CR 401.5",
+      "CR 118.9",
+      "CR 305.1",
+      "CR 601.3",
+      "CR 400.7"
+    ],
+    "pattern": "until end of turn , for as long as {o:Obj} remains on top of your library , play with the top card of your library revealed and you may play that card without paying its mana cost",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "whileObject",
+        "object": "$o",
+        "as": "onTop",
+        "thisTurn": true
+      },
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "revealTop"
+        },
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "play",
+          "of": {
+            "is": "$o"
+          },
+          "costChange": {
+            "kind": "set",
+            "cost": {}
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "until",
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "{5}, {T}: Reveal the top card of your library. Until end of turn, for as long as that card remains on top of your library, play with the top card of your library revealed and you may play that card without paying its mana cost."
+      },
+      {
+        "text": "Whenever ~ attacks, reveal the top card of your library. Until end of turn, for as long as that card remains on top of your library, play with the top card of your library revealed and you may play that card without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "{5}, {T}: Reveal the top card of your library. Until end of turn, for as long as that card remains on top of your library, play with the top card of your library revealed and you may play that card.",
+      "{5}, {T}: Reveal the top card of your library. Until end of turn, for as long as that card remains on top of your library, play with the top card of your library revealed and you may play lands without paying their mana costs.",
+      "{5}, {T}: Reveal the top card of your library. Until your next turn, for as long as that card remains on top of your library, play with the top card of your library revealed and you may play that card without paying its mana cost."
+    ]
+  }
+]

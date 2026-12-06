@@ -1,0 +1,323 @@
+[
+  {
+    "id": "sta.edhn22.colorlessDamageSources",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 105.1",
+      "CR 609.7",
+      "CR 604.1"
+    ],
+    "pattern": "{a:Color} and/or {b:Color} permanents and spells are colorless sources of damage",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "colorlessDamageSources",
+          "of": {
+            "colors": [
+              "$a",
+              "$b"
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "and/or",
+      "colorless"
+    ],
+    "examples": [
+      {
+        "text": "Green and/or blue permanents and spells are colorless sources of damage."
+      },
+      {
+        "text": "White and/or black permanents and spells are colorless sources of damage."
+      }
+    ],
+    "counterExamples": [
+      "Green and/or blue permanents and spells are colorless.",
+      "Green and/or blue creatures are colorless sources of damage.",
+      "Green and/or blue permanents and spells are green sources of damage."
+    ]
+  },
+  {
+    "id": "eff.edhn22.revealsHand.discardsSplicedNames",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.9a",
+      "CR 701.20a",
+      "CR 702.47b",
+      "CR 201.2",
+      "CR 608.2c"
+    ],
+    "pattern": "{p:Player} reveals their hand , then discards each card with the same name as a card spliced onto {o:Obj}",
+    "build": [
+      {
+        "op": "reveal",
+        "who": "$p",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": "$p"
+          }
+        }
+      },
+      {
+        "op": "discard",
+        "who": "$p",
+        "count": "hand",
+        "filter": {
+          "nameOfSplicedOn": "$o"
+        }
+      }
+    ],
+    "consumes": [
+      "same",
+      "their",
+      "then",
+      "each",
+      "spliced"
+    ],
+    "examples": [
+      {
+        "text": "Target player reveals their hand, then discards each card with the same name as a card spliced onto target spell."
+      },
+      {
+        "text": "Counter target spell. Its controller reveals their hand, then discards each card with the same name as a card spliced onto target spell."
+      }
+    ],
+    "counterExamples": [
+      "Counter target spell. That spell's controller reveals their hand, then discards each card with the same name as a card in their graveyard.",
+      "Counter target spell. That spell's controller reveals their hand, then discards a card with the same name as a card spliced onto that spell.",
+      "Counter target spell. That spell's controller reveals their hand, then discards each card with the same name as a card spliced onto another spell."
+    ]
+  },
+  {
+    "id": "eff.edhn22.prevent.next.toObj.bySource",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 615.1",
+      "CR 615.7",
+      "CR 609.7",
+      "CR 611.2a"
+    ],
+    "pattern": "prevent the next {n:Qty} damage that would be dealt to {o:Obj} by {s:Obj} {d:Dur}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "recipient": {
+              "object": {
+                "is": "$o"
+              }
+            },
+            "source": {
+              "is": "$s"
+            }
+          },
+          "body": {
+            "b": "prevent",
+            "amount": "$n"
+          },
+          "shield": {
+            "uses": "all"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "next",
+      "would",
+      "by"
+    ],
+    "examples": [
+      {
+        "text": "{T}: Prevent the next 2 damage that would be dealt to target creature by target creature this turn."
+      },
+      {
+        "text": "Prevent the next 1 damage that would be dealt to target creature by target artifact this turn."
+      }
+    ],
+    "counterExamples": [
+      "Prevent the next 7 damage that would be dealt to target artifact this turn.",
+      "Prevent the next 3 damage that would be dealt by target creature this turn.",
+      "Prevent the next 3 damage that would be dealt to target creature by a source of your choice this turn."
+    ]
+  },
+  {
+    "id": "sta.edhn22.onStack.grant",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 611.3a",
+      "CR 113.6",
+      "CR 113.6b",
+      "CR 613.1f"
+    ],
+    "pattern": "as long as ~ is on the stack , {o:Objs} ( has | have ) {a:Abilities}",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack"
+      ],
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 6,
+              "add": "$a"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "as long as"
+    ],
+    "examples": [
+      {
+        "text": "As long as ~ is on the stack, each creature has \"{T}: You gain 1 life.\""
+      },
+      {
+        "text": "As long as ~ is on the stack, creatures you control have flying."
+      }
+    ],
+    "counterExamples": [
+      "As long as ~ is on the battlefield, each creature has flying.",
+      "As long as ~ is on the stack, each creature gets +1/+1.",
+      "As long as ~ is on the stack, each creature has flying until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhn22.grant.eachOf.noDuration",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 611.2a",
+      "CR 611.2c",
+      "CR 613.1f",
+      "CR 608.2c"
+    ],
+    "pattern": "each of {o:Objs} gain[s] {a:Abilities}",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "permanent"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 6,
+              "add": "$a"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "each",
+      "of"
+    ],
+    "examples": [
+      {
+        "text": "Tap each creature attacking you. Each of those creatures gains flying."
+      },
+      {
+        "text": "Tap each creature attacking you. Each of those creatures gains lifelink."
+      }
+    ],
+    "counterExamples": [
+      "Tap each creature attacking you. Each of those creatures gain flying.",
+      "Tap each creature attacking you. Each of those creatures gains flying until end of turn.",
+      "Tap each creature attacking you. Each of those creatures gains flying and lifelink."
+    ],
+    "subject": "object",
+    "weak": 1
+  },
+  {
+    "id": "eff.edhn22.eachOf.noUntap.whileCounter",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 502.3",
+      "CR 611.2b",
+      "CR 611.2c",
+      "CR 122.1"
+    ],
+    "pattern": "each of {o:Objs} doesn't untap during its controller 's untap step for as long as it has ( a | an ) {k:CounterKind} counter on it",
+    "build": {
+      "op": "forEach",
+      "over": "$o",
+      "as": "held",
+      "do": [
+        {
+          "op": "effect",
+          "duration": {
+            "d": "whileObject",
+            "object": {
+              "ref": "bound",
+              "name": "held"
+            },
+            "as": "counter",
+            "counter": "$k"
+          },
+          "effects": [
+            {
+              "s": "restrict",
+              "subject": {
+                "ref": "bound",
+                "name": "held"
+              },
+              "mode": "cant",
+              "action": "untapDuringUntapStep"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "each",
+      "of",
+      "not",
+      "as long as",
+      "during",
+      "its",
+      "it"
+    ],
+    "examples": [
+      {
+        "text": "Tap each creature attacking you. Each of those creatures doesn't untap during its controller's untap step for as long as it has a stun counter on it."
+      },
+      {
+        "text": "Tap each creature attacking you. Each of those creatures doesn't untap during its controller's untap step for as long as it has a time counter on it."
+      }
+    ],
+    "counterExamples": [
+      "Tap each creature attacking you. Each of those creatures doesn't untap during its controller's untap step.",
+      "Tap each creature attacking you. Each of those creatures doesn't untap during its controller's next untap step for as long as it has a stun counter on it.",
+      "Tap each creature attacking you. Each of those creatures doesn't untap during its controller's untap step for as long as it remains tapped."
+    ],
+    "subject": "object"
+  }
+]

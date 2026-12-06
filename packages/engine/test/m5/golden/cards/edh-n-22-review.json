@@ -1,0 +1,338 @@
+[
+ {
+  "card": "Ghostly Flame",
+  "expect": "full",
+  "verified": "edh-n-22 (sta.edhn22.colorlessDamageSources: the rule colorlessDamageSources of the black and red permanents and spells, read for protection and damage-source color checks only; the objects keep their colors otherwise). CR 105.1, 609.7, 702.16, 615.1. Played in edh-n-22-scenarios. Templates: (sta.edhn22.colorlessDamageSources).",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "effects": [
+       {
+        "of": {
+         "colors": [
+          "B",
+          "R"
+         ]
+        },
+        "rule": "colorlessDamageSources",
+        "s": "rule"
+       }
+      ],
+      "kind": "static"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Minamo's Meddling",
+  "expect": "full",
+  "verified": "edh-n-22 (eff.counter, eff.edhn22.revealsHand.discardsSplicedNames: the spell's controller reveals their hand and discards every card named like a card spliced onto the countered spell, read from the spell as it last was). CR 702.47b, 201.2, 701.9a, 608.2c. Played in edh-n-22-scenarios. Templates: (eff.edhn22.revealsHand.discardsSplicedNames).",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "effect": {
+       "steps": [
+        {
+         "op": "counter",
+         "what": {
+          "id": "t0",
+          "ref": "target"
+         }
+        },
+        {
+         "op": "reveal",
+         "what": {
+          "filter": {
+           "owner": {
+            "object": {
+             "id": "t0",
+             "ref": "target"
+            },
+            "ref": "controllerOf"
+           },
+           "zone": "hand"
+          },
+          "ref": "each"
+         },
+         "who": {
+          "object": {
+           "id": "t0",
+           "ref": "target"
+          },
+          "ref": "controllerOf"
+         }
+        },
+        {
+         "count": "hand",
+         "filter": {
+          "nameOfSplicedOn": {
+           "id": "t0",
+           "ref": "target"
+          }
+         },
+         "op": "discard",
+         "who": {
+          "object": {
+           "id": "t0",
+           "ref": "target"
+          },
+          "ref": "controllerOf"
+         }
+        }
+       ],
+       "targets": [
+        {
+         "id": "t0",
+         "kind": "spell",
+         "max": 1,
+         "min": 1
+        }
+       ]
+      },
+      "kind": "spell"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Torrent of Lava",
+  "expect": "full",
+  "verified": "edh-n-22 (eff.damage, sta.edhn22.onStack.grant, eff.edhn22.prevent.next.toObj.bySource: while the spell is on the stack every creature has the tap ability that prevents the next 1 damage dealt to it by the spell, the source being the grantor). CR 113.6, 604.1, 613.1f, 615.7, 609.7. Played in edh-n-22-scenarios. Templates: (sta.edhn22.onStack.grant), (eff.edhn22.prevent.next.toObj.bySource).",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "effect": {
+       "steps": [
+        {
+         "amount": {
+          "q": "X"
+         },
+         "op": "damage",
+         "source": {
+          "ref": "self"
+         },
+         "to": {
+          "filter": {
+           "notKeyword": "flying",
+           "types": [
+            "Creature"
+           ]
+          },
+          "ref": "each"
+         }
+        }
+       ],
+       "targets": []
+      },
+      "kind": "spell"
+     },
+     {
+      "effects": [
+       {
+        "affects": {
+         "filter": {
+          "types": [
+           "Creature"
+          ]
+         },
+         "ref": "each"
+        },
+        "mods": [
+         {
+          "add": [
+           {
+            "cost": {
+             "tap": true
+            },
+            "effect": {
+             "steps": [
+              {
+               "duration": {
+                "d": "endOfTurn"
+               },
+               "effects": [
+                {
+                 "body": {
+                  "amount": 1,
+                  "b": "prevent"
+                 },
+                 "replaces": {
+                  "ev": "damage",
+                  "recipient": {
+                   "object": {
+                    "is": {
+                     "ref": "self"
+                    }
+                   }
+                  },
+                  "source": {
+                   "is": {
+                    "ref": "grantor"
+                   }
+                  }
+                 },
+                 "s": "replace",
+                 "shield": {
+                  "uses": "all"
+                 }
+                }
+               ],
+               "op": "effect"
+              }
+             ],
+             "targets": []
+            },
+            "kind": "activated"
+           }
+          ],
+          "layer": 6
+         }
+        ],
+        "s": "continuous"
+       }
+      ],
+      "kind": "static",
+      "zone": [
+       "stack"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Dread Wight",
+  "expect": "full",
+  "verified": "edh-n-22 (trg.at, eff.counters.put, eff.tap, eff.edhn22.eachOf.noUntap.whileCounter, eff.edhn22.grant.eachOf.noDuration: paralyzation counters and a per-creature untap lock for as long as that creature has one, and the {4} ability granted to each). CR 502.3, 611.2b-c, 122.1, 613.1f. Played in edh-n-22-scenarios. Templates: (eff.edhn22.eachOf.noUntap.whileCounter), (eff.edhn22.grant.eachOf.noDuration).",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "effect": {
+       "steps": [
+        {
+         "as": "b0",
+         "count": 1,
+         "kind": "paralyzation",
+         "on": {
+          "filter": {
+           "blockingOrBlockedBy": {
+            "ref": "self"
+           },
+           "types": [
+            "Creature"
+           ]
+          },
+          "ref": "each"
+         },
+         "op": "putCounters"
+        },
+        {
+         "op": "tap",
+         "what": {
+          "name": "b0",
+          "ref": "bound"
+         }
+        },
+        {
+         "as": "b1",
+         "do": [
+          {
+           "duration": {
+            "as": "b2",
+            "counter": "paralyzation",
+            "d": "whileObject",
+            "object": {
+             "name": "b1",
+             "ref": "bound"
+            }
+           },
+           "effects": [
+            {
+             "action": "untapDuringUntapStep",
+             "mode": "cant",
+             "s": "restrict",
+             "subject": {
+              "name": "b1",
+              "ref": "bound"
+             }
+            }
+           ],
+           "op": "effect"
+          }
+         ],
+         "op": "forEach",
+         "over": {
+          "name": "b0",
+          "ref": "bound"
+         }
+        },
+        {
+         "duration": {
+          "d": "permanent"
+         },
+         "effects": [
+          {
+           "affects": {
+            "name": "b0",
+            "ref": "bound"
+           },
+           "mods": [
+            {
+             "add": [
+              {
+               "cost": {
+                "mana": [
+                 {
+                  "amount": 4,
+                  "kind": "generic"
+                 }
+                ]
+               },
+               "effect": {
+                "steps": [
+                 {
+                  "count": 1,
+                  "from": {
+                   "ref": "self"
+                  },
+                  "kind": "paralyzation",
+                  "op": "removeCounters"
+                 }
+                ],
+                "targets": []
+               },
+               "kind": "activated"
+              }
+             ],
+             "layer": 6
+            }
+           ],
+           "s": "continuous"
+          }
+         ],
+         "op": "effect"
+        }
+       ],
+       "targets": []
+      },
+      "kind": "triggered",
+      "trigger": {
+       "on": [
+        {
+         "ev": "step",
+         "step": "endCombat"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

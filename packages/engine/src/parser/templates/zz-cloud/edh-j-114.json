@@ -1,0 +1,90 @@
+[
+ {
+  "id": "eff.edhj114.reverseTurnOrder",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 101.4",
+   "CR 103.1"
+  ],
+  "pattern": "reverse the game 's turn order",
+  "build": {
+   "op": "reverseTurnOrder"
+  },
+  "subject": "none",
+  "consumes": [],
+  "examples": [
+   {
+    "text": "Draw a card. Reverse the game's turn order."
+   },
+   {
+    "text": "{1}, {T}: Reverse the game's turn order."
+   }
+  ],
+  "counterExamples": [
+   "Draw a card. Reverse the game's turn.",
+   "Draw a card. Reverse the game's turn order unless it is blue.",
+   "Draw a card. Reverse the game's combat order."
+  ]
+ },
+ {
+  "id": "sta.edhj114.aslongas.preventDamageFrom.toObjAnd",
+  "kind": "static",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 615.1",
+   "CR 120.2",
+   "CR 611.3a",
+   "CR 702.22"
+  ],
+  "pattern": "as long as {c:Cond} , prevent all damage {f:Filter} would deal to ~ and to {g:Filter}",
+  "build": {
+   "kind": "static",
+   "condition": "$c",
+   "effects": [
+    {
+     "s": "replace",
+     "replaces": {
+      "ev": "damage",
+      "source": "$f",
+      "recipient": {
+       "object": {
+        "anyOf": [
+         {
+          "self": true
+         },
+         "$g"
+        ]
+       }
+      }
+     },
+     "body": {
+      "b": "prevent",
+      "amount": "all"
+     }
+    }
+   ]
+  },
+  "consumes": [
+   "as long as",
+   "prevent",
+   "all",
+   "would"
+  ],
+  "examples": [
+   {
+    "text": "As long as this creature is attacking, prevent all damage Walls would deal to this creature and to creatures banded with this creature."
+   },
+   {
+    "text": "As long as this creature is blocking, prevent all damage Elves would deal to this creature and to creatures you control."
+   }
+  ],
+  "counterExamples": [
+   "As long as this creature is attacking, prevent all damage Walls would deal to this creature.",
+   "As long as this creature is attacking, prevent half the damage Walls would deal to this creature and to creatures banded with this creature.",
+   "Prevent all damage Walls would deal to this creature and to creatures banded with this creature."
+  ]
+ }
+]

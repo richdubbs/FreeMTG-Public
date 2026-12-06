@@ -1,0 +1,101 @@
+// Tidus, Yuna's Guardian — Counter Blitz Upgraded
+// Format: Commander
+// Cover: Tidus, Yuna's Guardian
+// Notes: Aggressive combat tempo deck that shifts keyword counters before attacking, triggering Cheer to draw cards and proliferate. Overwhelms opponents with unblockable, flying, and trample damage while snowballing board-wide counter buffs.
+
+Commander
+1 Tidus, Yuna's Guardian
+
+Main
+1 Abzan Falconer
+1 Adarkar Wastes
+1 An Offer You Can't Refuse
+1 Arcane Signet
+1 Auron, Venerated Guardian
+1 Bala Ged Recovery // Bala Ged Sanctuary
+1 Beast Within
+1 Birds of Paradise
+1 Boseiju, Who Endures
+1 Bountiful Promenade
+1 Breeding Pool
+1 Bristly Bill, Spine Sower
+1 Brokers Ascendancy
+1 Brushland
+1 Chasm Skulker
+1 Command Tower
+1 Conclave Mentor
+1 Counterspell
+1 Damning Verdict
+1 Danny Pink
+1 Deserted Beach
+1 Diamond City
+1 Dovin's Veto
+1 Dreamroot Cascade
+1 Duskshell Crawler
+1 Eiganjo, Seat of the Empire
+1 Esper Sentinel
+1 Evolution Sage
+1 Exotic Orchard
+1 Farseek
+1 Fathom Mage
+1 Fight Rigging
+1 Flooded Strand
+1 Flux Channeler
+4 Forest
+1 Forgotten Ancient
+1 Grateful Apparition
+1 Gyre Sage
+1 Hallowed Fountain
+1 Hardened Scales
+1 Herald of Secret Streams
+1 Incubation Druid
+1 Inexorable Tide
+1 Inspiring Call
+3 Island
+1 Kalonian Hydra
+1 Kami of Whispered Hopes
+1 Karn's Bastion
+1 Kimahri, Valiant Guardian
+1 Kodama of the West Tree
+1 Kutzil, Malamet Exemplar
+1 Lulu, Stern Guardian
+1 Luminarch Aspirant
+1 Maester Seymour
+1 Managorger Hydra
+1 Misty Rainforest
+1 Mutational Advantage
+1 Nature's Lore
+1 Nesting Grounds
+1 Otawara, Soaring City
+1 Overgrown Farmland
+1 Ozolith, the Shattered Spire
+1 Path to Exile
+3 Plains
+1 Rejuvenating Springs
+1 Resourceful Defense
+1 Rikku, Resourceful Guardian
+1 Ripples of Potential
+1 Rishkar's Expertise
+1 Sea of Clouds
+1 Shelinda, Yevon Acolyte
+1 Sink into Stupor // Soporific Springs
+1 Slip Out the Back
+1 Sol Ring
+1 Sovereign Okinec Ahau
+1 Spara's Headquarters
+1 Sphere Grid
+1 Stroke of Midnight
+1 Swords to Plowshares
+1 Talisman of Curiosity
+1 Talisman of Progress
+1 Talisman of Unity
+1 Temple Garden
+1 The Ozolith
+1 Three Visits
+1 Together Forever
+1 Tromell, Seymour's Butler
+1 Wakka, Devoted Guardian
+1 Wave Goodbye
+1 Windswept Heath
+1 Witch Enchanter // Witch-Blessed Meadow
+1 Yavimaya Coast

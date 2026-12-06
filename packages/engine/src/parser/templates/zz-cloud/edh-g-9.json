@@ -1,0 +1,144 @@
+[
+  {
+    "id": "eff.edhg9.team.mayDiscard.thenDiscarderDraws",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.9a",
+      "CR 121.1",
+      "CR 608.2c",
+      "CR 102.3"
+    ],
+    "pattern": "each player on your team may discard a card , then each player who discarded a card this way draws a card",
+    "build": [
+      {
+        "op": "may",
+        "who": {
+          "ref": "you"
+        },
+        "do": [
+          {
+            "op": "discard",
+            "who": {
+              "ref": "you"
+            },
+            "count": 1
+          }
+        ],
+        "as": "teamDiscarded"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "did",
+          "step": "teamDiscarded"
+        },
+        "then": [
+          {
+            "op": "draw",
+            "who": {
+              "ref": "you"
+            },
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "may",
+      "then",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "Each player on your team may discard a card, then each player who discarded a card this way draws a card."
+      },
+      {
+        "text": "At the beginning of your upkeep, each player on your team may discard a card, then each player who discarded a card this way draws a card."
+      }
+    ],
+    "counterExamples": [
+      "Each player may discard a card, then each player who discarded a card this way draws a card.",
+      "Each player on your team may discard two cards, then each player who discarded a card this way draws a card.",
+      "Each player on your team may discard a card, then each player who discarded a card this way draws two cards.",
+      "Each player on your team may discard a card, then each opponent draws a card."
+    ]
+  },
+  {
+    "id": "eff.edhg9.forEachIsolationCounter.exileUpToOneTarget.until",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "priority": 1,
+    "cr": [
+      "CR 122.1",
+      "CR 115.1",
+      "CR 115.3",
+      "CR 601.2c",
+      "CR 610.3",
+      "CR 608.2c"
+    ],
+    "pattern": "for each isolation counter on it , exile up to one target nonland permanent an opponent controls until ~ leaves the battlefield",
+    "build": {
+      "op": "move",
+      "what": {
+        "ref": "target",
+        "id": "",
+        "$target": {
+          "kind": "object",
+          "filter": {
+            "notTypes": [
+              "Land"
+            ],
+            "controller": "opponent"
+          },
+          "min": 0,
+          "max": {
+            "q": "counters",
+            "on": {
+              "ref": "self"
+            },
+            "kind": "isolation"
+          },
+          "text": "up to one target nonland permanent an opponent controls"
+        }
+      },
+      "to": {
+        "zone": "exile"
+      },
+      "until": {
+        "d": "until",
+        "event": {
+          "ev": "zoneChange",
+          "subject": {
+            "self": true
+          },
+          "from": "battlefield"
+        }
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "until",
+      "up to"
+    ],
+    "examples": [
+      {
+        "text": "When this creature enters, for each isolation counter on it, exile up to one target nonland permanent an opponent controls until this creature leaves the battlefield."
+      },
+      {
+        "text": "At the beginning of your upkeep, for each isolation counter on it, exile up to one target nonland permanent an opponent controls until this creature leaves the battlefield."
+      }
+    ],
+    "counterExamples": [
+      "When this creature enters, for each isolation counter on it, exile up to two target nonland permanents an opponent controls until this creature leaves the battlefield.",
+      "When this creature enters, for each isolation counter on it, exile up to one target nonland permanent you control until this creature leaves the battlefield.",
+      "When this creature enters, for each isolation counter on it, exile up to one target nonland permanent an opponent controls.",
+      "When this creature enters, for each isolation counter on a creature, exile up to one target nonland permanent an opponent controls until this creature leaves the battlefield."
+    ]
+  }
+]

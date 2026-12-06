@@ -1,0 +1,7 @@
+# edh-b-29 (Commander group B, EDHREC ranks 10,001-30,000, the hard remainder): the cards the round made fully automated
+Mistbind Clique
+Power Surge
+Ward of Bones
+Embiggen
+Takeno, Samurai General
+# (Cornered Market, also made full by this round, is already listed in edh-e-98-cards.txt)

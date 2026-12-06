@@ -1,0 +1,36 @@
+[
+  {
+    "id": "eff.edhj21.phase.swap",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 702.26b",
+      "CR 702.26c",
+      "CR 608.2c"
+    ],
+    "pattern": "simultaneously , {o:Objs} phase in and {p:Objs} phase out",
+    "build": {
+      "op": "phaseIn",
+      "what": "$o",
+      "alsoOut": "$p"
+    },
+    "subject": "none",
+    "consumes": [
+      "simultaneously"
+    ],
+    "examples": [
+      {
+        "text": "Simultaneously, all phased-out artifacts phase in and all artifacts with phasing phase out."
+      },
+      {
+        "text": "Simultaneously, all phased-out creatures you control phase in and all creatures your opponents control phase out."
+      }
+    ],
+    "counterExamples": [
+      "All phased-out artifacts phase in and all artifacts with phasing phase out.",
+      "Simultaneously, all phased-out artifacts phase in.",
+      "Simultaneously, all phased-out artifacts phase in and all artifacts with phasing phase in."
+    ]
+  }
+]

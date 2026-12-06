@@ -1,0 +1,303 @@
+[
+  {
+    "id": "eff.edhh65.player.revealsUntilArtifactOrX.putIt.sacrifice.restGraveyard",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 107.3",
+      "CR 608.2c",
+      "CR 110.2",
+      "CR 701.21a",
+      "CR 404.1"
+    ],
+    "pattern": "{p:Player} reveals cards from the top of their library until an artifact card or x cards are revealed , whichever comes first . if an artifact card is revealed this way , put it onto the battlefield under your control and sacrifice ~ . put the rest of the revealed cards into that player 's graveyard",
+    "build": [
+      {
+        "op": "revealUntil",
+        "who": "$p",
+        "filter": {
+          "types": [
+            "Artifact"
+          ]
+        },
+        "max": {
+          "q": "X"
+        },
+        "as": "dissected",
+        "revealed": "shown"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "exists",
+          "of": {
+            "ref": "bound",
+            "name": "dissected"
+          }
+        },
+        "then": [
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "dissected"
+            },
+            "to": {
+              "zone": "battlefield",
+              "controller": {
+                "ref": "you"
+              }
+            }
+          },
+          {
+            "op": "sacrifice",
+            "what": {
+              "ref": "self"
+            }
+          }
+        ]
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "shown"
+            },
+            "not": {
+              "is": {
+                "ref": "bound",
+                "name": "dissected"
+              }
+            },
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "graveyard"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "until",
+      "if",
+      "this way",
+      "that player"
+    ],
+    "examples": [
+      {
+        "text": "{X}, {T}: Target player reveals cards from the top of their library until an artifact card or X cards are revealed, whichever comes first. If an artifact card is revealed this way, put it onto the battlefield under your control and sacrifice ~. Put the rest of the revealed cards into that player's graveyard."
+      },
+      {
+        "text": "{X}{U}, {T}: Target opponent reveals cards from the top of their library until an artifact card or X cards are revealed, whichever comes first. If an artifact card is revealed this way, put it onto the battlefield under your control and sacrifice ~. Put the rest of the revealed cards into that player's graveyard."
+      }
+    ],
+    "counterExamples": [
+      "{X}, {T}: Target player reveals cards from the top of their library until a creature card or X cards are revealed, whichever comes first. If an artifact card is revealed this way, put it onto the battlefield under your control and sacrifice ~. Put the rest of the revealed cards into that player's graveyard.",
+      "{X}, {T}: Target player reveals cards from the top of their library until an artifact card or X cards are revealed, whichever comes first. If an artifact card is revealed this way, put it onto the battlefield under your control and sacrifice ~. Put the rest of the revealed cards into that player's hand.",
+      "{X}, {T}: Target player reveals cards from the top of their library until an artifact card or X cards are revealed, whichever comes first. If an artifact card is revealed this way, put it into your hand and sacrifice ~. Put the rest of the revealed cards into that player's graveyard."
+    ]
+  },
+  {
+    "id": "eff.edhh65.player.millsRepeatUntilCreatureOrX.sacrifice.putOne",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.17a",
+      "CR 107.3",
+      "CR 608.2c",
+      "CR 614.1a",
+      "CR 701.21a",
+      "CR 110.2"
+    ],
+    "pattern": "{p:Player} mills a card , then repeats this process until a creature card or x cards have been put into their graveyard this way , whichever comes first . if one or more creature cards were put into that graveyard this way , sacrifice ~ and put one of them onto the battlefield under your control",
+    "build": [
+      {
+        "op": "repeat",
+        "times": 1,
+        "do": [
+          {
+            "op": "mill",
+            "who": "$p",
+            "count": 1,
+            "as": "helmMilled"
+          }
+        ],
+        "process": true,
+        "until": {
+          "cond": "any",
+          "of": [
+            {
+              "cond": "exists",
+              "of": {
+                "ref": "each",
+                "filter": {
+                  "is": {
+                    "ref": "bound",
+                    "name": "helmed"
+                  },
+                  "zone": "graveyard",
+                  "types": [
+                    "Creature"
+                  ]
+                }
+              }
+            },
+            {
+              "cond": "compare",
+              "left": {
+                "q": "count",
+                "of": {
+                  "ref": "each",
+                  "filter": {
+                    "is": {
+                      "ref": "bound",
+                      "name": "helmed"
+                    },
+                    "zone": "graveyard"
+                  }
+                }
+              },
+              "op": ">=",
+              "right": {
+                "q": "X"
+              }
+            }
+          ]
+        },
+        "gather": {
+          "as": "helmed",
+          "of": "helmMilled"
+        }
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "is": {
+                "ref": "bound",
+                "name": "helmed"
+              },
+              "zone": "graveyard",
+              "types": [
+                "Creature"
+              ]
+            }
+          }
+        },
+        "then": [
+          {
+            "op": "sacrifice",
+            "what": {
+              "ref": "self"
+            }
+          },
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "you"
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "is": {
+                  "ref": "bound",
+                  "name": "helmed"
+                },
+                "zone": "graveyard",
+                "types": [
+                  "Creature"
+                ]
+              }
+            },
+            "min": 1,
+            "max": 1,
+            "as": "obeyed"
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "obeyed"
+            },
+            "to": {
+              "zone": "battlefield",
+              "controller": {
+                "ref": "you"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "then",
+      "until",
+      "if",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "{X}, {T}: Target player mills a card, then repeats this process until a creature card or X cards have been put into their graveyard this way, whichever comes first. If one or more creature cards were put into that graveyard this way, sacrifice ~ and put one of them onto the battlefield under your control."
+      },
+      {
+        "text": "{X}{B}, {T}: Target opponent mills a card, then repeats this process until a creature card or X cards have been put into their graveyard this way, whichever comes first. If one or more creature cards were put into that graveyard this way, sacrifice ~ and put one of them onto the battlefield under your control."
+      }
+    ],
+    "counterExamples": [
+      "{X}, {T}: Target player mills a card, then repeats this process until a land card or X cards have been put into their graveyard this way, whichever comes first. If one or more creature cards were put into that graveyard this way, sacrifice ~ and put one of them onto the battlefield under your control.",
+      "{X}, {T}: Target player mills a card, then repeats this process until a creature card or X cards have been put into their graveyard this way, whichever comes first. If one or more creature cards were put into that graveyard this way, sacrifice ~ and put one of them into your hand.",
+      "{X}, {T}: Target player mills two cards, then repeats this process until a creature card or X cards have been put into their graveyard this way, whichever comes first. If one or more creature cards were put into that graveyard this way, sacrifice ~ and put one of them onto the battlefield under your control."
+    ]
+  },
+  {
+    "id": "eff.edhh65.counter.artifactAbility.destroyThatArtifact",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.6a",
+      "CR 113.7a",
+      "CR 701.8a",
+      "CR 608.2c",
+      "CR 115.1"
+    ],
+    "pattern": "counter {o:Objs} and destroy that artifact if it's on the battlefield",
+    "build": {
+      "op": "counter",
+      "what": "$o",
+      "sourceThen": {
+        "filter": {},
+        "do": "destroy"
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "{1}{G}: Counter target activated ability from an artifact source and destroy that artifact if it's on the battlefield."
+      },
+      {
+        "text": "When ~ enters, counter target activated ability from an artifact source and destroy that artifact if it's on the battlefield."
+      }
+    ],
+    "counterExamples": [
+      "{1}{G}: Counter target activated ability from an artifact source and exile that artifact if it's on the battlefield.",
+      "{1}{G}: Counter target activated ability from a creature source and destroy that artifact if it's on the battlefield.",
+      "{1}{G}: Counter target artifact spell and destroy that artifact if it's on the battlefield."
+    ],
+    "priority": 1
+  }
+]

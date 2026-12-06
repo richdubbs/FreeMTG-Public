@@ -1,0 +1,246 @@
+[
+  {
+    "id": "eff.edhe71.counters.removeUpTo.kind",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 122.1",
+      "CR 608.2d"
+    ],
+    "pattern": "remove up to {n:Qty} {k:CounterKind} counter[s] from {o:Objs}",
+    "build": {
+      "op": "removeCounters",
+      "from": "$o",
+      "kind": "$k",
+      "count": "$n",
+      "upTo": true
+    },
+    "subject": "none",
+    "consumes": [
+      "up to"
+    ],
+    "examples": [
+      {
+        "text": "Remove up to four charge counters from target noncreature artifact."
+      },
+      {
+        "text": "Remove up to two time counters from target permanent."
+      }
+    ],
+    "counterExamples": [
+      "Remove four charge counters from target noncreature artifact.",
+      "Remove up to four counters from target noncreature artifact.",
+      "Remove up to four charge counters from among artifacts you control."
+    ]
+  },
+  {
+    "id": "eff.edhe71.player.exiles.allCardsWith.fromTheirGraveyard",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 406.1",
+      "CR 404.1",
+      "CR 608.2c",
+      "CR 702.34a"
+    ],
+    "pattern": "{p:Player} exile[s] all cards with {k:Keyword} from their graveyard",
+    "build": {
+      "op": "move",
+      "what": {
+        "ref": "each",
+        "filter": {
+          "keyword": "$k.keyword",
+          "zone": "graveyard",
+          "owner": "$p",
+          "isCard": true
+        }
+      },
+      "to": {
+        "zone": "exile"
+      }
+    },
+    "subject": "player",
+    "consumes": [
+      "all"
+    ],
+    "examples": [
+      {
+        "text": "Target player exiles all cards with cycling from their graveyard."
+      },
+      {
+        "text": "Target opponent exiles all cards with flying from their graveyard. Draw a card."
+      }
+    ],
+    "counterExamples": [
+      "Target player exiles all cards with flashback from your graveyard.",
+      "Target player exiles all cards with flashback from their hand.",
+      "Target player exiles a card with flashback from their graveyard.",
+      "Each player exiles all cards with flashback from their graveyard."
+    ]
+  },
+  {
+    "id": "eff.edhe71.player.revealHand.discardAll.subtype",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "weak": 1,
+    "cr": [
+      "CR 701.20a",
+      "CR 701.9a",
+      "CR 608.2c"
+    ],
+    "pattern": "{p:Player} reveal[s] their hand and discard[s] all {f:Filter} cards",
+    "build": [
+      {
+        "op": "reveal",
+        "who": "$p",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": "$p"
+          }
+        }
+      },
+      {
+        "op": "discard",
+        "who": "$p",
+        "count": "hand",
+        "filter": "$f"
+      }
+    ],
+    "subject": "player",
+    "consumes": [
+      "all"
+    ],
+    "examples": [
+      {
+        "text": "Target player reveals their hand and discards all Arcane cards."
+      },
+      {
+        "text": "Target opponent reveals their hand and discards all Aura cards."
+      }
+    ],
+    "counterExamples": [
+      "Target player reveals their hand and discards a Arcane card.",
+      "Target player discards all Arcane cards.",
+      "Target player reveals their library and discards all Arcane cards.",
+      "Target player reveals their hand and discards all Arcane cards at random."
+    ]
+  },
+  {
+    "id": "sta.edhe71.aslong.exactlyTide.all.anthem",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 122.1",
+      "CR 604.1",
+      "CR 611.3a",
+      "CR 613.4c"
+    ],
+    "pattern": "as long as there ( is | are ) exactly {n:Qty} tide counter[s] on ~ , all {f:Filter} get {pt:PT}",
+    "build": {
+      "kind": "static",
+      "condition": {
+        "cond": "compare",
+        "left": {
+          "q": "counters",
+          "on": {
+            "ref": "self"
+          },
+          "kind": "tide"
+        },
+        "op": "==",
+        "right": "$n"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "each",
+            "filter": "$f"
+          },
+          "mods": [
+            {
+              "layer": "7c",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "as long as",
+      "exactly",
+      "all"
+    ],
+    "examples": [
+      {
+        "text": "As long as there are exactly two tide counters on ~, all red creatures get +1/+0."
+      },
+      {
+        "text": "As long as there are exactly four tide counters on ~, all green creatures get -1/-1."
+      }
+    ],
+    "counterExamples": [
+      "As long as there are three or more tide counters on ~, all blue creatures get +2/+0.",
+      "As long as there are exactly three charge counters on ~, all blue creatures get +2/+0.",
+      "As long as there are exactly three tide counters on target creature, all blue creatures get +2/+0.",
+      "As long as there is exactly one tide counter on ~, it gets -2/-0."
+    ]
+  },
+  {
+    "id": "eff.edhe71.counters.put.perDamageDealtToYou",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 122.1",
+      "CR 120.1",
+      "CR 608.2c"
+    ],
+    "pattern": "put a {k:CounterKind} counter on ~ for each 1 damage dealt to you {d:Dur}",
+    "build": {
+      "op": "putCounters",
+      "on": {
+        "ref": "self"
+      },
+      "kind": "$k",
+      "count": {
+        "q": "happenedCount",
+        "event": {
+          "ev": "damage",
+          "recipient": {
+            "player": {
+              "ref": "you"
+            }
+          }
+        },
+        "scope": "turn",
+        "sum": "amount"
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of each end step, put a +1/+1 counter on ~ for each 1 damage dealt to you this turn."
+      },
+      {
+        "text": "Whenever ~ attacks, put a charge counter on ~ for each 1 damage dealt to you this turn."
+      }
+    ],
+    "counterExamples": [
+      "Put a +1/+1 counter on ~ for each 2 damage dealt to you this turn.",
+      "Put a +1/+1 counter on ~ for each 1 damage dealt to target player this turn.",
+      "Put a +1/+1 counter on ~ for each 1 damage dealt to you.",
+      "Put a +1/+1 counter on target creature for each 1 damage dealt to you this turn."
+    ]
+  }
+]

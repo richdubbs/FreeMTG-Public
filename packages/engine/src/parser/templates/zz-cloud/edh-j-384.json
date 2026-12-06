@@ -1,0 +1,257 @@
+[
+  {
+    "id": "eff.edhj384.search.cards.exileFacedownPile.shuffleIt",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.23a",
+      "CR 700.3",
+      "CR 406.3",
+      "CR 607.2a",
+      "CR 701.20a"
+    ],
+    "pattern": "search your library for {n:Qty} cards , exile them in a face-down pile , and shuffle that pile",
+    "build": [
+      {
+        "op": "search",
+        "who": {
+          "ref": "you"
+        },
+        "zone": "library",
+        "filter": {},
+        "min": "$n",
+        "max": "$n",
+        "as": "pileCards"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "pileCards"
+        },
+        "to": {
+          "zone": "exile",
+          "faceDown": true
+        },
+        "link": "pile"
+      }
+    ],
+    "subject": "none",
+    "examples": [
+      {
+        "text": "When this creature enters, search your library for four cards, exile them in a face-down pile, and shuffle that pile."
+      },
+      {
+        "text": "When this creature enters, search your library for six cards, exile them in a face-down pile, and shuffle that pile."
+      }
+    ],
+    "counterExamples": [
+      "When this creature enters, search your library for four cards, exile them, and shuffle that pile.",
+      "When this creature enters, search your library for four cards, exile them in a face-up pile, and shuffle that pile.",
+      "When this creature enters, search your library for up to four cards, exile them in a face-down pile, and shuffle that pile."
+    ],
+    "consumes": []
+  },
+  {
+    "id": "sta.edhj384.draw.mayInstead.putTopOfPileYouExiled",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 121.2",
+      "CR 607.2a",
+      "CR 700.3"
+    ],
+    "pattern": "if you would draw ( a | one ) card , you may instead put the top card of the pile you exiled into your hand",
+    "build": {
+      "s": "replace",
+      "replaces": {
+        "ev": "draw",
+        "player": "you"
+      },
+      "optional": true,
+      "body": {
+        "b": "instead",
+        "do": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "you"
+            },
+            "from": {
+              "ref": "linked",
+              "link": "pile"
+            },
+            "min": 1,
+            "max": 1,
+            "random": true,
+            "as": "pileTop"
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "pileTop"
+            },
+            "to": {
+              "zone": "hand",
+              "owner": {
+                "ref": "you"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "consumes": [
+      "if",
+      "would",
+      "may",
+      "instead"
+    ],
+    "examples": [
+      {
+        "text": "If you would draw one card, you may instead put the top card of the pile you exiled into your hand."
+      },
+      {
+        "text": "if you would draw a card, you may instead put the top card of the pile you exiled into your hand."
+      }
+    ],
+    "counterExamples": [
+      "If you would draw a card, instead put the top card of the pile you exiled into your hand.",
+      "If an opponent would draw a card, you may instead put the top card of the pile you exiled into your hand.",
+      "If you would draw a card, you may instead put the top card of the pile you exiled into your graveyard."
+    ]
+  },
+  {
+    "id": "eff.edhj384.nextDraw.instead.putTopCardOfExiledPile.intoOwnerHand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 121.2",
+      "CR 607.2a",
+      "CR 700.3"
+    ],
+    "pattern": "the next time you would draw a card {d:Dur} , instead put the top card of the exiled pile into its owner 's hand",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "draw",
+            "player": "you"
+          },
+          "body": {
+            "b": "instead",
+            "do": [
+              {
+                "op": "chooseObjects",
+                "who": {
+                  "ref": "you"
+                },
+                "from": {
+                  "ref": "linked",
+                  "link": "pile"
+                },
+                "min": 1,
+                "max": 1,
+                "random": true,
+                "as": "pileTop"
+              },
+              {
+                "op": "move",
+                "what": {
+                  "ref": "bound",
+                  "name": "pileTop"
+                },
+                "to": {
+                  "zone": "hand"
+                }
+              }
+            ]
+          },
+          "shield": {
+            "uses": 1
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "next",
+      "would",
+      "instead"
+    ],
+    "examples": [
+      {
+        "text": "{3}: The next time you would draw a card this turn, instead put the top card of the exiled pile into its owner's hand."
+      },
+      {
+        "text": "{1}{U}: The next time you would draw a card this turn, instead put the top card of the exiled pile into its owner's hand."
+      }
+    ],
+    "counterExamples": [
+      "{2}: The next time you would draw a card this turn, instead put the top card of the exiled pile into your hand.",
+      "{2}: The next time you would draw a card this turn, instead put the top card of the exiled pile into its owner's graveyard.",
+      "{2}: The next time an opponent would draw a card this turn, instead put the top card of the exiled pile into its owner's hand."
+    ]
+  },
+  {
+    "id": "eff.edhj384.eachPlayerExilesTop.greatestManaValue.extraTurn.repeatTies",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20",
+      "CR 202.3",
+      "CR 500.7",
+      "CR 608.2c"
+    ],
+    "pattern": "each player exiles the top card of their library . the player who exiled the card with the greatest mana value takes an extra turn after this one . if two or more players' cards are tied for greatest , the tied players repeat this process until the tie is broken",
+    "build": [
+      {
+        "op": "exileTopContest",
+        "who": {
+          "ref": "each",
+          "who": "player"
+        },
+        "as": "contestWinner"
+      },
+      {
+        "op": "extraTurn",
+        "who": {
+          "ref": "bound",
+          "name": "contestWinner"
+        },
+        "count": 1
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "if",
+      "until",
+      "repeat",
+      "extra"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of each end step, each player exiles the top card of their library. The player who exiled the card with the greatest mana value takes an extra turn after this one. If two or more players' cards are tied for greatest, the tied players repeat this process until the tie is broken."
+      },
+      {
+        "text": "At the beginning of your upkeep, each player exiles the top card of their library. The player who exiled the card with the greatest mana value takes an extra turn after this one. If two or more players' cards are tied for greatest, the tied players repeat this process until the tie is broken."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of each upkeep, each player exiles the top card of their library. The player who exiled the card with the greatest mana value takes an extra turn after this one.",
+      "At the beginning of each upkeep, each player exiles the top card of their library. The player who exiled the card with the least mana value takes an extra turn after this one. If two or more players' cards are tied for least, the tied players repeat this process until the tie is broken.",
+      "At the beginning of each upkeep, each opponent exiles the top card of their library. The player who exiled the card with the greatest mana value takes an extra turn after this one. If two or more players' cards are tied for greatest, the tied players repeat this process until the tie is broken."
+    ]
+  }
+]

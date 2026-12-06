@@ -1,0 +1,424 @@
+[
+  {
+    "id": "rep.edhk1013.enters.tappedunless.dimension",
+    "kind": "static",
+    "cr": [
+      "CR 614.1d",
+      "CR 614.12"
+    ],
+    "pattern": "~ enters tapped unless you control a Dimension",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "tapped": true,
+            "tappedUnless": {
+              "cond": "exists",
+              "of": {
+                "ref": "each",
+                "filter": {
+                  "subtypes": [
+                    "Dimension"
+                  ],
+                  "controller": "you"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "unless"
+    ],
+    "examples": [
+      {
+        "text": "~ enters tapped unless you control a Dimension."
+      },
+      {
+        "text": "~ enters tapped unless you control a Dimension.\n{T}: Add {R}."
+      }
+    ],
+    "counterExamples": [
+      "~ enters tapped if you control a Dimension.",
+      "~ enters untapped unless you control a Dimension."
+    ],
+    "status": "stable",
+    "since": 1
+  },
+  {
+    "id": "eff.edhk1013.player.cantAttackYou.theirNextTurn",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 508.1b",
+      "CR 506.3",
+      "CR 611.2a",
+      "CR 110.1"
+    ],
+    "pattern": "{p:Player} can't attack you during their next turn",
+    "build": {
+      "op": "forEach",
+      "over": "$p",
+      "as": "restricted",
+      "do": [
+        {
+          "op": "effect",
+          "duration": {
+            "d": "endOfNextTurn",
+            "whose": {
+              "ref": "iterating"
+            }
+          },
+          "effects": [
+            {
+              "s": "restrict",
+              "subject": {
+                "ref": "each",
+                "filter": {
+                  "types": [
+                    "Creature"
+                  ],
+                  "controller": {
+                    "ref": "iterating"
+                  }
+                }
+              },
+              "mode": "cant",
+              "action": "attackPlayer",
+              "otherPlayer": {
+                "ref": "you"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "player",
+    "consumes": [
+      "can't",
+      "next",
+      "during"
+    ],
+    "examples": [
+      {
+        "text": "Target opponent can't attack you during their next turn."
+      },
+      {
+        "text": "Each opponent can't attack you during their next turn. Draw a card."
+      }
+    ],
+    "counterExamples": [
+      "Target opponent can't attack you.",
+      "Target opponent can't attack you or permanents you control during their next turn.",
+      "Target opponent can't attack you during your next turn.",
+      "Target opponent can't block you during their next turn."
+    ]
+  },
+  {
+    "id": "eff.edhk1013.eachPlayerMay.createTapped",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 101.4",
+      "CR 608.2d",
+      "CR 111.1",
+      "CR 614.1c"
+    ],
+    "pattern": "each player may create {n:Qty} tapped {t:TokenDesc}",
+    "build": {
+      "op": "may",
+      "who": {
+        "ref": "each",
+        "who": "player"
+      },
+      "do": [
+        {
+          "op": "createToken",
+          "who": {
+            "ref": "iterating"
+          },
+          "count": "$n",
+          "token": "$t",
+          "tapped": true
+        }
+      ]
+    },
+    "consumes": [
+      "each",
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "Each player may create two tapped 1/1 white Soldier creature tokens."
+      },
+      {
+        "text": "Draw a card. Each player may create a tapped Treasure token."
+      }
+    ],
+    "counterExamples": [
+      "Each player creates a tapped Treasure token.",
+      "You may create a tapped Treasure token.",
+      "Each player may create a Treasure token.",
+      "Each player may create a tapped Treasure token that's attacking."
+    ]
+  },
+  {
+    "id": "eff.edhk1013.mayHaveXBecome",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 107.3",
+      "CR 601.2b",
+      "CR 603.2",
+      "CR 608.2d"
+    ],
+    "pattern": "you may have the value of x become {n:Qty}",
+    "build": {
+      "op": "may",
+      "who": {
+        "ref": "you"
+      },
+      "do": [
+        {
+          "op": "setX",
+          "what": {
+            "ref": "event",
+            "role": "spell"
+          },
+          "to": "$n"
+        }
+      ]
+    },
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "Whenever you cast a creature spell with {X} in its mana cost, you may have the value of X become 5."
+      },
+      {
+        "text": "Whenever you cast a creature spell with {X} in its mana cost, you may have the value of X become 3. Draw a card."
+      }
+    ],
+    "counterExamples": [
+      "Whenever you cast a creature spell with {X} in its mana cost, you have the value of X become 5.",
+      "Whenever you cast a creature spell with {X} in its mana cost, you may have the value of Y become 5.",
+      "Whenever you cast a creature spell with {X} in its mana cost, you may have the value of X become 5 again."
+    ]
+  },
+  {
+    "id": "trg.edhk1013.you.castPermanentXOrActivateX",
+    "kind": "trigger",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 107.3",
+      "CR 601.2i",
+      "CR 602.2",
+      "CR 603.2"
+    ],
+    "pattern": "whenever you cast a permanent spell with {x} in its mana cost or activate an ability with {x} in its activation cost that isn't a mana ability",
+    "build": {
+      "on": [
+        {
+          "ev": "cast",
+          "player": "you",
+          "spell": {
+            "types": [
+              "Artifact",
+              "Battle",
+              "Creature",
+              "Enchantment",
+              "Land",
+              "Planeswalker"
+            ],
+            "manaCostHasX": true
+          }
+        },
+        {
+          "ev": "activate",
+          "player": "you",
+          "xInCost": true,
+          "manaAbility": false
+        }
+      ]
+    },
+    "consumes": [
+      "whenever"
+    ],
+    "examples": [
+      {
+        "text": "Whenever you cast a permanent spell with {X} in its mana cost or activate an ability with {X} in its activation cost that isn't a mana ability, draw a card."
+      },
+      {
+        "text": "Whenever you cast a permanent spell with {X} in its mana cost or activate an ability with {X} in its activation cost that isn't a mana ability, you gain 1 life."
+      }
+    ],
+    "counterExamples": [
+      "Whenever you cast a permanent spell with {X} in its mana cost or activate an ability with {X} in its activation cost, draw a card.",
+      "Whenever you cast an instant spell with {X} in its mana cost or activate an ability with {X} in its activation cost that isn't a mana ability, draw a card."
+    ]
+  },
+  {
+    "id": "eff.edhk1013.youAndAssistant.draw",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 702.132a",
+      "CR 601.2h",
+      "CR 121.1",
+      "CR 608.2c"
+    ],
+    "pattern": "you and that helper each draw a card",
+    "build": {
+      "op": "assistDraw",
+      "what": {
+        "ref": "event",
+        "role": "spell"
+      },
+      "count": 1
+    },
+    "examples": [
+      {
+        "text": "The first spell you cast during each of your turns has assist. When you cast that spell, if another player spent mana to cast it, you and that player each draw a card."
+      },
+      {
+        "text": "The first spell you cast during each of your turns has assist. When you cast that spell, if another player spent mana to cast it, you and that player each draw a card.\nFlying"
+      }
+    ],
+    "counterExamples": [
+      "When you cast that spell, if another player spent mana to cast it, you and that player each draw two cards.",
+      "Whenever an opponent casts a spell, you and that player each draw a card."
+    ],
+    "consumes": [
+      "each"
+    ]
+  },
+  {
+    "id": "trg.edhk1013.you.castThatSpell.first",
+    "kind": "trigger",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 601.2i",
+      "CR 603.2",
+      "CR 702.132a"
+    ],
+    "pattern": "when you cast that firstspell",
+    "build": {
+      "on": [
+        {
+          "ev": "cast",
+          "player": "you"
+        }
+      ],
+      "while": {
+        "cond": "turnOf",
+        "whose": "you"
+      },
+      "first": "turn"
+    },
+    "consumes": [
+      "when"
+    ],
+    "examples": [
+      {
+        "text": "The first spell you cast during each of your turns has assist. When you cast that spell, draw a card."
+      },
+      {
+        "text": "The first spell you cast during each of your turns has assist. When you cast that spell, you gain 1 life."
+      }
+    ],
+    "counterExamples": [
+      "When you cast that spell, you gain 2 life.",
+      "When you cast a spell, draw a card."
+    ]
+  },
+  {
+    "id": "sta.edhk1013.firstSpellYourTurn.assist",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 702.132a",
+      "CR 601.2i",
+      "CR 113.6",
+      "CR 611.3a"
+    ],
+    "pattern": "the first spell you cast during each of your turns has assist",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "battlefield"
+      ],
+      "condition": {
+        "cond": "turnOf",
+        "whose": "you"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "each",
+            "filter": {
+              "firstCast": "turn",
+              "controller": "you",
+              "zone": "stack"
+            }
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "add": [
+                {
+                  "kind": "keyword",
+                  "keyword": "assist",
+                  "text": "assist"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "The first spell you cast during each of your turns has assist."
+      },
+      {
+        "text": "The first spell you cast during each of your turns has assist.\nFlying"
+      }
+    ],
+    "counterExamples": [
+      "The first spell you cast during each of your turns has convoke.",
+      "The second spell you cast during each of your turns has assist.",
+      "The first spell you cast each turn has assist."
+    ],
+    "consumes": [
+      "each",
+      "during"
+    ]
+  }
+]

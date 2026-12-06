@@ -1,0 +1,58 @@
+[
+  {
+    "id": "eff.edhe55.skip.next.drawStep",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 614.10",
+      "CR 504.1",
+      "CR 500.11"
+    ],
+    "pattern": "you skip your next draw step",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "permanent"
+      },
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "step",
+            "step": "draw",
+            "whose": {
+              "ref": "you"
+            }
+          },
+          "body": {
+            "b": "skip"
+          },
+          "shield": {
+            "uses": 1
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "skip",
+      "next"
+    ],
+    "examples": [
+      {
+        "text": "Draw a card. You skip your next draw step."
+      },
+      {
+        "text": "When ~ enters, you skip your next draw step."
+      }
+    ],
+    "counterExamples": [
+      "Skip your next draw step.",
+      "You skip your next turn.",
+      "You skip your next upkeep step.",
+      "You skip your draw step.",
+      "You skip your next two draw steps."
+    ]
+  }
+]

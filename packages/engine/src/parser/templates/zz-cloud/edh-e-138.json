@@ -1,0 +1,395 @@
+[
+  {
+    "id": "eff.edhe138.shuffle.thenExileTopN",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.24a",
+      "CR 406.1",
+      "CR 608.2c"
+    ],
+    "pattern": "shuffle your library , then exile the top {n:Qty} cards",
+    "build": [
+      {
+        "op": "shuffle",
+        "who": {
+          "ref": "you"
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "topCards",
+          "player": {
+            "ref": "you"
+          },
+          "count": "$n"
+        },
+        "to": {
+          "zone": "exile"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "Shuffle your library, then exile the top three cards. You may cast any number of spells with mana value 4 or less from among them without paying their mana costs."
+      },
+      {
+        "text": "Shuffle your library, then exile the top two cards. You may cast any number of spells with mana value 1 or less from among them without paying their mana costs."
+      }
+    ],
+    "counterExamples": [
+      "Shuffle your graveyard, then exile the top four cards.",
+      "Shuffle your library, then exile the bottom four cards.",
+      "Shuffle your library, then exile the top four cards of target opponent's library."
+    ]
+  },
+  {
+    "id": "eff.edhe138.cast.upToN.sorcery.mvOrLess.free.fromAmong",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "consumes": [
+      "may",
+      "up to",
+      "without"
+    ],
+    "cr": [
+      "CR 608.2g",
+      "CR 601.2",
+      "CR 118.9",
+      "CR 202.3",
+      "CR 304.1",
+      "CR 307.1"
+    ],
+    "pattern": "you may cast up to {m:Qty} sorcery spells with mana value {n:Qty} or less from among {g:Them} without paying their mana costs",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Sorcery"
+            ],
+            "is": "$g",
+            "zone": "exile",
+            "manaValue": {
+              "op": "<=",
+              "value": "$n"
+            }
+          }
+        },
+        "min": 0,
+        "max": "$m",
+        "as": "cast"
+      },
+      {
+        "op": "cast",
+        "who": {
+          "ref": "you"
+        },
+        "what": {
+          "ref": "bound",
+          "name": "cast"
+        },
+        "free": true,
+        "dropUncast": true
+      }
+    ],
+    "examples": [
+      {
+        "text": "Exile the top five cards of your library. You may cast up to three sorcery spells with mana value 4 or less from among them without paying their mana costs."
+      },
+      {
+        "text": "Exile the top four cards of your library. You may cast up to two sorcery spells with mana value 1 or less from among them without paying their mana costs."
+      }
+    ],
+    "counterExamples": [
+      "Exile the top six cards of your library. You may cast up to two sorcery spells with mana value 3 or greater from among them without paying their mana costs.",
+      "Exile the top six cards of your library. You may cast up to two sorcery spells with mana value 3 or less from among them.",
+      "Exile the top six cards of your library. You may cast up to two creature spells with mana value 3 or less from among them without paying their mana costs."
+    ]
+  },
+  {
+    "id": "eff.edhe138.shuffle.thenExileTopX.whereX",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "consumes": [
+      "then",
+      "where"
+    ],
+    "cr": [
+      "CR 701.24a",
+      "CR 406.1",
+      "CR 107.3",
+      "CR 608.2c"
+    ],
+    "pattern": "shuffle your library , then exile the top x cards , where x is {n:Qty}",
+    "build": [
+      {
+        "op": "shuffle",
+        "who": {
+          "ref": "you"
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "topCards",
+          "player": {
+            "ref": "you"
+          },
+          "count": "$n"
+        },
+        "to": {
+          "zone": "exile"
+        }
+      }
+    ],
+    "examples": [
+      {
+        "text": "{T}: Shuffle your library, then exile the top X cards, where X is the number of creatures you control."
+      },
+      {
+        "text": "{T}: Shuffle your library, then exile the top X cards, where X is two plus the number of spells cast this turn."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Shuffle your graveyard, then exile the top X cards, where X is the number of creatures you control.",
+      "{T}: Shuffle your library, then exile the bottom X cards, where X is the number of creatures you control.",
+      "{T}: Shuffle your library, then exile the top X cards."
+    ]
+  },
+  {
+    "id": "eff.edhe138.permit.eot.playLandsCastSpells.free.fromAmong",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "consumes": [
+      "until",
+      "may",
+      "without"
+    ],
+    "cr": [
+      "CR 611.2a",
+      "CR 601.3",
+      "CR 305.1",
+      "CR 118.9",
+      "CR 406.1"
+    ],
+    "pattern": "until end of turn , you may play lands and cast spells from among {g:Them} without paying their mana costs",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "play",
+          "of": {
+            "is": "$g"
+          },
+          "costChange": {
+            "kind": "set",
+            "cost": {}
+          }
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "Exile the top three cards of your library. Until end of turn, you may play lands and cast spells from among cards exiled this way without paying their mana costs."
+      },
+      {
+        "text": "{T}: Exile the top two cards of your library. Until end of turn, you may play lands and cast spells from among them without paying their mana costs."
+      }
+    ],
+    "counterExamples": [
+      "Exile the top four cards of your library. Until end of turn, you may play lands and cast spells from among cards exiled this way.",
+      "Exile the top four cards of your library. Until your next turn, you may play lands and cast spells from among cards exiled this way without paying their mana costs.",
+      "Exile the top four cards of your library. Until end of turn, you may cast spells from among cards exiled this way without paying their mana costs."
+    ]
+  },
+  {
+    "id": "eff.edhe138.shuffle.thenRevealTop",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "consumes": [
+      "then"
+    ],
+    "cr": [
+      "CR 701.24a",
+      "CR 701.20a",
+      "CR 401.2",
+      "CR 608.2c"
+    ],
+    "pattern": "shuffle your library , then reveal the top card",
+    "build": [
+      {
+        "op": "shuffle",
+        "who": {
+          "ref": "you"
+        }
+      },
+      {
+        "op": "reveal",
+        "who": {
+          "ref": "you"
+        },
+        "what": {
+          "ref": "topCards",
+          "player": {
+            "ref": "you"
+          },
+          "count": 1
+        }
+      }
+    ],
+    "examples": [
+      {
+        "text": "Shuffle your library, then reveal the top card. If it's a creature card, you may put it onto the battlefield."
+      },
+      {
+        "text": "Shuffle your library, then reveal the top card. If it's an instant card, you may cast it without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "Shuffle your graveyard, then reveal the top card.",
+      "Shuffle your library, then reveal the bottom card.",
+      "Shuffle your library, then reveal the top two cards."
+    ]
+  },
+  {
+    "id": "eff.edhe138.may.putOntoBattlefield.andReturnSelfToHand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "priority": 1,
+    "consumes": [
+      "may",
+      "and"
+    ],
+    "cr": [
+      "CR 608.2c",
+      "CR 701.20a",
+      "CR 110.2",
+      "CR 400.3"
+    ],
+    "pattern": "you may put {o:Obj} onto the battlefield and return ~ to its owner 's hand",
+    "build": {
+      "op": "may",
+      "who": {
+        "ref": "you"
+      },
+      "do": [
+        {
+          "op": "move",
+          "what": "$o",
+          "to": {
+            "zone": "battlefield",
+            "controller": {
+              "ref": "you"
+            }
+          }
+        },
+        {
+          "op": "move",
+          "what": {
+            "ref": "self"
+          },
+          "to": {
+            "zone": "hand"
+          }
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "Reveal the top card of your library. If it's an artifact card, you may put it onto the battlefield and return ~ to its owner's hand."
+      },
+      {
+        "text": "Exile the top card of your library. If it's a creature card, you may put it onto the battlefield and return ~ to its owner's hand."
+      }
+    ],
+    "counterExamples": [
+      "Reveal the top card of your library. If it's a land card, you may put it onto the battlefield.",
+      "Reveal the top card of your library. If it's a land card, you may put it onto the battlefield and return target creature to its owner's hand.",
+      "Reveal the top card of your library. If it's a land card, you may put it onto the battlefield tapped and return ~ to its owner's hand."
+    ]
+  },
+  {
+    "id": "sta.edhe138.top.once.cast.sharesTypeWithExiledWith",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "consumes": [
+      "may",
+      "each",
+      "if"
+    ],
+    "cr": [
+      "CR 601.3",
+      "CR 401.5",
+      "CR 607.2a",
+      "CR 205.2a",
+      "CR 611.3a"
+    ],
+    "pattern": "once each turn , you may cast {f:Filter} from the top of your library if it shares a card type with a card exiled with ~",
+    "build": {
+      "s": "permit",
+      "who": {
+        "ref": "you"
+      },
+      "action": "cast",
+      "of": {
+        "$merge": [
+          "$f",
+          {
+            "sharesWith": {
+              "with": {
+                "ref": "linked",
+                "link": "exiled"
+              },
+              "quality": "cardType"
+            }
+          }
+        ]
+      },
+      "fromTop": true,
+      "oncePerTurn": true
+    },
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, exile a card from a graveyard.\nOnce each turn, you may cast a creature spell from the top of your library if it shares a card type with a card exiled with ~."
+      },
+      {
+        "text": "{3}, {T}: Exile target instant card from a graveyard.\nOnce each turn, you may cast a sorcery spell from the top of your library if it shares a card type with a card exiled with ~."
+      }
+    ],
+    "counterExamples": [
+      "Once each turn, you may cast a spell from the top of your library if it shares a color with a card exiled with ~.",
+      "Once each turn, you may cast a creature spell from the top of your library if it shares a card type with a creature you control.",
+      "Once each turn, you may cast a creature spell from your graveyard if it shares a card type with a card exiled with ~."
+    ]
+  }
+]

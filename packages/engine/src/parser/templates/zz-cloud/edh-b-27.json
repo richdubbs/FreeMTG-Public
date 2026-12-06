@@ -1,0 +1,144 @@
+[
+  {
+    "id": "eff.edhb27.self.targetableThroughShroud.byPlayer.eot",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 702.18a",
+      "CR 115.1",
+      "CR 609.4",
+      "CR 611.2a"
+    ],
+    "pattern": "until end of turn , ~ can be the target of spells and abilities controlled by {p:Player} as though it didn't have shroud",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "targetableThroughShroud",
+          "of": {
+            "is": {
+              "ref": "self"
+            }
+          },
+          "player": "$p"
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "until",
+      "not",
+      "as though"
+    ],
+    "examples": [
+      {
+        "text": "{1}: Until end of turn, ~ can be the target of spells and abilities controlled by target opponent as though it didn't have shroud."
+      },
+      {
+        "text": "{T}: Until end of turn, ~ can be the target of spells and abilities controlled by target player as though it didn't have shroud. Draw a card."
+      }
+    ],
+    "counterExamples": [
+      "{1}: Until end of turn, ~ can be the target of spells and abilities controlled by target opponent as though it didn't have hexproof.",
+      "{1}: ~ can be the target of spells and abilities controlled by target opponent as though it didn't have shroud.",
+      "{1}: Until end of turn, ~ can't be the target of spells and abilities controlled by target opponent."
+    ]
+  },
+  {
+    "id": "eff.edhb27.destroyAll.forEachDestroyed.damageController.unlessPay",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.8a",
+      "CR 608.2c",
+      "CR 118.12a",
+      "CR 120.3",
+      "CR 608.2h"
+    ],
+    "pattern": "destroy all {f:Filter} . for each land destroyed this way , ~ deals {n:Qty} damage to that land 's controller unless they pay {c:ManaCost}",
+    "build": [
+      {
+        "op": "destroy",
+        "what": {
+          "ref": "each",
+          "filter": "$f"
+        },
+        "as": "destroyed"
+      },
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "destroyed"
+            },
+            "types": [
+              "Land"
+            ],
+            "zone": "any"
+          }
+        },
+        "as": "destroyedLand",
+        "do": [
+          {
+            "op": "pay",
+            "who": {
+              "ref": "controllerOf",
+              "object": {
+                "ref": "bound",
+                "name": "destroyedLand"
+              }
+            },
+            "cost": {
+              "mana": "$c"
+            },
+            "else": [
+              {
+                "op": "damage",
+                "source": {
+                  "ref": "self"
+                },
+                "to": {
+                  "ref": "controllerOf",
+                  "object": {
+                    "ref": "bound",
+                    "name": "destroyedLand"
+                  }
+                },
+                "amount": "$n"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "all",
+      "each",
+      "unless",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "Destroy all Islands. For each land destroyed this way, ~ deals 2 damage to that land's controller unless they pay {1}."
+      },
+      {
+        "text": "Destroy all nonbasic lands. For each land destroyed this way, ~ deals 1 damage to that land's controller unless they pay {3}."
+      }
+    ],
+    "counterExamples": [
+      "Destroy all Islands. For each land destroyed this way, ~ deals 2 damage to you unless you pay {1}.",
+      "Destroy all Islands. ~ deals 2 damage to each player unless they pay {1}.",
+      "Destroy all Islands. For each land destroyed this way, ~ deals 2 damage to that land's controller."
+    ]
+  }
+]

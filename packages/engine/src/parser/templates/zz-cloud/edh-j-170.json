@@ -1,0 +1,61 @@
+[
+  {
+    "id": "sta.edhj170.gy.surveilled.playCast.lifeCost",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.25a",
+      "CR 305.1",
+      "CR 601.3",
+      "CR 118.9",
+      "CR 202.3",
+      "CR 404.1",
+      "CR 400.7",
+      "CR 611.3a"
+    ],
+    "pattern": "you may play lands and cast spells from among cards in your graveyard ( you've | you have ) surveilled this turn . if you cast a spell this way , you pay life equal to its mana value rather than ( pay | paying ) its mana cost",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "play",
+          "of": {
+            "putThereThisTurn": true,
+            "putThereFrom": "surveil"
+          },
+          "from": "graveyard",
+          "costChange": {
+            "kind": "set",
+            "life": "manaValue"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "and",
+      "if",
+      "this way",
+      "rather than"
+    ],
+    "examples": [
+      {
+        "text": "You may play lands and cast spells from among cards in your graveyard you have surveilled this turn. If you cast a spell this way, you pay life equal to its mana value rather than paying its mana cost."
+      },
+      {
+        "text": "You may play lands and cast spells from among cards in your graveyard you have surveilled this turn. If you cast a spell this way, you pay life equal to its mana value rather than pay its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "You may play lands and cast spells from among cards in your graveyard you have surveilled this turn.",
+      "You may play lands and cast spells from among cards in your graveyard you have milled this turn. If you cast a spell this way, you pay life equal to its mana value rather than paying its mana cost.",
+      "You may play lands and cast spells from among cards in your graveyard you have surveilled this turn. If you cast a spell this way, you pay life equal to its power rather than paying its mana cost.",
+      "You may play lands and cast spells from among cards in your graveyard you have surveilled. If you cast a spell this way, you pay life equal to its mana value rather than paying its mana cost."
+    ]
+  }
+]

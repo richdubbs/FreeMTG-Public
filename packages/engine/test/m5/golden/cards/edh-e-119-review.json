@@ -1,0 +1,213 @@
+[
+  {
+    "card": "Anafenza, the Foremost",
+    "expect": "full",
+    "verified": "edh-e-119 review, by hand against the Oracle text, CR 614.1a, 614.6, 700.4, 400.3 and the Scryfall rulings of 2014-09-20 (tokens are exempt: only a NONTOKEN creature an opponent owns that would die, and a creature card (never a token) not on the battlefield, are exiled; the second half judges the card as it is in the zone it leaves) (rep.edhe119.dies.orCardElsewhere.exile): the +1/+1 counter attack trigger is the older template; played in edh-e-119-scenarios.test.ts.",
+    "faces": [
+      {
+        "abilities": [
+          {
+            "kind": "triggered",
+            "effect": {
+              "steps": [
+                {
+                  "kind": "+1/+1",
+                  "op": "putCounters",
+                  "count": 1,
+                  "on": {
+                    "ref": "target",
+                    "id": "t0"
+                  }
+                }
+              ],
+              "targets": [
+                {
+                  "kind": "object",
+                  "filter": {
+                    "controller": "you",
+                    "other": true,
+                    "tapped": true,
+                    "types": [
+                      "Creature"
+                    ]
+                  },
+                  "id": "t0",
+                  "max": 1,
+                  "min": 1
+                }
+              ]
+            },
+            "prov": {
+              "by": "template"
+            },
+            "src": [
+              0
+            ],
+            "trigger": {
+              "on": [
+                {
+                  "ev": "attacks",
+                  "attacker": {
+                    "self": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "kind": "static",
+            "effects": [
+              {
+                "s": "replace",
+                "body": {
+                  "b": "modify",
+                  "destination": {
+                    "zone": "exile"
+                  }
+                },
+                "replaces": {
+                  "ev": "zoneChange",
+                  "from": "battlefield",
+                  "subject": {
+                    "owner": "opponent",
+                    "token": false,
+                    "types": [
+                      "Creature"
+                    ]
+                  },
+                  "to": "graveyard"
+                }
+              },
+              {
+                "s": "replace",
+                "body": {
+                  "b": "modify",
+                  "destination": {
+                    "zone": "exile"
+                  }
+                },
+                "replaces": {
+                  "ev": "zoneChange",
+                  "from": [
+                    "command",
+                    "exile",
+                    "hand",
+                    "library",
+                    "stack"
+                  ],
+                  "subject": {
+                    "isCard": true,
+                    "owner": "opponent",
+                    "types": [
+                      "Creature"
+                    ]
+                  },
+                  "to": "graveyard"
+                }
+              }
+            ],
+            "prov": {
+              "by": "template"
+            },
+            "src": [
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "card": "Tomik, Distinguished Advokist",
+    "expect": "full",
+    "verified": "edh-e-119 review, by hand against the Oracle text, CR 115.1, 101.2, 305.1, 604.1 and the Scryfall rulings of 2019-05-03 (the restriction is like hexproof but is not hexproof; it takes precedence over any permission to play a land from a graveyard) (sta.edhe119.lands.battlefieldAndGraveyard.cantBeTargetedByOpponents, sta.edhe119.players.cantPlayLandCardsFromGraveyards): flying; played in edh-e-119-scenarios.test.ts.",
+    "faces": [
+      {
+        "abilities": [
+          {
+            "kind": "keyword",
+            "keyword": "flying",
+            "prov": {
+              "by": "keyword",
+              "id": "flying"
+            },
+            "src": [
+              0
+            ]
+          },
+          {
+            "kind": "static",
+            "effects": [
+              {
+                "s": "restrict",
+                "action": "beTargeted",
+                "mode": "cant",
+                "other": {
+                  "controller": "opponent"
+                },
+                "subject": {
+                  "ref": "each",
+                  "filter": {
+                    "types": [
+                      "Land"
+                    ]
+                  }
+                }
+              },
+              {
+                "s": "restrict",
+                "action": "beTargeted",
+                "mode": "cant",
+                "other": {
+                  "controller": "opponent"
+                },
+                "subject": {
+                  "ref": "each",
+                  "filter": {
+                    "isCard": true,
+                    "types": [
+                      "Land"
+                    ],
+                    "zone": "graveyard"
+                  }
+                }
+              }
+            ],
+            "prov": {
+              "by": "template"
+            },
+            "src": [
+              1
+            ]
+          },
+          {
+            "kind": "static",
+            "effects": [
+              {
+                "s": "restrict",
+                "action": "playLand",
+                "mode": "cant",
+                "other": {
+                  "types": [
+                    "Land"
+                  ],
+                  "zone": "graveyard"
+                },
+                "subject": {
+                  "ref": "each",
+                  "who": "opponent"
+                }
+              }
+            ],
+            "prov": {
+              "by": "template"
+            },
+            "src": [
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

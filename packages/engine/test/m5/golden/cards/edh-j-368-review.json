@@ -1,0 +1,312 @@
+[
+ {
+  "card": "Vault 21: House Gambit",
+  "expect": "full",
+  "verified": "edh-j-368 review, by hand against the Oracle text and the rules (CR 701.20a, 608.2c-d, 202.3, 111.1, 714; Vault 21: House Gambit; templates eff.edhj368.revealUpTo.fromYourHand, eff.edhj368.forEachSharedManaValue.createToken, eff.discard.you, eff.draw.you): chapters I and II discard a card, then draw a card; chapter III has its controller reveal up to five nonland cards from their hand, then creates a Treasure token for each revealed card whose mana value another revealed card also has (three of one value make three, a lone value makes none). Card of the owner's Commander effort list (EDHREC top 30,000).",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "chapter",
+      "src": [
+       1
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "chapters": [
+       1,
+       2
+      ],
+      "effect": {
+       "targets": [],
+       "steps": [
+        {
+         "op": "discard",
+         "who": {
+          "ref": "you"
+         },
+         "count": 1
+        },
+        {
+         "op": "draw",
+         "who": {
+          "ref": "you"
+         },
+         "count": 1
+        }
+       ]
+      }
+     },
+     {
+      "kind": "chapter",
+      "src": [
+       2
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "chapters": [
+       3
+      ],
+      "effect": {
+       "targets": [],
+       "steps": [
+        {
+         "op": "chooseObjects",
+         "who": {
+          "ref": "you"
+         },
+         "from": {
+          "ref": "each",
+          "filter": {
+           "anyOf": [
+            {
+             "notTypes": [
+              "Land"
+             ]
+            }
+           ],
+           "zone": "hand",
+           "owner": "you"
+          }
+         },
+         "min": 0,
+         "max": 5,
+         "as": "chosen"
+        },
+        {
+         "op": "reveal",
+         "who": {
+          "ref": "you"
+         },
+         "what": {
+          "ref": "bound",
+          "name": "chosen"
+         },
+         "as": "revealed"
+        },
+        {
+         "op": "createToken",
+         "who": {
+          "ref": "you"
+         },
+         "count": {
+          "q": "count",
+          "of": {
+           "ref": "each",
+           "filter": {
+            "is": {
+             "ref": "bound",
+             "name": "revealed"
+            },
+            "sharesWith": {
+             "with": {
+              "ref": "bound",
+              "name": "revealed"
+             },
+             "quality": "manaValue",
+             "other": true
+            },
+            "zone": "hand",
+            "owner": {
+             "ref": "you"
+            }
+           }
+          }
+         },
+         "token": {
+          "predefined": "Treasure"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Drain Power",
+  "expect": "full",
+  "verified": "edh-j-368 review, by hand against the Oracle text and the rules (CR 605.3b, 106.4, 500.5, 506.4, 510.1, 603.7, 505.1; Drain Power: templates eff.edhj368.player.activateManaAbilityOfEachLand, eff.edhj368.player.loseUnspentMana.youAddIt; Pygmy Hippo: eff.edhj368.mayHavePlayer.activateManaAbilities.loseMana, eff.edhj368.ifYouDo.noCombatDamage.delayedMainMana, trg.when attacks-unblocked): the target (or defending) player taps each land they control for mana, all their unspent mana is lost, and the caster adds that mana (Drain Power) or, at the beginning of the next main phase this turn, that many {C} while the creature assigns no combat damage (Pygmy Hippo). Cards of the owner's Commander effort list (EDHREC top 30,000); held-out, opened by.",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "spell",
+      "src": [
+       0
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "effect": {
+       "targets": [
+        {
+         "id": "t0",
+         "kind": "player",
+         "min": 1,
+         "max": 1,
+         "players": {
+          "who": "any"
+         }
+        }
+       ],
+       "steps": [
+        {
+         "op": "activateManaAbilities",
+         "who": {
+          "ref": "target",
+          "id": "t0"
+         },
+         "of": {
+          "types": [
+           "Land"
+          ]
+         }
+        },
+        {
+         "op": "emptyManaPool",
+         "who": {
+          "ref": "target",
+          "id": "t0"
+         },
+         "transferTo": {
+          "ref": "you"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "card": "Pygmy Hippo",
+  "expect": "full",
+  "verified": "edh-j-368 review, by hand against the Oracle text and the rules (CR 605.3b, 106.4, 500.5, 506.4, 510.1, 603.7, 505.1; Drain Power: templates eff.edhj368.player.activateManaAbilityOfEachLand, eff.edhj368.player.loseUnspentMana.youAddIt; Pygmy Hippo: eff.edhj368.mayHavePlayer.activateManaAbilities.loseMana, eff.edhj368.ifYouDo.noCombatDamage.delayedMainMana, trg.when attacks-unblocked): the target (or defending) player taps each land they control for mana, all their unspent mana is lost, and the caster adds that mana (Drain Power) or, at the beginning of the next main phase this turn, that many {C} while the creature assigns no combat damage (Pygmy Hippo). Cards of the owner's Commander effort list (EDHREC top 30,000); held-out, opened by.",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "triggered",
+      "src": [
+       0
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "trigger": {
+       "on": [
+        {
+         "ev": "attacksUnblocked",
+         "attacker": {
+          "self": true
+         }
+        }
+       ]
+      },
+      "effect": {
+       "targets": [],
+       "steps": [
+        {
+         "op": "may",
+         "who": {
+          "ref": "you"
+         },
+         "do": [
+          {
+           "op": "activateManaAbilities",
+           "who": {
+            "ref": "defending"
+           },
+           "of": {
+            "types": [
+             "Land"
+            ]
+           }
+          },
+          {
+           "op": "emptyManaPool",
+           "who": {
+            "ref": "defending"
+           },
+           "as": "lostMana"
+          }
+         ],
+         "as": "did"
+        },
+        {
+         "op": "if",
+         "cond": {
+          "cond": "did",
+          "step": "did"
+         },
+         "then": [
+          {
+           "op": "effect",
+           "duration": {
+            "d": "endOfTurn"
+           },
+           "effects": [
+            {
+             "s": "rule",
+             "rule": "assignsNoCombatDamage",
+             "of": {
+              "is": {
+               "ref": "self"
+              }
+             }
+            }
+           ]
+          },
+          {
+           "op": "let",
+           "name": "delayedMana",
+           "value": {
+            "q": "resultCount",
+            "step": "lostMana"
+           }
+          },
+          {
+           "op": "delay",
+           "when": {
+            "at": "step",
+            "step": "main1",
+            "whose": "you",
+            "next": true,
+            "anyMain": true
+           },
+           "duration": {
+            "d": "endOfTurn"
+           },
+           "do": [
+            {
+             "op": "addMana",
+             "who": {
+              "ref": "you"
+             },
+             "dynamic": {
+              "kind": "ofType",
+              "type": "C",
+              "count": {
+               "q": "var",
+               "name": "delayedMana"
+              }
+             }
+            }
+           ],
+           "once": true
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

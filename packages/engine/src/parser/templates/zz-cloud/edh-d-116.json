@@ -1,0 +1,91 @@
+[
+  {
+    "id": "eff.edhd116.obj.cantAttack.duringControllersNextTurn",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 508.1",
+      "CR 611.2a",
+      "CR 500.1"
+    ],
+    "pattern": "{o:Obj} can't attack during its controller 's next turn",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "duringNextTurn",
+        "whose": {
+          "ref": "controllerOf",
+          "object": "$o"
+        }
+      },
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": "$o",
+          "mode": "cant",
+          "action": "attack"
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "can't",
+      "next",
+      "during"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ becomes blocked by a creature, that creature can't attack during its controller's next turn."
+      },
+      {
+        "text": "{T}: Target creature can't attack during its controller's next turn."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Target creature can't attack during your next turn.",
+      "{T}: Target creature can't block during its controller's next turn.",
+      "{T}: Target creature can't attack during its controller's next combat."
+    ]
+  },
+  {
+    "id": "sta.edhd116.attached.pump.whereXandY",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 613.4c",
+      "CR 107.3",
+      "CR 303.4a",
+      "CR 301.5a"
+    ],
+    "pattern": "( enchanted | equipped ) creature gets +x / + y , where x is {q:Qty} , and y is {r:Qty}",
+    "build": {
+      "s": "continuous",
+      "affects": {
+        "ref": "attachedTo"
+      },
+      "mods": [
+        {
+          "layer": "7c",
+          "power": "$q",
+          "toughness": "$r"
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "Enchanted creature gets +X/+Y, where X is half the number of Islands you control, rounded down, and Y is half the number of Islands you control, rounded up."
+      },
+      {
+        "text": "Equipped creature gets +X/+Y, where X is half the number of artifacts you control, rounded down, and Y is half the number of artifacts you control, rounded up."
+      }
+    ],
+    "counterExamples": [
+      "Enchanted creature gets +X/+Y, where X is half the number of Islands you control, rounded down.",
+      "Enchanted creature gets +X/+X, where X is half the number of Islands you control, rounded down, and Y is half the number of Islands you control, rounded up.",
+      "Enchanted creature gets +X/+Y, where X is half the number of Islands you control, rounded down, or Y is half the number of Islands you control, rounded up."
+    ]
+  }
+]

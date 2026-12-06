@@ -1,0 +1,5 @@
+# edh-k-35 (Commander group E, worker K=5; test/cloud/edh-k-35, golden edh-k-35-review.json)
+# craft with two that share a card type; a type choice limited to the types the crafted cards share; the next spell of the chosen type is free
+Eye of Ojer Taq // Apex Observatory
+Paleontologist's Pick-Axe // Dinosaur Headdress
+Mairsil, the Pretender

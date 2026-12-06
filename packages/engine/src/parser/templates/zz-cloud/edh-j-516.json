@@ -1,0 +1,46 @@
+[
+  {
+    "id": "eff.edhj516.return.toHand.lead.list",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "weak": 1,
+    "cr": [
+      "CR 400.7",
+      "CR 400.3",
+      "CR 402.1"
+    ],
+    "pattern": "return to your hand all {f:Filter} , all {g:Filter} , and all {h:Filter}",
+    "build": {
+      "op": "move",
+      "what": {
+        "ref": "union",
+        "of": [
+          { "ref": "each", "filter": "$f" },
+          { "ref": "each", "filter": "$g" },
+          { "ref": "each", "filter": "$h" }
+        ]
+      },
+      "to": {
+        "zone": "hand"
+      }
+    },
+    "consumes": [
+      "all"
+    ],
+    "subject": "none",
+    "examples": [
+      {
+        "text": "Return to your hand all artifacts you own, all enchantments you own, and all lands you own."
+      },
+      {
+        "text": "Return to your hand all Auras you own, all creatures you both own and control, and all Auras you own attached to creatures you control."
+      }
+    ],
+    "counterExamples": [
+      "Return to your hand all artifacts you own, all enchantments you own.",
+      "Return to the battlefield all artifacts you own, all enchantments you own, and all lands you own.",
+      "Return to your hand target artifact you own, all enchantments you own, and all lands you own."
+    ]
+  }
+]

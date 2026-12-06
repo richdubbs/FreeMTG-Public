@@ -1,0 +1,88 @@
+// Padeem, Consul of Innovation — Keen Engineering Reimagined
+// Format: Commander
+// Cover: Padeem, Consul of Innovation
+// Notes: Protects a high-mana-value artifact fortress with Padeem's blanket hexproof while drawing an extra card every upkeep from massive colorless engines and constructs. Ramps rapidly with mana rocks and Powerstones into Simulacrum Synthesizer, Darksteel Forge, Portal to Phyrexia, Cityscape Leveler, and Master Transmuter plays.
+
+Commander
+1 Padeem, Consul of Innovation
+
+Main
+1 Sol Ring
+1 Arcane Signet
+1 Sapphire Medallion
+1 Fellwar Stone
+1 Mind Stone
+1 Thought Vessel
+1 Liquimetal Torque
+1 Everflowing Chalice
+1 Ornithopter of Paradise
+1 Palladium Myr
+1 Foundry Inspector
+1 Etherium Sculptor
+1 Solemn Simulacrum
+1 Worn Powerstone
+1 Hedron Archive
+1 Thran Dynamo
+1 Gilded Lotus
+1 Forsaken Monument
+1 Unwinding Clock
+1 Shimmer Myr
+1 Liberator, Urza's Battlethopter
+1 Master Transmuter
+1 Sculpting Steel
+1 Phyrexian Metamorph
+1 Hulking Metamorph
+1 Simulacrum Synthesizer
+1 Kappa Cannoneer
+1 Metalwork Colossus
+1 Myr Battlesphere
+1 Wurmcoil Engine
+1 Triplicate Titan
+1 Phyrexian Triniform
+1 Cityscape Leveler
+1 Portal to Phyrexia
+1 Darksteel Forge
+1 Akroma's Memorial
+1 Skysovereign, Consul Flagship
+1 Cyberdrive Awakener
+1 Karn, Legacy Reforged
+1 Karn, Scion of Urza
+1 Tezzeret, Betrayer of Flesh
+1 One with the Machine
+1 Thought Monitor
+1 Thoughtcast
+1 Thirst for Knowledge
+1 Pull from Tomorrow
+1 Shimmer Dragon
+1 Vedalken Archmage
+1 Sai, Master Thopterist
+1 Emry, Lurker of the Loch
+1 Mystic Remora
+1 Counterspell
+1 Swan Song
+1 An Offer You Can't Refuse
+1 Arcane Denial
+1 Negate
+1 Three Steps Ahead
+1 Pongify
+1 Rapid Hybridization
+1 Resculpt
+1 Reality Shift
+1 Aetherize
+1 All Is Dust
+1 Sink into Stupor // Soporific Springs
+1 Hydroelectric Specimen // Hydroelectric Laboratory
+1 Sea Gate Restoration // Sea Gate, Reborn
+1 Seat of the Synod
+1 Darksteel Citadel
+1 Treasure Vault
+1 Urza's Saga
+1 Academy Ruins
+1 Inventors' Fair
+1 Buried Ruin
+1 Otawara, Soaring City
+1 Bonders' Enclave
+1 War Room
+1 Reliquary Tower
+1 Rogue's Passage
+21 Island

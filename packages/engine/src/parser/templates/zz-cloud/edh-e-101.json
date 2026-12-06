@@ -1,0 +1,52 @@
+[
+  {
+    "id": "eff.edhe101.group.pump.loseKeyword",
+    "kind": "effect",
+    "since": 101,
+    "status": "stable",
+    "cr": [
+      "CR 611.2a",
+      "CR 611.2c",
+      "CR 613.1f",
+      "CR 613.4c"
+    ],
+    "pattern": "{o:Objs} get {pt:PT} and lose {k:Keyword} {d:Dur}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": "7c",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            },
+            {
+              "layer": 6,
+              "remove": [
+                "$k.keyword"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "examples": [
+      {
+        "text": "Tapped creatures with reach get -3/-3 and lose reach until end of turn."
+      },
+      {
+        "text": "Creatures your opponents control get -1/-0 and lose first strike until your next turn."
+      }
+    ],
+    "counterExamples": [
+      "Tapped creatures with reach get -3/-3 and gain reach until end of turn.",
+      "Tapped creatures with reach get -3/-3 or lose reach until end of turn.",
+      "Tapped creatures with reach get -3/-3 and lose reach."
+    ]
+  }
+]

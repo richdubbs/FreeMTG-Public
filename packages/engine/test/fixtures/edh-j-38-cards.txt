@@ -1,0 +1,2 @@
+# edh-j-38 (Commander worker 18, second round; test/cloud/edh-j-38, golden edh-j-38-review.json): a coin flip as the permanent enters decides which of two creatures it is
+Molten Sentry

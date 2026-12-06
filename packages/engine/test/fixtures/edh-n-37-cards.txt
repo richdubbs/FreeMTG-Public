@@ -1,0 +1,2 @@
+# edh-n-37 (Commander group E, worker N7b): a trigger for a player choosing targets, a reveal contest whose winner may change the targets. After editing: npm run cards -- fixtures
+Psychic Battle

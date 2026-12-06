@@ -1,0 +1,53 @@
+[
+  {
+    "id": "eff.edhe134.eachPlayerStartingWithYou.mayPayAnyAmount",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 101.4",
+      "CR 118.12",
+      "CR 608.2d",
+      "CR 107.4"
+    ],
+    "pattern": "each player starting with you may pay any amount of mana",
+    "build": {
+      "op": "pay",
+      "who": {
+        "ref": "each",
+        "who": "player"
+      },
+      "startingWith": {
+        "ref": "you"
+      },
+      "cost": {
+        "mana": [
+          {
+            "kind": "generic",
+            "amount": 1
+          }
+        ]
+      },
+      "anyAmount": true
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "may",
+      "any"
+    ],
+    "examples": [
+      {
+        "text": "Each player starting with you may pay any amount of mana. You gain X life, where X is the total amount of mana paid this way."
+      },
+      {
+        "text": "Each player starting with you may pay any amount of mana. Each player draws X cards, where X is the total amount of mana paid this way."
+      }
+    ],
+    "counterExamples": [
+      "Each opponent starting with you may pay any amount of mana. You gain X life, where X is the total amount of mana paid this way.",
+      "Each player starting with you may pay any amount of life. You gain X life, where X is the total amount of mana paid this way.",
+      "Each player starting with an opponent may pay any amount of mana. You gain X life, where X is the total amount of mana paid this way."
+    ]
+  }
+]

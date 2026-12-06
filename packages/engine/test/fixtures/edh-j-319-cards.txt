@@ -1,0 +1,3 @@
+# edh-j-319 (Commander EDHREC top 30,000, part 319): open two Attractions, a token for each Attraction visited this turn. After editing: npm run cards -- fixtures
+Step Right Up
+Squirrel Squatters

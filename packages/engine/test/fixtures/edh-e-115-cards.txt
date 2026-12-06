@@ -1,0 +1,3 @@
+# edh-e-115 (Commander effort, group E, copy-then-cast group; EDHREC top 30,000). After editing: npm run cards -- fixtures
+Reversal of Fortune
+Capricious Hellraiser

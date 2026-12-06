@@ -1,0 +1,106 @@
+[
+  {
+    "id": "trg.edhj393.self.entersAttachedToCreature",
+    "kind": "trigger",
+    "cr": [
+      "CR 603.6a",
+      "CR 303.4f",
+      "CR 701.3a"
+    ],
+    "pattern": "when ~ enters attached to a creature",
+    "build": {
+      "on": [
+        {
+          "ev": "zoneChange",
+          "subject": {
+            "self": true
+          },
+          "to": "battlefield"
+        }
+      ],
+      "while": {
+        "cond": "matches",
+        "object": {
+          "ref": "attachedTo"
+        },
+        "filter": {
+          "types": [
+            "Creature"
+          ]
+        }
+      }
+    },
+    "consumes": [
+      "when",
+      "attached"
+    ],
+    "examples": [
+      {
+        "text": "When this Aura enters attached to a creature, draw a card."
+      },
+      {
+        "text": "When this Aura enters attached to a creature, you gain 2 life."
+      }
+    ],
+    "counterExamples": [
+      "When this Aura enters attached to a land, draw a card.",
+      "When this Aura enters, each opponent loses 2 life and you draw a card.",
+      "Whenever this Aura becomes attached to a creature, draw a card."
+    ],
+    "status": "stable",
+    "since": 393
+  },
+  {
+    "id": "rep.edhj393.enters.copy.ofEnchanted",
+    "kind": "static",
+    "cr": [
+      "CR 614.1c",
+      "CR 614.12",
+      "CR 707.5",
+      "CR 303.4"
+    ],
+    "pattern": "{f:Filter} enter as a copy of enchanted creature",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": "$f",
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "copy": {
+              "of": {
+                "is": {
+                  "ref": "attachedTo"
+                },
+                "types": [
+                  "Creature"
+                ]
+              },
+              "optional": false
+            }
+          }
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "Elves you control enter as a copy of enchanted creature."
+      },
+      {
+        "text": "Artifact creatures you control enter as a copy of enchanted creature."
+      }
+    ],
+    "counterExamples": [
+      "Creatures you control enter as a copy of target creature.",
+      "Nontoken creatures you control may enter as a copy of enchanted creature.",
+      "Creatures you control enter as a copy of enchanted land."
+    ],
+    "status": "stable",
+    "since": 393
+  }
+]

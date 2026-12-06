@@ -1,0 +1,87 @@
+[
+ {
+  "id": "eff.edhj40.chooseTwoCreatures.coinFlipDestroy",
+  "kind": "effect",
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 601.2c",
+   "CR 601.7a",
+   "CR 705.1",
+   "CR 608.2c"
+  ],
+  "pattern": "you choose target creature an opponent controls , and that opponent chooses target creature . flip ( a | one ) coin . if you win the flip , destroy the creature you chose . if you lose the flip , destroy the creature your opponent chose",
+  "build": [
+   {
+    "op": "flipCoin",
+    "who": {
+     "ref": "you"
+    },
+    "onWin": [
+     {
+      "op": "destroy",
+      "what": {
+       "ref": "target",
+       "id": "",
+       "$target": {
+        "kind": "object",
+        "min": 1,
+        "max": 1,
+        "text": "target creature an opponent controls",
+        "filter": {
+         "types": [
+          "Creature"
+         ],
+         "controller": "opponent"
+        }
+       }
+      }
+     }
+    ],
+    "onLose": [
+     {
+      "op": "destroy",
+      "what": {
+       "ref": "target",
+       "id": "",
+       "$target": {
+        "kind": "object",
+        "min": 1,
+        "max": 1,
+        "text": "target creature",
+        "filter": {
+         "types": [
+          "Creature"
+         ]
+        },
+        "chooser": {
+         "ref": "controllerOf",
+         "object": {
+          "ref": "target",
+          "id": "t0"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "consumes": [
+   "if",
+   "choose"
+  ],
+  "examples": [
+   {
+    "text": "You choose target creature an opponent controls, and that opponent chooses target creature. Flip one coin. If you win the flip, destroy the creature you chose. If you lose the flip, destroy the creature your opponent chose."
+   },
+   {
+    "text": "You choose target creature an opponent controls, and that opponent chooses target creature. Flip one coin. If you win the flip, destroy the creature you chose. If you lose the flip, destroy the creature your opponent chose.\nDraw one card."
+   }
+  ],
+  "counterExamples": [
+   "You choose target creature an opponent controls, and that opponent chooses target creature. Flip one coin. If you win the flip, destroy the creature you chose.",
+   "You choose target creature an opponent controls, and that opponent chooses target creature. Flip one coin. If you win the flip, destroy the creature your opponent chose. If you lose the flip, destroy the creature you chose."
+  ]
+ }
+]

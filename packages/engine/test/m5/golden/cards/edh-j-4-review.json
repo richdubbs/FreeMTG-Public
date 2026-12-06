@@ -1,0 +1,109 @@
+[
+ {
+  "card": "Chancellor of the Annex",
+  "expect": "full",
+  "verified": "edh-j-4 review (Commander effort, EDHREC rank 10165; held-out), by hand against the Oracle text (rules from memory, cites unverified): the reveal of an opening hand (CR 103.6b) makes, for each opponent of the revealer, one delayed triggered ability (CR 603.7d) that fires on that opponent's first spell cast (and never again); it counters the spell unless that player pays {1} (pay, else counter, CR 118.12); the other two abilities are flying and the existing 'Whenever an opponent casts a spell' counter trigger (abl.edhj4.pregame.reveal.eachOpponentFirstSpell.counterUnlessPays).",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "effects": [
+       {
+        "action": "reveal",
+        "optional": true,
+        "perOpponent": true,
+        "s": "pregame",
+        "then": [
+         {
+          "do": [
+           {
+            "cost": {
+             "mana": [
+              {
+               "amount": 1,
+               "kind": "generic"
+              }
+             ]
+            },
+            "else": [
+             {
+              "op": "counter",
+              "what": {
+               "ref": "event",
+               "role": "spell"
+              }
+             }
+            ],
+            "op": "pay",
+            "who": {
+             "ref": "event",
+             "role": "player"
+            }
+           }
+          ],
+          "op": "delay",
+          "when": {
+           "at": "event",
+           "event": {
+            "ev": "cast",
+            "player": "opponent"
+           }
+          }
+         }
+        ]
+       }
+      ],
+      "kind": "static",
+      "zone": [
+       "hand"
+      ]
+     },
+     {
+      "keyword": "flying",
+      "kind": "keyword"
+     },
+     {
+      "effect": {
+       "steps": [
+        {
+         "cost": {
+          "mana": [
+           {
+            "amount": 1,
+            "kind": "generic"
+           }
+          ]
+         },
+         "else": [
+          {
+           "op": "counter",
+           "what": {
+            "ref": "event",
+            "role": "spell"
+           }
+          }
+         ],
+         "op": "pay",
+         "who": {
+          "ref": "event",
+          "role": "player"
+         }
+        }
+       ],
+       "targets": []
+      },
+      "kind": "triggered",
+      "trigger": {
+       "on": [
+        {
+         "ev": "cast",
+         "player": "opponent"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

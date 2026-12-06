@@ -1,0 +1,66 @@
+[
+  {
+    "id": "eff.edhe124.put.selfAndGroup.top.shuffle",
+    "kind": "effect",
+    "since": 124,
+    "priority": -1,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.24a",
+      "CR 400.3",
+      "CR 401.4",
+      "CR 509.1g"
+    ],
+    "pattern": "put ~ and {o:Objs} on top of their owners' libraries , then those players shuffle [their libraries]",
+    "build": [
+      {
+        "op": "move",
+        "what": {
+          "ref": "union",
+          "of": [
+            {
+              "ref": "self"
+            },
+            "$o"
+          ]
+        },
+        "to": {
+          "zone": "library",
+          "position": "top"
+        }
+      },
+      {
+        "op": "shuffle",
+        "who": {
+          "ref": "ownerOf",
+          "object": {
+            "ref": "self"
+          }
+        }
+      },
+      {
+        "op": "shuffle",
+        "who": {
+          "ref": "ownerOf",
+          "object": "$o"
+        }
+      }
+    ],
+    "consumes": [
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "{2}{U}: Put ~ and each creature it's blocking on top of their owners' libraries, then those players shuffle."
+      },
+      {
+        "text": "{2}{U}: Put ~ and each creature blocking or blocked by it on top of their owners' libraries, then those players shuffle."
+      }
+    ],
+    "counterExamples": [
+      "{2}{U}: Put ~ and each creature it's blocking on the bottom of their owners' libraries, then those players shuffle.",
+      "{2}{U}: Put ~ and each creature it's blocking on top of their owners' libraries."
+    ]
+  }
+]

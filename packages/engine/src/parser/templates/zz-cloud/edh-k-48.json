@@ -1,0 +1,48 @@
+[
+  {
+    "id": "eff.edhk48.chooseUpTo.filter",
+    "kind": "effect",
+    "since": 48,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 701.8a",
+      "CR 107.1c"
+    ],
+    "pattern": "choose up to {n:Qty} {f:Filter}",
+    "weak": 1,
+    "priority": -1,
+    "build": {
+      "op": "chooseObjects",
+      "who": {
+        "ref": "you"
+      },
+      "from": {
+        "ref": "each",
+        "filter": "$f"
+      },
+      "min": 0,
+      "max": "$n",
+      "as": "chosen"
+    },
+    "subject": "none",
+    "consumes": [
+      "choose",
+      "up to"
+    ],
+    "examples": [
+      {
+        "text": "Choose up to two creatures an opponent controls."
+      },
+      {
+        "text": "Choose up to three nonland permanents you control."
+      }
+    ],
+    "counterExamples": [
+      "Choose up to one target creature.",
+      "Choose two creatures an opponent controls.",
+      "Choose up to three."
+    ]
+  }
+]

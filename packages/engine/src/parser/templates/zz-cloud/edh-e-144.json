@@ -1,0 +1,162 @@
+[
+  {
+    "id": "eff.edhe144.dur.cant.attackblock.activate.group",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 611.2a",
+      "CR 611.2b",
+      "CR 508.1c",
+      "CR 509.1b",
+      "CR 602.5",
+      "CR 101.2"
+    ],
+    "pattern": "{d:Dur} , {o:Objs} can't attack or block ( , and | and ) their activated abilities can't be activated",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": "$o",
+          "mode": "cant",
+          "action": "attack"
+        },
+        {
+          "s": "restrict",
+          "subject": "$o",
+          "mode": "cant",
+          "action": "block"
+        },
+        {
+          "s": "restrict",
+          "subject": "$o",
+          "mode": "cant",
+          "action": "activate"
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "Until your next turn, up to two target creatures can't attack or block and their activated abilities can't be activated."
+      },
+      {
+        "text": "Until end of turn, up to three target creatures can't attack or block, and their activated abilities can't be activated."
+      }
+    ],
+    "counterExamples": [
+      "Until your next turn, up to two target creatures can attack or block and their activated abilities can't be activated.",
+      "Until your next turn, up to two target creatures can't attack or block and their activated abilities can be activated.",
+      "Until your next turn, up to two target creatures can't attack or block and their triggered abilities can't be activated."
+    ]
+  },
+  {
+    "id": "eff.edhe144.foreach.symbolsSpent.do",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 601.2h",
+      "CR 106.1",
+      "CR 107.4",
+      "CR 608.2c",
+      "CR 707.10"
+    ],
+    "pattern": "for each {q:SymbolsSpent} , {e:Effects}",
+    "build": {
+      "op": "repeat",
+      "times": "$q",
+      "do": "$e"
+    },
+    "subject": "none",
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, for each {U}{U} spent to cast ~, you gain 2 life."
+      },
+      {
+        "text": "When ~ enters, for each {B}{B}{B} spent to cast ~, each opponent loses 1 life."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, for each {U} spent to cast it, you gain 2 life and draw a card.",
+      "When ~ enters, for each {U}{B} spent to cast it, you gain 2 life.",
+      "When ~ enters, for each {U}{U} spent to activate it, you gain 2 life.",
+      "Whenever you cast a spell, for each {U}{U} spent to cast it, you gain 2 life.",
+      "Whenever you cast a spell, for each {U}{U} spent to cast that spell, you gain 2 life."
+    ]
+  },
+  {
+    "id": "rep.edhe144.enters.nCounters.forEachSymbolsSpent",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1c",
+      "CR 614.12",
+      "CR 122.6",
+      "CR 601.2h",
+      "CR 106.1"
+    ],
+    "pattern": "~ enters with {n:Qty} {k:CounterKind} counters on it for each {q:SymbolsSpentIt}",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "counters": [
+              {
+                "kind": "$k",
+                "count": {
+                  "q": "math",
+                  "op": "*",
+                  "args": [
+                    "$n",
+                    "$q"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "~ enters with two +1/+1 counters on it for each {G}{G} spent to cast it."
+      },
+      {
+        "text": "~ enters with four charge counters on it for each {U} spent to cast ~."
+      }
+    ],
+    "counterExamples": [
+      "~ enters with two +1/+1 counters on it for each mana spent to cast it.",
+      "~ enters with two +1/+1 counters on target creature for each {G}{G} spent to cast it.",
+      "~ enters with two +1/+1 counters on it for each {G}{U} spent to cast it.",
+      "~ enters with two +1/+1 counters on it for each {G}{G} spent to cast it unless it is blue."
+    ]
+  }
+]

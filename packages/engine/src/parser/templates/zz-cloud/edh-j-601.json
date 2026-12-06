@@ -1,0 +1,154 @@
+[
+ {
+  "id": "sta.edhj601.asEnters.chooseOpponentAndCardName",
+  "kind": "static",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 614.1c",
+   "CR 614.12",
+   "CR 614.12a",
+   "CR 607.2d",
+   "CR 201.3",
+   "CR 205.4"
+  ],
+  "pattern": "as ~ enters , choose an opponent and a card name other than a basic land card name",
+  "build": {
+   "kind": "static",
+   "zone": [
+    "stack",
+    "battlefield"
+   ],
+   "effects": [
+    {
+     "s": "replace",
+     "replaces": {
+      "ev": "zoneChange",
+      "subject": {
+       "self": true
+      },
+      "to": "battlefield"
+     },
+     "body": {
+      "b": "enters",
+      "choose": [
+       {
+        "what": "opponent",
+        "link": "opponent"
+       },
+       {
+        "what": "cardName",
+        "link": "cardName",
+        "cardKind": "notBasicLandName"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "examples": [
+   {
+    "text": "As this creature enters, choose an opponent and a card name other than a basic land card name."
+   },
+   {
+    "text": "As this creature enters, choose an opponent and a card name other than a basic land card name.\nLands you control have flying."
+   }
+  ],
+  "counterExamples": [
+   "As this creature enters, choose an opponent and a card name.",
+   "As this creature enters, choose a player and a card name other than a basic land card name.",
+   "As this creature enters, choose an opponent and a nonland card name other than a basic land card name.",
+   "As this creature attacks, choose an opponent and a card name other than a basic land card name."
+  ],
+  "consumes": [
+   "other"
+  ]
+ },
+ {
+  "id": "sta.edhj601.chosenPlayer.revealsEachDraw",
+  "kind": "static",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 701.20a",
+   "CR 121.2",
+   "CR 607.2d"
+  ],
+  "pattern": "the chosen player reveals each card they draw",
+  "build": {
+   "s": "rule",
+   "rule": "revealEachDraw",
+   "player": {
+    "ref": "linked",
+    "link": "opponent"
+   }
+  },
+  "examples": [
+   {
+    "text": "As this creature enters, choose an opponent and a card name other than a basic land card name.\nThe chosen player reveals each card they draw. Creatures you control have flying."
+   },
+   {
+    "text": "As this creature enters, choose an opponent and a card name other than a basic land card name.\nCreatures you control have flying. The chosen player reveals each card they draw."
+   }
+  ],
+  "counterExamples": [
+   "As this creature enters, choose an opponent and a card name other than a basic land card name.\nThe chosen player reveals the first card they draw each turn. Creatures you control have flying.",
+   "As this creature enters, choose an opponent and a card name other than a basic land card name.\nThe chosen player reveals each card they draw this turn. Creatures you control have flying.",
+   "As this creature enters, choose an opponent and a card name other than a basic land card name.\nThe chosen player reveals each card you draw. Creatures you control have flying.",
+   "The chosen player reveals each card they draw. Creatures you control have flying."
+  ],
+  "consumes": [
+   "chosen",
+   "each"
+  ]
+ },
+ {
+  "id": "trg.edhj601.chosenPlayer.draws.chosenName",
+  "kind": "trigger",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 603.2",
+   "CR 121.2",
+   "CR 201.2",
+   "CR 607.2d"
+  ],
+  "pattern": "( when | whenever ) the chosen player draws a card with the chosen name",
+  "build": {
+   "on": [
+    {
+     "ev": "draw",
+     "player": {
+      "ref": "linked",
+      "link": "opponent"
+     },
+     "card": {
+      "chosen": {
+       "link": "cardName",
+       "quality": "cardName"
+      }
+     }
+    }
+   ]
+  },
+  "consumes": [
+   "when",
+   "whenever",
+   "chosen"
+  ],
+  "examples": [
+   {
+    "text": "As this creature enters, choose an opponent and a card name other than a basic land card name.\nWhen the chosen player draws a card with the chosen name, that player loses 2 life."
+   },
+   {
+    "text": "As this creature enters, choose an opponent and a card name other than a basic land card name.\nWhenever the chosen player draws a card with the chosen name, you gain 1 life."
+   }
+  ],
+  "counterExamples": [
+   "As this creature enters, choose an opponent and a card name other than a basic land card name.\nWhen the chosen player draws a card, that player loses 2 life.",
+   "As this creature enters, choose an opponent and a card name other than a basic land card name.\nWhen the chosen player casts a card with the chosen name, that player loses 2 life.",
+   "As this creature enters, choose an opponent and a card name other than a basic land card name.\nWhen a player draws a card with the chosen name, that player loses 2 life.",
+   "When the chosen player draws a card with the chosen name, that player loses 2 life."
+  ]
+ }
+]

@@ -1,0 +1,183 @@
+[
+  {
+    "id": "rid.edhb31.thatSpell.has.undaunted",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 702.125a",
+      "CR 601.2f",
+      "CR 601.2a",
+      "CR 611.2a"
+    ],
+    "pattern": "that spell has undaunted",
+    "build": {
+      "$patchPrevious": {
+        "@require": {
+          "effects.0.s": "permit",
+          "effects.0.action": "cast",
+          "effects.0.spellKeyword": null,
+          "effects.1": null
+        },
+        "effects": [
+          {
+            "spellKeyword": {
+              "@new": {
+                "kind": "keyword",
+                "keyword": "undaunted",
+                "text": "undaunted"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "attachTo": "effect",
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, look at the top four cards of your library. You may exile a creature card from among them. Put the rest on the bottom of your library in any order. For as long as that card remains exiled, you may cast it. That spell has undaunted."
+      },
+      {
+        "text": "When ~ enters, exile the top card of your library. For as long as that card remains exiled, you may cast it. That spell has undaunted."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, exile the top card of your library. For as long as that card remains exiled, you may cast it. That spell has convoke.",
+      "When ~ enters, exile the top card of your library. For as long as that card remains exiled, you may play it. That spell has undaunted.",
+      "When ~ enters, draw a card. That spell has undaunted."
+    ]
+  },
+  {
+    "id": "eff.edhb31.mayChangeTheTargets",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 115.7a",
+      "CR 115.7e",
+      "CR 115.7f",
+      "CR 603.2"
+    ],
+    "pattern": "you may change the targets of {o:Obj}",
+    "build": {
+      "op": "changeTarget",
+      "who": {
+        "ref": "you"
+      },
+      "what": "$o",
+      "all": true
+    },
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "{2}, {T}: You may change the targets of target instant or sorcery spell."
+      },
+      {
+        "text": "When ~ enters, you may change the targets of target spell."
+      }
+    ],
+    "counterExamples": [
+      "Sacrifice ~: Change the targets of target instant or sorcery spell.",
+      "Sacrifice ~: You may change the target of target instant or sorcery spell.",
+      "Sacrifice ~: You may choose new targets for target instant or sorcery spell."
+    ]
+  },
+  {
+    "id": "eff.edhb31.effects.unlessAPlayerHasSelfDeal",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 120.3",
+      "CR 608.2c"
+    ],
+    "pattern": "{e:Effects} unless a player has ~ deal {n:Qty} damage to them",
+    "build": [
+      {
+        "op": "may",
+        "who": {
+          "ref": "each",
+          "who": "player"
+        },
+        "anyOne": true,
+        "do": [
+          {
+            "op": "damage",
+            "source": {
+              "ref": "self"
+            },
+            "to": {
+              "ref": "iterating"
+            },
+            "amount": "$n"
+          }
+        ],
+        "as": "anyHadDamage"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "did",
+          "step": "anyHadDamage",
+          "not": true
+        },
+        "then": "$e"
+      }
+    ],
+    "consumes": [
+      "unless"
+    ],
+    "examples": [
+      {
+        "text": "{2}: ~ gets +3/+3 until end of turn unless a player has ~ deal 5 damage to them. Activate only once each turn."
+      },
+      {
+        "text": "{T}: Draw a card unless a player has ~ deal 3 damage to them."
+      }
+    ],
+    "counterExamples": [
+      "Discard a card at random: ~ gets +2/+2 until end of turn unless an opponent has ~ deal 4 damage to them.",
+      "Discard a card at random: ~ gets +2/+2 until end of turn unless a player pays {4}.",
+      "Discard a card at random: ~ gets +2/+2 until end of turn if a player has ~ deal 4 damage to them."
+    ]
+  },
+  {
+    "id": "sta.edhb31.self.has.soulshiftX.where",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 702.46a",
+      "CR 603.10a",
+      "CR 107.3"
+    ],
+    "pattern": "~ has soulshift x , where x is {n:Qty}",
+    "build": {
+      "kind": "keyword",
+      "keyword": "soulshift",
+      "amount": "$n"
+    },
+    "examples": [
+      {
+        "text": "~ has soulshift X, where X is the number of Spirits you control."
+      },
+      {
+        "text": "~ has soulshift X, where X is the number of lands you control."
+      }
+    ],
+    "counterExamples": [
+      "~ has soulshift X.",
+      "~ has bushido X, where X is the number of Spirits you control.",
+      "~ has soulshift 4."
+    ],
+    "consumes": [
+      "has"
+    ]
+  }
+]

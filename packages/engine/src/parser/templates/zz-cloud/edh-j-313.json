@@ -1,0 +1,56 @@
+[
+  {
+    "id": "eff.edhj313.cast.free.optional.ifSpellManaValueLess",
+    "kind": "effect",
+    "since": 313,
+    "status": "stable",
+    "cr": [
+      "CR 118.9",
+      "CR 601.2",
+      "CR 202.3",
+      "CR 608.2c"
+    ],
+    "pattern": "you may cast {o:Obj} without paying its mana cost if it's a spell with mana value less than {q:Qty}",
+    "build": {
+      "op": "cast",
+      "who": {
+        "ref": "you"
+      },
+      "what": "$o",
+      "free": true,
+      "optional": true,
+      "guard": {
+        "cond": "matches",
+        "object": "$o",
+        "filter": {
+          "notTypes": [
+            "Land"
+          ],
+          "manaValue": {
+            "op": "<",
+            "value": "$q"
+          }
+        }
+      }
+    },
+    "subject": "none",
+    "priority": 1,
+    "consumes": [
+      "may",
+      "if",
+      "without"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, exile cards from the top of your library until you exile a nonland card. You may cast that card without paying its mana cost if it's a spell with mana value less than ~'s power."
+      },
+      {
+        "text": "Whenever ~ attacks, exile cards from the top of your library until you exile a nonland card. You may cast that card without paying its mana cost if it's a spell with mana value less than the number of artifacts you control."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, exile cards from the top of your library until you exile a nonland card. You may cast that card without paying its mana cost if it's a spell with mana value greater than ~'s power.",
+      "Whenever ~ attacks, exile cards from the top of your library until you exile a nonland card. You must cast that card without paying its mana cost if it's a spell with mana value less than ~'s power."
+    ]
+  }
+]

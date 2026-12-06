@@ -1,0 +1,73 @@
+[
+  {
+    "id": "eff.edhe90.search.sameName.putBattlefieldUnderYou",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "weak": 1,
+    "cr": [
+      "CR 701.23a",
+      "CR 201.2",
+      "CR 608.2c",
+      "CR 110.2"
+    ],
+    "pattern": "search {p:Player} 's library for a card with the same name and put it onto the battlefield under your control",
+    "build": [
+      {
+        "op": "search",
+        "who": {
+          "ref": "you"
+        },
+        "zone": "library",
+        "owner": "$p",
+        "filter": {
+          "sharesWith": {
+            "with": {
+              "ref": "bound",
+              "name": "",
+              "$anaphor": {
+                "sort": "object",
+                "number": "singular",
+                "head": "permanent",
+                "text": "that permanent"
+              }
+            },
+            "quality": "name"
+          }
+        },
+        "max": 1,
+        "as": "search"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "search"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          }
+        }
+      }
+    ],
+    "subject": "none",
+    "examples": [
+      {
+        "text": "Choose target creature an opponent controls. Search that player's library for a card with the same name and put it onto the battlefield under your control. Then that player shuffles."
+      },
+      {
+        "text": "Choose target artifact an opponent controls. Search that player's library for a card with the same name and put it onto the battlefield under your control. Then that player shuffles."
+      }
+    ],
+    "counterExamples": [
+      "Search target opponent's library for a card with the same name and put it onto the battlefield under your control. Then that player shuffles.",
+      "Choose target creature an opponent controls. Search that player's library for a card with the same name and put it into your hand. Then that player shuffles."
+    ],
+    "consumes": [
+      "same",
+      "and"
+    ]
+  }
+]

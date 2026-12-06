@@ -1,0 +1,168 @@
+[
+  {
+    "id": "eff.edhh15.becomes.sized.subtype.creature.inAddition.dur",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 611.2a",
+      "CR 205.1b",
+      "CR 613.1d",
+      "CR 613.4b",
+      "CR 514.2"
+    ],
+    "pattern": "{o:Obj} becomes ( a | an ) {pt:BasePT} {st:Subtypes} creature in addition to its other types {d:Dur}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "types": {
+                "add": [
+                  "Creature"
+                ]
+              },
+              "subtypes": {
+                "add": "$st"
+              }
+            },
+            {
+              "layer": "7b",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "in addition",
+      "other",
+      "until"
+    ],
+    "examples": [
+      {
+        "text": "{2}: ~ becomes a 3/2 Badger creature in addition to its other types until end of turn."
+      },
+      {
+        "text": "{1}{G}: Target land you control becomes a 2/5 Elk Druid creature in addition to its other types until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "{2}: ~ becomes a 3/2 Badger creature in addition to its other types.",
+      "{2}: ~ becomes a 3/2 Badger creature until end of turn.",
+      "{2}: ~ becomes a 3/2 Badger artifact creature in addition to its other types until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhh15.basePT.become.equal.ptOf",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 613.4b",
+      "CR 611.2a",
+      "CR 608.2h",
+      "CR 208.1"
+    ],
+    "pattern": "{o:Obj} 's base power and toughness become equal to the power and toughness of {s:Obj} {d:Dur}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": "7b",
+              "power": {
+                "q": "stat",
+                "stat": "power",
+                "of": "$s"
+              },
+              "toughness": {
+                "q": "stat",
+                "stat": "toughness",
+                "of": "$s"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "until"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, ~'s base power and toughness become equal to the power and toughness of target artifact creature until the end of your next upkeep."
+      },
+      {
+        "text": "When ~ enters, ~'s base power and toughness become equal to the power and toughness of target creature an opponent controls until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your upkeep, ~'s base power and toughness become equal to the power and toughness of target artifact creature.",
+      "At the beginning of your upkeep, ~'s base power becomes equal to the power of target artifact creature until the end of your next upkeep.",
+      "At the beginning of your upkeep, ~'s base power and toughness become equal to the toughness and power of target artifact creature until the end of your next upkeep."
+    ]
+  },
+  {
+    "id": "sta.edhh15.noUntap.ifAttackedControllersLastTurn",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 502.3",
+      "CR 500.1",
+      "CR 604.1",
+      "CR 611.3a",
+      "CR 303.4"
+    ],
+    "pattern": "{o:Obj} doesn't untap during its controller 's untap step if it attacked during its controller 's last turn",
+    "build": {
+      "s": "restrict",
+      "subject": "$o",
+      "mode": "cant",
+      "action": "untapDuringUntapStep",
+      "relativeToSubject": true,
+      "when": {
+        "cond": "happened",
+        "event": {
+          "ev": "attacks",
+          "attacker": {
+            "self": true
+          }
+        },
+        "scope": "yourLastTurn"
+      }
+    },
+    "consumes": [
+      "not",
+      "if",
+      "last",
+      "during"
+    ],
+    "examples": [
+      {
+        "text": "~ doesn't untap during its controller's untap step if it attacked during its controller's last turn."
+      },
+      {
+        "text": "Equipped creature doesn't untap during its controller's untap step if it attacked during its controller's last turn."
+      }
+    ],
+    "counterExamples": [
+      "~ doesn't untap during its controller's untap step if it blocked during its controller's last turn.",
+      "~ doesn't untap during its controller's untap step if it attacked this turn.",
+      "~ doesn't untap during its controller's untap step unless it attacked during its controller's last turn."
+    ]
+  }
+]

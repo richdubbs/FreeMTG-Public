@@ -1,0 +1,85 @@
+[
+  {
+    "id": "eff.edhh26.nextDamage.toSelf.redirect.itsOwner",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": ["CR 614.1a", "CR 614.9", "CR 615.7", "CR 108.3"],
+    "pattern": "the next {n:Qty} damage that would be dealt to ~ {d:Dur} is dealt to its owner instead",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": { "ev": "damage", "recipient": { "object": { "is": { "ref": "self" } } } },
+          "body": { "b": "redirect", "to": { "ref": "ownerOf", "object": { "ref": "self" } }, "amount": "$n" },
+          "shield": { "uses": "all", "amount": "$n" }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": ["next", "would", "instead"],
+    "examples": [
+      { "text": "{1}: The next 2 damage that would be dealt to ~ this turn is dealt to its owner instead." },
+      { "text": "{T}: The next 3 damage that would be dealt to ~ this turn is dealt to its owner instead." }
+    ],
+    "counterExamples": [
+      "{1}: The next 2 damage that would be dealt to ~ this turn is dealt to its controller instead.",
+      "{1}: The next 2 damage that would be dealt to target creature this turn is dealt to its owner instead.",
+      "{1}: The next 2 damage that would be dealt to ~ this turn is dealt to you instead."
+    ]
+  },
+  {
+    "id": "eff.edhh26.return.oneOfThem.battlefield.tapped.ownersControl.counter",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": ["CR 608.2c", "CR 608.2d", "CR 603.2c", "CR 110.2", "CR 122.1", "CR 400.7"],
+    "pattern": "return one of them to the battlefield tapped under its owner 's control with ( a | an ) {k:CounterKind} counter on it",
+    "build": [
+      { "op": "chooseObjects", "who": { "ref": "you" }, "from": { "ref": "each", "filter": { "is": { "ref": "bound", "name": "", "$anaphor": { "sort": "object", "number": "plural", "text": "them" } }, "zone": "graveyard" } }, "min": 1, "max": 1, "as": "returnedOne" },
+      { "op": "move", "what": { "ref": "bound", "name": "returnedOne" }, "to": { "zone": "battlefield", "controller": "owner", "tapped": true, "counters": [{ "kind": "$k", "count": 1 }] } }
+    ],
+    "subject": "none",
+    "examples": [
+      { "text": "Whenever one or more creatures you control die, return one of them to the battlefield tapped under its owner's control with a shield counter on it." },
+      { "text": "Whenever one or more attacking creatures you control die, you may return one of them to the battlefield tapped under its owner's control with a stun counter on it." }
+    ],
+    "counterExamples": [
+      "Whenever one or more creatures you control die, return two of them to the battlefield tapped under their owners' control with a shield counter on each of them.",
+      "Whenever one or more creatures you control die, return one of them to the battlefield tapped under your control with a shield counter on it.",
+      "Whenever one or more creatures you control die, return one of them to the battlefield under its owner's control with a shield counter on it."
+    ]
+  },
+  {
+    "id": "eff.edhh26.ifHadCounters.putThatMany.plusOneOrCharge.onAnArtifactYouControl",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": ["CR 608.2c", "CR 608.2d", "CR 608.2h", "CR 122.1", "CR 122.6"],
+    "pattern": "if {o:Obj} had counters on it , put that many +1/+1 counters or charge counters on an artifact you control",
+    "build": {
+      "op": "if",
+      "cond": { "cond": "matches", "object": "$o", "filter": { "counters": { "kind": "any" } } },
+      "then": [
+        { "op": "chooseObjects", "who": { "ref": "you" }, "from": { "ref": "each", "filter": { "types": ["Artifact"], "controller": "you" } }, "min": 1, "max": 1, "as": "countersGoTo" },
+        { "op": "chooseValue", "who": { "ref": "you" }, "what": "option", "as": "counterKindChoice", "link": "counterKindChoice", "options": ["+1/+1 counters", "charge counters"] },
+        { "op": "if", "cond": { "cond": "chosen", "link": "counterKindChoice", "equals": "+1/+1 counters" }, "then": [{ "op": "putCounters", "on": { "ref": "bound", "name": "countersGoTo" }, "kind": "+1/+1", "count": { "q": "counters", "on": "$o", "kind": "any" } }] },
+        { "op": "if", "cond": { "cond": "chosen", "link": "counterKindChoice", "equals": "charge counters" }, "then": [{ "op": "putCounters", "on": { "ref": "bound", "name": "countersGoTo" }, "kind": "charge", "count": { "q": "counters", "on": "$o", "kind": "any" } }] }
+      ]
+    },
+    "subject": "none",
+    "priority": 1,
+    "consumes": ["if", "that many"],
+    "examples": [
+      { "text": "Destroy target noncreature artifact. If that artifact had counters on it, put that many +1/+1 counters or charge counters on an artifact you control." },
+      { "text": "Exile target artifact. If that artifact had counters on it, put that many +1/+1 counters or charge counters on an artifact you control." }
+    ],
+    "counterExamples": [
+      "Destroy target artifact. If that artifact had counters on it, put that many +1/+1 counters or charge counters on a creature you control.",
+      "Destroy target artifact. If that artifact had counters on it, put that many +1/+1 counters and charge counters on an artifact you control.",
+      "Destroy target artifact. If that artifact had counters on it, put that many +1/+1 counters on an artifact you control."
+    ]
+  }
+]

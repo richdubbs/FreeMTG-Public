@@ -1,0 +1,40 @@
+[
+  {
+    "id": "eff.edhj670.mayChooseNewTarget",
+    "kind": "effect",
+    "since": 10,
+    "status": "stable",
+    "cr": [
+      "CR 115.7",
+      "CR 115.7a",
+      "CR 115.7d"
+    ],
+    "pattern": "you may choose a new target for {o:Obj}",
+    "build": {
+      "op": "chooseNewTargets",
+      "who": {
+        "ref": "you"
+      },
+      "what": "$o"
+    },
+    "subject": "none",
+    "consumes": [
+      "may",
+      "new"
+    ],
+    "examples": [
+      {
+        "text": "You may choose a new target for target instant spell."
+      },
+      {
+        "text": "You may choose a new target for target activated or triggered ability."
+      }
+    ],
+    "counterExamples": [
+      "Choose a new target for target spell.",
+      "You may choose a new target for target creature.",
+      "Target player may choose a new target for target instant spell."
+    ],
+    "note": "edh-j-670 (Lightning Storm): the singular form of eff.e3xp.chooseNewTargets, 'a new target', with the same step."
+  }
+]

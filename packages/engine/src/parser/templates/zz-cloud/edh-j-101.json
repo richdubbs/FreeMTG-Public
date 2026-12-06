@@ -1,0 +1,128 @@
+[
+  {
+    "id": "eff.edhj101.player.loses.nextDrawStep.unlessPaysBefore",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 116.2",
+      "CR 603.7",
+      "CR 504.1",
+      "CR 119.3"
+    ],
+    "pattern": "{p:Player} lose[s] {n:Qty} life at the beginning of their next draw step unless they pay {m:ManaCost} before that [draw] step",
+    "build": {
+      "op": "delay",
+      "when": {
+        "at": "step",
+        "step": "draw",
+        "next": true,
+        "whose": "$p"
+      },
+      "payOff": {
+        "who": "$p",
+        "cost": {
+          "mana": "$m"
+        }
+      },
+      "do": [
+        {
+          "op": "loseLife",
+          "who": "$p",
+          "amount": "$n"
+        }
+      ]
+    },
+    "subject": "player",
+    "consumes": [
+      "unless",
+      "their",
+      "next",
+      "draw",
+      "step"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, target opponent loses 3 life at the beginning of their next draw step unless they pay {2} before that step."
+      },
+      {
+        "text": "Whenever ~ attacks, defending player loses 1 life at the beginning of their next draw step unless they pay {1} before that draw step."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, target opponent loses 3 life at the beginning of your next draw step unless they pay {2} before that step.",
+      "When ~ enters, target opponent loses 3 life at the beginning of their next draw step unless you pay {2} before that step.",
+      "When ~ enters, target opponent loses 3 life at the beginning of their next draw step unless they pay {2}."
+    ]
+  },
+  {
+    "id": "rep.edhj101.counter.byYou.exileFreePlay",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 701.6a",
+      "CR 601.2f",
+      "CR 118.9"
+    ],
+    "pattern": "if a spell or ability you control would counter a spell , instead exile that spell and you may ( play | cast ) that card without paying its mana cost",
+    "build": {
+      "s": "replace",
+      "replaces": {
+        "ev": "zoneChange",
+        "subject": {},
+        "from": "stack",
+        "cause": "counter",
+        "byYou": true
+      },
+      "body": {
+        "b": "modify",
+        "destination": {
+          "zone": "exile"
+        },
+        "then": {
+          "as": "counteredCard",
+          "do": [
+            {
+              "op": "cast",
+              "who": {
+                "ref": "you"
+              },
+              "what": {
+                "ref": "bound",
+                "name": "counteredCard"
+              },
+              "free": true,
+              "optional": true,
+              "play": true
+            }
+          ]
+        }
+      }
+    },
+    "consumes": [
+      "if",
+      "would",
+      "instead",
+      "counter",
+      "may",
+      "without"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, you gain 7 life and scry 2.\nIf a spell or ability you control would counter a spell, instead exile that spell and you may cast that card without paying its mana cost."
+      },
+      {
+        "text": "When ~ enters, scry 3 and you gain 2 life.\nIf a spell or ability you control would counter a spell, instead exile that spell and you may cast that card without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "If a spell or ability an opponent controls would counter a spell, instead exile that spell and you may play that card without paying its mana cost.",
+      "If a spell or ability you control would counter a spell, instead exile that spell.",
+      "If a spell or ability you control would counter a spell, instead exile that spell and you may play that card.",
+      "If a spell or ability you control would counter an ability, instead exile that spell and you may play that card without paying its mana cost.",
+      "If a spell or ability you control would counter a spell, instead put that spell onto the battlefield and you may play that card without paying its mana cost."
+    ]
+  }
+]

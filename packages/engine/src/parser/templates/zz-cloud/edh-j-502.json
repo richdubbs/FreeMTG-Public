@@ -1,0 +1,188 @@
+[
+  {
+    "id": "cm.edhj502.additional.optional.payEitherAnyNumber",
+    "kind": "static",
+    "since": 502,
+    "status": "stable",
+    "cr": [
+      "CR 118.8",
+      "CR 601.2b",
+      "CR 601.2f",
+      "CR 702.33c"
+    ],
+    "pattern": "as an additional cost to cast ~ , you may pay {a:PaidMana} and/or {b:PaidMana} any number of times",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack"
+      ],
+      "effects": [
+        {
+          "s": "additionalCost",
+          "cost": {
+            "mana": "$a.cost"
+          },
+          "optional": true,
+          "repeatable": true,
+          "name": "$a.name"
+        },
+        {
+          "s": "additionalCost",
+          "cost": {
+            "mana": "$b.cost"
+          },
+          "optional": true,
+          "repeatable": true,
+          "name": "$b.name"
+        }
+      ]
+    },
+    "consumes": [
+      "additional",
+      "may",
+      "and/or",
+      "any number"
+    ],
+    "examples": [
+      {
+        "text": "As an additional cost to cast this spell, you may pay {2}{U} and/or {1}{B} any number of times.\nDestroy target artifact. For each additional {2}{U} you paid, destroy another target artifact. For each additional {1}{B} you paid, destroy another target artifact, and you gain 1 life."
+      },
+      {
+        "text": "As an additional cost to cast this spell, you may pay {W} and/or {2}{R} any number of times.\nDestroy target artifact. For each additional {W} you paid, destroy another target artifact. For each additional {2}{R} you paid, destroy another target artifact, and you gain 1 life."
+      }
+    ],
+    "counterExamples": [
+      "As an additional cost to cast this spell, you may pay {2}{U} or {1}{B} any number of times.\nDestroy target artifact you control.",
+      "As an additional cost to cast this spell, you may pay {2}{U} and {1}{B} any number of times.\nDestroy target artifact you control.",
+      "As an additional cost to cast this spell, you may pay {2}{U} and/or {1}{B}.\nDestroy target artifact you control."
+    ]
+  },
+  {
+    "id": "eff.edhj502.destroy.anotherPerPaid",
+    "kind": "effect",
+    "since": 502,
+    "status": "stable",
+    "cr": [
+      "CR 601.2b",
+      "CR 601.2c",
+      "CR 115.3",
+      "CR 701.8a",
+      "CR 118.8"
+    ],
+    "pattern": "for each additional {m:PaidMana} you paid , destroy another target artifact",
+    "build": {
+      "op": "destroy",
+      "what": {
+        "ref": "target",
+        "id": "",
+        "$target": {
+          "kind": "object",
+          "filter": {
+            "types": [
+              "Artifact"
+            ]
+          },
+          "min": {
+            "q": "kickCount",
+            "name": "$m.name"
+          },
+          "max": {
+            "q": "kickCount",
+            "name": "$m.name"
+          },
+          "text": "another target artifact",
+          "another": true
+        }
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "additional",
+      "another"
+    ],
+    "examples": [
+      {
+        "text": "As an additional cost to cast this spell, you may pay {2}{U} and/or {1}{B} any number of times.\nDestroy target artifact. For each additional {2}{U} you paid, destroy another target artifact. For each additional {1}{B} you paid, destroy another target artifact, and you gain 1 life."
+      },
+      {
+        "text": "As an additional cost to cast this spell, you may pay {W} and/or {2}{R} any number of times.\nDestroy target artifact. For each additional {W} you paid, destroy another target artifact. For each additional {2}{R} you paid, destroy another target artifact, and you gain 1 life."
+      }
+    ],
+    "counterExamples": [
+      "As an additional cost to cast this spell, you may pay {2}{U} and/or {1}{B} any number of times.\nDestroy target artifact. For each additional {2}{U} you paid, destroy target artifact. For each additional {1}{B} you paid, destroy another target artifact, and you gain 1 life.",
+      "As an additional cost to cast this spell, you may pay {2}{U} and/or {1}{B} any number of times.\nDestroy target artifact. For each additional {2}{U} you paid, exile another target artifact. For each additional {1}{B} you paid, destroy another target artifact, and you gain 1 life."
+    ],
+    "weak": 1
+  },
+  {
+    "id": "eff.edhj502.destroy.anotherPerPaid.gainLife",
+    "kind": "effect",
+    "since": 502,
+    "status": "stable",
+    "cr": [
+      "CR 601.2b",
+      "CR 601.2c",
+      "CR 115.3",
+      "CR 701.8a",
+      "CR 118.8",
+      "CR 119.3"
+    ],
+    "pattern": "for each additional {m:PaidMana} you paid , destroy another target artifact , and you gain 1 life",
+    "build": [
+      {
+        "op": "destroy",
+        "what": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "object",
+            "filter": {
+              "types": [
+                "Artifact"
+              ]
+            },
+            "min": {
+              "q": "kickCount",
+              "name": "$m.name"
+            },
+            "max": {
+              "q": "kickCount",
+              "name": "$m.name"
+            },
+            "text": "another target artifact",
+            "another": true
+          }
+        }
+      },
+      {
+        "op": "gainLife",
+        "who": {
+          "ref": "you"
+        },
+        "amount": {
+          "q": "kickCount",
+          "name": "$m.name"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "additional",
+      "another"
+    ],
+    "examples": [
+      {
+        "text": "As an additional cost to cast this spell, you may pay {2}{U} and/or {1}{B} any number of times.\nDestroy target artifact. For each additional {2}{U} you paid, destroy another target artifact. For each additional {1}{B} you paid, destroy another target artifact, and you gain 1 life."
+      },
+      {
+        "text": "As an additional cost to cast this spell, you may pay {W} and/or {2}{R} any number of times.\nDestroy target artifact. For each additional {W} you paid, destroy another target artifact. For each additional {2}{R} you paid, destroy another target artifact, and you gain 1 life."
+      }
+    ],
+    "counterExamples": [
+      "As an additional cost to cast this spell, you may pay {2}{U} and/or {1}{B} any number of times.\nDestroy target artifact. For each additional {2}{U} you paid, destroy another target artifact. For each additional {1}{B} you paid, destroy another target artifact, and you gain 2 life.",
+      "As an additional cost to cast this spell, you may pay {2}{U} and/or {1}{B} any number of times.\nDestroy target artifact. For each additional {2}{U} you paid, destroy another target artifact. For each additional {1}{B} you paid, destroy target artifact, and you gain 1 life."
+    ]
+  }
+]

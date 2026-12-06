@@ -1,0 +1,48 @@
+[
+  {
+    "id": "rid.edhj616.exiledReturnThisWay.counters",
+    "kind": "rider",
+    "since": 616,
+    "status": "stable",
+    "cr": [
+      "CR 610.3c",
+      "CR 603.6a",
+      "CR 122.1",
+      "CR 400.7"
+    ],
+    "pattern": "when ( an | one ) exiled card enters under your control this way , put {n:Qty} {k:CounterKind} counter[s] on it",
+    "build": {
+      "$patchPrevious": {
+        "op": "move",
+        "returnCounters": {
+          "kind": "$k",
+          "count": "$n"
+        },
+        "@require": {
+          "until.d": "until",
+          "until.event.from": "battlefield",
+          "to.zone": "exile",
+          "returnCounters": null
+        }
+      }
+    },
+    "attachTo": "move",
+    "consumes": [
+      "when",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, exile up to two other target creatures controlled by different players until ~ leaves the battlefield. When an exiled card enters under your control this way, put three +1/+1 counters on it."
+      },
+      {
+        "text": "When ~ enters, exile target artifact creature an opponent controls until ~ leaves the battlefield. When an exiled card enters under your control this way, put a +1/+1 counter on it."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, exile target creature an opponent controls. When an exiled card enters under your control this way, put two +1/+1 counters on it.",
+      "When ~ enters, exile target creature an opponent controls until ~ leaves the battlefield. When an exiled card enters under an opponent's control this way, put two +1/+1 counters on it.",
+      "When ~ enters, return target creature card from your graveyard to the battlefield. When an exiled card enters under your control this way, put two +1/+1 counters on it."
+    ]
+  }
+]

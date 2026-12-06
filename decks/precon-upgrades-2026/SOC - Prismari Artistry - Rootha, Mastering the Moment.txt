@@ -1,0 +1,98 @@
+// Rootha, Mastering the Moment — Prismari Artistry Upgraded
+// Format: Commander
+// Cover: Rootha, Mastering the Moment
+// Notes: This deck dominates combat by casting high-mana-value spells with delve, cost-reduction, and alternate costs to create massive flying, hasty Elemental tokens with Rootha. It rapidly closes games by duplicating these colossal Elementals with Determined Iteration and Brudiclad, backed by explosive surge damage and resilient countermagic.
+
+Commander
+1 Rootha, Mastering the Moment
+
+Main
+1 Abrade
+1 Aether Gale
+1 An Offer You Can't Refuse
+1 Arcane Denial
+1 Arcane Signet
+1 Archmage Emeritus
+1 Baral, Chief of Compliance
+1 Big Score
+1 Blasphemous Act
+1 Bonders' Enclave
+1 Brainstorm
+1 Brass's Bounty
+1 Brudiclad, Telchor Engineer
+1 Cascade Bluffs
+1 Chaos Warp
+1 Command Tower
+1 Consider
+1 Counterspell
+1 Creative Technique
+1 Curiosity Crafter
+1 Dance with Calamity
+1 Determined Iteration
+1 Dig Through Time
+1 Exotic Orchard
+1 Expressive Iteration
+1 Fabled Passage
+1 Fellwar Stone
+1 Fiery Islet
+1 Frantic Search
+1 Frostboil Snarl
+1 Galazeth Prismari
+1 Goblin Electromancer
+1 Goldspan Dragon
+1 Gush
+1 Haughty Djinn
+1 Into the Story
+7 Island
+1 Izzet Signet
+1 Magma Opus
+1 Magmatic Sinkhole
+1 Mana Geyser
+1 Manaform Hellkite
+1 March of Swirling Mist
+1 Mind Stone
+1 Misdirection
+5 Mountain
+1 Mystic Sanctuary
+1 Negate
+1 Otawara, Soaring City
+1 Ponder
+1 Pongify
+1 Preordain
+1 Prismari Command
+1 Prismatic Vista
+1 Rapid Hybridization
+1 Reliquary Tower
+1 Resculpt
+1 Riverpyre Verge
+1 Rush of Inspiration // Crackling Falls
+1 Scalding Tarn
+1 Sea Gate Restoration // Sea Gate, Reborn
+1 Shatterskull Smashing // Shatterskull, the Hammer Pass
+1 Shivan Reef
+1 Sink into Stupor // Soporific Springs
+1 Slip Out the Back
+1 Sokenzan, Crucible of Defiance
+1 Sol Ring
+1 Sorcerous Squall
+1 Steam Vents
+1 Storm-Kiln Artist
+1 Stormcarved Coast
+1 Stormcatch Mentor
+1 Submerge
+1 Sublime Epiphany
+1 Sulfur Falls
+1 Sundering Eruption // Volcanic Fissure
+1 Surge to Victory
+1 Swan Song
+1 Talisman of Creativity
+1 Three Steps Ahead
+1 Thought Vessel
+1 Thunderclap Drake
+1 Thundering Falls
+1 Training Center
+1 Treasure Cruise
+1 Unexpected Windfall
+1 Veyran, Voice of Duality
+1 Volcanic Salvo
+1 Volcanic Torrent

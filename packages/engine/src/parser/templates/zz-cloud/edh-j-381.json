@@ -1,0 +1,112 @@
+[
+ {
+  "id": "sta.edhj381.spells.additionalSacrificePerSymbol",
+  "kind": "static",
+  "priority": 1,
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 601.2f",
+   "CR 118.8",
+   "CR 107.4",
+   "CR 604.1"
+  ],
+  "pattern": "spells cost an additional {c:SacrificeQuote} to cast for each {col:Color} mana symbol in their mana costs",
+  "build": {
+   "kind": "static",
+   "zone": [
+    "battlefield"
+   ],
+   "effects": [
+    {
+     "s": "costMod",
+     "applies": {
+      "spells": {},
+      "caster": "any"
+     },
+     "change": {
+      "kind": "increase",
+      "sacrifice": "$c",
+      "times": {
+       "q": "costSymbols",
+       "color": "$col"
+      }
+     }
+    }
+   ]
+  },
+  "consumes": [
+   "additional",
+   "each"
+  ],
+  "examples": [
+   {
+    "text": "Spells cost an additional \"Sacrifice a Forest\" to cast for each green mana symbol in their mana costs."
+   },
+   {
+    "text": "Spells cost an additional \"Sacrifice a creature\" to cast for each red mana symbol in their mana costs."
+   }
+  ],
+  "counterExamples": [
+   "Spells cost an additional \"Sacrifice a Swamp\" to cast.",
+   "Spells cost an additional \"Sacrifice a Swamp\" to cast for each black mana symbol in their activation costs.",
+   "Spells cost an additional \"Discard a card\" to cast for each black mana symbol in their mana costs.",
+   "Spells you cast cost an additional \"Sacrifice a Swamp\" to cast for each black mana symbol in their mana costs."
+  ]
+ },
+ {
+  "id": "sta.edhj381.abilities.additionalSacrificePerSymbol",
+  "kind": "static",
+  "priority": 1,
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 602.2b",
+   "CR 601.2f",
+   "CR 118.8",
+   "CR 107.4",
+   "CR 604.1"
+  ],
+  "pattern": "activated abilities cost an additional {c:SacrificeQuote} to activate for each {col:Color} mana symbol in their activation costs",
+  "build": {
+   "kind": "static",
+   "zone": [
+    "battlefield"
+   ],
+   "effects": [
+    {
+     "s": "costMod",
+     "applies": {
+      "abilities": {},
+      "caster": "any"
+     },
+     "change": {
+      "kind": "increase",
+      "sacrifice": "$c",
+      "times": {
+       "q": "costSymbols",
+       "color": "$col"
+      }
+     }
+    }
+   ]
+  },
+  "consumes": [
+   "additional",
+   "each"
+  ],
+  "examples": [
+   {
+    "text": "Activated abilities cost an additional \"Sacrifice an Island\" to activate for each blue mana symbol in their activation costs."
+   },
+   {
+    "text": "Activated abilities cost an additional \"Sacrifice an artifact\" to activate for each white mana symbol in their activation costs."
+   }
+  ],
+  "counterExamples": [
+   "Activated abilities cost an additional \"Sacrifice a Swamp\" to activate.",
+   "Activated abilities cost an additional \"Sacrifice a Swamp\" to activate for each black mana symbol in their mana costs.",
+   "Activated abilities cost an additional \"Discard a card\" to activate for each black mana symbol in their activation costs."
+  ]
+ }
+]

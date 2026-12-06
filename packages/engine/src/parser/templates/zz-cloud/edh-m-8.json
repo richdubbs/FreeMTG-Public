@@ -1,0 +1,210 @@
+[
+  {
+    "id": "rep.edhm8.planeswalk.instead.rearrangePlanarDeck",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 614.6",
+      "CR 701.31a",
+      "CR 901.3"
+    ],
+    "pattern": "if you would planeswalk , instead look at the top ( two | 2 ) cards of your planar deck , put ( one | 1 ) on the bottom of your planar deck and the other on top , then planeswalk",
+    "build": {
+      "s": "replace",
+      "replaces": {
+        "ev": "action",
+        "verb": "planeswalk",
+        "actor": "you"
+      },
+      "body": {
+        "b": "insteadThen",
+        "do": [
+          {
+            "op": "action",
+            "action": "rearrangePlanarDeck",
+            "who": {
+              "ref": "you"
+            }
+          }
+        ]
+      }
+    },
+    "consumes": [
+      "if",
+      "would",
+      "instead",
+      "then",
+      "other"
+    ],
+    "needs": [
+      "action:rearrangePlanarDeck"
+    ],
+    "examples": [
+      {
+        "text": "If you would planeswalk, instead look at the top 2 cards of your planar deck, put one on the bottom of your planar deck and the other on top, then planeswalk."
+      },
+      {
+        "text": "If you would planeswalk, instead look at the top two cards of your planar deck, put 1 on the bottom of your planar deck and the other on top, then planeswalk."
+      }
+    ],
+    "counterExamples": [
+      "If you would planeswalk, instead look at the top 3 cards of your planar deck, put one on the bottom of your planar deck and the other on top, then planeswalk.",
+      "If an opponent would planeswalk, instead look at the top 2 cards of your planar deck, put one on the bottom of your planar deck and the other on top, then planeswalk.",
+      "If you would planeswalk, look at the top 2 cards of your planar deck, put one on the bottom of your planar deck and the other on top, then planeswalk."
+    ]
+  },
+  {
+    "id": "rep.edhm8.enters.copy.a.ifYouDo.gainsHaste",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1c",
+      "CR 614.12",
+      "CR 707.5",
+      "CR 702.10a"
+    ],
+    "pattern": "you may have ~ enter as a copy of ( a | an ) {f:Filter} . if you do , it gain[s] haste until end of turn",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "copy": {
+              "of": "$f",
+              "optional": true,
+              "then": {
+                "as": "copied",
+                "do": [
+                  {
+                    "op": "effect",
+                    "duration": {
+                      "d": "endOfTurn"
+                    },
+                    "effects": [
+                      {
+                        "s": "continuous",
+                        "affects": {
+                          "ref": "self"
+                        },
+                        "mods": [
+                          {
+                            "layer": 6,
+                            "add": [
+                              {
+                                "kind": "keyword",
+                                "keyword": "haste",
+                                "text": "haste"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "if",
+      "until"
+    ],
+    "examples": [
+      {
+        "text": "You may have ~ enter as a copy of a creature card in your graveyard. If you do, it gains haste until end of turn."
+      },
+      {
+        "text": "You may have ~ enter as a copy of an artifact creature an opponent controls. If you do, it gains haste until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "You may have ~ enter as a copy of a creature card in your graveyard. If you do, it gains flying until end of turn.",
+      "You may have ~ enter as a copy of a creature card in your graveyard. If you do, it gains haste.",
+      "You may have ~ enter as a copy of a creature card in your graveyard. It gains haste until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhm8.putAll.revealed.graveyard.restBottomRandom",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.20a",
+      "CR 608.2c",
+      "CR 401.4",
+      "CR 404.1"
+    ],
+    "pattern": "put all {f:Filter} cards {g:RevealedThisWay} into your graveyard and the rest on the bottom of your library in a random order",
+    "build": [
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$f"
+            ],
+            "is": "$g",
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "graveyard"
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": "$g",
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "library",
+          "position": "bottom",
+          "order": "random"
+        }
+      }
+    ],
+    "consumes": [
+      "all",
+      "random"
+    ],
+    "examples": [
+      {
+        "text": "Reveal the top six cards of your library. Put all land cards revealed this way into your graveyard and the rest on the bottom of your library in a random order."
+      },
+      {
+        "text": "Reveal the top eight cards of your library. Put all Goblin cards revealed this way into your graveyard and the rest on the bottom of your library in a random order."
+      }
+    ],
+    "counterExamples": [
+      "Put all land cards revealed this way into your graveyard and the rest on top of your library in a random order.",
+      "Put all land cards revealed this way into your graveyard and the rest on the bottom of your library in any order.",
+      "Put all land cards revealed this way into your hand and the rest on the bottom of your library in a random order."
+    ]
+  }
+]

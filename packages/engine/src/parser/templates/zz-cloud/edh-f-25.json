@@ -1,0 +1,265 @@
+[
+  {
+    "id": "eff.edhf25.mayExileAnotherCreatureCard.whenYouDo.countersOnSharing",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 603.12",
+      "CR 608.2d",
+      "CR 205.3m",
+      "CR 122.1"
+    ],
+    "pattern": "you may exile another creature card from your graveyard . when you do , put ( a | an ) {k:CounterKind} counter on each creature you control other than ~ that shares a creature type with the exiled card",
+    "build": [
+      {
+        "op": "may",
+        "who": {
+          "ref": "you"
+        },
+        "do": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "you"
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "types": [
+                  "Creature"
+                ],
+                "zone": "graveyard",
+                "owner": "you",
+                "isCard": true,
+                "other": true
+              }
+            },
+            "min": 1,
+            "max": 1,
+            "as": "mustered"
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "mustered"
+            },
+            "to": {
+              "zone": "exile"
+            }
+          }
+        ],
+        "as": "musteredMay"
+      },
+      {
+        "op": "reflexive",
+        "when": {
+          "did": "musteredMay"
+        },
+        "targets": [],
+        "do": [
+          {
+            "op": "putCounters",
+            "on": {
+              "ref": "each",
+              "filter": {
+                "types": [
+                  "Creature"
+                ],
+                "controller": "you",
+                "other": true,
+                "sharesWith": {
+                  "with": {
+                    "ref": "bound",
+                    "name": "mustered"
+                  },
+                  "quality": "creatureType"
+                }
+              }
+            },
+            "kind": "$k",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "may",
+      "another",
+      "each",
+      "other",
+      "when",
+      "exiled"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, you may exile another creature card from your graveyard. When you do, put a +1/+1 counter on each creature you control other than ~ that shares a creature type with the exiled card."
+      },
+      {
+        "text": "Whenever ~ attacks, you may exile another creature card from your graveyard. When you do, put a shield counter on each creature you control other than ~ that shares a creature type with the exiled card."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, you may exile another creature card from your graveyard. When you do, put a +1/+1 counter on each creature you control that shares a creature type with the exiled card.",
+      "When ~ enters, exile another creature card from your graveyard. When you do, put a +1/+1 counter on each creature you control other than ~ that shares a creature type with the exiled card.",
+      "When ~ enters, you may exile another creature card from your graveyard. When you do, put a +1/+1 counter on each creature you control other than ~ that shares a color with the exiled card."
+    ]
+  },
+  {
+    "id": "eff.edhf25.eachPlayer.exilesCard.graveyard.whenNonland.thatManyCounters",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 603.12",
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 122.1",
+      "CR 406.1"
+    ],
+    "pattern": "each player exiles a card from their graveyard . when one or more nonland cards are exiled this way , put that many {k:CounterKind} counters on {o:Obj}",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "iterating"
+        },
+        "perPlayer": {
+          "ref": "each",
+          "who": "player"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "zone": "graveyard",
+            "owner": {
+              "ref": "iterating"
+            },
+            "isCard": true
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "tithed"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "tithed"
+        },
+        "to": {
+          "zone": "exile"
+        },
+        "as": "tithedOut"
+      },
+      {
+        "op": "reflexive",
+        "when": {
+          "did": "tithedOut",
+          "if": {
+            "cond": "compare",
+            "left": {
+              "q": "count",
+              "of": {
+                "ref": "each",
+                "filter": {
+                  "is": {
+                    "ref": "bound",
+                    "name": "tithedOut"
+                  },
+                  "notTypes": [
+                    "Land"
+                  ],
+                  "zone": "exile"
+                }
+              }
+            },
+            "op": ">=",
+            "right": 1
+          }
+        },
+        "targets": [],
+        "do": [
+          {
+            "op": "putCounters",
+            "on": "$o",
+            "kind": "$k",
+            "count": {
+              "q": "count",
+              "of": {
+                "ref": "each",
+                "filter": {
+                  "is": {
+                    "ref": "bound",
+                    "name": "tithedOut"
+                  },
+                  "notTypes": [
+                    "Land"
+                  ],
+                  "zone": "exile"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "when",
+      "this way",
+      "that many"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, each player exiles a card from their graveyard. When one or more nonland cards are exiled this way, put that many +1/+1 counters on target attacking creature."
+      },
+      {
+        "text": "When ~ enters, each player exiles a card from their graveyard. When one or more nonland cards are exiled this way, put that many shield counters on target attacking creature."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, each player exiles a card from their graveyard. When one or more land cards are exiled this way, put that many +1/+1 counters on target attacking creature.",
+      "Whenever ~ attacks, each opponent exiles a card from their graveyard. When one or more nonland cards are exiled this way, put that many +1/+1 counters on target attacking creature.",
+      "Whenever ~ attacks, each player exiles a card from their graveyard. When one or more nonland cards are exiled this way, put a +1/+1 counter on target attacking creature."
+    ]
+  },
+  {
+    "id": "eff.edhf25.player.putsCard.battlefield.underTheirControl",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 110.2",
+      "CR 608.2c",
+      "CR 400.7"
+    ],
+    "pattern": "{p:Player} put[s] {o:Objs} onto the battlefield under their control",
+    "build": {
+      "op": "move",
+      "what": "$o",
+      "to": {
+        "zone": "battlefield",
+        "controller": "$p"
+      }
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "{T}: Target opponent puts target creature card from your graveyard onto the battlefield under their control."
+      },
+      {
+        "text": "{2}, {T}: Target player puts target artifact card from your graveyard onto the battlefield under their control."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Target opponent puts target creature card from your graveyard onto the battlefield under your control.",
+      "{T}: Target opponent puts target creature card from your graveyard into their hand.",
+      "{T}: Target opponent puts target creature card from your graveyard onto the battlefield tapped under their control."
+    ]
+  }
+]

@@ -1,0 +1,174 @@
+[
+  {
+    "id": "eff.edhh39.instructionChoice.destroyAllOrAll.noRegen.loseLifeForEachDied",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 701.8a",
+      "CR 701.19c",
+      "CR 119.3",
+      "CR 608.2h"
+    ],
+    "pattern": "destroy all {a:Filter} or all {b:Filter} . they can't be regenerated . you lose {n:Qty} life for each creature that died this way",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "option",
+        "options": [
+          "first",
+          "second"
+        ],
+        "as": "instructionChoice",
+        "link": "instructionChoice"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "instructionChoice",
+          "equals": "first"
+        },
+        "then": [
+          {
+            "op": "destroy",
+            "what": {
+              "ref": "each",
+              "filter": "$a"
+            },
+            "regeneration": "cant",
+            "as": "destroyedFirst"
+          },
+          {
+            "op": "loseLife",
+            "who": {
+              "ref": "you"
+            },
+            "amount": {
+              "q": "math",
+              "op": "*",
+              "args": [
+                "$n",
+                {
+                  "q": "resultCount",
+                  "step": "destroyedFirst",
+                  "which": {},
+                  "to": "graveyard"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "instructionChoice",
+          "equals": "second"
+        },
+        "then": [
+          {
+            "op": "destroy",
+            "what": {
+              "ref": "each",
+              "filter": "$b"
+            },
+            "regeneration": "cant",
+            "as": "destroyedSecond"
+          },
+          {
+            "op": "loseLife",
+            "who": {
+              "ref": "you"
+            },
+            "amount": {
+              "q": "math",
+              "op": "*",
+              "args": [
+                "$n",
+                {
+                  "q": "resultCount",
+                  "step": "destroyedSecond",
+                  "which": {},
+                  "to": "graveyard"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "all",
+      "or",
+      "can't",
+      "each",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "Destroy all red creatures or all blue creatures. They can't be regenerated. You lose 1 life for each creature that died this way."
+      },
+      {
+        "text": "Destroy all Elf creatures or all Goblin creatures. They can't be regenerated. You lose 3 life for each creature that died this way."
+      }
+    ],
+    "counterExamples": [
+      "Destroy all red creatures and all blue creatures. They can't be regenerated. You lose 1 life for each creature that died this way.",
+      "Destroy all red creatures or all blue creatures. You lose 1 life for each creature that died this way.",
+      "Destroy all red creatures or all blue creatures. They can't be regenerated. You gain 1 life for each creature that died this way."
+    ]
+  },
+  {
+    "id": "eff.edhh39.exile.self.and.objs.and.objs",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.13a",
+      "CR 400.7",
+      "CR 608.2c",
+      "CR 608.2h"
+    ],
+    "pattern": "exile ~ , {g:Objs} , and {h:Objs}",
+    "build": {
+      "op": "move",
+      "what": {
+        "ref": "union",
+        "of": [
+          {
+            "ref": "self"
+          },
+          "$g",
+          "$h"
+        ]
+      },
+      "to": {
+        "zone": "exile"
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "and"
+    ],
+    "examples": [
+      {
+        "text": "Exile ~, all creatures, and all artifacts."
+      },
+      {
+        "text": "At the beginning of your upkeep, exile ~, each Dragon you control, and all lands."
+      }
+    ],
+    "counterExamples": [
+      "Exile ~, all creatures, or all artifacts.",
+      "Exile ~, all creatures, and all artifacts face down.",
+      "Destroy ~, all creatures, and all artifacts."
+    ]
+  }
+]

@@ -1,0 +1,108 @@
+[
+  {
+    "id": "sta.edhj363.untapOnlyChosenType",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 502.3",
+      "CR 604.1",
+      "CR 611.3a"
+    ],
+    "pattern": "as long as {c:Cond} , each player chooses artifact , creature , or land during their untap step . that player can untap only permanents of the chosen type this step",
+    "build": {
+      "kind": "static",
+      "condition": "$c",
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "untapOnlyChosenType",
+          "player": {
+            "ref": "each",
+            "who": "player"
+          },
+          "untapTypes": [
+            "Artifact",
+            "Creature",
+            "Land"
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "as long as",
+      "each",
+      "player",
+      "chooses",
+      "artifact",
+      "creature",
+      "land",
+      "only",
+      "chosen",
+      "type",
+      "that",
+      "can",
+      "permanents",
+      "untap",
+      "step"
+    ],
+    "examples": [
+      {
+        "text": "As long as ~ is untapped, each player chooses artifact, creature, or land during their untap step. That player can untap only permanents of the chosen type this step."
+      },
+      {
+        "text": "As long as you control an Island, each player chooses artifact, creature, or land during their untap step. That player can untap only permanents of the chosen type this step."
+      }
+    ],
+    "counterExamples": [
+      "As long as ~ is tapped, each player chooses artifact, creature, or land during their untap step. That player can untap only permanents of the chosen type this step.",
+      "As long as ~ is untapped, each player chooses artifact, creature, or land during their untap step.",
+      "As long as ~ is untapped, each player chooses artifact, creature, or land during their untap step. That player can untap only permanents of the chosen type this turn.",
+      "As long as ~ is untapped, each opponent chooses artifact, creature, or land during their untap step. That player can untap only permanents of the chosen type this step."
+    ]
+  },
+  {
+    "id": "eff.edhj363.eachOpp.chooseTarget.ownerEnd",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 115.1",
+      "CR 601.2c",
+      "CR 608.2c",
+      "CR 401.4"
+    ],
+    "pattern": "for each opponent , choose {o:OppTarget} . that creature 's owner puts it on their choice of the top or bottom of their library",
+    "build": {
+      "op": "move",
+      "what": "$o",
+      "to": {
+        "zone": "library",
+        "ownerChoosesEnd": true
+      }
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "For each opponent, choose up to one target creature they control with a stun counter on it. That creature's owner puts it on their choice of the top or bottom of their library."
+      },
+      {
+        "text": "For each opponent, choose up to one target creature that player controls. That creature's owner puts it on their choice of the top or bottom of their library."
+      }
+    ],
+    "counterExamples": [
+      "For each opponent, choose up to one target creature you control. That creature's owner puts it on their choice of the top or bottom of their library.",
+      "For each opponent, choose up to one target creature they control. That creature's owner puts it on the top of their library.",
+      "For each opponent, choose up to one target creature they control. That creature's owner puts it on their choice of the top or bottom of their graveyard."
+    ],
+    "consumes": [
+      "each",
+      "choose",
+      "owner",
+      "choice",
+      "top",
+      "bottom"
+    ],
+    "priority": 1
+  }
+]

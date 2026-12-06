@@ -1,0 +1,3 @@
+# edh-j-389: a two-letter short name (Me), "casts a card", "one of the cards exiled with ~", copy the other exiled card and cast it free
+Me, the Immortal
+Spellweaver Helix

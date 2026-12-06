@@ -1,0 +1,151 @@
+[
+  {
+    "id": "eff.edhk17.chooseTargets.controllerMayPayOneOrTwo",
+    "kind": "effect",
+    "since": 17,
+    "status": "stable",
+    "cr": [
+      "CR 118.12",
+      "CR 608.2c",
+      "CR 614.1",
+      "CR 615.1",
+      "CR 603.7",
+      "CR 511.3"
+    ],
+    "pattern": "choose {o:Targets} . for each of those creatures , its controller may pay {1} or {2} . if that player doesn't , destroy that creature at end of combat . if that player pays only {1} , prevent all combat damage that would be dealt to and dealt by that creature this combat",
+    "build": {
+      "op": "forEach",
+      "over": "$o",
+      "as": "each",
+      "do": [
+        {
+          "op": "pay",
+          "who": {
+            "ref": "controllerOf",
+            "object": {
+              "ref": "bound",
+              "name": "each"
+            }
+          },
+          "cost": {
+            "mana": [
+              {
+                "kind": "generic",
+                "amount": 2
+              }
+            ]
+          },
+          "else": [
+            {
+              "op": "pay",
+              "who": {
+                "ref": "controllerOf",
+                "object": {
+                  "ref": "bound",
+                  "name": "each"
+                }
+              },
+              "cost": {
+                "mana": [
+                  {
+                    "kind": "generic",
+                    "amount": 1
+                  }
+                ]
+              },
+              "then": [
+                {
+                  "op": "effect",
+                  "duration": {
+                    "d": "endOfCombat"
+                  },
+                  "effects": [
+                    {
+                      "s": "replace",
+                      "replaces": {
+                        "ev": "damage",
+                        "combat": true,
+                        "recipient": {
+                          "object": {
+                            "is": {
+                              "ref": "bound",
+                              "name": "each"
+                            }
+                          }
+                        }
+                      },
+                      "body": {
+                        "b": "prevent",
+                        "amount": "all"
+                      }
+                    },
+                    {
+                      "s": "replace",
+                      "replaces": {
+                        "ev": "damage",
+                        "combat": true,
+                        "source": {
+                          "is": {
+                            "ref": "bound",
+                            "name": "each"
+                          }
+                        }
+                      },
+                      "body": {
+                        "b": "prevent",
+                        "amount": "all"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "op": "delay",
+                  "when": {
+                    "at": "endOfCombat"
+                  },
+                  "do": [
+                    {
+                      "op": "destroy",
+                      "what": {
+                        "ref": "bound",
+                        "name": "each"
+                      }
+                    }
+                  ],
+                  "capture": [
+                    "each"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "may",
+      "if",
+      "only",
+      "all",
+      "would",
+      "combat"
+    ],
+    "examples": [
+      {
+        "text": "Choose three target attacking creatures. For each of those creatures, its controller may pay {1} or {2}. If that player doesn't, destroy that creature at end of combat. If that player pays only {1}, prevent all combat damage that would be dealt to and dealt by that creature this combat."
+      },
+      {
+        "text": "Choose two target attacking creatures. For each of those creatures, its controller may pay {1} or {2}. If that player doesn't, destroy that creature at end of combat. If that player pays only {1}, prevent all combat damage that would be dealt to and dealt by that creature this combat."
+      }
+    ],
+    "counterExamples": [
+      "Choose X target attacking creatures. For each of those creatures, its controller may pay {1} or {3}. If that player doesn't, destroy that creature at end of combat. If that player pays only {1}, prevent all combat damage that would be dealt to and dealt by that creature this combat.",
+      "Choose X target attacking creatures. For each of those creatures, you may pay {1} or {2}. If that player doesn't, destroy that creature at end of combat. If that player pays only {1}, prevent all combat damage that would be dealt to and dealt by that creature this combat.",
+      "Choose X target attacking creatures. For each of those creatures, its controller may pay {1} or {2}. If that player doesn't, exile that creature at end of combat. If that player pays only {1}, prevent all combat damage that would be dealt to and dealt by that creature this combat."
+    ]
+  }
+]

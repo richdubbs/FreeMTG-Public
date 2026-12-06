@@ -1,0 +1,37 @@
+// Nauctis Standard — Jund Descent & Reef Ruin
+// Format: Standard
+// Cover: Tecton, Malignant Ruin
+// Notes: Self-mill permanent cards with Overlord of the Balemurk, Cache Grab, and Dredger's Insight to power out 2-mana Tecton, Malignant Ruin and turn on Abyssal Lotus. Goramou the Coral-Taken turns Capital City cycling, Blood tokens, Fear of Missing Out, and Tersa Lightshatter land discards into free end-step land ramp while Fabled Passage and Blood sacrifices draw extra cards off Tecton.
+
+Main
+4 Goramou the Coral-Taken
+4 Tecton, Malignant Ruin
+4 Abyssal Lotus
+4 Overlord of the Balemurk
+4 Fear of Missing Out
+3 Icetill Explorer
+3 Tersa Lightshatter
+2 Inti, Seneschal of the Sun
+4 Cache Grab
+3 Dredger's Insight
+2 Bitter Triumph
+2 Assassin's Trophy
+4 Capital City
+4 Fabled Passage
+3 Overgrown Tomb
+3 Stomping Ground
+2 Blood Crypt
+1 Underground Mortuary
+1 Commercial District
+1 Raucous Theater
+1 Forest
+1 Swamp
+
+Sideboard
+3 Duress
+2 Pyroclasm
+2 Ghost Vacuum
+2 Torch the Tower
+2 Maelstrom Pulse
+2 Airship Crash
+2 Deadly Cover-Up

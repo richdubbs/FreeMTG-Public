@@ -1,0 +1,99 @@
+[
+  {
+    "id": "trg.edhj7.play.exiledWithSelf",
+    "kind": "trigger",
+    "cr": [
+      "CR 603.1",
+      "CR 607.2a",
+      "CR 601.2i",
+      "CR 305.1"
+    ],
+    "pattern": "when you play a card exiled with ~",
+    "build": {
+      "on": [
+        {
+          "ev": "action",
+          "verb": "playLand",
+          "actor": "you",
+          "exiledWithSelf": true
+        },
+        {
+          "ev": "cast",
+          "player": "you",
+          "exiledWithSelf": true
+        }
+      ]
+    },
+    "consumes": [
+      "when",
+      "or"
+    ],
+    "examples": [
+      {
+        "text": "{T}: Exile the top card of your library. You may play that card this turn.\nWhen you play a card exiled with ~, draw a card."
+      },
+      {
+        "text": "{2}: Exile the top card of your library. You may play that card this turn.\nWhen you play a card exiled with ~, you gain 2 life."
+      }
+    ],
+    "counterExamples": [
+      "When you cast a card exiled with ~, draw a card.",
+      "When an opponent plays a card exiled with ~, draw a card.",
+      "When you play a card, draw a card."
+    ],
+    "status": "stable",
+    "since": 9
+  },
+  {
+    "id": "eff.edhj7.isLandNamed.moon",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 205.1a",
+      "CR 205.3",
+      "CR 201.3",
+      "CR 613.1d",
+      "CR 611.3a"
+    ],
+    "pattern": "{o:Obj} is a land named moon",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "permanent"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "types": {
+                "set": [
+                  "Land"
+                ]
+              },
+              "named": "Moon"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [],
+    "examples": [
+      {
+        "text": "When ~ dies, return ~ to the battlefield tapped under your control. ~ is a land named Moon."
+      },
+      {
+        "text": "When ~ dies, return ~ to the battlefield under your control. ~ is a land named Moon. ~ gains \"{T}: Add {C}.\""
+      }
+    ],
+    "counterExamples": [
+      "When ~ dies, return ~ to the battlefield tapped under your control. ~ is a creature named Moon.",
+      "When ~ dies, return ~ to the battlefield tapped under your control. ~ is a land named Sun.",
+      "When ~ dies, return ~ to the battlefield tapped under your control. ~ is a land."
+    ]
+  }
+]

@@ -1,0 +1,2 @@
+# edh-j-170 (Commander effort, worker J170; test/cloud/edh-j-170, golden edh-j-170-review.json): play lands and cast spells from the cards you surveilled this turn, paying life
+Eye of Duskmantle

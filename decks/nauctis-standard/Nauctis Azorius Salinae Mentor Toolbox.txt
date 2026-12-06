@@ -1,0 +1,36 @@
+// Nauctis Standard — Azorius Salinae Mentor Toolbox
+// Format: Standard
+// Cover: Salinae, the Ocean Mother
+// Notes: Stacks cheap blue pips with Spyglass Siren, Floodpits Drowner, Mockingbird, Overlord of the Floodpits, and Enduring Curiosity so Salinae, the Ocean Mother hits the board ahead of curve and copies every creature and artifact spell into an extra 1/1 Fish token. Calmwater Mentor tutors silver-bullet pairs of power-2-or-less creatures (Enduring Innocence, Voice of Victory, Aven Interrupter, Mockingbird), while Shimmering Citadel provides late-game card draw.
+
+Main
+4 Salinae, the Ocean Mother
+4 Calmwater Mentor
+4 Spyglass Siren
+4 Mockingbird
+4 Floodpits Drowner
+3 Voice of Victory
+3 Enduring Innocence
+2 Aven Interrupter
+3 Enduring Curiosity
+3 Overlord of the Floodpits
+2 No More Lies
+2 Get Lost
+4 Shimmering Citadel
+4 Hallowed Fountain
+4 Floodfarm Verge
+2 Meticulous Archive
+2 Restless Anchorage
+1 Fountainport
+3 Island
+2 Plains
+
+Sideboard
+2 Authority of the Consuls
+2 Rest in Peace
+2 Negate
+2 Split Up
+2 Tishana's Tidebinder
+2 Three Steps Ahead
+2 Sheltered by Ghosts
+1 Day of Judgment

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "sta.edhj519.attached.getsMinusXMinusY.attackingOtherwise",
+    "kind": "static",
+    "since": 10,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 613.4c",
+      "CR 506.2",
+      "CR 107.3",
+      "CR 303.4",
+      "CR 301.5"
+    ],
+    "pattern": "enchanted creature gets -x / - y . if that creature is attacking , x is {qa:Qty} . otherwise , x is {qb:Qty} . y is equal to x or to enchanted creature 's toughness minus 1 , whichever is smaller",
+    "build": {
+      "kind": "static",
+      "condition": {
+        "cond": "matches",
+        "object": { "ref": "attachedTo" },
+        "filter": { "attacking": true }
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": { "ref": "attachedTo" },
+          "mods": [
+            {
+              "layer": "7c",
+              "power": { "q": "math", "op": "*", "args": [-1, "$qa"] },
+              "toughness": {
+                "q": "math", "op": "*",
+                "args": [-1, { "q": "math", "op": "max", "args": [0, { "q": "math", "op": "min", "args": ["$qa", { "q": "math", "op": "-", "args": [{ "q": "stat", "stat": "toughness", "of": { "ref": "attachedTo" } }, 1] }] }] }]
+              }
+            }
+          ]
+        }
+      ],
+      "otherwise": [
+        {
+          "s": "continuous",
+          "affects": { "ref": "attachedTo" },
+          "mods": [
+            {
+              "layer": "7c",
+              "power": { "q": "math", "op": "*", "args": [-1, "$qb"] },
+              "toughness": {
+                "q": "math", "op": "*",
+                "args": [-1, { "q": "math", "op": "max", "args": [0, { "q": "math", "op": "min", "args": ["$qb", { "q": "math", "op": "-", "args": [{ "q": "stat", "stat": "toughness", "of": { "ref": "attachedTo" } }, 1] }] }] }]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": ["if", "otherwise"],
+    "examples": [
+      { "text": "Enchanted creature gets -X/-Y. If that creature is attacking, X is the number of Mountains defending player controls. Otherwise, X is the number of Swamps its controller controls. Y is equal to X or to enchanted creature's toughness minus 1, whichever is smaller." },
+      { "text": "Enchanted creature gets -X/-Y. If that creature is attacking, X is the number of artifacts you control. Otherwise, X is the number of lands its controller controls. Y is equal to X or to enchanted creature's toughness minus 1, whichever is smaller." }
+    ],
+    "counterExamples": [
+      "Enchanted creature gets -X/-Y. If that creature is blocking, X is the number of Mountains defending player controls. Otherwise, X is the number of Swamps its controller controls. Y is equal to X or to enchanted creature's toughness minus 1, whichever is smaller.",
+      "Enchanted creature gets -X/-Y. If that creature is attacking, X is the number of Mountains defending player controls. Y is equal to X or to enchanted creature's toughness minus 1, whichever is smaller.",
+      "Enchanted creature gets -X/-Y. If that creature is attacking, X is the number of Mountains defending player controls. Otherwise, X is the number of Swamps its controller controls. Y is equal to X or to enchanted creature's toughness minus 2, whichever is smaller."
+    ]
+  }
+]

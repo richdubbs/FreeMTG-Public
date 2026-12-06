@@ -1,0 +1,66 @@
+[
+  {
+    "id": "eff.edhj722.becomeUnblocked.onlyBlockedByObj",
+    "kind": "effect",
+    "cr": [
+      "CR 509.1h",
+      "CR 506.4"
+    ],
+    "pattern": "creatures it was blocking that had become blocked by only {o:Obj} this combat become unblocked",
+    "build": {
+      "op": "becomeUnblocked",
+      "blockedOnlyBy": "$o"
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "Remove target creature defending player controls from combat. Creatures it was blocking that had become blocked by only that creature this combat become unblocked."
+      },
+      {
+        "text": "Remove target creature an opponent controls from combat. Creatures it was blocking that had become blocked by only that creature this combat become unblocked."
+      }
+    ],
+    "counterExamples": [
+      "Remove target creature defending player controls from combat. Creatures it was blocking that had become blocked by only that creature this combat become blocked.",
+      "Remove target creature defending player controls from combat. Creatures it was blocking that had become blocked by two creatures this combat become unblocked.",
+      "Remove target creature defending player controls from combat. Creatures it was blocking that had become blocked by only that creature this combat get +1/+1 until end of turn."
+    ],
+    "status": "stable",
+    "since": 8,
+    "consumes": [
+      "only",
+      "it"
+    ]
+  },
+  {
+    "id": "eff.edhj722.haveBlockAttackerOfChoice",
+    "kind": "effect",
+    "cr": [
+      "CR 509.1h",
+      "CR 509.1a",
+      "CR 509.3a"
+    ],
+    "pattern": "have {o:Obj} block an attacking creature of your choice",
+    "build": {
+      "op": "blockAttackerOfChoice",
+      "what": "$o"
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "Remove target creature defending player controls from combat. You may have it block an attacking creature of your choice."
+      },
+      {
+        "text": "Remove target creature an opponent controls from combat. You may have it block an attacking creature of your choice."
+      }
+    ],
+    "counterExamples": [
+      "Remove target creature defending player controls from combat. You may have it block target attacking creature.",
+      "Remove target creature defending player controls from combat. You may have it block a creature of your choice.",
+      "Remove target creature defending player controls from combat. You may have it block an attacking creature of an opponent's choice.",
+      "Remove target creature defending player controls from combat. You may have it attack an attacking creature of your choice."
+    ],
+    "status": "stable",
+    "since": 8
+  }
+]

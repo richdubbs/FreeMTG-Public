@@ -1,0 +1,185 @@
+[
+  {
+    "id": "eff.edhh54.choose.nCardsInEachGraveyard",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 404.1",
+      "CR 700.2"
+    ],
+    "pattern": "choose {n:Qty} cards in each graveyard",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "zone": "graveyard",
+            "isCard": true,
+            "owner": {
+              "ref": "iterating"
+            }
+          }
+        },
+        "min": "$n",
+        "max": "$n",
+        "perPlayer": {
+          "ref": "each",
+          "who": "player"
+        },
+        "as": "chosen"
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "Choose two cards in each graveyard. Their owners shuffle those cards into their libraries."
+      },
+      {
+        "text": "Draw a card. Choose four cards in each graveyard. Their owners shuffle those cards into their libraries."
+      }
+    ],
+    "counterExamples": [
+      "Choose two cards in your graveyard. Their owners shuffle those cards into their libraries.",
+      "Choose two creature cards in each graveyard. Their owners shuffle those cards into their libraries.",
+      "Choose up to two cards in each graveyard. Their owners shuffle those cards into their libraries."
+    ]
+  },
+  {
+    "id": "eff.edhh54.ownersShuffleThem",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.24a",
+      "CR 400.3",
+      "CR 608.2c"
+    ],
+    "pattern": "their owners shuffle {o:Them} into their libraries",
+    "build": [
+      {
+        "op": "move",
+        "what": "$o",
+        "to": {
+          "zone": "library",
+          "owner": {
+            "ref": "ownerOf",
+            "object": "$o"
+          }
+        }
+      },
+      {
+        "op": "shuffle",
+        "who": {
+          "ref": "ownerOf",
+          "object": "$o"
+        }
+      }
+    ],
+    "subject": "none",
+    "examples": [
+      {
+        "text": "Choose two cards in each graveyard. Their owners shuffle those cards into their libraries."
+      },
+      {
+        "text": "Draw a card. Choose four cards in each graveyard. Their owners shuffle those cards into their libraries."
+      }
+    ],
+    "counterExamples": [
+      "Choose two cards in each graveyard. Their owners shuffle those cards into their hands.",
+      "Choose two cards in each graveyard. Their owners put those cards into their libraries.",
+      "Choose two cards in each graveyard. You shuffle those cards into your library."
+    ]
+  },
+  {
+    "id": "eff.edhh54.itsControllerChoosesTargetCreature.opponentControls.returnSelfAttached",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 603.3d",
+      "CR 601.2c",
+      "CR 115.1",
+      "CR 303.4f",
+      "CR 400.7",
+      "CR 102.3"
+    ],
+    "pattern": "its controller chooses target creature one of their opponents controls . return ~ from its owner 's graveyard to the battlefield attached to ( that creature | it )",
+    "build": {
+      "op": "move",
+      "what": {
+        "ref": "self",
+        "moved": true
+      },
+      "to": {
+        "zone": "battlefield",
+        "controller": {
+          "ref": "you"
+        },
+        "attachedTo": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "object",
+            "min": 1,
+            "max": 1,
+            "text": "target creature one of their opponents controls",
+            "chooser": {
+              "ref": "controllerOf",
+              "object": {
+                "ref": "bound",
+                "name": "",
+                "$anaphor": {
+                  "sort": "object",
+                  "number": "singular",
+                  "text": "its"
+                }
+              }
+            },
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "not": {
+                "controller": {
+                  "ref": "controllerOf",
+                  "object": {
+                    "ref": "bound",
+                    "name": "",
+                    "$anaphor": {
+                      "sort": "object",
+                      "number": "singular",
+                      "text": "its"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "Enchant Goblin creature\nWhen enchanted creature dies, its controller chooses target creature one of their opponents controls. Return ~ from its owner's graveyard to the battlefield attached to it."
+      },
+      {
+        "text": "Enchant Goblin creature\nEnchanted creature gets -1/-0 and has reach.\nWhen enchanted creature dies, its controller chooses target creature one of their opponents controls. Return ~ from its owner's graveyard to the battlefield attached to it."
+      }
+    ],
+    "counterExamples": [
+      "Enchant Goblin creature\nWhen enchanted creature dies, its controller chooses target creature one of their opponents controls. Return ~ from its owner's graveyard to the battlefield.",
+      "Enchant Goblin creature\nWhen enchanted creature dies, its controller chooses target creature they control. Return ~ from its owner's graveyard to the battlefield attached to it.",
+      "Enchant Goblin creature\nWhen enchanted creature dies, its controller chooses target creature one of their opponents controls. Return ~ from its owner's graveyard to its owner's hand."
+    ]
+  }
+]

@@ -1,0 +1,199 @@
+[
+  {
+    "id": "eff.edhk38.choose.cardName.notChosenAmongSix",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 201.3",
+      "CR 607.2d",
+      "CR 608.2d"
+    ],
+    "pattern": "choose a card name that hasn't been chosen from among {a:Name} , {b:Name} , {c:Name} , {d:Name} , {e:Name} , and {f:Name}",
+    "build": {
+      "op": "chooseValue",
+      "who": {
+        "ref": "you"
+      },
+      "what": "cardName",
+      "as": "namedCardName",
+      "link": "namedCardChoice",
+      "keepEarlier": true,
+      "exclude": [
+        {
+          "chosen": "namedCardChoice"
+        }
+      ],
+      "options": [
+        "$a",
+        "$b",
+        "$c",
+        "$d",
+        "$e",
+        "$f"
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "chosen"
+    ],
+    "examples": [
+      {
+        "text": "{T}: Choose a card name that hasn't been chosen from among Lightning Bolt, Giant Growth, Counterspell, Dark Ritual, Wrath of God, and Llanowar Elves."
+      },
+      {
+        "text": "{2}, {T}: Choose a card name that hasn't been chosen from among Giant Growth, Lightning Bolt, Dark Ritual, Counterspell, Llanowar Elves, and Wrath of God."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Choose a card name from among Lightning Bolt, Giant Growth, Counterspell, Dark Ritual, Wrath of God, and Llanowar Elves.",
+      "{T}: Choose a card name that hasn't been chosen from among Lightning Bolt, Giant Growth, Counterspell, Dark Ritual, and Wrath of God.",
+      "{T}: Choose a creature name that hasn't been chosen from among Lightning Bolt, Giant Growth, Counterspell, Dark Ritual, Wrath of God, and Llanowar Elves.",
+      "{T}: Choose a card name that hasn't been chosen from among Lightning Bolt, Giant Growth, Counterspell, Dark Ritual, Wrath of God, or Llanowar Elves."
+    ]
+  },
+  {
+    "id": "eff.edhk38.copy.cardWithChosenName",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 707.12",
+      "CR 707.10a",
+      "CR 201.3",
+      "CR 607.2d"
+    ],
+    "pattern": "create a copy of the card with the chosen name",
+    "build": {
+      "op": "copy",
+      "what": {
+        "ref": "self"
+      },
+      "result": "spell",
+      "who": {
+        "ref": "you"
+      },
+      "namedCard": "namedCardChoice"
+    },
+    "subject": "none",
+    "consumes": [
+      "chosen"
+    ],
+    "examples": [
+      {
+        "text": "{T}: Choose a card name that hasn't been chosen from among Lightning Bolt, Giant Growth, Counterspell, Dark Ritual, Wrath of God, and Llanowar Elves. Create a copy of the card with the chosen name. You may cast the copy."
+      },
+      {
+        "text": "{1}, {T}: Choose a card name that hasn't been chosen from among Dark Ritual, Giant Growth, Counterspell, Lightning Bolt, Wrath of God, and Llanowar Elves. Create a copy of the card with the chosen name. You may cast the copy."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Create a copy of the card with the chosen color.",
+      "{T}: Create a token that's a copy of the card with the chosen name.",
+      "{T}: Create a copy of the creature with the chosen name."
+    ]
+  },
+  {
+    "id": "eff.edhk38.choose.planeswalkerType",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 205.3j",
+      "CR 607.2d"
+    ],
+    "pattern": "choose a planeswalker type",
+    "build": {
+      "op": "chooseValue",
+      "who": {
+        "ref": "you"
+      },
+      "what": "planeswalkerType",
+      "as": "chosenPlaneswalkerType",
+      "link": "chosenPlaneswalkerType"
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "Whenever ~ deals combat damage to a player, choose a planeswalker type. Until end of turn, whenever you activate an ability of a planeswalker of that type, copy that ability."
+      },
+      {
+        "text": "At the beginning of your end step, choose a planeswalker type. Until end of turn, whenever you activate an ability of a planeswalker of that type, copy that ability."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ deals combat damage to a player, choose a planeswalker type at random. Until end of turn, whenever you activate an ability of a planeswalker of that type, copy that ability.",
+      "Whenever ~ deals combat damage to a player, target opponent chooses a planeswalker type. Until end of turn, whenever you activate an ability of a planeswalker of that type, copy that ability.",
+      "Whenever ~ deals combat damage to a player, choose two planeswalker types. Until end of turn, whenever you activate an ability of a planeswalker of that type, copy that ability."
+    ]
+  },
+  {
+    "id": "eff.edhk38.untilEot.activatePlaneswalkerOfType.copyAbility",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 603.7",
+      "CR 602.2",
+      "CR 606.3",
+      "CR 707.10",
+      "CR 205.3j",
+      "CR 607.2d"
+    ],
+    "pattern": "until end of turn , whenever you activate an ability of a planeswalker of that type , copy that ability",
+    "build": {
+      "op": "delay",
+      "when": {
+        "at": "event",
+        "event": {
+          "ev": "activate",
+          "player": "you",
+          "source": {
+            "types": [
+              "Planeswalker"
+            ],
+            "chosen": {
+              "link": "chosenPlaneswalkerType",
+              "quality": "planeswalkerType"
+            }
+          }
+        }
+      },
+      "do": [
+        {
+          "op": "copy",
+          "what": {
+            "ref": "event",
+            "role": "spell"
+          },
+          "result": "spell",
+          "who": {
+            "ref": "you"
+          }
+        }
+      ],
+      "duration": {
+        "d": "endOfTurn"
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "until",
+      "whenever"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ deals combat damage to a player, choose a planeswalker type. Until end of turn, whenever you activate an ability of a planeswalker of that type, copy that ability."
+      },
+      {
+        "text": "At the beginning of your end step, choose a planeswalker type. Until end of turn, whenever you activate an ability of a planeswalker of that type, copy that ability."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ deals combat damage to a player, choose a planeswalker type. Until end of turn, whenever you activate an ability of a planeswalker of that type, copy it.",
+      "Whenever ~ deals combat damage to a player, choose a planeswalker type. Until end of turn, whenever you activate an ability of a creature of that type, copy that ability.",
+      "Whenever ~ deals combat damage to a player, choose a planeswalker type. Until your next turn, whenever you activate an ability of a planeswalker of that type, copy that ability."
+    ]
+  }
+]

@@ -1,0 +1,85 @@
+[
+  {
+    "id": "eff.edhn15.prevent.next.targetCreature.countersAtEnd",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 615.1",
+      "CR 615.5",
+      "CR 603.7",
+      "CR 122.1"
+    ],
+    "pattern": "prevent the next {n:Qty} damage that would be dealt to {o:Obj} {d:Dur} . at the beginning of the next end step , put a {k:CounterKind} counter on that creature for each 1 damage prevented this way",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "recipient": {
+              "object": {
+                "is": "$o"
+              }
+            }
+          },
+          "body": {
+            "b": "prevent",
+            "amount": "$n",
+            "then": [
+              {
+                "op": "delay",
+                "when": {
+                  "at": "step",
+                  "step": "end",
+                  "next": true
+                },
+                "do": [
+                  {
+                    "op": "putCounters",
+                    "on": {
+                      "ref": "event",
+                      "role": "object"
+                    },
+                    "kind": "$k",
+                    "count": {
+                      "q": "preventedAmount"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "shield": {
+            "uses": "all"
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "prevent",
+      "next",
+      "would",
+      "each",
+      "this way",
+      "beginning"
+    ],
+    "examples": [
+      {
+        "text": "Prevent the next 4 damage that would be dealt to target creature this turn. At the beginning of the next end step, put a +0/+2 counter on that creature for each 1 damage prevented this way."
+      },
+      {
+        "text": "Prevent the next 5 damage that would be dealt to target creature this turn. At the beginning of the next end step, put a +1/+1 counter on that creature for each 1 damage prevented this way."
+      }
+    ],
+    "counterExamples": [
+      "Prevent the next 3 damage that would be dealt to target creature. At the beginning of the next end step, put a +0/+1 counter on that creature for each 1 damage prevented this way.",
+      "Prevent the next 3 damage that would be dealt to target creature this turn. At the beginning of the next end step, put a +0/+1 counter on that creature for each 2 damage prevented this way.",
+      "Prevent the next 3 damage that would be dealt to target creature this turn. Put a +0/+1 counter on that creature for each 1 damage prevented this way.",
+      "Prevent the next 3 damage that would be dealt to target creature this turn. At the beginning of the next upkeep, put a +0/+1 counter on that creature for each 1 damage prevented this way."
+    ]
+  }
+]

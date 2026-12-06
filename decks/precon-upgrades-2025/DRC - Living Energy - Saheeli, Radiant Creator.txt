@@ -1,0 +1,101 @@
+// Saheeli, Radiant Creator — Living Energy Upgraded
+// Format: Commander
+// Cover: Saheeli, Radiant Creator
+// Notes: This upgraded deck builds massive energy reserves to generate hasty 5/5 combat clones of devastating high-impact permanents like Triplicate Titan, Wurmcoil Engine, and Combustible Gearhulk. It overwhelms opponents through recursive enter-the-battlefield and death triggers amplified by Panharmonicon and robust artifact protection.
+
+Commander
+1 Saheeli, Radiant Creator
+
+Main
+1 Abrade
+1 Academy Ruins
+1 Aether Hub
+1 Aethertide Whale
+1 Aetherworks Marvel
+1 Arcane Denial
+1 Arcane Signet
+1 Bala Ged Recovery // Bala Ged Sanctuary
+1 Beast Within
+1 Big Score
+1 Blasphemous Act
+1 Boseiju, Who Endures
+1 Breeding Pool
+1 Chain Reaction
+1 Chaos Warp
+1 Cityscape Leveler
+1 Combustible Gearhulk
+1 Command Tower
+1 Counterspell
+1 Cultivate
+1 Cyberdrive Awakener
+1 Decoction Module
+1 Dreamroot Cascade
+1 Duplicant
+1 Elder Gargaroth
+1 Era of Innovation
+1 Exotic Orchard
+1 Fact or Fiction
+1 Farseek
+4 Forest
+1 Glimmer of Genius
+1 Heroic Intervention
+1 Inventors' Fair
+3 Island
+1 Izzet Generatorium
+1 Kappa Cannoneer
+1 Karplusan Forest
+1 Ketria Triome
+1 Lightning Greaves
+1 Meteor Golem
+1 Misty Rainforest
+3 Mountain
+1 Mystic Remora
+1 Nature's Lore
+1 One with the Machine
+1 Otawara, Soaring City
+1 Padeem, Consul of Innovation
+1 Panharmonicon
+1 Peema Aether-Seer
+1 Phyrexian Triniform
+1 Pongify
+1 Professional Face-Breaker
+1 Rampaging Aetherhood
+1 Reckless Fireweaver
+1 Rejuvenating Springs
+1 Resculpt
+1 Retrofitter Foundry
+1 Rishkar's Expertise
+1 Roaming Throne
+1 Rockfall Vale
+1 Rogue Refiner
+1 Sai, Master Thopterist
+1 Scalding Tarn
+1 Shatterskull Smashing // Shatterskull, the Hammer Pass
+1 Shimmer Dragon
+1 Shivan Reef
+1 Sink into Stupor // Soporific Springs
+1 Solar Transformer
+1 Solemn Simulacrum
+1 Sol Ring
+1 Spire Garden
+1 Spire of Industry
+1 Sphinx of the Second Sun
+1 Steam Vents
+1 Stomping Ground
+1 Stormcarved Coast
+1 Swan Song
+1 Sylvan Library
+1 Talisman of Creativity
+1 Talisman of Curiosity
+1 Talisman of Impulse
+1 Tamiyo's Safekeeping
+1 Thopter Spy Network
+1 Thought Monitor
+1 Thought Vessel
+1 Three Visits
+1 Training Center
+1 Triplicate Titan
+1 Whirler Virtuoso
+1 Wooded Foothills
+1 Wurmcoil Engine
+1 Yavimaya Coast

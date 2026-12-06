@@ -1,0 +1,83 @@
+[
+  {
+    "id": "eff.edhm23.tappedLand.onlyFromType.target",
+    "kind": "effect",
+    "since": 1,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 106.12",
+      "CR 614.1a",
+      "CR 611.2a",
+      "CR 115.1"
+    ],
+    "pattern": "if {o:Targets} is tapped for mana , it produces colorless mana instead of white mana",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "permanent"
+      },
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "tappedLandManaOnlyColorless",
+          "player": {
+            "ref": "each",
+            "who": "player"
+          },
+          "fromType": "W",
+          "of": {
+            "is": "$o"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "instead"
+    ],
+    "examples": [
+      {
+        "text": "{T}: If target Plains is tapped for mana, it produces colorless mana instead of white mana. (This effect lasts indefinitely.)"
+      }
+    ],
+    "counterExamples": [
+      "{T}: If target Plains is tapped for mana, it produces colorless mana instead of blue mana.",
+      "{T}: If target Plains is tapped for mana, it produces colorless mana instead of any other type."
+    ]
+  },
+  {
+    "id": "eff.edhm23.nextSpell.anyTypeChoice",
+    "kind": "effect",
+    "since": 1,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 609.4b",
+      "CR 601.2f",
+      "CR 611.2"
+    ],
+    "pattern": "for one spell this turn , you may spend mana as though it were mana of any type to pay that spell 's mana cost",
+    "build": {
+      "op": "nextSpell",
+      "who": {
+        "ref": "you"
+      },
+      "rider": "anyTypeChoice"
+    },
+    "consumes": [
+      "may",
+      "as though",
+      "this turn"
+    ],
+    "examples": [
+      {
+        "text": "{4}, {T}: For one spell this turn, you may spend mana as though it were mana of any type to pay that spell's mana cost. (Additional costs are still paid normally.)"
+      }
+    ],
+    "counterExamples": [
+      "{4}, {T}: For one spell this turn, you may spend mana as though it were mana of any color to pay that spell's mana cost.",
+      "{4}, {T}: For one creature spell this turn, you may spend mana as though it were mana of any type to pay that spell's mana cost."
+    ]
+  }
+]

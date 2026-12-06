@@ -1,0 +1,485 @@
+[
+  {
+    "id": "rep.edhj320.draw.revealThenOthersMayPayLife.graveyardElseDraw",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 614.6",
+      "CR 121.1",
+      "CR 701.20a",
+      "CR 118.3",
+      "CR 119.4",
+      "CR 400.3"
+    ],
+    "pattern": "if a player would draw a card , they reveal it instead . then any other player may pay {n:Qty} life . if a player does , put that card into its owner 's graveyard . otherwise , that player draws a card",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "draw",
+            "player": "any"
+          },
+          "body": {
+            "b": "instead",
+            "do": [
+              {
+                "op": "reveal",
+                "who": {
+                  "ref": "event",
+                  "role": "player"
+                },
+                "what": {
+                  "ref": "topCards",
+                  "player": {
+                    "ref": "event",
+                    "role": "player"
+                  },
+                  "count": 1
+                },
+                "as": "edhj320Seen"
+              },
+              {
+                "op": "pay",
+                "who": {
+                  "ref": "each",
+                  "who": "otherPlayer",
+                  "than": {
+                    "ref": "event",
+                    "role": "player"
+                  }
+                },
+                "cost": {
+                  "other": [
+                    {
+                      "kind": "payLife",
+                      "amount": "$n"
+                    }
+                  ]
+                },
+                "then": [
+                  {
+                    "op": "move",
+                    "what": {
+                      "ref": "each",
+                      "filter": {
+                        "is": {
+                          "ref": "bound",
+                          "name": "edhj320Seen"
+                        },
+                        "zone": "library"
+                      }
+                    },
+                    "to": {
+                      "zone": "graveyard"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "op": "draw",
+                    "who": {
+                      "ref": "event",
+                      "role": "player"
+                    },
+                    "count": 1
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "would",
+      "instead",
+      "they",
+      "then",
+      "any",
+      "other",
+      "may",
+      "otherwise"
+    ],
+    "examples": [
+      {
+        "text": "If a player would draw a card, they reveal it instead. Then any other player may pay 2 life. If a player does, put that card into its owner's graveyard. Otherwise, that player draws a card."
+      },
+      {
+        "text": "Players play with their hands revealed.\nIf a player would draw a card, they reveal it instead. Then any other player may pay 3 life. If a player does, put that card into its owner's graveyard. Otherwise, that player draws a card."
+      }
+    ],
+    "counterExamples": [
+      "If a player would draw a card, they reveal it instead. Then any player may pay 2 life. If a player does, put that card into its owner's graveyard. Otherwise, that player draws a card.",
+      "If you would draw a card, you reveal it instead. Then any other player may pay 2 life. If a player does, put that card into its owner's graveyard. Otherwise, you draw a card.",
+      "If a player would draw a card, they reveal it instead. Then any other player may pay 2 life. If a player does, put that card into its owner's graveyard."
+    ]
+  },
+  {
+    "id": "rep.edhj320.draw.exilesTopOfAnOpponentLibraryFaceDown",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 614.6",
+      "CR 121.1",
+      "CR 406.3",
+      "CR 608.2d"
+    ],
+    "pattern": "if a player would draw a card , that player exiles the top card of one of their opponents' libraries face down instead",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "draw",
+            "player": "any"
+          },
+          "body": {
+            "b": "instead",
+            "do": [
+              {
+                "op": "chooseValue",
+                "who": {
+                  "ref": "event",
+                  "role": "player"
+                },
+                "what": "opponent",
+                "as": "edhj320Opp"
+              },
+              {
+                "op": "move",
+                "what": {
+                  "ref": "topCards",
+                  "player": {
+                    "ref": "bound",
+                    "name": "edhj320Opp"
+                  },
+                  "count": 1
+                },
+                "to": {
+                  "zone": "exile",
+                  "faceDown": true
+                },
+                "by": {
+                  "ref": "event",
+                  "role": "player"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "would",
+      "instead",
+      "face down",
+      "one of"
+    ],
+    "examples": [
+      {
+        "text": "If a player would draw a card, that player exiles the top card of one of their opponents' libraries face down instead."
+      },
+      {
+        "text": "Flash\nIf a player would draw a card, that player exiles the top card of one of their opponents' libraries face down instead."
+      }
+    ],
+    "counterExamples": [
+      "If a player would draw a card, that player exiles the top card of one of their opponents' libraries instead.",
+      "If you would draw a card, you exile the top card of one of your opponents' libraries face down instead.",
+      "If a player would draw a card, that player exiles the top card of their library face down instead."
+    ]
+  },
+  {
+    "id": "sta.edhj320.eachPlayer.lookAndPlayFromAmongTheyExiled",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 607.2a",
+      "CR 601.3",
+      "CR 305.1",
+      "CR 400.7",
+      "CR 406.3"
+    ],
+    "pattern": "each player may look at cards they exiled with ~ , and they may play lands and cast spells from among those cards",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "each",
+            "who": "player"
+          },
+          "action": "lookAt",
+          "of": {
+            "is": {
+              "ref": "linked",
+              "link": "exiled"
+            }
+          },
+          "ownOnly": true
+        },
+        {
+          "s": "permit",
+          "who": {
+            "ref": "each",
+            "who": "player"
+          },
+          "action": "play",
+          "of": {
+            "is": {
+              "ref": "linked",
+              "link": "exiled"
+            }
+          },
+          "ownOnly": true
+        }
+      ]
+    },
+    "consumes": [
+      "each",
+      "may",
+      "look",
+      "play",
+      "among"
+    ],
+    "examples": [
+      {
+        "text": "If a player would draw a card, that player exiles the top card of one of their opponents' libraries face down instead.\nEach player may look at cards they exiled with ~, and they may play lands and cast spells from among those cards."
+      },
+      {
+        "text": "Whenever a creature dies, each player exiles the top card of their library face down.\nEach player may look at cards they exiled with ~, and they may play lands and cast spells from among those cards."
+      }
+    ],
+    "counterExamples": [
+      "You may look at cards you exiled with ~, and you may play lands and cast spells from among those cards.",
+      "Each player may look at cards they exiled with ~.",
+      "Each player may look at cards they exiled with ~, and they may play lands from among those cards."
+    ]
+  },
+  {
+    "id": "eff.edhj320.whenIt.putIntoAGraveyard.thisTurn",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 603.7",
+      "CR 603.7c",
+      "CR 700.4",
+      "CR 400.7"
+    ],
+    "pattern": "when ( {o:Obj} is | {o:ItIs} ) put into a graveyard this turn , {x:Effects}",
+    "build": {
+      "op": "delay",
+      "when": {
+        "at": "event",
+        "event": {
+          "ev": "zoneChange",
+          "subject": {
+            "is": "$o"
+          },
+          "from": "battlefield",
+          "to": "graveyard"
+        }
+      },
+      "do": "$x",
+      "duration": {
+        "d": "endOfTurn"
+      }
+    },
+    "consumes": [
+      "when",
+      "this turn"
+    ],
+    "examples": [
+      {
+        "text": "Target creature gains deathtouch until end of turn. When that creature is put into a graveyard this turn, return that card to the battlefield under its owner's control."
+      },
+      {
+        "text": "Target artifact gains indestructible until end of turn. When that artifact is put into a graveyard this turn, you draw a card."
+      }
+    ],
+    "counterExamples": [
+      "Target creature gains deathtouch until end of turn. When that creature is put into a graveyard, return that card to the battlefield under its owner's control.",
+      "Target creature gains deathtouch until end of turn. When that creature is put into your graveyard this turn, return that card to your hand."
+    ]
+  },
+  {
+    "id": "rep.edhj320.youGetPoison.instead.onePoison.cantGetMoreThisTurn",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 614.6",
+      "CR 122.1f",
+      "CR 614.17",
+      "CR 101.2"
+    ],
+    "pattern": "if you would get one or more poison counters , instead you get one poison counter and you can't get additional poison counters this turn",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "counters",
+            "change": "put",
+            "kind": "poison",
+            "on": {
+              "player": "you"
+            }
+          },
+          "body": {
+            "b": "instead",
+            "do": [
+              {
+                "op": "putCounters",
+                "on": {
+                  "ref": "you"
+                },
+                "kind": "poison",
+                "count": 1
+              },
+              {
+                "op": "effect",
+                "duration": {
+                  "d": "endOfTurn"
+                },
+                "effects": [
+                  {
+                    "s": "restrict",
+                    "subject": {
+                      "ref": "you"
+                    },
+                    "mode": "cant",
+                    "action": "haveCountersPut",
+                    "counter": "poison"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "would",
+      "instead",
+      "can't",
+      "this turn",
+      "additional",
+      "one or more"
+    ],
+    "examples": [
+      {
+        "text": "If you would get one or more poison counters, instead you get one poison counter and you can't get additional poison counters this turn."
+      },
+      {
+        "text": "Flash\nIf you would get one or more poison counters, instead you get one poison counter and you can't get additional poison counters this turn."
+      }
+    ],
+    "counterExamples": [
+      "If you would get one or more poison counters, instead you get one poison counter.",
+      "If an opponent would get one or more poison counters, instead they get one poison counter and they can't get additional poison counters this turn.",
+      "If you would get one or more poison counters, instead you get two poison counters and you can't get additional poison counters this turn."
+    ]
+  },
+  {
+    "id": "sta.edhj320.play.exile.ownedWithCounters.landsAndNoncreature.anyColor",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 601.3",
+      "CR 305.1",
+      "CR 609.4b",
+      "CR 107.4c",
+      "CR 122.1",
+      "CR 406.3"
+    ],
+    "pattern": "you may play lands and cast noncreature spells from among cards you exiled that have {k:CounterKind} counters on them , and you may spend mana as though it were mana of any color to cast those spells",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "play",
+          "from": "exile",
+          "of": {
+            "owner": "you",
+            "counters": {
+              "kind": "$k"
+            },
+            "isCard": true,
+            "types": [
+              "Land"
+            ]
+          }
+        },
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "cast",
+          "from": "exile",
+          "of": {
+            "owner": "you",
+            "counters": {
+              "kind": "$k"
+            },
+            "isCard": true,
+            "notTypes": [
+              "Creature"
+            ]
+          },
+          "anyManaColor": true
+        }
+      ]
+    },
+    "consumes": [
+      "you",
+      "may",
+      "play",
+      "cast",
+      "among",
+      "exiled",
+      "have",
+      "and",
+      "as though",
+      "were",
+      "any color",
+      "spend",
+      "those"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, exile the top card of your library with a fetch counter on it.\nYou may play lands and cast noncreature spells from among cards you exiled that have fetch counters on them, and you may spend mana as though it were mana of any color to cast those spells."
+      },
+      {
+        "text": "Flying\nYou may play lands and cast noncreature spells from among cards you exiled that have fetch counters on them, and you may spend mana as though it were mana of any color to cast those spells."
+      }
+    ],
+    "counterExamples": [
+      "You may play lands and cast noncreature spells from among cards you exiled that have fetch counters on them.",
+      "You may play lands and cast spells from among cards you exiled that have fetch counters on them, and you may spend mana as though it were mana of any color to cast those spells.",
+      "You may play lands and cast noncreature spells from among cards you exiled that have fetch counters on them, and you may spend mana as though it were mana of any type to cast those spells."
+    ]
+  }
+]

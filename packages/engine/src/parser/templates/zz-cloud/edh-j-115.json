@@ -1,0 +1,153 @@
+[
+  {
+    "id": "rep.edhj115.enters.chooseCreature",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.12a",
+      "CR 607.2d",
+      "CR 400.7"
+    ],
+    "pattern": "as ~ enters , choose a {f:Filter}",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "chooseObject": {
+              "filter": "$f"
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "as",
+      "choose"
+    ],
+    "examples": [
+      {
+        "text": "As ~ enters, choose a Wizard.\nEnchanted creature is a copy of the chosen creature. Enchanted creature has flying."
+      },
+      {
+        "text": "As ~ enters, choose a legendary creature.\nSacrifice ~: The chosen creature gains hexproof until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "As ~ enters, choose a Wizard you control.\nSacrifice ~: The chosen creature gains hexproof until end of turn.",
+      "As ~ enters, choose a creature type. Sacrifice ~: Creatures of the chosen type gain hexproof until end of turn.",
+      "When ~ enters, choose a Wizard.\nSacrifice ~: The chosen creature gains hexproof until end of turn."
+    ],
+    "note": "edh-j-115 (Metamorphic Alteration, Aura): \"As ~ enters, choose a <filter>.\" (any controller, on the battlefield): one creature on the battlefield as the Aura enters (a creature entering with it is not there yet, ruling 2018-07-13), kept under the link `chosen` for the face's \"the chosen creature\" (parser/parse.ts#linkChosenObject). Stable on one golden card plus template tests (design 6.9 deviation, owner's)."
+  },
+  {
+    "id": "sta.edhj115.enchanted.copyOfChosen",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 707.2",
+      "CR 707.2c",
+      "CR 613.2a",
+      "CR 303.4f",
+      "CR 607.2d"
+    ],
+    "pattern": "{o:Obj} is a copy of the chosen creature",
+    "build": [
+      {
+        "s": "continuous",
+        "affects": "$o",
+        "mods": [
+          {
+            "layer": "1a",
+            "copyOf": {
+              "ref": "linked",
+              "link": "chosen"
+            }
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "chosen",
+      "copy"
+    ],
+    "examples": [
+      {
+        "text": "As ~ enters, choose a Wizard.\nEnchanted creature is a copy of the chosen creature. Enchanted creature has flying."
+      },
+      {
+        "text": "As ~ enters, choose a legendary creature.\nEnchanted creature has haste. Enchanted creature is a copy of the chosen creature."
+      }
+    ],
+    "counterExamples": [
+      "As ~ enters, choose a Wizard.\nEnchanted creature is a copy of the chosen creature until end of turn. Enchanted creature has flying.",
+      "As ~ enters, choose a Wizard.\nEnchanted creature is a copy of the chosen creature, except it has flying. Enchanted creature has haste.",
+      "As ~ enters, choose a Wizard.\nEnchanted creature becomes a copy of the chosen creature. Enchanted creature has flying."
+    ],
+    "note": "edh-j-115 (Metamorphic Alteration): \"Enchanted creature is a copy of the chosen creature.\": a static ability whose copy effect is not live (CR 707.2c, ruling 2018-07-13: the values are locked in as the effect first begins to apply). The static record itself changes nothing (statics/copy.ts#LAYER_1A); the Aura's enters body (`chooseObject.copyEnchanted`, effects/perform-events.ts#applyEnterFacts) begins the stored copy effect on the enchanted creature as the Aura becomes attached. Only with `affects` the attached object and the one `chooseObject` of the face: any other static copy effect is not automated (model/cap-walk.ts). Stable on one golden card plus template tests (design 6.9 deviation, owner's)."
+  },
+  {
+    "id": "eff.edhj115.return.bf.asAura.keepsOthers",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 303.4f",
+      "CR 303.4g",
+      "CR 614.1c",
+      "CR 613.1d",
+      "CR 613.1f",
+      "CR 110.2",
+      "CR 400.7"
+    ],
+    "pattern": "return {o:Obj} to the battlefield . it's an aura enchantment with enchant {f:Filter} and {a:Abilities}",
+    "build": {
+      "op": "move",
+      "what": "$o",
+      "to": {
+        "zone": "battlefield",
+        "controller": {
+          "ref": "you"
+        },
+        "asAura": {
+          "enchant": "$f",
+          "abilities": "$a"
+        }
+      }
+    },
+    "consumes": [
+      "aura",
+      "enchant"
+    ],
+    "examples": [
+      {
+        "text": "When ~ dies, if it was a creature, return it to the battlefield. It's an Aura enchantment with enchant Swamp you control and \"Enchanted Swamp has '{T}: Add {B}{B}.'\""
+      },
+      {
+        "text": "When ~ dies, return it to the battlefield. It's an Aura enchantment with enchant creature you control and \"Enchanted creature gets +2/+2.\""
+      }
+    ],
+    "counterExamples": [
+      "When ~ dies, return it to the battlefield. It's an Aura enchantment with enchant creature you control and \"Enchanted creature gets +2/+2.\" ~ loses all other abilities.",
+      "When ~ dies, return it to its owner's hand. It's an Aura enchantment with enchant creature you control and \"Enchanted creature gets +2/+2.\"",
+      "When ~ dies, return it to the battlefield. It's an Equipment artifact with equip {2} and \"Equipped creature gets +2/+2.\""
+    ],
+    "note": "edh-j-115 (Old-Growth Troll): the same return as eff.edhn140.return.bf.asAura.losesOthers without the loss of its other abilities: it keeps its abilities (and loses its creature type, CR 613.1d: the Aura enchantment types are set), `asAura` without `losesOthers`. Stable on one golden card plus template tests (design 6.9 deviation, owner's)."
+  }
+]

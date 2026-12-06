@@ -1,0 +1,223 @@
+[
+  {
+    "id": "trg.edhe54.opponentEffectDiscardsCard",
+    "kind": "trigger",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.9a",
+      "CR 603.2",
+      "CR 109.5"
+    ],
+    "pattern": "whenever a spell or ability an opponent controls causes you to discard a card",
+    "build": {
+      "on": [
+        {
+          "ev": "action",
+          "verb": "discard",
+          "actor": "you",
+          "by": "opponent"
+        }
+      ]
+    },
+    "needs": [
+      "feature:ev.action.discard.by"
+    ],
+    "consumes": [
+      "whenever"
+    ],
+    "examples": [
+      {
+        "text": "Whenever a spell or ability an opponent controls causes you to discard a card, draw two cards."
+      },
+      {
+        "text": "Whenever a spell or ability an opponent controls causes you to discard a card, you gain 4 life and each opponent loses 1 life."
+      }
+    ],
+    "counterExamples": [
+      "Whenever a spell or ability you control causes you to discard a card, draw two cards.",
+      "Whenever you discard a card, draw two cards.",
+      "Whenever a spell an opponent controls causes you to discard a card, draw two cards."
+    ]
+  },
+  {
+    "id": "eff.edhe54.balance.permanents",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2e",
+      "CR 701.21a",
+      "CR 101.4"
+    ],
+    "pattern": "each player chooses a number of permanents they control equal to the number of permanents controlled by the player who controls the fewest , then sacrifices the rest",
+    "build": {
+      "op": "balance",
+      "parts": [
+        "permanents"
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "fewest",
+      "rest",
+      "then",
+      "chooses"
+    ],
+    "examples": [
+      {
+        "text": "Each player chooses a number of permanents they control equal to the number of permanents controlled by the player who controls the fewest, then sacrifices the rest."
+      },
+      {
+        "text": "You gain 1 life. Each player chooses a number of permanents they control equal to the number of permanents controlled by the player who controls the fewest, then sacrifices the rest."
+      }
+    ],
+    "counterExamples": [
+      "Each player chooses a number of permanents they control equal to the number of permanents controlled by the player who controls the most, then sacrifices the rest.",
+      "Each player chooses a number of permanents they control equal to the number of permanents controlled by the player who controls the fewest, then exiles the rest.",
+      "Each player chooses a number of artifacts they control equal to the number of artifacts controlled by the player who controls the fewest, then sacrifices the rest."
+    ]
+  },
+  {
+    "id": "rid.edhe54.balance.permanentsThenCards",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2e",
+      "CR 701.21a",
+      "CR 701.9a"
+    ],
+    "pattern": "each player discards cards the same way",
+    "build": {
+      "$patchPrevious": {
+        "parts": [
+          "permanents",
+          "cards"
+        ]
+      }
+    },
+    "attachTo": "balance",
+    "consumes": [
+      "same",
+      "each"
+    ],
+    "priority": 1,
+    "examples": [
+      {
+        "text": "Draw a card. Each player chooses a number of permanents they control equal to the number of permanents controlled by the player who controls the fewest, then sacrifices the rest. Each player discards cards the same way."
+      },
+      {
+        "text": "You gain 1 life. Each player chooses a number of permanents they control equal to the number of permanents controlled by the player who controls the fewest, then sacrifices the rest. Each player discards cards the same way."
+      }
+    ],
+    "counterExamples": [
+      "Each player chooses a number of permanents they control equal to the number of permanents controlled by the player who controls the fewest, then sacrifices the rest. Each player discards cards the same way next turn.",
+      "Each player chooses a number of permanents they control equal to the number of permanents controlled by the player who controls the fewest, then sacrifices the rest. Each player draws cards the same way."
+    ]
+  },
+  {
+    "id": "eff.edhe54.player.losesLifeAndDiscardsEqualToNumber",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 119.3",
+      "CR 701.9a",
+      "CR 608.2h"
+    ],
+    "pattern": "{p:Player} lose[s] life and discard[s] cards equal to the number of {o:Objs}",
+    "build": [
+      {
+        "op": "loseLife",
+        "who": "$p",
+        "amount": {
+          "q": "count",
+          "of": "$o"
+        }
+      },
+      {
+        "op": "discard",
+        "who": "$p",
+        "count": {
+          "q": "count",
+          "of": "$o"
+        }
+      }
+    ],
+    "subject": "player",
+    "consumes": [
+      "equal"
+    ],
+    "examples": [
+      {
+        "text": "Each player loses life and discards cards equal to the number of creatures they control."
+      },
+      {
+        "text": "Target opponent loses life and discards cards equal to the number of lands you control."
+      }
+    ],
+    "counterExamples": [
+      "Each player loses life and discards cards equal to the number of creatures they control at random.",
+      "Each player loses life and draws cards equal to the number of creatures they control.",
+      "Each player loses life and discards cards equal to their life total."
+    ]
+  },
+  {
+    "id": "eff.edhe54.eachPlayer.keepLandOfEachBasicType",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 101.4",
+      "CR 205.3i",
+      "CR 305.6",
+      "CR 608.2d",
+      "CR 608.2e",
+      "CR 701.21a"
+    ],
+    "pattern": "each player chooses from the lands they control a land of each basic land type , then sacrifices the rest",
+    "build": {
+      "op": "sacrificeChoice",
+      "who": {
+        "ref": "each",
+        "who": "player"
+      },
+      "filter": {
+        "types": [
+          "Land"
+        ]
+      },
+      "count": 1,
+      "mode": "keepEachType",
+      "keepTypes": [
+        "Plains",
+        "Island",
+        "Swamp",
+        "Mountain",
+        "Forest"
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "rest",
+      "then",
+      "chooses"
+    ],
+    "examples": [
+      {
+        "text": "Draw a card. Each player chooses from the lands they control a land of each basic land type, then sacrifices the rest."
+      },
+      {
+        "text": "You gain 2 life. Each player chooses from the lands they control a land of each basic land type, then sacrifices the rest."
+      }
+    ],
+    "counterExamples": [
+      "Each player chooses from the lands they control a land of each basic land type, then discards the rest.",
+      "Each opponent chooses from the lands they control a land of each basic land type, then sacrifices the rest.",
+      "Each player chooses from the creatures they control a creature of each basic land type, then sacrifices the rest."
+    ]
+  }
+]

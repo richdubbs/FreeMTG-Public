@@ -1,0 +1,108 @@
+// Invisible Woman — The Fantastic Four Upgraded
+// Format: Commander
+// Cover: Invisible Woman
+// Notes: Cast efficient noncreature spells to trigger Invisible Woman and an army of token makers, creating a wide board of Walls, Monks, and Soldiers. Attack and pay her multicolor ability to grant target creature unblockable and power equal to your creature count, closing out games with lethal burst damage.
+
+Commander
+1 Invisible Woman
+
+Main
+1 Third Path Iconoclast
+1 Monastery Mentor
+1 Young Pyromancer
+1 Saheeli, Sublime Artificer
+1 Namor, Atlantean King
+1 Murmuring Mystic
+1 Kykar, Wind's Fury
+1 Council of Reeds
+1 Shark Typhoon
+1 Human Torch
+1 Mister Fantastic, Reed Richards
+1 Valeria Richards, Precocious
+1 The Thing
+1 Alicia Masters, Skilled Sculptor
+1 Annie Joins Up
+1 Duelist's Heritage
+1 Halo Fountain
+1 Neyali, Suns' Vanguard
+1 Finneas, Ace Archer
+1 Caretaker's Talent
+1 Welcoming Vampire
+1 Enduring Innocence
+1 Tocasia's Welcome
+1 Bennie Bracks, Zoologist
+1 Whirlwind of Thought
+1 Skullclamp
+1 Expressive Iteration
+1 Preordain
+1 Ponder
+1 Brainstorm
+1 Sol Ring
+1 Arcane Signet
+1 Fellwar Stone
+1 Talisman of Progress
+1 Talisman of Conviction
+1 Bloom Tender
+1 Faeburrow Elder
+1 Birds of Paradise
+1 Delighted Halfling
+1 Nature's Lore
+1 Three Visits
+1 Farseek
+1 Swords to Plowshares
+1 Path to Exile
+1 Stroke of Midnight
+1 Get Lost
+1 Beast Within
+1 Wear // Tear
+1 Counterspell
+1 Dovin's Veto
+1 Swan Song
+1 An Offer You Can't Refuse
+1 Heroic Intervention
+1 Dawn's Truce
+1 Clever Concealment
+1 Invisible Force Field
+1 Boros Charm
+1 Lightning Greaves
+1 Blasphemous Act
+1 Supreme Verdict
+1 Akroma's Will
+1 Taunt from the Rampart
+1 Sink into Stupor // Soporific Springs
+1 Witch Enchanter // Witch-Blessed Meadow
+1 Bala Ged Recovery // Bala Ged Sanctuary
+1 Razorgrass Ambush // Razorgrass Field
+1 Command Tower
+1 Exotic Orchard
+1 Mana Confluence
+1 City of Brass
+1 Reflecting Pool
+1 Plaza of Heroes
+1 Baxter Building
+1 Boseiju, Who Endures
+1 Otawara, Soaring City
+1 Hallowed Fountain
+1 Stomping Ground
+1 Temple Garden
+1 Steam Vents
+1 Sacred Foundry
+1 Breeding Pool
+1 Sea of Clouds
+1 Spire Garden
+1 Bountiful Promenade
+1 Training Center
+1 Spectator Seating
+1 Rejuvenating Springs
+1 Flooded Strand
+1 Wooded Foothills
+1 Windswept Heath
+1 Scalding Tarn
+1 Arid Mesa
+1 Spara's Headquarters
+1 Jetmir's Garden
+1 Ketria Triome
+1 Raugrin Triome
+1 Plains
+1 Island
+1 Forest

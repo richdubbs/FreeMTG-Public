@@ -1,0 +1,105 @@
+[
+  {
+    "id": "eff.edhe154.linked.chooseRandom.usedToCraft",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 702.167c",
+      "CR 607.2a",
+      "CR 608.2d",
+      "CR 700.1"
+    ],
+    "pattern": "choose an exiled card used to craft ~ at random",
+    "build": {
+      "op": "chooseObjects",
+      "who": {
+        "ref": "you"
+      },
+      "from": {
+        "ref": "linked",
+        "link": "craft"
+      },
+      "min": 1,
+      "max": 1,
+      "random": true,
+      "as": "chosen"
+    },
+    "consumes": [
+      "random"
+    ],
+    "examples": [
+      {
+        "text": "{2}, {T}: Choose an exiled card used to craft ~ at random. You may cast that card without paying its mana cost."
+      },
+      {
+        "text": "At the beginning of your upkeep, choose an exiled card used to craft ~ at random. You may cast that card without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "{1}{R}, {T}: Choose an exiled card used to craft ~. You may cast that card without paying its mana cost.",
+      "{1}{R}, {T}: Choose an exiled card used to craft ~ at random. You may cast those cards without paying their mana costs.",
+      "{1}{R}, {T}: Choose two exiled cards used to craft ~ at random. You may cast those cards without paying their mana costs.",
+      "{1}{R}, {T}: Choose a card exiled with ~ at random. You may cast that card without paying its mana cost."
+    ]
+  },
+  {
+    "id": "eff.edhe154.redirect.nextCombat.obj.toYou",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.9",
+      "CR 615.7",
+      "CR 510.2",
+      "CR 611.2a"
+    ],
+    "pattern": "the next time {o:Obj} would deal combat damage {d:Dur} , it deals that damage to you instead",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "combat": true,
+            "source": {
+              "is": "$o"
+            }
+          },
+          "body": {
+            "b": "redirect",
+            "to": {
+              "ref": "you"
+            }
+          },
+          "shield": {
+            "uses": 1
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "would",
+      "next",
+      "instead"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks or blocks, flip a coin. If you win the flip, the next time it would deal combat damage this turn, it deals that damage to you instead."
+      },
+      {
+        "text": "Whenever ~ attacks or blocks, the next time it would deal combat damage this turn, it deals that damage to you instead."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks or blocks, the next time it would deal combat damage, it deals that damage to you instead.",
+      "Whenever ~ attacks or blocks, the next time it would deal damage this turn, it deals that damage to you instead.",
+      "Whenever ~ attacks or blocks, the next time it would deal combat damage to an opponent this turn, it deals that damage to you instead.",
+      "Whenever ~ attacks or blocks, the next time it would deal combat damage this turn, it deals that damage to target creature instead."
+    ]
+  }
+]

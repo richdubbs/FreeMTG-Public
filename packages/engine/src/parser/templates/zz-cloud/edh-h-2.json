@@ -1,0 +1,506 @@
+[
+ {
+  "id": "eff.edhh2.dig.rest.exile",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "subject": "none",
+  "cr": [
+   "CR 608.2c",
+   "CR 406.1"
+  ],
+  "pattern": "exile {r:Rest}",
+  "build": [
+   {
+    "op": "move",
+    "what": "$r",
+    "to": {
+     "zone": "exile"
+    }
+   }
+  ],
+  "examples": [
+   {
+    "text": "Choose a creature card name. Reveal the top four cards of your library and put all of them with that name into your hand. Exile the rest."
+   },
+   {
+    "text": "Look at the top six cards of your library. You may reveal a creature card from among them and put it into your hand. Exile the rest."
+   }
+  ],
+  "counterExamples": [
+   "Exile the rest.",
+   "Look at the top six cards of your library. You may reveal a creature card from among them and put it into your hand. Exile the rest face down."
+  ]
+ },
+ {
+  "id": "eff.edhh2.thatPlayer.puts.obj.theirLibrary.thirdFromTop",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "subject": "none",
+  "cr": [
+   "CR 401.4",
+   "CR 608.2c",
+   "CR 400.3"
+  ],
+  "pattern": "that player puts {o:Obj} into their library third from the top",
+  "build": [
+   {
+    "op": "move",
+    "what": "$o",
+    "to": {
+     "zone": "library",
+     "position": {
+      "nth": 3
+     }
+    }
+   }
+  ],
+  "examples": [
+   {
+    "text": "Target player reveals their hand. You choose a creature card from it. That player puts that card into their library third from the top."
+   },
+   {
+    "text": "Target opponent reveals their hand. You choose a nonland card from it. That player puts that card into their library third from the top."
+   }
+  ],
+  "counterExamples": [
+   "Target player reveals their hand. You choose a creature card from it. That player puts that card into their library second from the top.",
+   "Target player reveals their hand. You choose a creature card from it. That player puts that card into their graveyard third from the top."
+  ]
+ },
+ {
+  "id": "trg.edhh2.nOrMoreCreaturesYourOpponentsControl.attack",
+  "kind": "trigger",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 603.2",
+   "CR 603.2c",
+   "CR 508.1",
+   "CR 508.3a"
+  ],
+  "pattern": "whenever {n:Qty} or more creatures your opponents control attack",
+  "build": {
+   "on": [
+    {
+     "ev": "attacks",
+     "attacker": {
+      "types": [
+       "Creature"
+      ],
+      "controller": "opponent"
+     },
+     "count": {
+      "op": ">=",
+      "value": "$n"
+     }
+    }
+   ],
+   "batch": true
+  },
+  "consumes": [
+   "whenever",
+   "or more"
+  ],
+  "examples": [
+   {
+    "text": "Whenever three or more creatures your opponents control attack, you gain 1 life."
+   },
+   {
+    "text": "Whenever four or more creatures your opponents control attack, draw a card."
+   }
+  ],
+  "counterExamples": [
+   "Whenever three or fewer creatures your opponents control attack, you gain 1 life.",
+   "Whenever three or more creatures your opponents control attack you, you gain 1 life.",
+   "Whenever three or more creatures your opponents control block, you gain 1 life."
+  ]
+ },
+ {
+  "id": "eff.edhh2.you.loseAllBut.life",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "subject": "none",
+  "cr": [
+   "CR 119.3",
+   "CR 607.2d",
+   "CR 107.1b"
+  ],
+  "pattern": "you lose all but {n:Qty} life",
+  "build": [
+   {
+    "op": "loseLife",
+    "who": {
+     "ref": "you"
+    },
+    "amount": {
+     "q": "math",
+     "op": "-",
+     "args": [
+      {
+       "q": "life",
+       "of": {
+        "ref": "you"
+       }
+      },
+      "$n"
+     ]
+    },
+    "link": "lifeLostEntering"
+   }
+  ],
+  "consumes": [
+   "all"
+  ],
+  "needs": [
+   "op:loseLife.link"
+  ],
+  "examples": [
+   {
+    "text": "When this creature enters, you lose all but 2 life."
+   },
+   {
+    "text": "When this creature enters, you lose all but 3 life.\nWhen this creature dies, you gain life equal to the life you lost when it entered."
+   }
+  ],
+  "counterExamples": [
+   "You lose all but 2 life.",
+   "When this creature dies, you lose all but 2 life.",
+   "When this creature enters, each opponent loses all but 2 life."
+  ]
+ },
+ {
+  "id": "eff.edhh2.player.chooses.handCards.putsOnTop.anyOrder",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "subject": "none",
+  "cr": [
+   "CR 401.4",
+   "CR 608.2d",
+   "CR 400.3"
+  ],
+  "pattern": "{p:Player} chooses {n:Qty} cards from their hand and puts them on top of their library in any order",
+  "build": [
+   {
+    "op": "chooseObjects",
+    "who": "$p",
+    "from": {
+     "ref": "each",
+     "filter": {
+      "zone": "hand",
+      "owner": "$p"
+     }
+    },
+    "min": "$n",
+    "max": "$n",
+    "as": "back"
+   },
+   {
+    "op": "move",
+    "what": {
+     "ref": "bound",
+     "name": "back"
+    },
+    "to": {
+     "zone": "library",
+     "position": "top",
+     "order": "chosen",
+     "owner": "$p"
+    }
+   }
+  ],
+  "examples": [
+   {
+    "text": "Target player chooses two cards from their hand and puts them on top of their library in any order."
+   },
+   {
+    "text": "Target opponent chooses four cards from their hand and puts them on top of their library in any order."
+   }
+  ],
+  "counterExamples": [
+   "Target player chooses two cards from their hand and puts them on the bottom of their library in any order.",
+   "Target player chooses two cards from their graveyard and puts them on top of their library in any order.",
+   "Target player chooses two cards from their hand and puts them on top of your library in any order."
+  ]
+ },
+ {
+  "id": "sta.edhh2.group.pump.foreachOther.cantBeBlockedBy",
+  "kind": "static",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 604.1",
+   "CR 611.3a",
+   "CR 613.4c",
+   "CR 109.4",
+   "CR 509.1b"
+  ],
+  "pattern": "{o:Objs} get {pt:PT} for each other {g:Filter} and can't be blocked by {f:Filter}",
+  "build": {
+   "kind": "static",
+   "effects": [
+    {
+     "s": "continuous",
+     "affects": "$o",
+     "mods": [
+      {
+       "layer": "7c",
+       "power": {
+        "q": "math",
+        "op": "*",
+        "args": [
+         "$pt.p",
+         {
+          "q": "count",
+          "of": {
+           "ref": "each",
+           "filter": {
+            "anyOf": [
+             "$g"
+            ],
+            "not": {
+             "is": {
+              "ref": "subject"
+             }
+            }
+           }
+          }
+         }
+        ]
+       },
+       "toughness": {
+        "q": "math",
+        "op": "*",
+        "args": [
+         "$pt.t",
+         {
+          "q": "count",
+          "of": {
+           "ref": "each",
+           "filter": {
+            "anyOf": [
+             "$g"
+            ],
+            "not": {
+             "is": {
+              "ref": "subject"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "s": "restrict",
+     "subject": "$o",
+     "mode": "cant",
+     "action": "beBlockedBy",
+     "other": "$f"
+    }
+   ]
+  },
+  "consumes": [
+   "each",
+   "other",
+   "each other",
+   "can't"
+  ],
+  "examples": [
+   {
+    "text": "Elves you control get +1/+1 for each other Elf you control and can't be blocked by monocolored creatures."
+   },
+   {
+    "text": "Goblins you control get +2/+0 for each other Goblin you control and can't be blocked by creatures with flying."
+   }
+  ],
+  "counterExamples": [
+   "Elves you control get +1/+1 for each Elf you control and can't be blocked by monocolored creatures.",
+   "Elves you control get +1/+1 for each other Elf you control until end of turn and can't be blocked by monocolored creatures.",
+   "Elves you control get +1/+1 for each other Elf you control and can block creatures with flying."
+  ]
+ },
+ {
+  "id": "eff.edhh2.damage.eachOpponent.andBattlesTheyProtect",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "subject": "object",
+  "cr": [
+   "CR 120.3",
+   "CR 120.2b",
+   "CR 310.9",
+   "CR 310.12",
+   "CR 102.3"
+  ],
+  "pattern": "{src:Obj} deal[s] {n:Qty} damage to each opponent and each battle they protect",
+  "build": {
+   "op": "damage",
+   "source": "$src",
+   "to": {
+    "ref": "each",
+    "who": "opponent"
+   },
+   "amount": "$n",
+   "also": [
+    {
+     "to": {
+      "ref": "each",
+      "filter": {
+       "types": [
+        "Battle"
+       ],
+       "protector": "opponent"
+      }
+     },
+     "amount": "$n"
+    }
+   ]
+  },
+  "consumes": [
+   "each"
+  ],
+  "examples": [
+   {
+    "text": "When ~ enters, it deals 3 damage to each opponent and each battle they protect."
+   },
+   {
+    "text": "Whenever you cast a spell, ~ deals 2 damage to each opponent and each battle they protect."
+   }
+  ],
+  "counterExamples": [
+   "When ~ enters, it deals 1 damage to each opponent and each battle you protect.",
+   "When ~ enters, it deals 1 damage to each player and each battle they protect.",
+   "When ~ enters, it deals 1 damage to target opponent and each battle they protect."
+  ]
+ },
+ {
+  "id": "eff.edhh2.selfOwner.shufflesIt.ifDoes.revealsUntilNamed.putsBf.restGraveyard",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "subject": "none",
+  "cr": [
+   "CR 701.24a",
+   "CR 701.20a",
+   "CR 608.2c",
+   "CR 400.7",
+   "CR 201.2",
+   "CR 110.2"
+  ],
+  "pattern": "~ 's owner shuffles it into their library . if that player does , they reveal cards from the top of that library until a card named {nm:Name} is revealed . the player puts that card onto the battlefield and all other cards revealed this way into their graveyard",
+  "build": [
+   {
+    "op": "move",
+    "what": {
+     "ref": "self"
+    },
+    "to": {
+     "zone": "library",
+     "owner": {
+      "ref": "ownerOf",
+      "object": {
+       "ref": "self"
+      }
+     }
+    },
+    "as": "shuffled"
+   },
+   {
+    "op": "shuffle",
+    "who": {
+     "ref": "ownerOf",
+     "object": {
+      "ref": "self"
+     }
+    }
+   },
+   {
+    "op": "if",
+    "cond": {
+     "cond": "did",
+     "step": "shuffled",
+     "which": {}
+    },
+    "then": [
+     {
+      "op": "revealUntil",
+      "who": {
+       "ref": "ownerOf",
+       "object": {
+        "ref": "self"
+       }
+      },
+      "filter": {
+       "name": "$nm"
+      },
+      "as": "hit",
+      "revealed": "revealed"
+     },
+     {
+      "op": "move",
+      "what": {
+       "ref": "bound",
+       "name": "hit"
+      },
+      "to": {
+       "zone": "battlefield",
+       "controller": "owner"
+      }
+     },
+     {
+      "op": "move",
+      "what": {
+       "ref": "each",
+       "filter": {
+        "is": {
+         "ref": "bound",
+         "name": "revealed"
+        },
+        "not": {
+         "is": {
+          "ref": "bound",
+          "name": "hit"
+         }
+        },
+        "zone": "library"
+       }
+      },
+      "to": {
+       "zone": "graveyard"
+      }
+     }
+    ]
+   }
+  ],
+  "consumes": [
+   "if",
+   "does",
+   "until",
+   "all",
+   "other",
+   "this way",
+   "it",
+   "that"
+  ],
+  "priority": 2,
+  "examples": [
+   {
+    "text": "{2}: This creature's owner shuffles it into their library. If that player does, they reveal cards from the top of that library until a card named Grizzly Bears is revealed. The player puts that card onto the battlefield and all other cards revealed this way into their graveyard."
+   },
+   {
+    "text": "{T}: This creature's owner shuffles it into their library. If that player does, they reveal cards from the top of that library until a card named Hill Giant is revealed. The player puts that card onto the battlefield and all other cards revealed this way into their graveyard."
+   }
+  ],
+  "counterExamples": [
+   "{2}: This creature's owner shuffles it into their library. If that player does, they reveal cards from the top of that library until a card named Grizzly Bears is revealed. The player puts that card into their hand and all other cards revealed this way into their graveyard.",
+   "{2}: This creature's owner shuffles it into their library. If that player does, they reveal cards from the top of that library until a card named Grizzly Bears is revealed. The player puts that card onto the battlefield and all other cards revealed this way on the bottom of their library."
+  ]
+ }
+]

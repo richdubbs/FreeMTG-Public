@@ -1,0 +1,112 @@
+[
+  {
+    "id": "eff.edhk1007.unless.you.cost.andHave.draw",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 118.12",
+      "CR 118.12a",
+      "CR 118.3",
+      "CR 121.1",
+      "CR 608.2c"
+    ],
+    "pattern": "{e:Effects} unless you {c:Cost} [,] and have {p:Player} draw {n:Qty} cards",
+    "build": {
+      "op": "pay",
+      "who": {
+        "ref": "you"
+      },
+      "cost": "$c",
+      "then": [
+        {
+          "op": "draw",
+          "who": "$p",
+          "count": "$n"
+        }
+      ],
+      "else": "$e"
+    },
+    "subject": "none",
+    "consumes": [
+      "unless"
+    ],
+    "examples": [
+      {
+        "text": "When this creature enters, sacrifice it unless you sacrifice two creatures, discard a card, and have target opponent draw two cards."
+      },
+      {
+        "text": "At the beginning of your upkeep, sacrifice this creature unless you pay 4 life and have target opponent draw three cards."
+      }
+    ],
+    "counterExamples": [
+      "When this creature enters, sacrifice it unless you sacrifice two creatures, discard a card, and have target opponent discard two cards.",
+      "When this creature enters, sacrifice it unless you sacrifice two creatures, discard a card, and have target opponent draw two cards if able.",
+      "When this creature enters, sacrifice it if you sacrifice two creatures, discard a card, and have target opponent draw two cards."
+    ]
+  },
+  {
+    "id": "eff.edhk1007.lookHand.castOneFree",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "priority": 1,
+    "cr": [
+      "CR 402.3",
+      "CR 601.2a",
+      "CR 608.2g",
+      "CR 118.9"
+    ],
+    "pattern": "look at {p:Player} 's hand and you may cast a spell from their hand without paying its mana cost",
+    "build": [
+      {
+        "op": "look",
+        "who": {
+          "ref": "you"
+        },
+        "at": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": "$p"
+          }
+        }
+      },
+      {
+        "op": "cast",
+        "who": {
+          "ref": "you"
+        },
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": "$p"
+          }
+        },
+        "free": true,
+        "optional": true,
+        "select": {
+          "max": 1
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "Look at target opponent's hand and you may cast a spell from their hand without paying its mana cost."
+      },
+      {
+        "text": "At the beginning of your upkeep, look at target player's hand and you may cast a spell from their hand without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "Look at target opponent's hand and you may cast two spells from their hand without paying their mana costs.",
+      "Look at target opponent's hand and you may cast a spell from your hand without paying its mana cost.",
+      "Look at target opponent's hand and you may cast a spell from their graveyard without paying its mana cost."
+    ]
+  }
+]

@@ -1,0 +1,89 @@
+[
+  {
+    "id": "eff.edhj387.put.bf.andAttachGrantorToIt",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "priority": 1,
+    "cr": [
+      "CR 303.4f",
+      "CR 113.6",
+      "CR 608.2c"
+    ],
+    "pattern": "put {o:Obj} onto the battlefield and attach ¤ to it",
+    "build": [
+      {
+        "op": "move",
+        "what": "$o",
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          }
+        }
+      },
+      {
+        "op": "attach",
+        "what": {
+          "ref": "grantor"
+        },
+        "to": "$o"
+      }
+    ],
+    "subject": "none",
+    "consumes": [],
+    "examples": [
+      {
+        "text": "Enchanted creature has haste and \"At the beginning of your upkeep, destroy this creature. Reveal cards from the top of your library until you reveal a creature card. Put that card onto the battlefield and attach ¤ to it, then put all other cards revealed this way on the bottom of your library in a random order.\""
+      },
+      {
+        "text": "Enchanted creature has \"{2}, {T}: Reveal cards from the top of your library until you reveal an artifact card. Put that card onto the battlefield and attach ¤ to it, then put all other cards revealed this way on the bottom of your library in a random order.\""
+      }
+    ],
+    "counterExamples": [
+      "Enchanted creature has haste and \"At the beginning of your upkeep, destroy this creature. Reveal cards from the top of your library until you reveal a creature card. Put that card into your hand and attach ¤ to it, then put all other cards revealed this way on the bottom of your library in a random order.\"",
+      "Enchanted creature has haste and \"At the beginning of your upkeep, destroy this creature. Reveal cards from the top of your library until you reveal a creature card. Put that card onto the battlefield tapped and attach ¤ to it, then put all other cards revealed this way on the bottom of your library in a random order.\""
+    ]
+  },
+  {
+    "id": "eff.edhj387.return.bf.flipped",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 710.4",
+      "CR 110.5c",
+      "CR 400.7",
+      "CR 110.2"
+    ],
+    "pattern": "return {o:Objs} to the battlefield flipped",
+    "build": {
+      "op": "move",
+      "what": "$o",
+      "to": {
+        "zone": "battlefield",
+        "controller": {
+          "ref": "you"
+        },
+        "flipped": true
+      }
+    },
+    "subject": "none",
+    "needs": [
+      "op:move.flipped"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, return it to the battlefield flipped."
+      },
+      {
+        "text": "At the beginning of your upkeep, return target creature card from your graveyard to the battlefield flipped."
+      }
+    ],
+    "counterExamples": [
+      "When ~ dies, return it to the battlefield transformed.",
+      "When ~ dies, return it to the battlefield.",
+      "When ~ dies, return it to your hand flipped."
+    ]
+  }
+]

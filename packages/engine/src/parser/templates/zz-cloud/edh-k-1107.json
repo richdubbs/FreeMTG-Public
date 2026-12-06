@@ -1,0 +1,92 @@
+[
+  {
+    "id": "sta.edhk1107.draftOnly.aether",
+    "kind": "static",
+    "since": 10,
+    "status": "stable",
+    "cr": [
+      "CR 113.6n",
+      "CR 905.1"
+    ],
+    "pattern": "reveal the next card you draft and note its name",
+    "build": {
+      "s": "deckConstruction",
+      "rule": "draftOnly",
+      "text": "reveal the next card you draft and note its name",
+      "link": "draftNames"
+    },
+    "examples": [
+      {
+        "text": "Reveal the next card you draft and note its name."
+      },
+      {
+        "text": "Reveal the next card you draft and note its name.\nFlying"
+      }
+    ],
+    "counterExamples": [
+      "Reveal the next card you draft and note its name twice.",
+      "Flying\nReveal the next card you pass and note its name."
+    ],
+    "consumes": [
+      "next"
+    ]
+  },
+  {
+    "id": "eff.edhk1107.search.handLibrary.draftedName",
+    "kind": "effect",
+    "since": 10,
+    "status": "stable",
+    "cr": [
+      "CR 701.23",
+      "CR 201.2",
+      "CR 607.2d",
+      "CR 113.6n"
+    ],
+    "pattern": "you may search your hand and/or library for a card with a name noted as you drafted cards named ( ~ | {nm:Name} )",
+    "build": [
+      {
+        "op": "may",
+        "who": {
+          "ref": "you"
+        },
+        "do": [
+          {
+            "op": "search",
+            "who": {
+              "ref": "you"
+            },
+            "zone": "hand",
+            "alsoZones": [
+              "library"
+            ],
+            "filter": {
+              "chosen": {
+                "link": "draftNames",
+                "quality": "cardName"
+              }
+            },
+            "max": 1,
+            "as": "search"
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "noted",
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "When this creature enters, you may search your hand and/or library for a card with a name noted as you drafted cards named ~."
+      },
+      {
+        "text": "When this creature dies, you may search your hand and/or library for a card with a name noted as you drafted cards named ~."
+      }
+    ],
+    "counterExamples": [
+      "When this creature enters, you may search your hand and/or library for two cards with a name noted as you drafted cards named ~.",
+      "When this creature enters, you may search your graveyard and/or library for a card with a name noted as you drafted cards named ~."
+    ]
+  }
+]

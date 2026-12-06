@@ -1,0 +1,340 @@
+[
+  {
+    "id": "sta.edhf33.damageToYou.exileThatManyFromGraveyard.cantLose",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 614.6",
+      "CR 120.3",
+      "CR 104.3e",
+      "CR 608.2c",
+      "CR 609.3"
+    ],
+    "pattern": "( if damage would be dealt to you | if you would be dealt damage ) , exile that many cards from your graveyard instead . if you can't , you lose the game",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "recipient": {
+              "player": "you"
+            }
+          },
+          "body": {
+            "b": "instead",
+            "do": [
+              {
+                "op": "if",
+                "cond": {
+                  "cond": "compare",
+                  "left": {
+                    "q": "zoneSize",
+                    "zone": "graveyard",
+                    "of": {
+                      "ref": "you"
+                    }
+                  },
+                  "op": ">=",
+                  "right": {
+                    "q": "eventAmount"
+                  }
+                },
+                "then": [
+                  {
+                    "op": "chooseObjects",
+                    "who": {
+                      "ref": "you"
+                    },
+                    "from": {
+                      "ref": "each",
+                      "filter": {
+                        "zone": "graveyard",
+                        "owner": "you",
+                        "isCard": true
+                      }
+                    },
+                    "min": {
+                      "q": "eventAmount"
+                    },
+                    "max": {
+                      "q": "eventAmount"
+                    },
+                    "as": "exiledChoice"
+                  },
+                  {
+                    "op": "move",
+                    "what": {
+                      "ref": "bound",
+                      "name": "exiledChoice"
+                    },
+                    "to": {
+                      "zone": "exile"
+                    }
+                  }
+                ],
+                "else": [
+                  {
+                    "op": "move",
+                    "what": {
+                      "ref": "each",
+                      "filter": {
+                        "zone": "graveyard",
+                        "owner": "you",
+                        "isCard": true
+                      }
+                    },
+                    "to": {
+                      "zone": "exile"
+                    }
+                  },
+                  {
+                    "op": "loseGame",
+                    "who": {
+                      "ref": "you"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "would",
+      "that many",
+      "instead",
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "If you would be dealt damage, exile that many cards from your graveyard instead. If you can't, you lose the game."
+      },
+      {
+        "text": "Creatures you control get +3/+4.\nIf you would be dealt damage, exile that many cards from your graveyard instead. If you can't, you lose the game."
+      }
+    ],
+    "counterExamples": [
+      "If you would be dealt damage, exile that many cards from your graveyard instead.",
+      "If you would be dealt damage, exile that many cards from your library instead. If you can't, you lose the game.",
+      "If you would be dealt damage, exile that many cards from your graveyard instead. If you can't, you lose 5 life."
+    ]
+  },
+  {
+    "id": "eff.edhf33.controllerSacrificesIt.atEndOfCombat.ifDoes.createsToken",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 603.7a",
+      "CR 603.7c",
+      "CR 701.21a",
+      "CR 608.2c",
+      "CR 111.1",
+      "CR 511.2"
+    ],
+    "pattern": "that creature 's controller sacrifices it at end of combat . if the player does , they create a {t:TokenDesc}",
+    "build": [
+      {
+        "op": "delay",
+        "when": {
+          "at": "endOfCombat"
+        },
+        "do": [
+          {
+            "op": "sacrificeChoice",
+            "who": {
+              "ref": "controllerOf",
+              "object": {
+                "ref": "bound",
+                "name": "",
+                "$anaphor": {
+                  "sort": "object",
+                  "number": "singular",
+                  "text": "that creature",
+                  "head": "creature"
+                }
+              }
+            },
+            "filter": {
+              "is": {
+                "ref": "bound",
+                "name": "",
+                "$anaphor": {
+                  "sort": "object",
+                  "number": "singular",
+                  "text": "that creature",
+                  "head": "creature"
+                }
+              }
+            },
+            "count": 1,
+            "as": "did"
+          },
+          {
+            "op": "if",
+            "cond": {
+              "cond": "did",
+              "step": "did"
+            },
+            "then": [
+              {
+                "op": "createToken",
+                "who": {
+                  "ref": "controllerOf",
+                  "object": {
+                    "ref": "bound",
+                    "name": "",
+                    "$anaphor": {
+                      "sort": "object",
+                      "number": "singular",
+                      "text": "that creature",
+                      "head": "creature"
+                    }
+                  }
+                },
+                "count": 1,
+                "token": "$t"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "priority": 2,
+    "consumes": [
+      "sacrifices",
+      "if",
+      "does"
+    ],
+    "examples": [
+      {
+        "text": "Whenever this creature becomes blocked by a creature, that creature's controller sacrifices it at end of combat. If the player does, they create a 1/1 white Soldier creature token."
+      },
+      {
+        "text": "Whenever this creature blocks a creature, that creature's controller sacrifices it at end of combat. If the player does, they create a 2/2 black Zombie creature token."
+      }
+    ],
+    "counterExamples": [
+      "Whenever this creature becomes blocked by a creature, that creature's controller sacrifices it at end of combat. If the player does, you create a 1/1 white Soldier creature token.",
+      "Whenever this creature becomes blocked by a creature, that creature's controller sacrifices it at end of turn. If the player does, they create a 1/1 white Soldier creature token.",
+      "Whenever this creature becomes blocked by a creature, that creature's owner sacrifices it at end of combat. If the player does, they create a 1/1 white Soldier creature token."
+    ]
+  },
+  {
+    "id": "sta.edhf33.cyclingCard.toYourGraveyard.notCycled.exile",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 702.29a",
+      "CR 702.29e",
+      "CR 400.7"
+    ],
+    "pattern": "if a card ( that has | with ) a cycling ability would be put into your graveyard from anywhere and it wasn't cycled , exile it instead",
+    "build": {
+      "s": "replace",
+      "replaces": {
+        "ev": "zoneChange",
+        "subject": {
+          "isCard": true,
+          "owner": "you",
+          "keyword": [
+            "cycling",
+            "typecycling"
+          ]
+        },
+        "to": "graveyard",
+        "notCycled": true
+      },
+      "body": {
+        "b": "modify",
+        "destination": {
+          "zone": "exile"
+        }
+      }
+    },
+    "consumes": [
+      "if",
+      "would",
+      "and",
+      "it",
+      "wasn't",
+      "instead"
+    ],
+    "examples": [
+      {
+        "text": "If a card with a cycling ability would be put into your graveyard from anywhere and it wasn't cycled, exile it instead."
+      },
+      {
+        "text": "Creatures you control get +3/+4.\nIf a card with a cycling ability would be put into your graveyard from anywhere and it wasn't cycled, exile it instead."
+      }
+    ],
+    "counterExamples": [
+      "If a card with a cycling ability would be put into your graveyard from anywhere and it was cycled, exile it instead.",
+      "If a card with a cycling ability would be put into a graveyard from anywhere and it wasn't cycled, exile it instead.",
+      "If a card with a cycling ability would be put into your graveyard from anywhere and it wasn't cycled, return it to your hand instead."
+    ]
+  },
+  {
+    "id": "sta.edhf33.asLongAs.cond.inYourGraveyard.self.hasAbilities",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 113.6",
+      "CR 604.1",
+      "CR 613.1f",
+      "CR 702.34a",
+      "CR 207.2c"
+    ],
+    "pattern": "as long as {c:Cond} and ~ is in your graveyard , it has {a:Abilities}",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "graveyard"
+      ],
+      "condition": "$c",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "self"
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "add": "$a"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "as long as",
+      "and",
+      "it",
+      "has"
+    ],
+    "examples": [
+      {
+        "text": "As long as you control three or more creatures and ~ is in your graveyard, it has flashback {3}{G}."
+      },
+      {
+        "text": "As long as an opponent has ten or less life and ~ is in your graveyard, it has flashback {1}{B}."
+      }
+    ],
+    "counterExamples": [
+      "As long as you control three or more creatures and ~ is in your hand, it has flashback {3}{G}.",
+      "As long as you control three or more creatures and ~ is in your graveyard, creatures you control have trample.",
+      "As long as you control three or more creatures or ~ is in your graveyard, it has flashback {3}{G}."
+    ]
+  }
+]

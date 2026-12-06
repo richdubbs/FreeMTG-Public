@@ -1,0 +1,4 @@
+# edh-j-384 (Commander EDHREC top 30,000, replacement worker 384): face-down search pile with a draw replacement, top-card contest with an extra turn. After editing: npm run cards -- fixtures
+Parallel Thoughts
+Mangara's Tome
+Timesifter

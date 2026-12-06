@@ -1,0 +1,52 @@
+[
+  {
+    "id": "eff.edhf5.create.forEachTimeRegenerated",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.19a",
+      "CR 111.1",
+      "CR 608.2h"
+    ],
+    "pattern": "create ( a | an ) {t:TokenDesc} for each time it regenerated this turn",
+    "build": {
+      "op": "createToken",
+      "who": {
+        "ref": "you"
+      },
+      "count": {
+        "q": "happenedCount",
+        "event": {
+          "ev": "action",
+          "verb": "regenerate",
+          "object": {
+            "self": true
+          }
+        },
+        "scope": "turn"
+      },
+      "token": "$t"
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "each time"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of each end step, create a 1/1 green Squirrel creature token for each time it regenerated this turn."
+      },
+      {
+        "text": "At the beginning of your end step, create a 2/2 black Zombie creature token for each time it regenerated this turn."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of each end step, create a 1/1 green Squirrel creature token if it regenerated this turn.",
+      "At the beginning of each end step, create two 1/1 green Squirrel creature tokens for each time it regenerated this turn.",
+      "At the beginning of each end step, create a 1/1 green Squirrel creature token for each time it regenerated this game.",
+      "Whenever equipped creature attacks, create a 1/1 green Squirrel creature token for each time it regenerated this turn.",
+      "Whenever a creature you control attacks, create a 1/1 green Squirrel creature token for each time it regenerated this turn."
+    ]
+  }
+]

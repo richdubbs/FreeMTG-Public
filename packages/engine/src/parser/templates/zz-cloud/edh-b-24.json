@@ -1,0 +1,436 @@
+[
+  {
+    "id": "eff.edhb24.grant.protectionFromEachColor.ifBasicLandType",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 702.16a",
+      "CR 608.2c",
+      "CR 608.2h",
+      "CR 611.2c",
+      "CR 305.6"
+    ],
+    "pattern": "until end of turn , {o:Objs} gain protection from white if you control a plains , from blue if you control an island , from black if you control a swamp , from red if you control a mountain , and from green if you control a forest",
+    "build": [
+      {
+        "op": "if",
+        "cond": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "subtypes": [
+                "Plains"
+              ],
+              "controller": "you"
+            }
+          }
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": {
+              "d": "endOfTurn"
+            },
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": "$o",
+                "mods": [
+                  {
+                    "layer": 6,
+                    "add": [
+                      {
+                        "kind": "keyword",
+                        "keyword": "protection",
+                        "quality": "color:W",
+                        "text": "protection from white"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "subtypes": [
+                "Island"
+              ],
+              "controller": "you"
+            }
+          }
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": {
+              "d": "endOfTurn"
+            },
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": "$o",
+                "mods": [
+                  {
+                    "layer": 6,
+                    "add": [
+                      {
+                        "kind": "keyword",
+                        "keyword": "protection",
+                        "quality": "color:U",
+                        "text": "protection from blue"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "subtypes": [
+                "Swamp"
+              ],
+              "controller": "you"
+            }
+          }
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": {
+              "d": "endOfTurn"
+            },
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": "$o",
+                "mods": [
+                  {
+                    "layer": 6,
+                    "add": [
+                      {
+                        "kind": "keyword",
+                        "keyword": "protection",
+                        "quality": "color:B",
+                        "text": "protection from black"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "subtypes": [
+                "Mountain"
+              ],
+              "controller": "you"
+            }
+          }
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": {
+              "d": "endOfTurn"
+            },
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": "$o",
+                "mods": [
+                  {
+                    "layer": 6,
+                    "add": [
+                      {
+                        "kind": "keyword",
+                        "keyword": "protection",
+                        "quality": "color:R",
+                        "text": "protection from red"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "subtypes": [
+                "Forest"
+              ],
+              "controller": "you"
+            }
+          }
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": {
+              "d": "endOfTurn"
+            },
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": "$o",
+                "mods": [
+                  {
+                    "layer": 6,
+                    "add": [
+                      {
+                        "kind": "keyword",
+                        "keyword": "protection",
+                        "quality": "color:G",
+                        "text": "protection from green"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "until",
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "Until end of turn, artifacts you control gain protection from white if you control a Plains, from blue if you control an Island, from black if you control a Swamp, from red if you control a Mountain, and from green if you control a Forest."
+      },
+      {
+        "text": "When ~ enters, until end of turn, Elves you control gain protection from white if you control a Plains, from blue if you control an Island, from black if you control a Swamp, from red if you control a Mountain, and from green if you control a Forest."
+      }
+    ],
+    "counterExamples": [
+      "Until end of turn, artifacts you control gain protection from white if you control a Plains, from blue if you control an Island, from black if you control a Swamp, from red if you control a Mountain, and from green if you control a Plains.",
+      "Until end of turn, artifacts you control gain protection from white if you control a Plains.",
+      "Until end of turn, artifacts you control gain protection from white if you control an Island, from blue if you control a Plains, from black if you control a Swamp, from red if you control a Mountain, and from green if you control a Forest."
+    ]
+  },
+  {
+    "id": "sta.edhb24.anthem.asLongAsTheyAllShareAColor",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 611.3a",
+      "CR 613.4c",
+      "CR 105.2"
+    ],
+    "pattern": "{f:Filter} get {pt:PT} as long as they all share a color",
+    "build": {
+      "kind": "static",
+      "condition": {
+        "cond": "share",
+        "what": "color",
+        "of": {
+          "ref": "each",
+          "filter": "$f"
+        },
+        "count": "all"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "each",
+            "filter": "$f"
+          },
+          "mods": [
+            {
+              "layer": "7c",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "all",
+      "as long as"
+    ],
+    "examples": [
+      {
+        "text": "Creatures you control get +1/+1 as long as they all share a color."
+      },
+      {
+        "text": "Nonland creatures get +3/+0 as long as they all share a color."
+      }
+    ],
+    "counterExamples": [
+      "Creatures you control get +1/+1 as long as they all share a card type.",
+      "Creatures you control get +1/+1 as long as they share a color.",
+      "Creatures you control get +1/+1 as long as you control a Forest."
+    ]
+  },
+  {
+    "id": "eff.edhb24.put.morphCard.fromHand.faceUp",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2d",
+      "CR 110.2a",
+      "CR 702.37a",
+      "CR 400.7"
+    ],
+    "pattern": "you may put ( a | an ) {f:Filter} card with a morph ability from your hand onto the battlefield face up",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "$merge": [
+              "$f",
+              {
+                "keyword": [
+                  "morph",
+                  "megamorph"
+                ],
+                "zone": "hand",
+                "owner": "you",
+                "isCard": true
+              }
+            ]
+          }
+        },
+        "min": 0,
+        "max": 1,
+        "as": "put"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "put"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          }
+        }
+      }
+    ],
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "You may put an artifact card with a morph ability from your hand onto the battlefield face up."
+      },
+      {
+        "text": "When ~ enters, you may put a creature card with a morph ability from your hand onto the battlefield face up. If you do, draw a card."
+      }
+    ],
+    "counterExamples": [
+      "You may put a creature card with a morph ability from your hand onto the battlefield face down.",
+      "You may put a creature card with a morph ability from your graveyard onto the battlefield face up.",
+      "Put a creature card with a morph ability from your hand onto the battlefield face up."
+    ]
+  },
+  {
+    "id": "sta.edhb24.cda.power.lastChosenNumber.toughness.nMinus",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 604.3",
+      "CR 613.4a",
+      "CR 607.2d",
+      "CR 208.2a"
+    ],
+    "pattern": "~ 's power is equal to the last chosen number and its toughness is equal to {n:Count} minus that number",
+    "build": {
+      "s": "continuous",
+      "cda": true,
+      "affects": {
+        "ref": "self"
+      },
+      "mods": [
+        {
+          "layer": "7a",
+          "power": {
+            "q": "chosenNumber",
+            "link": "chosenNumber",
+            "orZero": true
+          },
+          "toughness": {
+            "q": "math",
+            "op": "-",
+            "args": [
+              "$n",
+              {
+                "q": "chosenNumber",
+                "link": "chosenNumber",
+                "orZero": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "chosen"
+    ],
+    "examples": [
+      {
+        "text": "As ~ enters, choose a number between 0 and 5.\n~'s power is equal to the last chosen number and its toughness is equal to 5 minus that number."
+      },
+      {
+        "text": "As ~ enters, choose a number between 0 and 9.\n~'s power is equal to the last chosen number and its toughness is equal to 9 minus that number."
+      }
+    ],
+    "counterExamples": [
+      "As ~ enters, choose a number between 0 and 5.\n~'s power is equal to the last chosen number and its toughness is equal to 5 plus that number.",
+      "As ~ enters, choose a number between 0 and 5.\n~'s toughness is equal to the last chosen number and its power is equal to 5 minus that number.",
+      "As ~ enters, choose a number between 0 and 5.\n~'s power is equal to the last chosen number and its toughness is equal to that number minus 5."
+    ],
+    "needs": [
+      "feature:q.chosenNumber.orZero"
+    ]
+  }
+]

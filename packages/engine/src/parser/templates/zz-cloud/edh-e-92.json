@@ -1,0 +1,224 @@
+[
+  {
+    "id": "eff.edhe92.destroy.anyOfThemThatAre",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.8a",
+      "CR 608.2b",
+      "CR 608.2c"
+    ],
+    "pattern": "destroy any of {o:Them} that are {f:Filter}",
+    "build": {
+      "op": "forEach",
+      "over": "$o",
+      "as": "each",
+      "do": [
+        {
+          "op": "if",
+          "cond": {
+            "cond": "matches",
+            "object": {
+              "ref": "bound",
+              "name": "each"
+            },
+            "filter": "$f"
+          },
+          "then": [
+            {
+              "op": "destroy",
+              "what": {
+                "ref": "bound",
+                "name": "each"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "Tap up to three target creatures. Destroy any of them that are Walls."
+      },
+      {
+        "text": "Tap up to two target creatures. Destroy any of them that are Goblins."
+      }
+    ],
+    "counterExamples": [
+      "Destroy any of them.",
+      "Destroy any of them that are Walls and Goblins."
+    ]
+  },
+  {
+    "id": "eff.edhe92.is.subtypes.setPermanent",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "object",
+    "cr": [
+      "CR 205.1a",
+      "CR 205.3",
+      "CR 613.1d",
+      "CR 611.2a",
+      "CR 400.7"
+    ],
+    "pattern": "{o:ItIs} ( a | an ) {st:Subtypes}",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "permanent"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "subtypes": {
+                "set": "$st"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "When ~ dies, return it to the battlefield under its owner's control. It's a Spirit Detective."
+      },
+      {
+        "text": "When this creature dies, return target creature card from your graveyard to the battlefield. It's a Zombie."
+      }
+    ],
+    "counterExamples": [
+      "When ~ dies, return it to the battlefield under its owner's control. It's a Spirit Detective in addition to its other types.",
+      "When ~ dies, return it to the battlefield under its owner's control. Until end of turn, it's a Spirit Detective.",
+      "When ~ dies, return it to the battlefield under its owner's control. It's a Spirit Detective creature."
+    ]
+  },
+  {
+    "id": "eff.edhe92.investigate.forEach",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.16a",
+      "CR 608.2h",
+      "CR 107.3"
+    ],
+    "pattern": "investigate for each {f:Filter}",
+    "build": {
+      "op": "action",
+      "action": "investigate",
+      "who": {
+        "ref": "you"
+      },
+      "n": {
+        "q": "count",
+        "of": {
+          "ref": "each",
+          "filter": "$f"
+        }
+      }
+    },
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, investigate for each tapped creature you control."
+      },
+      {
+        "text": "Whenever ~ attacks, investigate for each attacking Elf."
+      }
+    ],
+    "counterExamples": [
+      "Investigate for each opponent who lost life this turn.",
+      "Target player investigates for each artifact creature you control.",
+      "Investigate twice for each artifact creature you control."
+    ]
+  },
+  {
+    "id": "eff.edhe92.noLongerGoaded",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "object",
+    "cr": [
+      "CR 701.15a",
+      "CR 701.15b"
+    ],
+    "pattern": "{o:Objs} ( is | are ) no longer goaded",
+    "build": {
+      "op": "designateObject",
+      "what": "$o",
+      "designation": "ungoaded"
+    },
+    "needs": [
+      "op:designateObject.ungoaded"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of combat on your turn, each creature you control is no longer goaded."
+      },
+      {
+        "text": "When ~ enters, all goaded creatures are no longer goaded."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of combat on your turn, each creature you control is goaded.",
+      "At the beginning of combat on your turn, each creature you control is no longer suspected.",
+      "At the beginning of combat on your turn, each creature you control is no longer goaded until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhe92.return.battlefieldYourControl.ifCond",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 400.7",
+      "CR 608.2c",
+      "CR 608.2h",
+      "CR 110.2a"
+    ],
+    "pattern": "return {o:Obj} to the battlefield under your control if {c:Cond}",
+    "build": {
+      "op": "if",
+      "cond": "$c",
+      "then": [
+        {
+          "op": "move",
+          "what": "$o",
+          "to": {
+            "zone": "battlefield",
+            "controller": {
+              "ref": "you"
+            }
+          }
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "Whenever equipped creature dies, return that card to the battlefield under your control if it's a Ninja card."
+      },
+      {
+        "text": "Whenever a creature you control dies, return that card to the battlefield under your control if it's an artifact card."
+      }
+    ],
+    "counterExamples": [
+      "Whenever equipped creature dies, return that card to the battlefield under its owner's control if it's a Samurai card.",
+      "Whenever equipped creature dies, return that card to the battlefield under your control unless it's a Samurai card.",
+      "Whenever equipped creature dies, return that card to your hand if it's a Samurai card."
+    ],
+    "consumes": [
+      "if"
+    ]
+  }
+]

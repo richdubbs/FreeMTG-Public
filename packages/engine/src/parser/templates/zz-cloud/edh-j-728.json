@@ -1,0 +1,239 @@
+[
+  {
+    "id": "eff.edhj728.defendingPlayers.divideNonflying.leftRight",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 700.3",
+      "CR 700.3a",
+      "CR 700.3d",
+      "CR 506.2",
+      "CR 101.4",
+      "CR 608.2d"
+    ],
+    "pattern": "each defending player divides all creatures without flying they control into ( a | 1 ) left pile and ( a | 1 ) right pile",
+    "build": {
+      "op": "forEach",
+      "over": {
+        "ref": "attacked",
+        "by": "you",
+        "defending": true
+      },
+      "as": "rrDefender",
+      "do": [
+        {
+          "op": "piles",
+          "cards": {
+            "ref": "each",
+            "filter": {
+              "zone": "battlefield",
+              "types": [
+                "Creature"
+              ],
+              "notKeyword": "flying",
+              "controller": {
+                "ref": "iterating"
+              }
+            }
+          },
+          "separator": {
+            "ref": "iterating"
+          },
+          "chooser": {
+            "ref": "you"
+          },
+          "chosen": "rrNone",
+          "other": "rrRest",
+          "many": {
+            "key": "rr",
+            "phase": "separate",
+            "piles": 2,
+            "labels": [
+              "left",
+              "right"
+            ]
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "defending",
+      "divides",
+      "pile",
+      "all",
+      "they",
+      "control"
+    ],
+    "examples": [
+      {
+        "text": "Whenever you attack, each defending player divides all creatures without flying they control into a \"left\" pile and a \"right\" pile. Then, for each attacking creature you control, choose \"left\" or \"right.\" That creature can't be blocked this combat except by creatures with flying and creatures in a pile with the chosen label."
+      },
+      {
+        "text": "At the beginning of combat on your turn, each defending player divides all creatures without flying they control into a \"left\" pile and a \"right\" pile. Then, for each attacking creature you control, choose \"left\" or \"right.\" That creature can't be blocked this combat except by creatures with flying and creatures in a pile with the chosen label."
+      }
+    ],
+    "counterExamples": [
+      "Whenever you attack, each defending player divides all creatures they control into a \"left\" pile and a \"right\" pile.",
+      "Whenever you attack, each defending player divides all creatures without flying they control into a \"north\" pile and a \"south\" pile.",
+      "Whenever you attack, each opponent divides all creatures without flying they control into a \"left\" pile and a \"right\" pile."
+    ]
+  },
+  {
+    "id": "eff.edhj728.eachAttacker.chooseLeftRight",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 700.3",
+      "CR 608.2d",
+      "CR 509.1b",
+      "CR 611.2a"
+    ],
+    "pattern": "then , for each attacking creature you control , choose left or right",
+    "build": {
+      "op": "forEach",
+      "over": {
+        "ref": "each",
+        "filter": {
+          "zone": "battlefield",
+          "types": [
+            "Creature"
+          ],
+          "attacking": true,
+          "controller": "you"
+        }
+      },
+      "as": "rrAttacker",
+      "do": [
+        {
+          "op": "piles",
+          "cards": {
+            "ref": "bound",
+            "name": "rrAttacker"
+          },
+          "separator": {
+            "ref": "you"
+          },
+          "chooser": {
+            "ref": "you"
+          },
+          "chosen": "rrLabeled",
+          "other": "rrOtherLabel",
+          "many": {
+            "key": "rr",
+            "phase": "label",
+            "labels": [
+              "left",
+              "right"
+            ]
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "attacking",
+      "each",
+      "choose",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "Whenever you attack, each defending player divides all creatures without flying they control into a \"left\" pile and a \"right\" pile. Then, for each attacking creature you control, choose \"left\" or \"right.\" That creature can't be blocked this combat except by creatures with flying and creatures in a pile with the chosen label."
+      },
+      {
+        "text": "Whenever a creature you control attacks, each defending player divides all creatures without flying they control into a \"left\" pile and a \"right\" pile. Then, for each attacking creature you control, choose \"left\" or \"right.\" That creature can't be blocked this combat except by creatures with flying and creatures in a pile with the chosen label."
+      }
+    ],
+    "counterExamples": [
+      "Whenever you attack, each defending player divides all creatures without flying they control into a \"left\" pile and a \"right\" pile. Then, for each creature you control, choose \"left\" or \"right.\" That creature can't be blocked this combat except by creatures with flying and creatures in a pile with the chosen label.",
+      "Whenever you attack, each defending player divides all creatures without flying they control into a \"left\" pile and a \"right\" pile. Then, for each attacking creature you control, choose \"up\" or \"down.\" That creature can't be blocked this combat except by creatures with flying and creatures in a pile with the chosen label."
+    ]
+  },
+  {
+    "id": "rid.edhj728.eachAttacker.cantBeBlockedExceptFlyingOrChosenPile",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 700.3",
+      "CR 509.1b",
+      "CR 611.2a",
+      "CR 608.2d"
+    ],
+    "pattern": "that creature can't be blocked this combat except by creatures with flying and creatures in ( a | 1 ) pile with the chosen label",
+    "attachTo": "forEach",
+    "build": {
+      "$patchPrevious": {
+        "@require": {
+          "as": "rrAttacker",
+          "do.0.many.phase": "label"
+        },
+        "do": {
+          "@append": [
+            {
+              "op": "effect",
+              "duration": {
+                "d": "endOfCombat"
+              },
+              "effects": [
+                {
+                  "s": "restrict",
+                  "subject": {
+                    "ref": "bound",
+                    "name": "rrAttacker"
+                  },
+                  "mode": "cant",
+                  "action": "beBlockedBy",
+                  "other": {
+                    "not": {
+                      "types": [
+                        "Creature"
+                      ],
+                      "anyOf": [
+                        {
+                          "keyword": "flying"
+                        },
+                        {
+                          "is": {
+                            "ref": "bound",
+                            "name": "rrLabeled"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "that",
+      "chosen",
+      "label",
+      "pile",
+      "can't",
+      "blocked",
+      "except"
+    ],
+    "examples": [
+      {
+        "text": "Whenever you attack, each defending player divides all creatures without flying they control into a \"left\" pile and a \"right\" pile. Then, for each attacking creature you control, choose \"left\" or \"right.\" That creature can't be blocked this combat except by creatures with flying and creatures in a pile with the chosen label."
+      },
+      {
+        "text": "Whenever a creature you control attacks, each defending player divides all creatures without flying they control into a \"left\" pile and a \"right\" pile. Then, for each attacking creature you control, choose \"left\" or \"right.\" That creature can't be blocked this combat except by creatures with flying and creatures in a pile with the chosen label."
+      }
+    ],
+    "counterExamples": [
+      "Whenever you attack, each defending player divides all creatures without flying they control into a \"left\" pile and a \"right\" pile. Then, for each attacking creature you control, choose \"left\" or \"right.\" That creature can't be blocked this turn except by creatures with flying and creatures in a pile with the chosen label.",
+      "Whenever you attack, each defending player divides all creatures without flying they control into a \"left\" pile and a \"right\" pile. Then, for each attacking creature you control, choose \"left\" or \"right.\" That creature can't be blocked this combat except by creatures in a pile with the chosen label."
+    ]
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "eff.edhe57.whenLeaves.thisTurn",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 603.7",
+      "CR 603.7b",
+      "CR 603.7c",
+      "CR 603.10a",
+      "CR 400.7"
+    ],
+    "pattern": "when {o:Obj} leaves the battlefield this turn , {x:Effects}",
+    "build": {
+      "op": "delay",
+      "when": {
+        "at": "event",
+        "event": {
+          "ev": "zoneChange",
+          "subject": {
+            "is": "$o"
+          },
+          "from": "battlefield"
+        }
+      },
+      "do": "$x",
+      "duration": {
+        "d": "endOfTurn"
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "when",
+      "this turn"
+    ],
+    "examples": [
+      {
+        "text": "Target creature gets +2/+0 until end of turn. When it leaves the battlefield this turn, draw a card."
+      },
+      {
+        "text": "Target creature gets +1/+1 until end of turn. When that creature leaves the battlefield this turn, you lose 2 life."
+      }
+    ],
+    "counterExamples": [
+      "Target creature gets +2/+0 until end of turn. When it leaves the battlefield, draw a card.",
+      "Target creature gets +2/+0 until end of turn. When it dies this turn, draw a card.",
+      "Target creature gets +2/+0 until end of turn. Whenever it leaves the battlefield this turn, draw a card."
+    ]
+  },
+  {
+    "id": "eff.edhe57.sacrifice.theirChoice.sinceTurnStart",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 701.21a",
+      "CR 608.2d",
+      "CR 608.2e",
+      "CR 302.6",
+      "CR 400.7"
+    ],
+    "pattern": "{p:Player} sacrifice[s] {n:Qty} {f:Filter} of their choice that they controlled since the beginning of the turn",
+    "build": {
+      "op": "sacrificeChoice",
+      "who": "$p",
+      "filter": {
+        "$merge": [
+          "$f",
+          {
+            "controlledSinceTurnStart": true
+          }
+        ]
+      },
+      "count": "$n"
+    },
+    "subject": "player",
+    "examples": [
+      {
+        "text": "At the beginning of each player's end step, that player sacrifices a creature of their choice that they controlled since the beginning of the turn."
+      },
+      {
+        "text": "When ~ enters, each opponent sacrifices two nonland permanents of their choice that they controlled since the beginning of the turn."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of each player's end step, that player sacrifices a creature of their choice that they controlled since the beginning of the game.",
+      "At the beginning of each player's end step, that player sacrifices a creature of their choice that you controlled since the beginning of the turn.",
+      "At the beginning of each player's end step, that player sacrifices a creature that they controlled since the beginning of the turn."
+    ]
+  }
+]

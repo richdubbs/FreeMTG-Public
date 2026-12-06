@@ -1,0 +1,156 @@
+[
+  {
+    "id": "eff.edhk42.youControl.untilFinishesResolving",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 724.1",
+      "CR 724.5",
+      "CR 608.2"
+    ],
+    "pattern": "you control {p:Player} until ~ finishes resolving",
+    "build": {
+      "op": "controlPlayer",
+      "who": "$p",
+      "during": "resolving"
+    },
+    "consumes": [
+      "until"
+    ],
+    "examples": [
+      {
+        "text": "Target opponent reveals their hand. You control that player until ~ finishes resolving."
+      },
+      {
+        "text": "Target player draws a card. You control that player until ~ finishes resolving."
+      }
+    ],
+    "counterExamples": [
+      "Target opponent reveals their hand. You control that player until ~ leaves the battlefield.",
+      "Target opponent reveals their hand. You control that player.",
+      "Target opponent reveals their hand. You control that player during their next turn."
+    ]
+  },
+  {
+    "id": "eff.edhk42.player.plays.obj.ifAble",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2g",
+      "CR 305.1",
+      "CR 601.2",
+      "CR 724.5"
+    ],
+    "pattern": "{p:Player} play[s] {o:Obj} if able",
+    "build": {
+      "op": "cast",
+      "who": "$p",
+      "what": "$o",
+      "play": true,
+      "optional": false
+    },
+    "consumes": [
+      "if able",
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "Look at target opponent's hand and choose a card from it. The player plays that card if able."
+      },
+      {
+        "text": "Look at target player's hand and choose a card from it. That player plays that card if able."
+      }
+    ],
+    "counterExamples": [
+      "Look at target opponent's hand and choose a card from it. The player may play that card.",
+      "Look at target opponent's hand and choose a card from it. The player plays that card.",
+      "Look at target opponent's hand and choose a card from it. The player plays that card if able twice."
+    ]
+  },
+  {
+    "id": "rid.edhk42.whileDoingSo.manaOnlyFromLands",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 605.3",
+      "CR 609.4",
+      "CR 601.2g",
+      "CR 724.5"
+    ],
+    "pattern": "while doing so , the player can activate mana abilities only if they're from lands that player controls and only if mana they produce is spent to activate other mana abilities of lands the player controls and/or to play that card",
+    "build": {
+      "$patchPrevious": {
+        "@require": {
+          "play": true,
+          "optional": false
+        },
+        "landsOnly": true
+      }
+    },
+    "attachTo": "cast",
+    "consumes": [
+      "while",
+      "only",
+      "if",
+      "other"
+    ],
+    "examples": [
+      {
+        "text": "Look at target opponent's hand and choose a card from it. The player plays that card if able. While doing so, the player can activate mana abilities only if they're from lands that player controls and only if mana they produce is spent to activate other mana abilities of lands the player controls and/or to play that card."
+      },
+      {
+        "text": "Look at target player's hand and choose a card from it. That player plays that card if able. While doing so, the player can activate mana abilities only if they're from lands that player controls and only if mana they produce is spent to activate other mana abilities of lands the player controls and/or to play that card."
+      }
+    ],
+    "counterExamples": [
+      "Look at target opponent's hand and choose a card from it. The player plays that card if able. While doing so, the player can activate mana abilities only if they're from artifacts that player controls and only if mana they produce is spent to activate other mana abilities of lands the player controls and/or to play that card.",
+      "Look at target opponent's hand and choose a card from it. The player plays that card if able. While doing so, the player can activate mana abilities only if they're from lands that player controls.",
+      "Look at target opponent's hand and choose a card from it. The player may play that card. While doing so, the player can activate mana abilities only if they're from lands that player controls and only if mana they produce is spent to activate other mana abilities of lands the player controls and/or to play that card."
+    ]
+  },
+  {
+    "id": "rid.edhk42.ifChosenCast.youControlWhileResolving",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 724.1",
+      "CR 724.5",
+      "CR 608.2"
+    ],
+    "pattern": "if the chosen card is cast as a spell , you control {p:Player} while that spell is resolving",
+    "build": {
+      "$patchPrevious": {
+        "@require": {
+          "play": true,
+          "optional": false
+        },
+        "controlCaster": "$p"
+      }
+    },
+    "attachTo": "cast",
+    "consumes": [
+      "if",
+      "while",
+      "chosen"
+    ],
+    "examples": [
+      {
+        "text": "Look at target opponent's hand and choose a card from it. The player plays that card if able. If the chosen card is cast as a spell, you control the player while that spell is resolving."
+      },
+      {
+        "text": "Look at target player's hand and choose a card from it. That player plays that card if able. If the chosen card is cast as a spell, you control that player while that spell is resolving."
+      }
+    ],
+    "counterExamples": [
+      "Look at target opponent's hand and choose a card from it. The player plays that card if able. If the chosen card is cast as a spell, you control the player.",
+      "Look at target opponent's hand and choose a card from it. The player plays that card if able. If the chosen card is cast as a spell, you control the player while that spell is on the stack.",
+      "Look at target opponent's hand and choose a card from it. The player may play that card. If the chosen card is cast as a spell, you control the player while that spell is resolving."
+    ]
+  }
+]

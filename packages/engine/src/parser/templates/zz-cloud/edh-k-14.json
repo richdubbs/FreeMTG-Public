@@ -1,0 +1,75 @@
+[
+  {
+    "id": "eff.edhk14.eachPlayer.regainsOwnLandsYouControl",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.12",
+      "CR 613.1b",
+      "CR 108.3",
+      "CR 608.2c"
+    ],
+    "pattern": "each player gains control of each land they own that you control",
+    "build": {
+      "op": "forEach",
+      "over": {
+        "ref": "each",
+        "who": "player"
+      },
+      "as": "eachPlayer",
+      "do": [
+        {
+          "op": "effect",
+          "duration": {
+            "d": "permanent"
+          },
+          "effects": [
+            {
+              "s": "continuous",
+              "affects": {
+                "ref": "each",
+                "filter": {
+                  "types": [
+                    "Land"
+                  ],
+                  "controller": "you",
+                  "owner": {
+                    "ref": "iterating"
+                  }
+                }
+              },
+              "mods": [
+                {
+                  "layer": 2,
+                  "controller": {
+                    "ref": "iterating"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "they",
+      "that"
+    ],
+    "examples": [
+      {
+        "text": "When ~ dies, each player gains control of each land they own that you control."
+      },
+      {
+        "text": "{2}: Each player gains control of each land they own that you control."
+      }
+    ],
+    "counterExamples": [
+      "Each player gains control of each creature they own that you control.",
+      "Each player gains control of each land that you control.",
+      "You gain control of each land they own that you control."
+    ]
+  }
+]

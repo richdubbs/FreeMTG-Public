@@ -1,0 +1,54 @@
+[
+  {
+    "id": "cm.edhf64.onStack.spellsTargetingIt.more",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 113.6",
+      "CR 601.2f",
+      "CR 115.1",
+      "CR 118.7"
+    ],
+    "pattern": "as long as ~ is on the stack , spells that target it cost {m:ManaCost} more to cast",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack"
+      ],
+      "effects": [
+        {
+          "s": "costMod",
+          "applies": {
+            "spells": {
+              "targets": {
+                "ref": "self"
+              },
+              "stackKind": "spell",
+              "zone": "stack"
+            },
+            "caster": "any"
+          },
+          "change": {
+            "kind": "increase",
+            "generic": "$m.0.amount"
+          }
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "As long as ~ is on the stack, spells that target it cost {1} more to cast."
+      },
+      {
+        "text": "As long as ~ is on the stack, spells that target it cost {3} more to cast."
+      }
+    ],
+    "counterExamples": [
+      "As long as ~ is on the battlefield, spells that target it cost {1} more to cast.",
+      "As long as ~ is on the stack, spells that target it cost {1} less to cast.",
+      "As long as ~ is on the stack, abilities that target it cost {1} more to activate.",
+      "Spells that target ~ cost {1} more to cast."
+    ]
+  }
+]

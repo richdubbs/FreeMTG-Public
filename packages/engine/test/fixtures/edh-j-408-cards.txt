@@ -1,0 +1,2 @@
+# edh-j-408 (Commander, replacement round of group B/D): "that isn't exactly two colors" after the controller; "reveal a card that's exactly two colors from among them". After editing: npm run cards -- fixtures
+Invasion of Ravnica // Guildpact Paragon

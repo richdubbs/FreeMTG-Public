@@ -1,0 +1,104 @@
+// Shuri, the Black Panther — Wakanda Forever Upgraded
+// Format: Commander
+// Cover: Shuri, the Black Panther
+// Notes: Shuri floods the battlefield with low-cost artifact creatures and artifact tokens to trigger reliable card draw and team-wide combat anthems every turn. The deck overwhelms opponents with massive go-wide construct swarms, artifact-scaled threats, and devastating alpha strikes.
+
+Commander
+1 Shuri, the Black Panther
+
+Main
+1 Akroma's Will
+1 All That Glitters
+1 Arcane Signet
+1 Austere Command
+1 Bala Ged Recovery // Bala Ged Sanctuary
+1 Beast Within
+1 Bennie Bracks, Zoologist
+1 Birds of Paradise
+1 Boseiju, Who Endures
+1 Bountiful Promenade
+1 Bronze Guardian
+1 Brushland
+1 Buried Ruin
+1 Canopy Vista
+1 Caretaker's Talent
+1 City of Brass
+1 Clever Concealment
+1 Command Tower
+1 Cyberman Patrol
+1 Dawn's Truce
+1 Delighted Halfling
+1 Digsite Engineer
+1 Dispatch
+1 Dora Milaje Elite
+1 Eiganjo, Seat of the Empire
+1 Emeria's Call // Emeria, Shattered Skyclave
+1 Enduring Innocence
+1 Esper Sentinel
+1 Everett K. Ross, Hapless Attaché
+1 Exotic Orchard
+1 Fabled Passage
+3 Forest
+1 Fortified Village
+1 Generous Gift
+1 Get Lost
+1 Gilded Goose
+1 Haywire Mite
+1 Heroic Intervention
+1 Hushwood Verge
+1 Ingenious Smith
+1 Inventors' Fair
+1 Kimoyo Beads
+1 Liquimetal Torque
+1 Losheel, Clockwork Scholar
+1 Lush Portico
+1 M'Baku, Jabari Chieftain
+1 Mana Confluence
+1 Michiko's Reign of Truth // Portrait of Michiko
+1 Minas Tirith
+1 Mirrex
+1 Nature's Lore
+1 Nettlecyst
+1 Novice Inspector
+1 Ohran Frostfang
+1 Okoye, Dora Milaje Leader
+1 Ornithopter of Paradise
+1 Overgrown Farmland
+1 Overwhelming Stampede
+1 Patchwork Automaton
+1 Path of Ancestry
+1 Path to Exile
+1 Peregrin Took
+3 Plains
+1 Prismatic Vista
+1 Queen Mother Ramonda
+1 Razorgrass Ambush // Razorgrass Field
+1 Royal Talon Fighter Jet
+1 Samwise Gamgee
+1 Scavenger Grounds
+1 Shamanic Revelation
+1 Shuri's Fabricator
+1 Skullclamp
+1 Sol Ring
+1 Steel Overseer
+1 Stroke of Midnight
+1 Sunpetal Grove
+1 Swords to Plowshares
+1 Sylvan Library
+1 T'Chaka, Venerable King
+1 Talisman of Unity
+1 Temple Garden
+1 The Great Mound
+1 The Shire
+1 Thousand Moons Smithy // Barracks of the Thousand
+1 Thraben Inspector
+1 Tireless Provisioner
+1 Tireless Tracker
+1 Tocasia's Welcome
+1 Toski, Bearer of Secrets
+1 Treasure Vault
+1 Urza's Saga
+1 Vanquish the Horde
+1 Welcoming Vampire
+1 Windswept Heath
+1 Witch Enchanter // Witch-Blessed Meadow

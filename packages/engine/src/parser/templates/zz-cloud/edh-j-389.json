@@ -1,0 +1,69 @@
+[
+  {
+    "id": "eff.edhj389.mayCopyOtherExiled.castFree",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 707.12",
+      "CR 707.10a",
+      "CR 608.2g",
+      "CR 607.2a",
+      "CR 201.2",
+      "CR 118.9"
+    ],
+    "pattern": "you may copy the other . if you do , you may cast the copy without paying its mana cost",
+    "build": {
+      "op": "cast",
+      "who": {
+        "ref": "you"
+      },
+      "what": {
+        "ref": "linked",
+        "link": "exiled",
+        "exceptOne": true,
+        "except": {
+          "ref": "each",
+          "filter": {
+            "zone": "exile",
+            "is": {
+              "ref": "linked",
+              "link": "exiled"
+            },
+            "isCard": true,
+            "sharesWith": {
+              "with": {
+                "ref": "event",
+                "role": "spell"
+              },
+              "quality": "name"
+            }
+          }
+        }
+      },
+      "free": true,
+      "optional": true,
+      "copyIn": "exile"
+    },
+    "consumes": [
+      "may",
+      "if",
+      "do",
+      "other"
+    ],
+    "examples": [
+      {
+        "text": "When this artifact enters, you may exile two target instant cards from a single graveyard.\nWhenever you cast a card, if it has the same name as one of the cards exiled with ~, you may copy the other. If you do, you may cast the copy without paying its mana cost."
+      },
+      {
+        "text": "When this artifact enters, you may exile two target sorcery cards from a single graveyard.\nWhenever an opponent casts a card, if it has the same name as one of the cards exiled with ~, you may copy the other. If you do, you may cast the copy without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "When this artifact enters, you may exile two target instant cards from a single graveyard.\nWhenever you cast a card, if it has the same name as one of the cards exiled with ~, you may copy the other. If you do, you may cast the copy.",
+      "When this artifact enters, you may exile two target instant cards from a single graveyard.\nWhenever you cast a card, if it has the same name as one of the cards exiled with ~, copy the other. If you do, you may cast the copy without paying its mana cost.",
+      "When this artifact enters, you may exile two target instant cards from a single graveyard.\nWhenever you cast a card, if it has the same name as one of the cards exiled with ~, you may copy the other. If you do, you may cast the copy by paying {1}."
+    ]
+  }
+]

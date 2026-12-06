@@ -1,0 +1,149 @@
+[
+  {
+    "id": "sta.edhh24.ifYourCreatureAttacks.selfAlsoAttacks",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 508.1d",
+      "CR 506.4"
+    ],
+    "pattern": "if a creature you control attacks, ~ also attacks if able",
+    "build": {
+      "s": "restrict",
+      "subject": {
+        "ref": "self"
+      },
+      "mode": "mustIfAble",
+      "action": "attack",
+      "allIfAny": true,
+      "ifAnyOf": {
+        "ref": "each",
+        "filter": {
+          "types": [
+            "Creature"
+          ],
+          "controller": "you"
+        }
+      }
+    },
+    "consumes": [
+      "if",
+      "also",
+      "if able"
+    ],
+    "examples": [
+      {
+        "text": "If a creature you control attacks, ~ also attacks if able."
+      },
+      {
+        "text": "Reach\nIf a creature you control attacks, ~ also attacks if able."
+      }
+    ],
+    "counterExamples": [
+      "If a creature you control attacks, ~ also blocks if able.",
+      "If a creature you control attacks, ~ also attacks.",
+      "If a creature an opponent controls attacks, ~ also attacks if able.",
+      "If a creature you control blocks, ~ also attacks if able."
+    ]
+  },
+  {
+    "id": "sta.edhh24.ifSelfAttacks.allYourCreaturesAttack",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 508.1d",
+      "CR 506.4"
+    ],
+    "pattern": "if ~ attacks, all creatures you control attack if able",
+    "build": {
+      "s": "restrict",
+      "subject": {
+        "ref": "each",
+        "filter": {
+          "types": [
+            "Creature"
+          ],
+          "controller": "you"
+        }
+      },
+      "mode": "mustIfAble",
+      "action": "attack",
+      "allIfAny": true,
+      "ifAnyOf": {
+        "ref": "self"
+      }
+    },
+    "consumes": [
+      "if",
+      "all",
+      "if able"
+    ],
+    "examples": [
+      {
+        "text": "If ~ attacks, all creatures you control attack if able."
+      },
+      {
+        "text": "Menace\nIf ~ attacks, all creatures you control attack if able."
+      }
+    ],
+    "counterExamples": [
+      "If ~ attacks, all creatures you control block if able.",
+      "If ~ attacks, all creatures you control attack.",
+      "If ~ attacks, all creatures an opponent controls attack if able.",
+      "If ~ blocks, all creatures you control attack if able."
+    ]
+  },
+  {
+    "id": "sta.edhh24.self.has.andGroup.have",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 611.3a",
+      "CR 613.1f"
+    ],
+    "pattern": "~ has {a:Abilities} and {o:Objs} have {b:Abilities}",
+    "build": [
+      {
+        "s": "continuous",
+        "affects": {
+          "ref": "self"
+        },
+        "mods": [
+          {
+            "layer": 6,
+            "add": "$a"
+          }
+        ]
+      },
+      {
+        "s": "continuous",
+        "affects": "$o",
+        "mods": [
+          {
+            "layer": 6,
+            "add": "$b"
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "text": "~ has menace and other Goblins you control have haste."
+      },
+      {
+        "text": "~ has lifelink and other Elves you control have vigilance."
+      }
+    ],
+    "counterExamples": [
+      "~ has menace and other Goblins you control have haste until end of turn.",
+      "~ has menace and other Goblins you control lose haste.",
+      "~ gets +1/+1 and other Goblins you control have haste."
+    ]
+  }
+]

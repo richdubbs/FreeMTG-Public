@@ -1,0 +1,121 @@
+[
+  {
+    "id": "eff.edhj164.creaturesFromExile.thisTurn.shuffleIntoLibrary",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 614.6",
+      "CR 701.24a",
+      "CR 611.2a",
+      "CR 400.3"
+    ],
+    "pattern": "until end of turn , if one or more creatures would enter from exile or after being cast from exile , their owners shuffle them into their libraries instead",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "types": [
+                "Creature"
+              ]
+            },
+            "from": "exile",
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "modify",
+            "destination": {
+              "zone": "library"
+            },
+            "then": {
+              "as": "moved",
+              "do": [
+                {
+                  "op": "shuffle",
+                  "who": {
+                    "ref": "ownerOf",
+                    "object": {
+                      "ref": "bound",
+                      "name": "moved"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "types": [
+                "Creature"
+              ]
+            },
+            "from": "stack",
+            "to": "battlefield"
+          },
+          "condition": {
+            "cond": "wasCast",
+            "from": "exile",
+            "object": {
+              "ref": "event",
+              "role": "subject"
+            }
+          },
+          "body": {
+            "b": "modify",
+            "destination": {
+              "zone": "library"
+            },
+            "then": {
+              "as": "moved",
+              "do": [
+                {
+                  "op": "shuffle",
+                  "who": {
+                    "ref": "ownerOf",
+                    "object": {
+                      "ref": "bound",
+                      "name": "moved"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "until",
+      "if",
+      "would",
+      "instead",
+      "after being cast",
+      "shuffle"
+    ],
+    "examples": [
+      {
+        "text": "Draw a card. Until end of turn, if one or more creatures would enter from exile or after being cast from exile, their owners shuffle them into their libraries instead."
+      },
+      {
+        "text": "Scry 2. Until end of turn, if one or more creatures would enter from exile or after being cast from exile, their owners shuffle them into their libraries instead."
+      }
+    ],
+    "counterExamples": [
+      "Draw a card. If one or more creatures would enter from exile or after being cast from exile, their owners shuffle them into their libraries instead.",
+      "Draw a card. Until end of turn, if one or more creatures would enter from exile, their owners shuffle them into their libraries instead.",
+      "Draw a card. Until end of turn, if one or more lands would enter from exile or after being cast from exile, their owners shuffle them into their libraries instead."
+    ]
+  }
+]

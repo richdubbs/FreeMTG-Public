@@ -1,0 +1,2 @@
+# edh-j-174 (Commander replacement worker 17; test/cloud/edh-j-174, golden edh-j-174-review.json): an untap replacement that removes one counter and then untaps
+Bewitching Leechcraft

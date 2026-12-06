@@ -1,0 +1,69 @@
+[
+  {
+    "id": "rid.edhj317.enters.tapped.attacking.gains",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 508.4",
+      "CR 608.2c",
+      "CR 611.2a",
+      "CR 110.2"
+    ],
+    "pattern": "it enters tapped and attacking and gains {a:Abilities} until end of turn",
+    "build": {
+      "$patchPrevious": {
+        "@require": {
+          "to.zone": "battlefield"
+        },
+        "to": {
+          "tapped": {
+            "@new": true
+          },
+          "attacking": {
+            "@new": true
+          }
+        },
+        "@after": [
+          {
+            "op": "effect",
+            "duration": {
+              "d": "endOfTurn"
+            },
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": "@previous.what",
+                "mods": [
+                  {
+                    "layer": 6,
+                    "add": "$a"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "attachTo": "move",
+    "consumes": [
+      "tapped",
+      "attacking",
+      "until"
+    ],
+    "examples": [
+      {
+        "text": "Whenever a creature you control attacks alone, you may put a creature card with mana value 3 or less from your hand onto the battlefield. It enters tapped and attacking and gains indestructible until end of turn."
+      },
+      {
+        "text": "Whenever ~ attacks, you may put a creature card from your hand onto the battlefield. It enters tapped and attacking and gains haste and trample until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, you may put a creature card from your hand onto the battlefield. It enters tapped and gains indestructible until end of turn.",
+      "Whenever ~ attacks, draw a card. It enters tapped and attacking and gains indestructible until end of turn.",
+      "Whenever ~ attacks, you may put a creature card from your hand onto the battlefield. It enters tapped and attacking and gains indestructible."
+    ]
+  }
+]

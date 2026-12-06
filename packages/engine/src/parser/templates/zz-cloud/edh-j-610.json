@@ -1,0 +1,57 @@
+[
+  {
+    "id": "eff.edhj610.chooseOrder.eachPlayerSacrifices.oneTwoThree",
+    "kind": "effect",
+    "since": 610,
+    "status": "stable",
+    "cr": [
+      "CR 110.4",
+      "CR 205.2a",
+      "CR 608.2d",
+      "CR 608.2e",
+      "CR 701.21a"
+    ],
+    "pattern": "choose an order for artifacts , creatures , and lands . each player sacrifices one permanent of their choice of the first type , sacrifices two of their choice of the second type , then sacrifices three of their choice of the third type",
+    "build": {
+      "op": "sacrificeChoice",
+      "who": {
+        "ref": "each",
+        "who": "player"
+      },
+      "filter": {},
+      "count": 1,
+      "mode": "orderedCounts",
+      "keepTypes": [
+        "Artifact",
+        "Creature",
+        "Land"
+      ],
+      "typeCounts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "first",
+      "second",
+      "third",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "Draw a card. Choose an order for artifacts, creatures, and lands. Each player sacrifices one permanent of their choice of the first type, sacrifices two of their choice of the second type, then sacrifices three of their choice of the third type."
+      },
+      {
+        "text": "You gain 2 life. Choose an order for artifacts, creatures, and lands. Each player sacrifices one permanent of their choice of the first type, sacrifices two of their choice of the second type, then sacrifices three of their choice of the third type."
+      }
+    ],
+    "counterExamples": [
+      "Choose an order for artifacts, creatures, and lands. Each opponent sacrifices one permanent of their choice of the first type, sacrifices two of their choice of the second type, then sacrifices three of their choice of the third type.",
+      "Choose an order for artifacts, creatures, and enchantments. Each player sacrifices one permanent of their choice of the first type, sacrifices two of their choice of the second type, then sacrifices three of their choice of the third type.",
+      "Choose an order for artifacts, creatures, and lands. Each player sacrifices two permanents of their choice of the first type, sacrifices one of their choice of the second type, then sacrifices three of their choice of the third type."
+    ]
+  }
+]

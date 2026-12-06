@@ -1,0 +1,106 @@
+[
+  {
+    "id": "eff.edhk12.chooseN.filter",
+    "kind": "effect",
+    "since": 12,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 701.8a"
+    ],
+    "pattern": "choose {n:Count} {f:Filter}",
+    "weak": 1,
+    "priority": -1,
+    "build": {
+      "op": "chooseObjects",
+      "who": {
+        "ref": "you"
+      },
+      "from": {
+        "ref": "each",
+        "filter": "$f"
+      },
+      "min": "$n",
+      "max": "$n",
+      "as": "chosen"
+    },
+    "subject": "none",
+    "consumes": [
+      "choose"
+    ],
+    "examples": [
+      {
+        "text": "Choose four nonenchantment permanents you don't control."
+      },
+      {
+        "text": "Choose two creatures an opponent controls."
+      }
+    ],
+    "counterExamples": [
+      "Choose target creature.",
+      "Choose a creature you control.",
+      "Choose four."
+    ]
+  },
+  {
+    "id": "eff.edhk12.forEach.copyToken.blockingIt",
+    "kind": "effect",
+    "since": 12,
+    "status": "stable",
+    "cr": [
+      "CR 608.2f",
+      "CR 707.2",
+      "CR 111.1",
+      "CR 506.3e",
+      "CR 509.3a"
+    ],
+    "pattern": "for each {f:Filter} , create a token that's a copy of ( it | that creature | that permanent ) and that's blocking ( it | that creature | that permanent )",
+    "build": {
+      "op": "forEach",
+      "over": {
+        "ref": "each",
+        "filter": "$f"
+      },
+      "as": "each",
+      "do": [
+        {
+          "op": "copy",
+          "what": {
+            "ref": "bound",
+            "name": "each"
+          },
+          "result": "token",
+          "who": {
+            "ref": "you"
+          },
+          "blocking": {
+            "ref": "bound",
+            "name": "each"
+          }
+        }
+      ]
+    },
+    "needs": [
+      "op:copy.blocking"
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "and"
+    ],
+    "examples": [
+      {
+        "text": "For each creature attacking you, create a token that's a copy of that creature and that's blocking that creature."
+      },
+      {
+        "text": "For each creature attacking you or a planeswalker you control, create a token that's a copy of that creature and that's blocking that creature."
+      }
+    ],
+    "counterExamples": [
+      "For each creature attacking you, create a token that's a copy of that creature and that's tapped.",
+      "For each creature attacking you, create two tokens that are copies of that creature and that are blocking that creature.",
+      "For each creature attacking you, create a token that's a copy of target creature and that's blocking that creature."
+    ]
+  }
+]

@@ -1,0 +1,1071 @@
+/*
+ * M12-4a (docs/design/m12-multiplayer.md 5.1, 5.2): the shared table and the two other layouts of a game with three or four players. A two-player game
+ * never gets `data-layout` other than "duel", so nothing here applies to it.
+ *
+ * Card pictures: as everywhere on the board, nothing here filters, blends, fades or covers a card picture. A player who left is dimmed on their disc, plate
+ * and mat only (their cards are gone; at the end of the game the last loser keeps theirs, undimmed).
+ */
+
+/* A registered length (as arena.css's card widths): computed where it is declared, against the table (the size container), and inherited as pixels. */
+@property --cw-seat {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 60px;
+}
+
+/* ---- the shared table ----------------------------------------------------------------------------------------------------------- */
+
+/* The arena around the table stays (room, horizon, pillars, vignette); the two-sided floor, mats and emblem give way to the table plane's own. */
+.game-board[data-layout='shared'] .arena-floor,
+.game-board[data-layout='shared'] .arena-mat,
+.game-board[data-layout='shared'] .arena-decal {
+  display: none;
+}
+
+.table-shared {
+  /* A card on a seat, in the table plane's own pixels (the camera's perspective makes the far seats smaller on screen). */
+  --cw-seat: clamp(44px, min(17.5cqh, 11.8cqw), 172px);
+  --midline: 46%;
+  padding: 0;
+}
+
+.table-shared[data-players='3'] {
+  --cw-seat: clamp(46px, min(18.5cqh, 12.4cqw), 182px);
+}
+
+/* The table area: the scene and everything that lies on it or over it, above the HUD strip. */
+.table-area {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* One layer of the scene, clipped to the table area above the HUD strip so looking across never slides seats behind the hand. */
+.table-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* The 2D pan and perspective distance of one layer (useTableCamera writes both). */
+.table-pan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  perspective: 1200px;
+  perspective-origin: 50% 50%;
+  transform-origin: 50% 50%;
+}
+
+.table-floor {
+  z-index: 0;
+}
+
+.table-area > .fx-under {
+  z-index: 1;
+}
+
+.table-area > .fx-arrows {
+  z-index: 2;
+}
+
+.table-cards {
+  z-index: 3;
+}
+
+/*
+ * The table plane under the camera: one flat element (its children get no 3D transform of their own, so the browser composites the whole plane as one
+ * layer and moving the camera is a transform on that layer, no layout).
+ */
+.table-camera {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.table-turn {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 30px minmax(0, 1fr);
+  padding: 1% 1.2%;
+  transform-origin: 50% 50%;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 2.4%;
+  min-height: 0;
+  min-width: 0;
+}
+
+.table-band {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* The seats on the card layer: transparent, so the arrows and impacts below show between the cards. */
+.table-plane .seat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  min-height: 0;
+  padding: 4px 8px;
+  pointer-events: auto;
+}
+
+.table-plane .seat > .battlefield {
+  flex: 1 1 0;
+  container-type: size;
+}
+
+.table-plane .seat .bf-support {
+  gap: 4px;
+}
+
+.table-plane .seat .bf-row {
+  --cw-row: var(--cw-seat);
+  --cw-min: 18px;
+  --bf-gap: 3px;
+  padding: 2px;
+}
+
+.table-plane .seat .bf-slot {
+  --row-cw: max(min(18px, var(--cw-row, var(--cw-near))), min(var(--cw-min, 18px), var(--cw-eff)), min(var(--cw-eff), calc((100cqw - (var(--n, 1) - 1) * var(--bf-gap, 3px) - 6px) / var(--units, 1))));
+}
+
+/* A near seat's cards step up toward the middle when they attack or block (the far seats' step down, as the top side's do). */
+.table-plane .seat-near .board-card.is-attacking {
+  --combat-y: calc(var(--row-cw, var(--cw-seat)) * -0.13);
+}
+
+.table-plane .seat-near .board-card.is-blocking {
+  --combat-y: calc(var(--row-cw, var(--cw-seat)) * -0.12);
+}
+
+.table-plane .seat:not(:has(.commander-table)) {
+  overflow-x: clip;
+}
+
+/* Another player's disc, piles and hand on their seat, along their own edge of the table. */
+.table-plane .seat .seat-hud {
+  flex: none;
+  --disc: clamp(40px, 8cqh, 76px);
+  --pile-w: clamp(22px, 3.8cqh, 36px);
+  --back-w: clamp(18px, 3.4cqh, 30px);
+}
+
+.table-plane .seat-near > .seat-hud {
+  grid-template-columns: minmax(0, max-content) minmax(var(--hand-floor, 0px), 1fr);
+  align-items: end;
+}
+
+.table-plane .seat .seat-cluster {
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  max-width: 100%;
+  padding-bottom: 0;
+}
+
+.table-plane .seat-far .seat-cluster {
+  justify-content: flex-end;
+}
+
+.table-plane .seat .piles {
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 4px 6px;
+}
+
+.table-plane .seat .player-panel {
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.table-plane .seat .avatar-disc:has(.badge-deciding, .badge-status) {
+  margin-bottom: 6px;
+}
+
+/* The seat's name plate already names the player in full. */
+.table-plane .seat .player-fullname {
+  display: none;
+}
+
+.table-plane .seat .player-meta {
+  align-items: center;
+  max-width: 118px;
+}
+
+.table-plane .seat .player-stats {
+  justify-content: center;
+  gap: 2px 4px;
+}
+
+.table-plane .seat .player-stats .stat {
+  padding: 0 5px;
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+.table-plane .seat .commander-damage-name {
+  max-width: 6.5em;
+}
+
+/* The name plate: the player's number (keys 1-4), name and place in turn order; the button that looks from their seat. */
+.seat-plate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+  min-width: 0;
+}
+
+.game-board .seat-plate-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 1px 10px 1px 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--neon-2-rgb), 0.55);
+  background: rgba(10, 4, 24, 0.82);
+  color: #f2e8ff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 0 12px rgba(var(--neon-2-rgb), 0.25);
+  --btn-depth: 0px;
+}
+
+.seat.is-own .seat-plate-button {
+  border-color: rgba(var(--neon-rgb), 0.6);
+  box-shadow: 0 0 12px rgba(var(--neon-rgb), 0.28);
+}
+
+.seat-plate.is-viewing .seat-plate-button {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35), 0 0 16px rgba(var(--neon-rgb), 0.5);
+}
+
+.seat-key {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 10px;
+}
+
+.seat-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.seat-rel {
+  flex-shrink: 1000;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: rgba(232, 220, 255, 0.72);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.seat-arrow {
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.seat-placement,
+.seat-out-label {
+  padding: 1px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 200, 220, 0.4);
+  background: rgba(20, 22, 30, 0.88);
+  color: #d8d8e4;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* A player who left: their plate and disc greyed (no card picture is ever dimmed; their cards are gone, D9). */
+.seat-plate.is-out .seat-plate-button,
+.seat.is-out .player-panel,
+.seat.is-out .player-panel > *,
+.side-top.is-out .player-panel,
+.side-top.is-out .player-panel > *,
+.opponent-strip.is-out .player-panel {
+  opacity: 0.45;
+  filter: grayscale(1);
+  transition: opacity 600ms ease, filter 600ms ease;
+}
+
+.side-top.is-out > .seat-out-label {
+  align-self: center;
+  margin-top: 4px;
+}
+
+/* ---- the floor layer: the grid, each seat's mat, the emblem --------------------------------------------------------------------- */
+
+.table-floor-grid {
+  position: absolute;
+  inset: -4% -3%;
+  border-radius: 28px;
+  border: 1px solid rgba(var(--neon-rgb), 0.35);
+  background-color: rgba(3, 8, 22, 0.55);
+  background-image:
+    linear-gradient(0deg, rgba(var(--neon-rgb), 0.34) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(var(--neon-rgb), 0.34) 2px, transparent 2px),
+    linear-gradient(0deg, rgba(var(--neon-rgb), 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--neon-rgb), 0.1) 1px, transparent 1px);
+  background-size:
+    160px 160px,
+    160px 160px,
+    40px 40px,
+    40px 40px;
+  background-position: 50% 50%;
+  box-shadow: 0 0 40px rgba(var(--neon-rgb), 0.18), inset 0 0 80px rgba(0, 0, 0, 0.6);
+}
+
+.seat-mat {
+  position: relative;
+  border-radius: 14px;
+  border: 1.5px solid rgba(var(--neon-2-rgb), 0.42);
+  background: linear-gradient(180deg, rgba(74, 26, 122, 0.16), rgba(40, 8, 60, 0.3));
+  box-shadow: 0 0 18px rgba(var(--neon-2-rgb), 0.18), inset 0 0 0 1px rgba(255, 170, 255, 0.08);
+}
+
+.seat-mat.is-own {
+  border-color: rgba(var(--neon-rgb), 0.5);
+  background: linear-gradient(180deg, rgba(28, 90, 168, 0.18), rgba(13, 58, 128, 0.1));
+  box-shadow: 0 0 18px rgba(var(--neon-rgb), 0.22), inset 0 0 0 1px rgba(170, 230, 255, 0.08);
+}
+
+.seat-mat.is-out {
+  opacity: 0.3;
+  transition: opacity 900ms ease;
+}
+
+.table-emblem {
+  width: min(46%, 520px);
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(var(--neon-rgb), 0.5);
+  box-shadow: 0 0 22px rgba(var(--neon-rgb), 0.35), inset 0 0 18px rgba(var(--neon-2-rgb), 0.25);
+}
+
+.table-band .center-line {
+  width: 96%;
+}
+
+.table-band .result-banner {
+  position: absolute;
+  top: -26px;
+}
+
+/* ---- screen-space parts of the shared table ------------------------------------------------------------------------------------ */
+
+/* The viewer's HUD strip under the table: the disc and piles bottom-left, the hand in the middle column, the prompt's action buttons bottom-right. */
+.table-hud.side-bottom {
+  position: relative;
+  z-index: 5;
+  flex: none;
+  grid-template-rows: auto;
+  padding: 0 12px 2px;
+}
+
+.table-hud .seat-cluster,
+.table-hud .hand,
+.table-hud .table-actions {
+  grid-row: 1;
+}
+
+/* The camera's chips and the layout switch, at the table's top left (never in the rail). */
+.table-chips {
+  position: absolute;
+  z-index: 7;
+  left: 10px;
+  top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: 60%;
+}
+
+/*
+ * On the shared table the chips are a strip above the table area, not over it: the camera fits the table to the area below them, so no seat's cards
+ * (a hand Sorcerous Spyglass shows, a far seat's row) lie under a chip at any width.
+ */
+.table-shared > .table-chips {
+  position: relative;
+  left: auto;
+  top: auto;
+  flex: none;
+  max-width: none;
+  padding: 4px 10px 2px;
+}
+
+.table-chips-flat {
+  top: var(--midline, 47%);
+  translate: 0 -50%;
+}
+
+/*
+ * The layout switch on the band's row (opponents across the top, one focused opponent) never lies over the band: on a wide table the band's turn, step
+ * and whose turn sit to the right of it; on a narrower one (a laptop with the rail open, a phone) the switch has a strip of its own just above the band,
+ * which no seat's cards reach.
+ */
+.arena-stage:has(> .table-chips-flat) .center-line {
+  box-sizing: border-box;
+  padding-left: 420px;
+}
+
+@container board-table (max-width: 899px) {
+  .arena-stage:has(> .table-chips-flat) .center-line {
+    padding-left: 0;
+  }
+
+  .arena-stage:has(> .table-chips-flat) .board-middle {
+    padding-top: 30px;
+  }
+
+  .table-chips-flat {
+    translate: 0 calc(-50% - 12px);
+    max-width: calc(100% - 20px);
+  }
+
+  .game-board .table-chips-flat .table-chip {
+    padding: 1px 7px;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+}
+
+.seat-name:has(> .name-tail) {
+  display: inline-flex;
+  min-width: 0;
+}
+
+.name-head {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name-tail {
+  flex: none;
+  white-space: pre;
+}
+
+.table-layout-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(2, 8, 22, 0.7);
+  border: 1px solid rgba(var(--neon-rgb), 0.25);
+}
+
+.game-board .table-chip {
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--neon-rgb), 0.35);
+  background: rgba(2, 8, 22, 0.78);
+  color: #dff4ff;
+  font-size: 11px;
+  font-weight: 700;
+  --btn-depth: 0px;
+}
+
+.game-board .table-chip[aria-pressed='true'] {
+  border-color: var(--neon);
+  background: rgba(var(--neon-rgb), 0.22);
+  color: #fff;
+}
+
+.game-board .table-chip.is-primary {
+  border-color: #fff;
+  background: rgba(var(--neon-rgb), 0.35);
+}
+
+.table-layout-switch .table-chip {
+  border-color: transparent;
+}
+
+/* Where a drawn card is shown on its way to the hand (Animator showcaseSpot): the right of the near half. */
+.table-showcase {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 40%;
+  height: 52%;
+  pointer-events: none;
+}
+
+.table-shared .table-stack {
+  top: 46%;
+}
+
+/* ---- compact faces (far seats, strips) ------------------------------------------------------------------------------------------ */
+
+.compact-face {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 3px 4px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  border: 2px solid var(--frame, #8a8a96);
+  background: linear-gradient(180deg, rgba(20, 24, 36, 0.96), rgba(8, 10, 18, 0.96));
+  color: #f4f4fa;
+  overflow: hidden;
+  box-shadow: var(--card-depth);
+}
+
+.compact-face.frame-w {
+  --frame: #e8e0c0;
+}
+
+.compact-face.frame-u {
+  --frame: #3a8ee0;
+}
+
+.compact-face.frame-b {
+  --frame: #8a7a9a;
+}
+
+.compact-face.frame-r {
+  --frame: #e2563a;
+}
+
+.compact-face.frame-g {
+  --frame: #3aa25a;
+}
+
+.compact-face.frame-multi {
+  --frame: #d8b440;
+}
+
+.cf-name {
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.compact-face .board-mana-cost {
+  transform: scale(0.8);
+  transform-origin: 0 50%;
+}
+
+.cf-pt {
+  align-self: flex-end;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* ---- opponents across the top (data-seats 3, 4): each top seat compact ----------------------------------------------------------- */
+
+.game-board[data-layout='acrossTop'][data-seats='3'] .arena-stage {
+  /* the creatures' width; the row behind them is 0.78 of it (board.css) */
+  --cw-far: clamp(34px, min(10.5cqh, 6.8cqw), 112px);
+}
+
+.game-board[data-layout='acrossTop'][data-seats='4'] .arena-stage {
+  --cw-far: clamp(30px, min(9.2cqh, 5.2cqw), 94px);
+}
+
+.game-board[data-layout='acrossTop'][data-seats='3'] .board-top {
+  --disc: clamp(38px, 7.2cqh, 60px);
+  --pile-w: clamp(22px, 3.5cqh, 32px);
+  --back-w: clamp(18px, 3cqh, 26px);
+}
+
+.game-board[data-layout='acrossTop'][data-seats='4'] .board-top {
+  --disc: clamp(34px, 6.2cqh, 48px);
+  --pile-w: clamp(18px, 2.9cqh, 24px);
+  --back-w: clamp(14px, 2.4cqh, 20px);
+}
+
+.game-board[data-layout='acrossTop']:is([data-seats='3'], [data-seats='4']) .board-top .side > .battlefield {
+  --cw-fit: calc((100cqh - 12px) / 2.45);
+}
+
+.game-board[data-layout='acrossTop']:is([data-seats='3'], [data-seats='4']) .bf-support {
+  gap: 4px;
+}
+
+.game-board[data-layout='acrossTop']:is([data-seats='3'], [data-seats='4']) .board-top .bf-row {
+  --bf-gap: 3px;
+  padding: 2px;
+}
+
+.game-board[data-layout='acrossTop'][data-seats='3'] .board-top .bf-row {
+  --cw-min: 18px;
+}
+
+.game-board[data-layout='acrossTop'][data-seats='3'] .board-top .bf-support > .bf-row,
+.game-board[data-layout='acrossTop'][data-seats='4'] .board-top .bf-row {
+  --cw-min: 16px;
+}
+
+.game-board[data-layout='acrossTop'][data-seats='4'] .board-top .bf-support > .bf-row {
+  --cw-min: 15px;
+}
+
+.game-board[data-layout='acrossTop']:is([data-seats='3'], [data-seats='4']) .board-top .bf-slot {
+  --row-cw: max(min(15px, var(--cw-row, var(--cw-near))), min(var(--cw-min, 16px), var(--cw-eff)), min(var(--cw-eff), calc((100cqw - (var(--n, 1) - 1) * var(--bf-gap, 3px) - 6px) / var(--units, 1))));
+}
+
+.game-board:is([data-seats='3'], [data-seats='4']) .board-bottom .bf-row {
+  --cw-min: 22px;
+  --bf-gap: 4px;
+}
+
+.game-board:is([data-seats='3'], [data-seats='4']) .board-bottom .bf-slot {
+  --row-cw: max(min(20px, var(--cw-row, var(--cw-near))), min(var(--cw-min, 22px), var(--cw-eff)), min(var(--cw-eff), calc((100cqw - (var(--n, 1) - 1) * var(--bf-gap, 4px) - 6px) / var(--units, 1))));
+}
+
+.game-board[data-layout='acrossTop']:is([data-seats='3'], [data-seats='4']) .board-top > .side-top > .seat-hud {
+  gap: 6px;
+}
+
+.game-board[data-layout='acrossTop']:is([data-seats='3'], [data-seats='4']) .board-top .seat-cluster {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 6px;
+  max-width: 100%;
+}
+
+.game-board[data-layout='acrossTop']:is([data-seats='3'], [data-seats='4']) .board-top .piles {
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 4px 5px;
+}
+
+.game-board[data-layout='acrossTop']:is([data-seats='3'], [data-seats='4']) .board-top .command-zone {
+  gap: 5px;
+}
+
+.game-board[data-layout='acrossTop']:is([data-seats='3'], [data-seats='4']) .board-top .player-panel {
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.game-board[data-layout='acrossTop']:is([data-seats='3'], [data-seats='4']) .board-top .avatar-disc:has(.badge-deciding, .badge-status) {
+  margin-bottom: 6px;
+}
+
+.game-board[data-layout='acrossTop']:is([data-seats='3'], [data-seats='4']) .board-top .player-meta {
+  align-items: center;
+  max-width: 104px;
+}
+
+.game-board[data-layout='acrossTop']:is([data-seats='3'], [data-seats='4']) .board-top .player-stats {
+  justify-content: center;
+  gap: 2px;
+}
+
+.game-board[data-layout='acrossTop']:is([data-seats='3'], [data-seats='4']) .board-top .player-stats .stat {
+  padding: 0 4px;
+  font-size: 9.5px;
+  line-height: 1.25;
+}
+
+.game-board[data-layout='acrossTop']:is([data-seats='3'], [data-seats='4']) .board-top .commander-damage-name {
+  max-width: 5.6em;
+}
+
+.game-board[data-layout='acrossTop']:is([data-seats='3'], [data-seats='4']) .board-top .commander-info {
+  max-width: calc(var(--pile-w) * 2.1);
+  font-size: 9px;
+}
+
+.game-board[data-layout='acrossTop']:is([data-seats='3'], [data-seats='4']) .board-top .pile .count {
+  padding: 0 4px;
+  font-size: 10px;
+}
+
+.game-board[data-layout='acrossTop']:is([data-seats='3'], [data-seats='4']) .board-top .pile-hand-count {
+  font-size: 10px;
+}
+
+.game-board[data-layout='acrossTop'] .board-top > .side-top {
+  padding-right: 4px;
+}
+
+.game-board[data-layout='acrossTop'] .board-top > .side-top:not(:has(.commander-table)) {
+  overflow-x: clip;
+}
+
+.game-board[data-layout='acrossTop'] .board-top > .side + .side {
+  border-left: 1px solid rgba(var(--neon-2-rgb), 0.18);
+  padding-left: 6px;
+}
+
+/* ---- one focused opponent: the others as strips ------------------------------------------------------------------------------- */
+
+.board-top-focused {
+  flex-direction: column;
+  gap: 4px;
+}
+
+.board-top-focused > .side {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.opponent-strips {
+  display: flex;
+  gap: 8px;
+  flex: none;
+  min-width: 0;
+}
+
+.opponent-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 2px 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(var(--neon-2-rgb), 0.3);
+  background: rgba(14, 4, 26, 0.55);
+  cursor: pointer;
+  --disc: clamp(34px, 6cqh, 52px);
+  --cw-row: clamp(26px, min(5cqh, 3.2cqw), 52px);
+}
+
+.opponent-strip:not(:has(.commander-table)) {
+  overflow-x: clip;
+}
+
+.opponent-strip:hover {
+  border-color: rgba(var(--neon-2-rgb), 0.6);
+}
+
+.opponent-strip .player-meta {
+  max-width: 140px;
+}
+
+.opponent-strip .player-stats {
+  gap: 2px 4px;
+}
+
+.opponent-strip .player-stats .stat {
+  padding: 0 4px;
+  font-size: 9.5px;
+  line-height: 1.25;
+}
+
+.opponent-strip .commander-damage-name {
+  max-width: 5.8em;
+}
+
+.game-board .strip-focus {
+  padding: 1px 8px;
+  font-size: 10px;
+}
+
+.strip-counts {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.strip-creatures {
+  --cw-min: 16px;
+  --bf-gap: 3px;
+  flex: 1 1 0;
+  min-height: 0;
+  justify-content: flex-start;
+}
+
+.strip-creatures .bf-slot {
+  --row-cw: max(min(16px, var(--cw-row, var(--cw-near))), min(var(--cw-min, 16px), var(--cw-eff)), min(var(--cw-eff), calc((100cqw - (var(--n, 1) - 1) * var(--bf-gap, 3px) - 6px) / var(--units, 1))));
+}
+
+.strip-creatures .board-card {
+  flex-direction: column;
+}
+
+/* ---- commander damage at a table of four (PlayerPanel: the highest three lines, "+N", the whole table) ----------------------------- */
+
+.game-board .stat-commander-more {
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  --btn-depth: 0px;
+}
+
+.commander-table {
+  position: absolute;
+  z-index: 30;
+  left: 0;
+  bottom: calc(100% + 6px);
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(var(--neon-rgb), 0.45);
+  background: rgba(3, 10, 26, 0.96);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.panel-top .commander-table {
+  top: calc(100% + 6px);
+  bottom: auto;
+}
+
+.board-top > .side-top:last-child .commander-table,
+.table-plane .seat[data-seat$='Right'] .commander-table,
+.opponent-strips > .opponent-strip:last-child .commander-table {
+  left: auto;
+  right: 0;
+}
+
+.commander-table table {
+  border-collapse: collapse;
+  margin-bottom: 6px;
+}
+
+.commander-table th,
+.commander-table td {
+  padding: 2px 8px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.commander-table th[scope='row'] {
+  text-align: left;
+}
+
+.commander-table td.is-high {
+  color: #ffb070;
+  font-weight: 800;
+}
+
+/*
+ * A phone, a narrow window or a tablet held upright (the rail under the table, board.css): the disc and piles at the left and the action buttons at the
+ * right share a row, and the hand gets the whole width under them.
+ */
+@media (max-width: 700px) and (min-height: 501px), (max-width: 1024px) and (orientation: portrait) {
+  .table-hud.side-bottom {
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+
+  .table-hud.side-bottom .seat-cluster {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .table-hud.side-bottom .table-actions {
+    grid-column: 2;
+    grid-row: 1;
+    align-items: flex-end;
+  }
+
+  .table-hud.side-bottom .hand {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  /*
+   * Three or four players: another player's hand, disc and piles do not fit side by side in their part of the width. On the far half (where there is height
+   * to spare) the hand takes a row of its own, so the cards seen in it stay readable, and the piles wrap under the disc. A seat's strip that is still too
+   * wide is drawn smaller as a whole (SharedTable fitSeats).
+   */
+  .game-board:not([data-layout='duel']) :is(.side-top, .seat-far) > .seat-hud {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2px;
+    justify-items: start;
+  }
+
+  .game-board:not([data-layout='duel']) :is(.side-top, .seat-far) > .seat-hud .seat-cluster {
+    gap: 4px;
+    max-width: 100%;
+  }
+
+  .game-board:not([data-layout='duel']) :is(.side-top, .seat-far) > .seat-hud .piles {
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    gap: 2px 4px;
+    min-width: 0;
+  }
+
+  .game-board:not([data-layout='duel']) :is(.side-top, .seat-far) > .seat-hud .hand {
+    max-width: 100%;
+  }
+
+  /* On the near half (no height to spare) the strip stays one line along the edge; its piles may take two lines beside the disc before it is made smaller. */
+  .game-board:not([data-layout='duel']) .seat-near > .seat-hud .seat-cluster {
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .game-board:not([data-layout='duel']) .seat-near > .seat-hud .piles {
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    gap: 2px 4px;
+    min-width: 0;
+    max-width: calc(var(--pile-w) * 5);
+  }
+
+  /* Opponents across the top: three seats share the width, so their disc, piles and card backs are drawn smaller. */
+  .game-board[data-layout='acrossTop']:is([data-seats='3'], [data-seats='4']) .board-top {
+    --disc: 34px;
+    --pile-w: 18px;
+    --back-w: 16px;
+  }
+
+  .game-board[data-layout='acrossTop'] .board-top > .side-top > .seat-hud .seat-cluster {
+    flex-wrap: wrap;
+  }
+
+  /* A small card's name breaks between words only (never "Fore st"), in a smaller type. */
+  .game-board:not([data-layout='duel']) .cf-name {
+    font-size: 8px;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+}
+
+/* An unfocused opponent's graveyard or exile holds cards to play or choose now */
+.strip-counts .strip-pile-flag {
+  margin-top: 1px;
+  background: var(--accent-2);
+  color: var(--brand-black);
+}
+
+/* An unfocused opponent's commanders on the strip: name, place and tax, wrapped in a narrow column. */
+.strip-counts .strip-commander {
+  max-width: 18em;
+  white-space: normal;
+  color: var(--text);
+}
+
+/* why Follow is off: a small "Why?" chip beside it and the note it opens on its own line in the chip strip (SharedTable.tsx) */
+.table-chips > .table-follow-note {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+/* The word "Zoom" beside the zoom out and zoom in chips, so the − and + say what they change. */
+.table-chip-label {
+  align-self: center;
+  color: #dff4ff;
+  font-size: 11px;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+/*
+ * Wide multiplayer tables: top and shared-table seats stretch `.player-meta` horizontally under the hand (beside the disc and piles) instead of
+ * wrapping in a narrow column under the disc, and the right-hand `.bf-others` wing sizes each plane from `--plane-u` / `--plane-n`.
+ */
+@media (min-width: 701px) and (orientation: landscape), (min-width: 1025px) {
+  .game-board[data-layout='acrossTop']:is([data-seats='3'], [data-seats='4']) .board-top .player-panel,
+  .table-plane .seat-far .player-panel {
+    display: contents;
+  }
+
+  .game-board[data-layout='acrossTop']:is([data-seats='3'], [data-seats='4']) .board-top .player-meta,
+  .table-plane .seat-far .player-meta {
+    align-items: center;
+    justify-content: flex-end;
+    max-width: none;
+    width: 100%;
+  }
+
+  .game-board[data-layout='acrossTop']:is([data-seats='3'], [data-seats='4']) .board-top .player-stats,
+  .table-plane .seat-far .player-stats {
+    justify-content: flex-end;
+  }
+
+  .table-plane .seat-near > .seat-hud {
+    grid-template-columns: minmax(0, max-content) auto minmax(var(--hand-floor, 0px), 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 8px;
+    row-gap: 3px;
+    align-items: end;
+  }
+
+  .table-plane .seat-near > .seat-hud > .seat-cluster,
+  .table-plane .seat-near > .seat-hud .player-panel {
+    display: contents;
+  }
+
+  .table-plane .seat-near > .seat-hud .piles {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: end;
+  }
+
+  .table-plane .seat-near > .seat-hud .avatar-disc {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: end;
+  }
+
+  .table-plane .seat-near > .seat-hud > .hand {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .table-plane .seat-near > .seat-hud .player-meta {
+    grid-column: 3;
+    grid-row: 2;
+    align-items: center;
+    justify-content: flex-start;
+    max-width: none;
+    width: 100%;
+  }
+
+  :is(.game-board, .game-board[data-layout]):is([data-seats], :not([data-seats])) .battlefield .bf-others .bf-slot {
+    --row-cw: max(min(16px, var(--cw-row, var(--cw-near))), min(var(--cw-eff), calc((100cqw - (var(--plane-n, 1) - 1) * var(--bf-gap, 4px) - 4px) / var(--plane-u, 1))));
+  }
+}

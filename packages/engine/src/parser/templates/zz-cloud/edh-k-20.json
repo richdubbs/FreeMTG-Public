@@ -1,0 +1,68 @@
+[
+  {
+    "id": "sta.edhk20.top.cast.auraEquipment.equipmentGains",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 601.3",
+      "CR 601.3e",
+      "CR 401.5",
+      "CR 614.1c",
+      "CR 613.1f"
+    ],
+    "pattern": "you may cast aura and equipment spells from the top of your library . when you cast an equipment spell this way , it gains {a:Abilities}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "cast",
+          "of": {
+            "anyOf": [
+              {
+                "subtypes": [
+                  "Aura"
+                ]
+              },
+              {
+                "subtypes": [
+                  "Equipment"
+                ]
+              }
+            ]
+          },
+          "fromTop": true,
+          "entersAbilities": "$a",
+          "entersWithIf": {
+            "subtypes": [
+              "Equipment"
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "when",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "You may cast Aura and Equipment spells from the top of your library. When you cast an Equipment spell this way, it gains \"When this Equipment enters, draw a card.\""
+      },
+      {
+        "text": "You may cast Aura and Equipment spells from the top of your library. When you cast an Equipment spell this way, it gains \"When this Equipment enters, you gain 2 life.\""
+      }
+    ],
+    "counterExamples": [
+      "You may cast Aura and Equipment spells from your graveyard. When you cast an Equipment spell this way, it gains \"When this Equipment enters, attach it to target creature you control.\"",
+      "You may cast Aura and Equipment spells from the top of your library. When you cast an Aura spell this way, it gains \"When this Aura enters, you gain 2 life.\"",
+      "Your opponents may cast Aura and Equipment spells from the top of your library. When you cast an Equipment spell this way, it gains \"When this Equipment enters, you gain 2 life.\"",
+      "You may cast Aura and Equipment spells from the top of your library. When you cast an Equipment spell this way, it gains flying until end of turn."
+    ]
+  }
+]

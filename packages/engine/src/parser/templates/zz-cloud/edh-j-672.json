@@ -1,0 +1,48 @@
+[
+  {
+    "id": "eff.edhj672.activePlayerCreature.payOrAttack",
+    "kind": "effect",
+    "since": 9,
+    "priority": 1,
+    "status": "stable",
+    "subject": "none",
+    "cr": ["CR 115.1", "CR 118.12", "CR 608.2d", "CR 508.1d", "CR 603.7", "CR 110.2"],
+    "pattern": "choose target non-wall creature the active player has controlled continuously since the beginning of the turn . that player may pay {x} , where x is that creature 's mana value . if they don't pay , the creature attacks this turn if able , and at the beginning of the next end step , destroy it if it didn't attack this turn",
+    "build": [
+      {
+        "op": "pay",
+        "who": { "ref": "active" },
+        "cost": { "mana": [{ "kind": "generic", "amount": 1 }] },
+        "times": { "q": "stat", "stat": "manaValue", "of": { "ref": "target", "id": "", "$target": { "kind": "object", "min": 1, "max": 1, "text": "target non-Wall creature the active player has controlled continuously since the beginning of the turn", "filter": { "notSubtypes": ["Wall"], "types": ["Creature"], "controller": { "ref": "active" }, "controlledSinceTurnStart": true } } } },
+        "else": [
+          {
+            "op": "effect",
+            "duration": { "d": "endOfTurn" },
+            "effects": [{ "s": "restrict", "subject": { "ref": "target", "id": "", "$target": { "kind": "object", "min": 1, "max": 1, "text": "target non-Wall creature the active player has controlled continuously since the beginning of the turn", "filter": { "notSubtypes": ["Wall"], "types": ["Creature"], "controller": { "ref": "active" }, "controlledSinceTurnStart": true } } }, "mode": "mustIfAble", "action": "attack" }]
+          },
+          {
+            "op": "delay",
+            "when": { "at": "step", "step": "end", "next": true },
+            "do": [
+              {
+                "op": "destroy",
+                "what": { "ref": "target", "id": "", "$target": { "kind": "object", "min": 1, "max": 1, "text": "target non-Wall creature the active player has controlled continuously since the beginning of the turn", "filter": { "notSubtypes": ["Wall"], "types": ["Creature"], "controller": { "ref": "active" }, "controlledSinceTurnStart": true } } },
+                "guard": { "cond": "not", "of": { "cond": "happened", "event": { "ev": "attacks", "attacker": { "is": { "ref": "target", "id": "", "$target": { "kind": "object", "min": 1, "max": 1, "text": "target non-Wall creature the active player has controlled continuously since the beginning of the turn", "filter": { "notSubtypes": ["Wall"], "types": ["Creature"], "controller": { "ref": "active" }, "controlledSinceTurnStart": true } } } } }, "scope": "turn" } }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "consumes": ["may", "if", "and", "that", "if able", "that player", "next"],
+    "examples": [
+      { "text": "Choose target non-Wall creature the active player has controlled continuously since the beginning of the turn. That player may pay {X}, where X is that creature's mana value. If they don't pay, the creature attacks this turn if able, and at the beginning of the next end step, destroy it if it didn't attack this turn." },
+      { "text": "Choose target non-Wall creature the active player has controlled continuously since the beginning of the turn. That player may pay {X}, where X is that creature's mana value. If they don't pay, the creature attacks this turn if able, and at the beginning of the next end step, destroy it if it didn't attack this turn." }
+    ],
+    "counterExamples": [
+      "Choose target non-Wall creature an opponent has controlled continuously since the beginning of the turn. That player may pay {X}, where X is that creature's mana value. If they don't pay, the creature attacks this turn if able, and at the beginning of the next end step, destroy it if it didn't attack this turn.",
+      "Choose target non-Wall creature the active player has controlled continuously since the beginning of the turn. That player may pay {X}, where X is that creature's power. If they don't pay, the creature attacks this turn if able, and at the beginning of the next end step, destroy it if it didn't attack this turn.",
+      "Choose target non-Wall creature the active player has controlled continuously since the beginning of the turn. That player may pay {X}, where X is that creature's mana value. If they don't pay, the creature attacks this turn if able."
+    ]
+  }
+]

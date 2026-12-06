@@ -1,0 +1,232 @@
+[
+  {
+    "id": "eff.edhj515.exile.selfAndSacrificedCards",
+    "kind": "effect",
+    "since": 10,
+    "status": "stable",
+    "cr": [
+      "CR 701.13a",
+      "CR 602.2b",
+      "CR 400.7j",
+      "CR 608.2c"
+    ],
+    "pattern": "exile ~ and those creature cards",
+    "build": {
+      "op": "move",
+      "what": {
+        "ref": "union",
+        "of": [
+          {
+            "ref": "self"
+          },
+          {
+            "ref": "costSacrificed",
+            "card": true
+          }
+        ]
+      },
+      "to": {
+        "zone": "exile"
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "and",
+      "those",
+      "creature"
+    ],
+    "examples": [
+      {
+        "text": "{T}, Sacrifice ~ and any number of creatures you control: ~ deals X damage to target creature, where X is the total power of the creatures sacrificed this way, then exile ~ and those creature cards.",
+        "type": "Artifact"
+      },
+      {
+        "text": "{2}, {T}, Sacrifice ~ and any number of creatures you control: ~ deals X damage to target player, where X is the total power of the creatures sacrificed this way, then exile ~ and those creature cards.",
+        "type": "Artifact"
+      }
+    ],
+    "counterExamples": [
+      "Exile ~ and those creature cards.",
+      "{T}, Sacrifice ~ and any number of creatures you control: Exile ~ and those land cards.",
+      "{T}, Sacrifice ~ and any number of creatures you control: ~ deals X damage to target creature, where X is the total power of the creatures sacrificed this way, then exile ~ and those creatures."
+    ]
+  },
+  {
+    "id": "eff.edhj515.look.separateTwoFaceDownPiles",
+    "kind": "effect",
+    "since": 10,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 700.3",
+      "CR 700.3a",
+      "CR 700.3d",
+      "CR 701.20e",
+      "CR 401.1"
+    ],
+    "pattern": "if {c:Cond} , {p:Player} look[s] at the top {n:Qty} cards of your library and separate[s] them into two face-down piles",
+    "build": [
+      {
+        "op": "look",
+        "who": "$p",
+        "at": {
+          "ref": "topCards",
+          "player": {
+            "ref": "you"
+          },
+          "count": "$n"
+        },
+        "as": "looked",
+        "guard": "$c"
+      },
+      {
+        "op": "piles",
+        "cards": {
+          "ref": "bound",
+          "name": "looked"
+        },
+        "separator": "$p",
+        "chooser": {
+          "ref": "you"
+        },
+        "chosen": "exiledPile",
+        "other": "searchedPile",
+        "bothFaceDown": true,
+        "guard": "$c"
+      }
+    ],
+    "needs": [
+      "feature:piles.bothFaceDown"
+    ],
+    "examples": [
+      {
+        "text": "{3}: If your library has eight or more cards in it, target opponent looks at the top eight cards of your library and separates them into two face-down piles. Exile one of those piles. Search the other pile for a card, put it into your hand, then shuffle the rest of that pile into your library.",
+        "type": "Artifact"
+      },
+      {
+        "text": "{4}: If your library has four or more cards in it, target opponent looks at the top four cards of your library and separates them into two face-down piles. Exile one of those piles. Search the other pile for a card, put it into your hand, then shuffle the rest of that pile into your library.",
+        "type": "Artifact"
+      }
+    ],
+    "counterExamples": [
+      "{3}: Target opponent looks at the top ten cards of their library and separates them into two face-down piles. Exile one of those piles. Search the other pile for a card, put it into your hand, then shuffle the rest of that pile into your library.",
+      "{3}: Target opponent looks at the top ten cards of your library and separates them into two piles. Exile one of those piles. Search the other pile for a card, put it into your hand, then shuffle the rest of that pile into your library.",
+      "{3}: Target opponent looks at the top ten cards of your library and separates them into two face-down piles. Exile one of those piles. Search the other pile for a card, put it into your hand, then shuffle the rest of that pile into your library."
+    ],
+    "consumes": [
+      "if"
+    ]
+  },
+  {
+    "id": "eff.edhj515.exile.oneOfThosePiles",
+    "kind": "effect",
+    "since": 10,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 700.3",
+      "CR 700.3c",
+      "CR 701.13a",
+      "CR 406.1"
+    ],
+    "pattern": "exile one of those piles",
+    "build": {
+      "op": "move",
+      "what": {
+        "ref": "bound",
+        "name": "exiledPile"
+      },
+      "to": {
+        "zone": "exile"
+      }
+    },
+    "consumes": [
+      "one",
+      "those",
+      "piles"
+    ],
+    "examples": [
+      {
+        "text": "{2}: If your library has nine or more cards in it, target opponent looks at the top nine cards of your library and separates them into two face-down piles. Exile one of those piles. Search the other pile for a card, put it into your hand, then shuffle the rest of that pile into your library.",
+        "type": "Artifact"
+      },
+      {
+        "text": "{5}: If your library has five or more cards in it, target opponent looks at the top five cards of your library and separates them into two face-down piles. Exile one of those piles. Search the other pile for a card, put it into your hand, then shuffle the rest of that pile into your library.",
+        "type": "Artifact"
+      }
+    ],
+    "counterExamples": [
+      "Exile one of those piles.",
+      "{3}: Target opponent looks at the top ten cards of your library and separates them into two face-down piles. Exile both of those piles. Search the other pile for a card, put it into your hand, then shuffle the rest of that pile into your library."
+    ]
+  },
+  {
+    "id": "eff.edhj515.search.otherPile",
+    "kind": "effect",
+    "since": 10,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 700.3",
+      "CR 700.3c",
+      "CR 701.23a",
+      "CR 701.24a",
+      "CR 401.1"
+    ],
+    "pattern": "search the other pile for a card , put it into your hand , then shuffle the rest of that pile into your library",
+    "build": [
+      {
+        "op": "search",
+        "who": {
+          "ref": "you"
+        },
+        "zone": "library",
+        "filter": {
+          "is": {
+            "ref": "bound",
+            "name": "searchedPile"
+          }
+        },
+        "max": 1,
+        "as": "foundCard"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "foundCard"
+        },
+        "to": {
+          "zone": "hand"
+        }
+      },
+      {
+        "op": "shuffle",
+        "who": {
+          "ref": "you"
+        }
+      }
+    ],
+    "consumes": [
+      "other",
+      "pile",
+      "rest",
+      "that",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "{1}: If your library has seven or more cards in it, target opponent looks at the top seven cards of your library and separates them into two face-down piles. Exile one of those piles. Search the other pile for a card, put it into your hand, then shuffle the rest of that pile into your library.",
+        "type": "Artifact"
+      },
+      {
+        "text": "{6}: If your library has six or more cards in it, target opponent looks at the top six cards of your library and separates them into two face-down piles. Exile one of those piles. Search the other pile for a card, put it into your hand, then shuffle the rest of that pile into your library.",
+        "type": "Artifact"
+      }
+    ],
+    "counterExamples": [
+      "Search the other pile for a card, put it into your hand, then shuffle the rest of that pile into your library.",
+      "{3}: Target opponent looks at the top ten cards of your library and separates them into two face-down piles. Exile one of those piles. Search the other pile for a card, put it onto the battlefield, then shuffle the rest of that pile into your library."
+    ]
+  }
+]

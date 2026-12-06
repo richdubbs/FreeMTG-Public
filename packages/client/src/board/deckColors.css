@@ -1,0 +1,35 @@
+/* A deck's colors (board/deckNames.tsx DeckColorMarks): the Decks screen's lettered mana circles, small. */
+.deck-color-marks {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.68rem;
+}
+.deck-color-none {
+  opacity: 0.8;
+}
+.deck-color-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.45em;
+  height: 1.45em;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  font-weight: 700;
+  line-height: 1;
+}
+.deck-color-mark-W { background: #f3ecd2; color: #1a1a1a; }
+.deck-color-mark-U { background: #2a6fb0; color: #fff; }
+.deck-color-mark-B { background: #3a3340; color: #fff; }
+.deck-color-mark-R { background: #c8432f; color: #fff; }
+.deck-color-mark-G { background: #2f7d45; color: #fff; }
+.player-deck-extra {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  opacity: 0.9;
+}

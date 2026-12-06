@@ -1,0 +1,378 @@
+[
+ {
+  "id": "eff.edhd120.simultaneously.untapTapped.tapUntapped",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "subject": "none",
+  "cr": [
+   "CR 701.26a",
+   "CR 701.26b",
+   "CR 608.2c"
+  ],
+  "pattern": "simultaneously untap all tapped {f:Filter} and tap all untapped {g:Filter}",
+  "build": [
+   {
+    "op": "untap",
+    "what": {
+     "ref": "each",
+     "filter": {
+      "types": "$f.types",
+      "tapped": true
+     }
+    },
+    "as": "swapped"
+   },
+   {
+    "op": "tap",
+    "what": {
+     "ref": "each",
+     "filter": {
+      "types": "$g.types",
+      "tapped": false,
+      "not": {
+       "is": {
+        "ref": "bound",
+        "name": "swapped"
+       }
+      }
+     }
+    }
+   }
+  ],
+  "consumes": [
+   "simultaneously",
+   "all"
+  ],
+  "examples": [
+   {
+    "text": "Simultaneously untap all tapped creatures and tap all untapped creatures."
+   },
+   {
+    "text": "Simultaneously untap all tapped artifacts and tap all untapped artifacts."
+   }
+  ],
+  "counterExamples": [
+   "Simultaneously untap all tapped creatures.",
+   "Simultaneously untap all creatures and tap all untapped creatures.",
+   "Simultaneously destroy all tapped creatures and tap all untapped creatures."
+  ]
+ },
+ {
+  "id": "eff.edhd120.pump.gains.choice4",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "subject": "object",
+  "cr": [
+   "CR 608.2d",
+   "CR 611.2c",
+   "CR 613.4c",
+   "CR 613.1f",
+   "CR 702.1"
+  ],
+  "pattern": "{o:Obj} gets {pt:PT} and gains your choice of {k1:Keyword} , {k2:Keyword} , {k3:Keyword} , or {k4:Keyword} {d:Dur}",
+  "build": [
+   {
+    "op": "chooseValue",
+    "who": {
+     "ref": "you"
+    },
+    "what": "option",
+    "as": "keywordChoice",
+    "link": "keywordChoice",
+    "options": [
+     "$k1.text",
+     "$k2.text",
+     "$k3.text",
+     "$k4.text"
+    ]
+   },
+   {
+    "op": "if",
+    "cond": {
+     "cond": "chosen",
+     "link": "keywordChoice",
+     "equals": "$k1.text"
+    },
+    "then": [
+     {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+       {
+        "s": "continuous",
+        "affects": "$o",
+        "mods": [
+         {
+          "layer": "7c",
+          "power": "$pt.p",
+          "toughness": "$pt.t"
+         },
+         {
+          "layer": 6,
+          "add": [
+           "$k1"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "op": "if",
+    "cond": {
+     "cond": "chosen",
+     "link": "keywordChoice",
+     "equals": "$k2.text"
+    },
+    "then": [
+     {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+       {
+        "s": "continuous",
+        "affects": "$o",
+        "mods": [
+         {
+          "layer": "7c",
+          "power": "$pt.p",
+          "toughness": "$pt.t"
+         },
+         {
+          "layer": 6,
+          "add": [
+           "$k2"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "op": "if",
+    "cond": {
+     "cond": "chosen",
+     "link": "keywordChoice",
+     "equals": "$k3.text"
+    },
+    "then": [
+     {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+       {
+        "s": "continuous",
+        "affects": "$o",
+        "mods": [
+         {
+          "layer": "7c",
+          "power": "$pt.p",
+          "toughness": "$pt.t"
+         },
+         {
+          "layer": 6,
+          "add": [
+           "$k3"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "op": "if",
+    "cond": {
+     "cond": "chosen",
+     "link": "keywordChoice",
+     "equals": "$k4.text"
+    },
+    "then": [
+     {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+       {
+        "s": "continuous",
+        "affects": "$o",
+        "mods": [
+         {
+          "layer": "7c",
+          "power": "$pt.p",
+          "toughness": "$pt.t"
+         },
+         {
+          "layer": 6,
+          "add": [
+           "$k4"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "consumes": [
+   "choice"
+  ],
+  "examples": [
+   {
+    "text": "Target creature gets +2/+2 and gains your choice of flying, trample, reach, or vigilance until end of turn."
+   },
+   {
+    "text": "~ gets -1/-1 and gains your choice of deathtouch, lifelink, first strike, or haste until end of turn."
+   }
+  ],
+  "counterExamples": [
+   "Target creature gets +1/+1 and gains your choice of deathtouch, lifelink, first strike, or haste.",
+   "Target creature gets +1/+1 and gains your choice of deathtouch, lifelink, first strike, and haste until end of turn.",
+   "Target creature gets +1/+1 and gains an opponent's choice of deathtouch, lifelink, first strike, or haste until end of turn."
+  ]
+ },
+ {
+  "id": "eff.edhd120.player.returns.creature.repeatsProcess.artifactEnchantmentLand",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "subject": "none",
+  "cr": [
+   "CR 608.2c",
+   "CR 608.2d",
+   "CR 400.3",
+   "CR 701.1"
+  ],
+  "pattern": "{p:Player} returns a creature they control to its owner 's hand , then repeats this process for an artifact , an enchantment , and a land",
+  "build": [
+   {
+    "op": "chooseObjects",
+    "who": "$p",
+    "from": {
+     "ref": "each",
+     "filter": {
+      "types": [
+       "Creature"
+      ],
+      "controller": "$p"
+     }
+    },
+    "min": 1,
+    "max": 1,
+    "as": "bounce1"
+   },
+   {
+    "op": "move",
+    "what": {
+     "ref": "bound",
+     "name": "bounce1"
+    },
+    "to": {
+     "zone": "hand"
+    }
+   },
+   {
+    "op": "chooseObjects",
+    "who": "$p",
+    "from": {
+     "ref": "each",
+     "filter": {
+      "types": [
+       "Artifact"
+      ],
+      "controller": "$p"
+     }
+    },
+    "min": 1,
+    "max": 1,
+    "as": "bounce2"
+   },
+   {
+    "op": "move",
+    "what": {
+     "ref": "bound",
+     "name": "bounce2"
+    },
+    "to": {
+     "zone": "hand"
+    }
+   },
+   {
+    "op": "chooseObjects",
+    "who": "$p",
+    "from": {
+     "ref": "each",
+     "filter": {
+      "types": [
+       "Enchantment"
+      ],
+      "controller": "$p"
+     }
+    },
+    "min": 1,
+    "max": 1,
+    "as": "bounce3"
+   },
+   {
+    "op": "move",
+    "what": {
+     "ref": "bound",
+     "name": "bounce3"
+    },
+    "to": {
+     "zone": "hand"
+    }
+   },
+   {
+    "op": "chooseObjects",
+    "who": "$p",
+    "from": {
+     "ref": "each",
+     "filter": {
+      "types": [
+       "Land"
+      ],
+      "controller": "$p"
+     }
+    },
+    "min": 1,
+    "max": 1,
+    "as": "bounce4"
+   },
+   {
+    "op": "move",
+    "what": {
+     "ref": "bound",
+     "name": "bounce4"
+    },
+    "to": {
+     "zone": "hand"
+    }
+   }
+  ],
+  "consumes": [
+   "then",
+   "repeats this process"
+  ],
+  "examples": [
+   {
+    "text": "Target player returns a creature they control to its owner's hand, then repeats this process for an artifact, an enchantment, and a land."
+   },
+   {
+    "text": "Target opponent returns a creature they control to its owner's hand, then repeats this process for an artifact, an enchantment, and a land."
+   }
+  ],
+  "counterExamples": [
+   "Target player returns a creature they control to its owner's hand, then repeats this process.",
+   "Target player returns a creature they control to its owner's hand, then repeats this process for an artifact and a land.",
+   "Target player sacrifices a creature of their choice, then repeats this process for an artifact, an enchantment, and a land."
+  ]
+ }
+]

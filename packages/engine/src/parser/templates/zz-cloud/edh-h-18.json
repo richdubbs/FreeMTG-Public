@@ -1,0 +1,226 @@
+[
+  {
+    "id": "eff.edhh18.look.hand.choose.upToTwo",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 402.3",
+      "CR 701.20e",
+      "CR 608.2d"
+    ],
+    "pattern": "look at {p:Player} 's hand and choose up to two {c:HandCardPlural}",
+    "build": [
+      {
+        "op": "look",
+        "who": {
+          "ref": "you"
+        },
+        "at": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": "$p"
+          }
+        }
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": "$c",
+        "min": 0,
+        "max": 2,
+        "as": "chosen"
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "look",
+      "and",
+      "choose",
+      "up to"
+    ],
+    "examples": [
+      {
+        "text": "Look at target opponent's hand and choose up to two cards from it. Exile them."
+      },
+      {
+        "text": "{2}, {T}: Look at target player's hand and choose up to two nonland cards from it. That player discards those cards."
+      }
+    ],
+    "counterExamples": [
+      "Look at target opponent's hand and choose two cards from it. Exile them.",
+      "Look at target opponent's library and choose up to two cards from it. Exile them.",
+      "Look at target opponent's hand and choose up to three cards from it. Exile them."
+    ]
+  },
+  {
+    "id": "eff.edhh18.ifPaired.partner.alsoGets",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 702.95b",
+      "CR 608.2c",
+      "CR 611.2a",
+      "CR 613.4c"
+    ],
+    "pattern": "if {o:ItIs} paired with a creature , that creature also get[s] {pt:PT} {d:Dur}",
+    "build": {
+      "op": "if",
+      "cond": {
+        "cond": "matches",
+        "object": "$o",
+        "filter": {
+          "paired": true
+        }
+      },
+      "then": [
+        {
+          "op": "effect",
+          "effects": [
+            {
+              "s": "continuous",
+              "affects": {
+                "ref": "pair",
+                "partnerOf": "$o"
+              },
+              "mods": [
+                {
+                  "layer": "7c",
+                  "power": "$pt.p",
+                  "toughness": "$pt.t"
+                }
+              ]
+            }
+          ],
+          "duration": "$d"
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "if",
+      "also"
+    ],
+    "examples": [
+      {
+        "text": "Target creature gets +1/+3 until end of turn. If it's paired with a creature, that creature also gets +1/+3 until end of turn."
+      },
+      {
+        "text": "Untap target creature. If it's paired with a creature, that creature also gets +2/+0 until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "Target creature gets +1/+3 until end of turn. If it's paired with a creature, that creature also gets +1/+3.",
+      "Target creature gets +1/+3 until end of turn. If it's paired with a creature, that creature also gains flying until end of turn.",
+      "Target creature gets +1/+3 until end of turn. If it's a Goblin, that creature also gets +1/+3 until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhh18.gainLife.andReturnSelf.fromYourGraveyard.toHand.nextEnd",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 119.3",
+      "CR 603.7a",
+      "CR 400.7",
+      "CR 513.1",
+      "CR 113.6k"
+    ],
+    "pattern": "you gain {n:Qty} life , and you return ~ from your graveyard to your hand at the beginning of the next end step",
+    "build": [
+      {
+        "op": "gainLife",
+        "who": {
+          "ref": "you"
+        },
+        "amount": "$n"
+      },
+      {
+        "op": "delay",
+        "when": {
+          "at": "step",
+          "step": "end",
+          "next": true
+        },
+        "do": [
+          {
+            "op": "move",
+            "what": {
+              "ref": "event",
+              "role": "subject"
+            },
+            "to": {
+              "zone": "hand"
+            },
+            "guard": {
+              "cond": "matches",
+              "object": {
+                "ref": "event",
+                "role": "subject"
+              },
+              "filter": {
+                "zone": "graveyard"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "next",
+      "and"
+    ],
+    "examples": [
+      {
+        "text": "When a spell or ability an opponent controls causes you to discard ~, you gain 3 life, and you return ~ from your graveyard to your hand at the beginning of the next end step."
+      },
+      {
+        "text": "When a spell or ability an opponent controls causes you to discard ~, you gain 7 life, and you return ~ from your graveyard to your hand at the beginning of the next end step."
+      }
+    ],
+    "counterExamples": [
+      "When a spell or ability an opponent controls causes you to discard ~, you gain 3 life, and you return ~ from your graveyard to your hand at the beginning of the next upkeep.",
+      "When a spell or ability an opponent controls causes you to discard ~, you lose 3 life, and you return ~ from your graveyard to your hand at the beginning of the next end step.",
+      "When a spell or ability an opponent controls causes you to discard ~, you gain 3 life, and you return ~ from your graveyard to your hand."
+    ]
+  },
+  {
+    "id": "eff.edhh18.removeCounters.any.recipient",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "weak": 1,
+    "cr": [
+      "CR 122.1",
+      "CR 115.1",
+      "CR 608.2d"
+    ],
+    "pattern": "remove {n:Qty} counter[s] from {o:Recipient}",
+    "build": {
+      "op": "removeCounters",
+      "from": "$o",
+      "kind": "any",
+      "count": "$n"
+    },
+    "examples": [
+      {
+        "text": "Remove a counter from target permanent or player."
+      },
+      {
+        "text": "When ~ enters, you may remove two counters from another target creature or opponent."
+      }
+    ],
+    "counterExamples": [
+      "Remove all counters from target permanent or player.",
+      "Remove a +1/+1 counter from target permanent or player.",
+      "Put a counter on target permanent or player."
+    ]
+  }
+]

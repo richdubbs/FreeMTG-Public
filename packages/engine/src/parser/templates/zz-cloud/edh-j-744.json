@@ -1,0 +1,103 @@
+[
+  {
+    "id": "sta.edhj744.self.has.echoX.where",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 702.30a",
+      "CR 107.3",
+      "CR 122.1"
+    ],
+    "pattern": "~ has echo {x} , where x is {n:Qty}",
+    "build": {
+      "kind": "keyword",
+      "keyword": "echo",
+      "cost": {
+        "mana": [
+          {
+            "kind": "variable",
+            "name": "X"
+          }
+        ]
+      },
+      "costX": "$n"
+    },
+    "consumes": [
+      "has",
+      "where"
+    ],
+    "examples": [
+      {
+        "text": "~ has echo {X}, where X is your life total."
+      },
+      {
+        "text": "~ has echo {X}, where X is the number of cards in your hand."
+      }
+    ],
+    "counterExamples": [
+      "~ has echo {2}, where X is your life total.",
+      "~ has echo {X}.",
+      "Creatures you control have echo {X}, where X is your life total."
+    ]
+  },
+  {
+    "id": "eff.edhj744.damage.amountOfYourChoice.youAnd",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "object",
+    "cr": [
+      "CR 120.3",
+      "CR 608.2d",
+      "CR 115.3",
+      "CR 107.1"
+    ],
+    "pattern": "{src:Obj} deal[s] an amount of damage of your choice to you and {to:Recipient}",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "number",
+        "as": "n0",
+        "link": "damageAmount",
+        "min": 0
+      },
+      {
+        "op": "damage",
+        "source": "$src",
+        "to": {
+          "ref": "you"
+        },
+        "amount": {
+          "q": "chosenNumber",
+          "link": "damageAmount"
+        },
+        "also": [
+          {
+            "to": "$to",
+            "amount": {
+              "q": "chosenNumber",
+              "link": "damageAmount"
+            }
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "text": "When this creature enters, it deals an amount of damage of your choice to you and target creature."
+      },
+      {
+        "text": "~ deals an amount of damage of your choice to you and target creature."
+      }
+    ],
+    "counterExamples": [
+      "~ deals an amount of damage of your choice to target creature.",
+      "~ deals an amount of damage of your choice to each opponent and target creature.",
+      "~ deals 3 damage to you and target creature."
+    ]
+  }
+]

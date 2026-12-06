@@ -1,0 +1,103 @@
+[
+ {
+  "card": "Kaboom!",
+  "verified": "hand-verified against Oracle and the rulings (eff.edhj309.choose.anyNumberTargetPlayersOrPlaneswalkers, eff.edhj309.forEachOfThem.revealUntilNonland.damageManaValue.bottom): any number of target players and/or planeswalkers (CR 115.1); as it resolves each legal target in turn gets its own reveal-until-nonland run (CR 701.20a), damage equal to that card's mana value from the spell (CR 120.3, 202.3), then the revealed cards go to the bottom in the order you choose (CR 401.4); CR cites from memory (unverified). Held-out, held-out.",
+  "expect": "full",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "spell",
+      "text": "Choose any number of target players or planeswalkers. For each of them, reveal cards from the top of your library until you reveal a nonland card, ~ deals damage equal to that card's mana value to that player or planeswalker, then you put the revealed cards on the bottom of your library in any order.",
+      "src": [
+       0
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "effect": {
+       "targets": [
+        {
+         "id": "t0",
+         "kind": "objectOrPlayer",
+         "min": 0,
+         "max": "any",
+         "text": "any number of target players or planeswalkers",
+         "filter": {
+          "types": [
+           "Planeswalker"
+          ]
+         },
+         "players": {
+          "who": "any"
+         }
+        }
+       ],
+       "steps": [
+        {
+         "op": "forEach",
+         "over": {
+          "ref": "target",
+          "id": "t0"
+         },
+         "as": "each",
+         "do": [
+          {
+           "op": "revealUntil",
+           "who": {
+            "ref": "you"
+           },
+           "filter": {
+            "notTypes": [
+             "Land"
+            ]
+           },
+           "as": "hit",
+           "revealed": "revealed"
+          },
+          {
+           "op": "damage",
+           "source": {
+            "ref": "self"
+           },
+           "to": {
+            "ref": "bound",
+            "name": "each"
+           },
+           "amount": {
+            "q": "stat",
+            "stat": "manaValue",
+            "of": {
+             "ref": "bound",
+             "name": "hit"
+            }
+           }
+          },
+          {
+           "op": "move",
+           "what": {
+            "ref": "each",
+            "filter": {
+             "is": {
+              "ref": "bound",
+              "name": "revealed"
+             },
+             "zone": "library"
+            }
+           },
+           "to": {
+            "zone": "library",
+            "position": "bottom",
+            "order": "chosen"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

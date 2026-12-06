@@ -1,0 +1,60 @@
+[
+ {
+  "id": "fl.edhj20.kicked.itDealsInstead",
+  "kind": "rider",
+  "priority": 1,
+  "since": 10,
+  "status": "stable",
+  "cr": [
+   "CR 702.33a",
+   "CR 614.15",
+   "CR 608.2c",
+   "CR 120.3"
+  ],
+  "pattern": "if ~ was kicked , it deals {n:Qty} damage divided as you choose among {to:Recipient} instead",
+  "build": {
+   "$patchPrevious": {
+    "@require": {
+     "op": "damage",
+     "source.ref": "self"
+    },
+    "@replace": true,
+    "op": "if",
+    "cond": {
+     "cond": "wasCast",
+     "kicked": true
+    },
+    "then": [
+     {
+      "op": "damage",
+      "source": {
+       "ref": "self"
+      },
+      "to": "$to",
+      "amount": "$n",
+      "divided": "announced"
+     }
+    ],
+    "else": [
+     "@previous"
+    ]
+   }
+  },
+  "consumes": [
+   "if",
+   "instead"
+  ],
+  "examples": [
+   {
+    "text": "~ deals 3 damage to target creature. If ~ was kicked, it deals 6 damage divided as you choose among any number of targets instead."
+   },
+   {
+    "text": "~ deals 2 damage to target player. If ~ was kicked, it deals 4 damage divided as you choose among one or two targets instead."
+   }
+  ],
+  "counterExamples": [
+   "~ deals 3 damage to target creature. If ~ was kicked, it deals 6 damage divided as you choose among any number of targets.",
+   "~ deals 3 damage to target creature. If ~ wasn't kicked, it deals 6 damage divided as you choose among any number of targets instead."
+  ]
+ }
+]

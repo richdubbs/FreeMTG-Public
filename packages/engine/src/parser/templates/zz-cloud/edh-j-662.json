@@ -1,0 +1,57 @@
+[
+  {
+    "id": "sta.edhj662.costMod.firstPowerUp.free.yourTurns",
+    "kind": "static",
+    "since": 662,
+    "status": "stable",
+    "cr": [
+      "CR 602.2b",
+      "CR 601.2f",
+      "CR 118.9",
+      "CR 702.193a"
+    ],
+    "pattern": "you may pay ( {0} | nothing ) rather than pay the power-up cost of the first power-up ability you activate during each of your turns",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "costMod",
+          "applies": {
+            "abilities": {
+              "kind": "activated",
+              "keyword": "power-up"
+            },
+            "caster": "you",
+            "firstEachTurn": "yourTurns"
+          },
+          "change": {
+            "kind": "set",
+            "mana": []
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "rather than",
+      "first",
+      "during",
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "You may pay nothing rather than pay the power-up cost of the first power-up ability you activate during each of your turns."
+      },
+      {
+        "text": "Each Goblin you control gets +3/+2.\nYou may pay nothing rather than pay the power-up cost of the first power-up ability you activate during each of your turns."
+      }
+    ],
+    "counterExamples": [
+      "You may pay {1} rather than pay the power-up cost of the first power-up ability you activate during each of your turns.",
+      "You may pay nothing rather than pay the power-up cost of the first power-up ability you activate each turn.",
+      "You may pay nothing rather than pay the power-up cost of the first power-up ability you activate during each opponent's turn.",
+      "You may pay nothing rather than pay the power-up cost of each power-up ability you activate during each of your turns.",
+      "You may pay nothing rather than pay the equip cost of the first equip ability you activate during each of your turns."
+    ]
+  }
+]

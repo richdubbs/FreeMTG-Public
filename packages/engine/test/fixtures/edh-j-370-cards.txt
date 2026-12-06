@@ -1,0 +1,4 @@
+# edh-j-370 (Commander EDHREC top 30,000, replacement worker 370): exiled cards with counters (All Hallow's Eve, Darigaaz Reincarnated) and the Attraction visit condition (Soul Swindler). After editing: npm run cards -- fixtures
+All Hallow's Eve
+Darigaaz Reincarnated
+Soul Swindler

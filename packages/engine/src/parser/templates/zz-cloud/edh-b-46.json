@@ -1,0 +1,171 @@
+[
+  {
+    "id": "eff.edhb46.player.mayPay.forEach",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 118.12",
+      "CR 608.2d",
+      "CR 107.3"
+    ],
+    "pattern": "{p:Player} may pay {c:Cost} for each {f:Filter}",
+    "build": {
+      "op": "pay",
+      "who": "$p",
+      "cost": "$c",
+      "times": {
+        "q": "count",
+        "of": {
+          "ref": "each",
+          "filter": "$f"
+        }
+      }
+    },
+    "consumes": [
+      "may",
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, you may pay {1} for each artifact you control. If you do, draw a card."
+      },
+      {
+        "text": "At the beginning of combat on your turn, target opponent may pay {2} for each creature they control. If they don't, you gain 3 life."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, you may pay {1}. If you do, draw a card.",
+      "When ~ enters, you pay {1} for each artifact you control. If you do, draw a card.",
+      "When ~ enters, you may pay {1} for each artifact you control twice. If you do, draw a card."
+    ]
+  },
+  {
+    "id": "eff.edhb46.player.createsThreeTokens",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 111.1",
+      "CR 111.10",
+      "CR 608.2c"
+    ],
+    "pattern": "{p:Player} create[s] {n:Qty} {t:TokenDesc} , {m:Qty} {u:TokenDesc} , and {k:Qty} {v:TokenDesc}",
+    "build": [
+      {
+        "op": "createToken",
+        "who": "$p",
+        "count": "$n",
+        "token": "$t"
+      },
+      {
+        "op": "createToken",
+        "who": "$p",
+        "count": "$m",
+        "token": "$u"
+      },
+      {
+        "op": "createToken",
+        "who": "$p",
+        "count": "$k",
+        "token": "$v"
+      }
+    ],
+    "subject": "player",
+    "examples": [
+      {
+        "text": "When ~ enters, target opponent creates a Treasure token, a Food token, and a Clue token."
+      },
+      {
+        "text": "{3}, {T}: Each player creates a Food token, a Clue token, and a Blood token."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, target opponent creates a Treasure token and a Food token.",
+      "When ~ enters, create a Treasure token, a Food token, and a Clue token.",
+      "When ~ enters, target opponent creates a Treasure token, a Food token, or a Clue token."
+    ]
+  },
+  {
+    "id": "eff.edhb46.attachSelf.toPlayer",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 303.4",
+      "CR 701.3a",
+      "CR 701.3b"
+    ],
+    "pattern": "attach ~ to {p:Player}",
+    "build": {
+      "op": "attach",
+      "what": {
+        "ref": "self"
+      },
+      "to": "$p"
+    },
+    "examples": [
+      {
+        "text": "Whenever a player attacks you with two or more creatures, you may attach ~ to that player."
+      },
+      {
+        "text": "Whenever an opponent casts a spell, attach ~ to that player."
+      }
+    ],
+    "counterExamples": [
+      "Whenever a player attacks you with two or more creatures, you may attach ~ to target creature.",
+      "Whenever a player attacks you with two or more creatures, you may attach ~ to each opponent.",
+      "Whenever a player attacks you with two or more creatures, you may attach ~ to you."
+    ]
+  },
+  {
+    "id": "sta.edhb46.group.getPT.cantBeSacrificed",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 613.4c",
+      "CR 701.21a",
+      "CR 604.1"
+    ],
+    "pattern": "{o:Objs} get {pt:PT} and can't be sacrificed",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": "7c",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            }
+          ]
+        },
+        {
+          "s": "restrict",
+          "subject": "$o",
+          "mode": "cant",
+          "action": "beSacrificed"
+        }
+      ]
+    },
+    "consumes": [
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "Goblins you control get +1/+1 and can't be sacrificed."
+      },
+      {
+        "text": "Creature tokens you control get +2/+0 and can't be sacrificed."
+      }
+    ],
+    "counterExamples": [
+      "Goblins you control get +1/+1.",
+      "Goblins you control get +1/+1 and can't be blocked.",
+      "Goblins you control get +1/+1 and can't be sacrificed unless you pay {1}."
+    ]
+  }
+]

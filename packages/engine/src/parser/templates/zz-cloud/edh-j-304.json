@@ -1,0 +1,737 @@
+[
+  {
+    "id": "eff.edhj304.keywordCounters.repeatForList.thenSelfCounters",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 122.1b",
+      "CR 702.1",
+      "CR 107.1b"
+    ],
+    "pattern": "put a flying counter on any creature you control if a creature card in your graveyard has flying . repeat this process for first strike , double strike , deathtouch , hexproof , indestructible , lifelink , menace , reach , trample , and vigilance . then put a +1/+1 counter on ~ for each counter put on a creature this way",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "controller": "you"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "kc0",
+        "guard": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "zone": "graveyard",
+              "owner": "you",
+              "isCard": true,
+              "keyword": "flying"
+            }
+          }
+        }
+      },
+      {
+        "op": "putCounters",
+        "on": {
+          "ref": "bound",
+          "name": "kc0"
+        },
+        "kind": "flying",
+        "count": 1,
+        "as": "kp0",
+        "guard": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "zone": "graveyard",
+              "owner": "you",
+              "isCard": true,
+              "keyword": "flying"
+            }
+          }
+        }
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "controller": "you"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "kc1",
+        "guard": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "zone": "graveyard",
+              "owner": "you",
+              "isCard": true,
+              "keyword": "first strike"
+            }
+          }
+        }
+      },
+      {
+        "op": "putCounters",
+        "on": {
+          "ref": "bound",
+          "name": "kc1"
+        },
+        "kind": "first strike",
+        "count": 1,
+        "as": "kp1",
+        "guard": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "zone": "graveyard",
+              "owner": "you",
+              "isCard": true,
+              "keyword": "first strike"
+            }
+          }
+        }
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "controller": "you"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "kc2",
+        "guard": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "zone": "graveyard",
+              "owner": "you",
+              "isCard": true,
+              "keyword": "double strike"
+            }
+          }
+        }
+      },
+      {
+        "op": "putCounters",
+        "on": {
+          "ref": "bound",
+          "name": "kc2"
+        },
+        "kind": "double strike",
+        "count": 1,
+        "as": "kp2",
+        "guard": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "zone": "graveyard",
+              "owner": "you",
+              "isCard": true,
+              "keyword": "double strike"
+            }
+          }
+        }
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "controller": "you"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "kc3",
+        "guard": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "zone": "graveyard",
+              "owner": "you",
+              "isCard": true,
+              "keyword": "deathtouch"
+            }
+          }
+        }
+      },
+      {
+        "op": "putCounters",
+        "on": {
+          "ref": "bound",
+          "name": "kc3"
+        },
+        "kind": "deathtouch",
+        "count": 1,
+        "as": "kp3",
+        "guard": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "zone": "graveyard",
+              "owner": "you",
+              "isCard": true,
+              "keyword": "deathtouch"
+            }
+          }
+        }
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "controller": "you"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "kc4",
+        "guard": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "zone": "graveyard",
+              "owner": "you",
+              "isCard": true,
+              "keyword": "hexproof"
+            }
+          }
+        }
+      },
+      {
+        "op": "putCounters",
+        "on": {
+          "ref": "bound",
+          "name": "kc4"
+        },
+        "kind": "hexproof",
+        "count": 1,
+        "as": "kp4",
+        "guard": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "zone": "graveyard",
+              "owner": "you",
+              "isCard": true,
+              "keyword": "hexproof"
+            }
+          }
+        }
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "controller": "you"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "kc5",
+        "guard": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "zone": "graveyard",
+              "owner": "you",
+              "isCard": true,
+              "keyword": "indestructible"
+            }
+          }
+        }
+      },
+      {
+        "op": "putCounters",
+        "on": {
+          "ref": "bound",
+          "name": "kc5"
+        },
+        "kind": "indestructible",
+        "count": 1,
+        "as": "kp5",
+        "guard": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "zone": "graveyard",
+              "owner": "you",
+              "isCard": true,
+              "keyword": "indestructible"
+            }
+          }
+        }
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "controller": "you"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "kc6",
+        "guard": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "zone": "graveyard",
+              "owner": "you",
+              "isCard": true,
+              "keyword": "lifelink"
+            }
+          }
+        }
+      },
+      {
+        "op": "putCounters",
+        "on": {
+          "ref": "bound",
+          "name": "kc6"
+        },
+        "kind": "lifelink",
+        "count": 1,
+        "as": "kp6",
+        "guard": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "zone": "graveyard",
+              "owner": "you",
+              "isCard": true,
+              "keyword": "lifelink"
+            }
+          }
+        }
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "controller": "you"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "kc7",
+        "guard": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "zone": "graveyard",
+              "owner": "you",
+              "isCard": true,
+              "keyword": "menace"
+            }
+          }
+        }
+      },
+      {
+        "op": "putCounters",
+        "on": {
+          "ref": "bound",
+          "name": "kc7"
+        },
+        "kind": "menace",
+        "count": 1,
+        "as": "kp7",
+        "guard": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "zone": "graveyard",
+              "owner": "you",
+              "isCard": true,
+              "keyword": "menace"
+            }
+          }
+        }
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "controller": "you"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "kc8",
+        "guard": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "zone": "graveyard",
+              "owner": "you",
+              "isCard": true,
+              "keyword": "reach"
+            }
+          }
+        }
+      },
+      {
+        "op": "putCounters",
+        "on": {
+          "ref": "bound",
+          "name": "kc8"
+        },
+        "kind": "reach",
+        "count": 1,
+        "as": "kp8",
+        "guard": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "zone": "graveyard",
+              "owner": "you",
+              "isCard": true,
+              "keyword": "reach"
+            }
+          }
+        }
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "controller": "you"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "kc9",
+        "guard": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "zone": "graveyard",
+              "owner": "you",
+              "isCard": true,
+              "keyword": "trample"
+            }
+          }
+        }
+      },
+      {
+        "op": "putCounters",
+        "on": {
+          "ref": "bound",
+          "name": "kc9"
+        },
+        "kind": "trample",
+        "count": 1,
+        "as": "kp9",
+        "guard": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "zone": "graveyard",
+              "owner": "you",
+              "isCard": true,
+              "keyword": "trample"
+            }
+          }
+        }
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "controller": "you"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "kc10",
+        "guard": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "zone": "graveyard",
+              "owner": "you",
+              "isCard": true,
+              "keyword": "vigilance"
+            }
+          }
+        }
+      },
+      {
+        "op": "putCounters",
+        "on": {
+          "ref": "bound",
+          "name": "kc10"
+        },
+        "kind": "vigilance",
+        "count": 1,
+        "as": "kp10",
+        "guard": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "zone": "graveyard",
+              "owner": "you",
+              "isCard": true,
+              "keyword": "vigilance"
+            }
+          }
+        }
+      },
+      {
+        "op": "putCounters",
+        "on": {
+          "ref": "self"
+        },
+        "kind": "+1/+1",
+        "count": {
+          "q": "math",
+          "op": "+",
+          "args": [
+            {
+              "q": "countersPut",
+              "step": "kp0"
+            },
+            {
+              "q": "countersPut",
+              "step": "kp1"
+            },
+            {
+              "q": "countersPut",
+              "step": "kp2"
+            },
+            {
+              "q": "countersPut",
+              "step": "kp3"
+            },
+            {
+              "q": "countersPut",
+              "step": "kp4"
+            },
+            {
+              "q": "countersPut",
+              "step": "kp5"
+            },
+            {
+              "q": "countersPut",
+              "step": "kp6"
+            },
+            {
+              "q": "countersPut",
+              "step": "kp7"
+            },
+            {
+              "q": "countersPut",
+              "step": "kp8"
+            },
+            {
+              "q": "countersPut",
+              "step": "kp9"
+            },
+            {
+              "q": "countersPut",
+              "step": "kp10"
+            }
+          ]
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "any",
+      "if",
+      "then",
+      "repeat",
+      "double",
+      "first",
+      "strike",
+      "and",
+      "each",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your end step, put a flying counter on any creature you control if a creature card in your graveyard has flying. Repeat this process for first strike, double strike, deathtouch, hexproof, indestructible, lifelink, menace, reach, trample, and vigilance. Then put a +1/+1 counter on ~ for each counter put on a creature this way."
+      },
+      {
+        "text": "{2}, {T}: put a flying counter on any creature you control if a creature card in your graveyard has flying. Repeat this process for first strike, double strike, deathtouch, hexproof, indestructible, lifelink, menace, reach, trample, and vigilance. Then put a +1/+1 counter on ~ for each counter put on a creature this way."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your end step, put a flying counter on any creature you control if a creature card in your graveyard has flying. Repeat this process for first strike, double strike, and deathtouch. Then put a +1/+1 counter on ~ for each counter put on a creature this way.",
+      "At the beginning of your end step, put a flying counter on any creature you control if a creature card in your graveyard has flying. Repeat this process for first strike, double strike, deathtouch, hexproof, indestructible, lifelink, menace, reach, trample, and vigilance."
+    ]
+  }
+]

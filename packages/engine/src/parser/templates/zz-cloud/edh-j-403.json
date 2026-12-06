@@ -1,0 +1,113 @@
+[
+  {
+    "id": "rep.edhj403.enters.rollTwice.baseSize",
+    "kind": "static",
+    "since": 11,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 614.1c",
+      "CR 614.12a",
+      "CR 706.2",
+      "CR 613.4b",
+      "CR 208.1"
+    ],
+    "pattern": "as ~ enters , roll a six-sided die twice . its base power becomes the first result and its base toughness becomes the second result",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "roll": {
+              "sides": 6,
+              "count": 2,
+              "baseSize": true
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "as",
+      "roll",
+      "twice",
+      "base",
+      "first",
+      "second"
+    ],
+    "note": "edhj403 (Vedalken Squirrel-Whacker): two rolls of one six-sided die, the permanent enters with the first result as its base power and the second as its base toughness (enters body roll.baseSize). Stable on one golden card plus template tests (design 6.9 deviation, owner's).",
+    "examples": [
+      {
+        "text": "As ~ enters, roll a six-sided die twice. Its base power becomes the first result and its base toughness becomes the second result."
+      },
+      {
+        "text": "as ~ enters, roll a six-sided die twice. its base power becomes the first result and its base toughness becomes the second result."
+      }
+    ],
+    "counterExamples": [
+      "As ~ enters, roll a six-sided die twice. Its base power becomes the second result and its base toughness becomes the first result.",
+      "As ~ enters, roll a six-sided die three times. Its base power becomes the first result and its base toughness becomes the second result.",
+      "When ~ enters, roll a six-sided die twice. Its base power becomes the first result and its base toughness becomes the second result.",
+      "As ~ enters, roll a six-sided die twice. Its base power becomes the first result."
+    ]
+  },
+  {
+    "id": "sta.edhj403.rule.rollExchange.basePT",
+    "kind": "static",
+    "since": 11,
+    "status": "stable",
+    "cr": [
+      "CR 706.2",
+      "CR 614.1a",
+      "CR 613.4b"
+    ],
+    "pattern": "if you would roll one or more six-sided dice , instead roll them and you may exchange one result with ~ 's base power or base toughness",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "rollExchange",
+          "value": 6
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "would",
+      "instead",
+      "may",
+      "exchange",
+      "base",
+      "or"
+    ],
+    "note": "edhj403 (Vedalken Squirrel-Whacker): after the roller's dice are rolled and before anything sees a result, they may swap one result with the source's base power or base toughness (rule rollExchange, effects/roll-options.ts). Stable on one golden card plus template tests (design 6.9 deviation, owner's).",
+    "examples": [
+      {
+        "text": "If you would roll one or more six-sided dice, instead roll them and you may exchange one result with ~'s base power or base toughness."
+      },
+      {
+        "text": "if you would roll one or more six-sided dice, instead roll them and you may exchange one result with ~'s base power or base toughness."
+      }
+    ],
+    "counterExamples": [
+      "If you would roll one or more six-sided dice, instead roll them and you may exchange one result with ~'s base power.",
+      "If you would roll one or more dice, instead roll them and you may exchange one result with ~'s base power or base toughness.",
+      "If an opponent would roll one or more six-sided dice, instead they roll them and you may exchange one result with ~'s base power or base toughness.",
+      "If you would roll one or more six-sided dice, instead roll them and you may exchange all results with ~'s base power or base toughness."
+    ]
+  }
+]

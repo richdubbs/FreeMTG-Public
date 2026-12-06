@@ -1,0 +1,606 @@
+[
+  {
+    "card": "Mind Bend",
+    "expect": "full",
+    "verified": "edh-e-137 review, by hand against the Oracle text, CR 612.1, 612.2, 608.2d, 613.1c, 305.6: as the spell resolves its controller chooses whether a color word or a basic land type is replaced, then the word replaced and a different word of the same kind it becomes (the second excludes the first); one layer 3 effect with no duration changes the target permanent's text (eff.edhe137.text.colorOrLand)",
+    "faces": [
+      {
+        "abilities": [
+          {
+            "effect": {
+              "steps": [
+                {
+                  "as": "b0",
+                  "link": "textKind",
+                  "op": "chooseValue",
+                  "options": [
+                    "color word",
+                    "basic land type"
+                  ],
+                  "what": "option",
+                  "who": {
+                    "ref": "you"
+                  }
+                },
+                {
+                  "cond": {
+                    "cond": "chosen",
+                    "equals": "color word",
+                    "link": "textKind"
+                  },
+                  "else": [
+                    {
+                      "as": "b1",
+                      "link": "textWordFrom",
+                      "op": "chooseValue",
+                      "options": [
+                        "Plains",
+                        "Island",
+                        "Swamp",
+                        "Mountain",
+                        "Forest"
+                      ],
+                      "what": "landType",
+                      "who": {
+                        "ref": "you"
+                      }
+                    },
+                    {
+                      "as": "b2",
+                      "exclude": [
+                        {
+                          "chosen": "textWordFrom"
+                        }
+                      ],
+                      "link": "textWordTo",
+                      "op": "chooseValue",
+                      "options": [
+                        "Plains",
+                        "Island",
+                        "Swamp",
+                        "Mountain",
+                        "Forest"
+                      ],
+                      "what": "landType",
+                      "who": {
+                        "ref": "you"
+                      }
+                    },
+                    {
+                      "duration": {
+                        "d": "permanent"
+                      },
+                      "effects": [
+                        {
+                          "affects": {
+                            "id": "t0",
+                            "ref": "target"
+                          },
+                          "mods": [
+                            {
+                              "changeWord": {
+                                "from": {
+                                  "chosen": "textWordFrom"
+                                },
+                                "kind": "landType",
+                                "to": {
+                                  "chosen": "textWordTo"
+                                }
+                              },
+                              "layer": 3
+                            }
+                          ],
+                          "s": "continuous"
+                        }
+                      ],
+                      "op": "effect"
+                    }
+                  ],
+                  "op": "if",
+                  "then": [
+                    {
+                      "as": "b1",
+                      "link": "textWordFrom",
+                      "op": "chooseValue",
+                      "what": "color",
+                      "who": {
+                        "ref": "you"
+                      }
+                    },
+                    {
+                      "as": "b2",
+                      "exclude": [
+                        {
+                          "chosen": "textWordFrom"
+                        }
+                      ],
+                      "link": "textWordTo",
+                      "op": "chooseValue",
+                      "what": "color",
+                      "who": {
+                        "ref": "you"
+                      }
+                    },
+                    {
+                      "duration": {
+                        "d": "permanent"
+                      },
+                      "effects": [
+                        {
+                          "affects": {
+                            "id": "t0",
+                            "ref": "target"
+                          },
+                          "mods": [
+                            {
+                              "changeWord": {
+                                "from": {
+                                  "chosen": "textWordFrom"
+                                },
+                                "kind": "color",
+                                "to": {
+                                  "chosen": "textWordTo"
+                                }
+                              },
+                              "layer": 3
+                            }
+                          ],
+                          "s": "continuous"
+                        }
+                      ],
+                      "op": "effect"
+                    }
+                  ]
+                }
+              ],
+              "targets": [
+                {
+                  "id": "t0",
+                  "kind": "object",
+                  "max": 1,
+                  "min": 1
+                }
+              ]
+            },
+            "kind": "spell"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "card": "Trait Doctoring",
+    "expect": "full",
+    "verified": "edh-e-137 review, by hand against the Oracle text, CR 612.1, 612.2, 608.2d, 613.1c, 305.6: the same choice and one layer 3 text change on the target permanent until end of turn (eff.edhe137.text.colorOrLand.dur)",
+    "faces": [
+      {
+        "abilities": [
+          {
+            "effect": {
+              "steps": [
+                {
+                  "as": "b0",
+                  "link": "textKind",
+                  "op": "chooseValue",
+                  "options": [
+                    "color word",
+                    "basic land type"
+                  ],
+                  "what": "option",
+                  "who": {
+                    "ref": "you"
+                  }
+                },
+                {
+                  "cond": {
+                    "cond": "chosen",
+                    "equals": "color word",
+                    "link": "textKind"
+                  },
+                  "else": [
+                    {
+                      "as": "b1",
+                      "link": "textWordFrom",
+                      "op": "chooseValue",
+                      "options": [
+                        "Plains",
+                        "Island",
+                        "Swamp",
+                        "Mountain",
+                        "Forest"
+                      ],
+                      "what": "landType",
+                      "who": {
+                        "ref": "you"
+                      }
+                    },
+                    {
+                      "as": "b2",
+                      "exclude": [
+                        {
+                          "chosen": "textWordFrom"
+                        }
+                      ],
+                      "link": "textWordTo",
+                      "op": "chooseValue",
+                      "options": [
+                        "Plains",
+                        "Island",
+                        "Swamp",
+                        "Mountain",
+                        "Forest"
+                      ],
+                      "what": "landType",
+                      "who": {
+                        "ref": "you"
+                      }
+                    },
+                    {
+                      "duration": {
+                        "d": "endOfTurn"
+                      },
+                      "effects": [
+                        {
+                          "affects": {
+                            "id": "t0",
+                            "ref": "target"
+                          },
+                          "mods": [
+                            {
+                              "changeWord": {
+                                "from": {
+                                  "chosen": "textWordFrom"
+                                },
+                                "kind": "landType",
+                                "to": {
+                                  "chosen": "textWordTo"
+                                }
+                              },
+                              "layer": 3
+                            }
+                          ],
+                          "s": "continuous"
+                        }
+                      ],
+                      "op": "effect"
+                    }
+                  ],
+                  "op": "if",
+                  "then": [
+                    {
+                      "as": "b1",
+                      "link": "textWordFrom",
+                      "op": "chooseValue",
+                      "what": "color",
+                      "who": {
+                        "ref": "you"
+                      }
+                    },
+                    {
+                      "as": "b2",
+                      "exclude": [
+                        {
+                          "chosen": "textWordFrom"
+                        }
+                      ],
+                      "link": "textWordTo",
+                      "op": "chooseValue",
+                      "what": "color",
+                      "who": {
+                        "ref": "you"
+                      }
+                    },
+                    {
+                      "duration": {
+                        "d": "endOfTurn"
+                      },
+                      "effects": [
+                        {
+                          "affects": {
+                            "id": "t0",
+                            "ref": "target"
+                          },
+                          "mods": [
+                            {
+                              "changeWord": {
+                                "from": {
+                                  "chosen": "textWordFrom"
+                                },
+                                "kind": "color",
+                                "to": {
+                                  "chosen": "textWordTo"
+                                }
+                              },
+                              "layer": 3
+                            }
+                          ],
+                          "s": "continuous"
+                        }
+                      ],
+                      "op": "effect"
+                    }
+                  ]
+                }
+              ],
+              "targets": [
+                {
+                  "id": "t0",
+                  "kind": "object",
+                  "max": 1,
+                  "min": 1
+                }
+              ]
+            },
+            "kind": "spell"
+          },
+          {
+            "keyword": "cipher",
+            "kind": "keyword"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "card": "Whim of Volrath",
+    "expect": "full",
+    "verified": "edh-e-137 review, by hand against the Oracle text, CR 612.1, 612.2, 608.2d, 613.1c, 305.6, 702.27a: buyback {2} and the same choice and one layer 3 text change on the target permanent until end of turn (eff.edhe137.text.colorOrLand.dur)",
+    "faces": [
+      {
+        "abilities": [
+          {
+            "cost": {
+              "mana": [
+                {
+                  "amount": 2,
+                  "kind": "generic"
+                }
+              ]
+            },
+            "keyword": "buyback",
+            "kind": "keyword"
+          },
+          {
+            "effect": {
+              "steps": [
+                {
+                  "as": "b0",
+                  "link": "textKind",
+                  "op": "chooseValue",
+                  "options": [
+                    "color word",
+                    "basic land type"
+                  ],
+                  "what": "option",
+                  "who": {
+                    "ref": "you"
+                  }
+                },
+                {
+                  "cond": {
+                    "cond": "chosen",
+                    "equals": "color word",
+                    "link": "textKind"
+                  },
+                  "else": [
+                    {
+                      "as": "b1",
+                      "link": "textWordFrom",
+                      "op": "chooseValue",
+                      "options": [
+                        "Plains",
+                        "Island",
+                        "Swamp",
+                        "Mountain",
+                        "Forest"
+                      ],
+                      "what": "landType",
+                      "who": {
+                        "ref": "you"
+                      }
+                    },
+                    {
+                      "as": "b2",
+                      "exclude": [
+                        {
+                          "chosen": "textWordFrom"
+                        }
+                      ],
+                      "link": "textWordTo",
+                      "op": "chooseValue",
+                      "options": [
+                        "Plains",
+                        "Island",
+                        "Swamp",
+                        "Mountain",
+                        "Forest"
+                      ],
+                      "what": "landType",
+                      "who": {
+                        "ref": "you"
+                      }
+                    },
+                    {
+                      "duration": {
+                        "d": "endOfTurn"
+                      },
+                      "effects": [
+                        {
+                          "affects": {
+                            "id": "t0",
+                            "ref": "target"
+                          },
+                          "mods": [
+                            {
+                              "changeWord": {
+                                "from": {
+                                  "chosen": "textWordFrom"
+                                },
+                                "kind": "landType",
+                                "to": {
+                                  "chosen": "textWordTo"
+                                }
+                              },
+                              "layer": 3
+                            }
+                          ],
+                          "s": "continuous"
+                        }
+                      ],
+                      "op": "effect"
+                    }
+                  ],
+                  "op": "if",
+                  "then": [
+                    {
+                      "as": "b1",
+                      "link": "textWordFrom",
+                      "op": "chooseValue",
+                      "what": "color",
+                      "who": {
+                        "ref": "you"
+                      }
+                    },
+                    {
+                      "as": "b2",
+                      "exclude": [
+                        {
+                          "chosen": "textWordFrom"
+                        }
+                      ],
+                      "link": "textWordTo",
+                      "op": "chooseValue",
+                      "what": "color",
+                      "who": {
+                        "ref": "you"
+                      }
+                    },
+                    {
+                      "duration": {
+                        "d": "endOfTurn"
+                      },
+                      "effects": [
+                        {
+                          "affects": {
+                            "id": "t0",
+                            "ref": "target"
+                          },
+                          "mods": [
+                            {
+                              "changeWord": {
+                                "from": {
+                                  "chosen": "textWordFrom"
+                                },
+                                "kind": "color",
+                                "to": {
+                                  "chosen": "textWordTo"
+                                }
+                              },
+                              "layer": 3
+                            }
+                          ],
+                          "s": "continuous"
+                        }
+                      ],
+                      "op": "effect"
+                    }
+                  ]
+                }
+              ],
+              "targets": [
+                {
+                  "id": "t0",
+                  "kind": "object",
+                  "max": 1,
+                  "min": 1
+                }
+              ]
+            },
+            "kind": "spell"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "card": "Muck Drubb",
+    "expect": "full",
+    "verified": "edh-e-137 review, by hand against the Oracle text, CR 115.7b, 115.9c, 603.6a: when it enters its controller changes the one target of the target spell that targets only a single creature to it (eff.edhc1.changeTarget.the.toSelf, wording extended by edh-e-137); madness {2}{B}",
+    "faces": [
+      {
+        "abilities": [
+          {
+            "keyword": "flash",
+            "kind": "keyword"
+          },
+          {
+            "effect": {
+              "steps": [
+                {
+                  "op": "changeTarget",
+                  "to": {
+                    "ref": "self"
+                  },
+                  "what": {
+                    "id": "t0",
+                    "ref": "target"
+                  },
+                  "who": {
+                    "ref": "you"
+                  }
+                }
+              ],
+              "targets": [
+                {
+                  "filter": {
+                    "targetsOnly": {
+                      "filter": {
+                        "types": [
+                          "Creature"
+                        ]
+                      },
+                      "ref": "each"
+                    }
+                  },
+                  "id": "t0",
+                  "kind": "spell",
+                  "max": 1,
+                  "min": 1
+                }
+              ]
+            },
+            "kind": "triggered",
+            "trigger": {
+              "on": [
+                {
+                  "ev": "zoneChange",
+                  "subject": {
+                    "self": true
+                  },
+                  "to": "battlefield"
+                }
+              ]
+            }
+          },
+          {
+            "cost": {
+              "mana": [
+                {
+                  "amount": 2,
+                  "kind": "generic"
+                },
+                {
+                  "color": "B",
+                  "kind": "colored"
+                }
+              ]
+            },
+            "keyword": "madness",
+            "kind": "keyword"
+          }
+        ]
+      }
+    ]
+  },
+{"card":"Crystal Spray","expect":"full","verified":"edh-e-137 review, by hand against the Oracle text, CR 612.1, 612.2, 608.2d, 613.1c, 305.6, 701.7a: the same choice and one layer 3 text change on the target spell or permanent until end of turn, then its controller draws a card (eff.edhe137.text.colorOrLand.dur, eff.draw.you)","faces":[{"abilities":[{"effect":{"steps":[{"as":"b0","link":"textKind","op":"chooseValue","options":["color word","basic land type"],"what":"option","who":{"ref":"you"}},{"cond":{"cond":"chosen","equals":"color word","link":"textKind"},"else":[{"as":"b1","link":"textWordFrom","op":"chooseValue","options":["Plains","Island","Swamp","Mountain","Forest"],"what":"landType","who":{"ref":"you"}},{"as":"b2","exclude":[{"chosen":"textWordFrom"}],"link":"textWordTo","op":"chooseValue","options":["Plains","Island","Swamp","Mountain","Forest"],"what":"landType","who":{"ref":"you"}},{"duration":{"d":"endOfTurn"},"effects":[{"affects":{"id":"t0","ref":"target"},"mods":[{"changeWord":{"from":{"chosen":"textWordFrom"},"kind":"landType","to":{"chosen":"textWordTo"}},"layer":3}],"s":"continuous"}],"op":"effect"}],"op":"if","then":[{"as":"b1","link":"textWordFrom","op":"chooseValue","what":"color","who":{"ref":"you"}},{"as":"b2","exclude":[{"chosen":"textWordFrom"}],"link":"textWordTo","op":"chooseValue","what":"color","who":{"ref":"you"}},{"duration":{"d":"endOfTurn"},"effects":[{"affects":{"id":"t0","ref":"target"},"mods":[{"changeWord":{"from":{"chosen":"textWordFrom"},"kind":"color","to":{"chosen":"textWordTo"}},"layer":3}],"s":"continuous"}],"op":"effect"}]},{"count":1,"op":"draw","who":{"ref":"you"}}],"targets":[{"filter":{"zone":["battlefield","stack"]},"id":"t0","kind":"object","max":1,"min":1}]},"kind":"spell"}]}]}
+]

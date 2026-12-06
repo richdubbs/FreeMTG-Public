@@ -1,0 +1,443 @@
+[
+  {
+    "id": "eff.edhf7.prevent.combat.byObjAndWhatItBlocks",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 615.1",
+      "CR 615.6",
+      "CR 509.1g",
+      "CR 509.1h",
+      "CR 510.2",
+      "CR 506.4"
+    ],
+    "pattern": "prevent all combat damage that would be dealt {d:Dur} by {o:Obj} and each creature it's blocking",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "source": {
+              "is": "$o"
+            },
+            "combat": true
+          },
+          "body": {
+            "b": "prevent",
+            "amount": "all"
+          }
+        },
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "source": {
+              "types": [
+                "Creature"
+              ],
+              "blockedByObject": "$o"
+            },
+            "combat": true
+          },
+          "body": {
+            "b": "prevent",
+            "amount": "all"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "all",
+      "each",
+      "prevent",
+      "would"
+    ],
+    "examples": [
+      {
+        "text": "Choose target creature. If it's blocking, prevent all combat damage that would be dealt this combat by it and each creature it's blocking."
+      },
+      {
+        "text": "Prevent all combat damage that would be dealt this turn by target blocking creature and each creature it's blocking."
+      }
+    ],
+    "counterExamples": [
+      "Prevent all combat damage that would be dealt this turn by target blocking creature.",
+      "Prevent all combat damage that would be dealt this turn to target blocking creature and each creature it's blocking.",
+      "Prevent all damage that would be dealt this turn by target blocking creature and each creature it's blocking."
+    ]
+  },
+  {
+    "id": "eff.edhf7.mayFetchEldraziOutsideOrExile.toHand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 400.11",
+      "CR 400.11b",
+      "CR 701.20a",
+      "CR 406.3",
+      "CR 205.3",
+      "CR 608.2c",
+      "CR 608.2d"
+    ],
+    "pattern": "you may reveal an eldrazi card you own from outside the game or choose a face-up eldrazi card you own in exile . put that card into your hand",
+    "build": {
+      "op": "may",
+      "who": {
+        "ref": "you"
+      },
+      "do": [
+        {
+          "op": "chooseValue",
+          "who": {
+            "ref": "you"
+          },
+          "what": "option",
+          "options": [
+            "outside",
+            "exile"
+          ],
+          "as": "coaxSource",
+          "link": "coaxSource"
+        },
+        {
+          "op": "if",
+          "cond": {
+            "cond": "chosen",
+            "link": "coaxSource",
+            "equals": "outside"
+          },
+          "then": [
+            {
+              "op": "fromOutside",
+              "who": {
+                "ref": "you"
+              },
+              "filter": {
+                "subtypes": [
+                  "Eldrazi"
+                ]
+              },
+              "reveal": true
+            }
+          ],
+          "else": [
+            {
+              "op": "chooseObjects",
+              "who": {
+                "ref": "you"
+              },
+              "from": {
+                "ref": "each",
+                "filter": {
+                  "subtypes": [
+                    "Eldrazi"
+                  ],
+                  "isCard": true,
+                  "owner": "you",
+                  "zone": "exile",
+                  "faceDown": false
+                }
+              },
+              "min": 1,
+              "max": 1,
+              "as": "coaxPick"
+            },
+            {
+              "op": "move",
+              "what": {
+                "ref": "bound",
+                "name": "coaxPick"
+              },
+              "to": {
+                "zone": "hand"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "that"
+    ],
+    "examples": [
+      {
+        "text": "{T}: You may reveal an Eldrazi card you own from outside the game or choose a face-up Eldrazi card you own in exile. Put that card into your hand."
+      },
+      {
+        "text": "When ~ enters, you may reveal an Eldrazi card you own from outside the game or choose a face-up Eldrazi card you own in exile. Put that card into your hand."
+      }
+    ],
+    "counterExamples": [
+      "{T}: You may reveal an Eldrazi card you own from outside the game or choose a face-up Eldrazi card you own in exile. Put that card onto the battlefield.",
+      "{T}: You may reveal an Eldrazi card you own from outside the game or choose a face-up Eldrazi card you own in your graveyard. Put that card into your hand.",
+      "{T}: You may reveal an Eldrazi card you own from outside the game. Put that card into your hand."
+    ]
+  },
+  {
+    "id": "rep.edhf7.nextDraw.insteadCardFromOutside",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 614.1a",
+      "CR 614.6",
+      "CR 121.1",
+      "CR 400.11b",
+      "CR 615.7"
+    ],
+    "pattern": "the next time you would draw a card {d:Dur} , instead put a card you own from outside the game into your hand",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "draw",
+            "player": "you"
+          },
+          "body": {
+            "b": "instead",
+            "do": [
+              {
+                "op": "fromOutside",
+                "who": {
+                  "ref": "you"
+                },
+                "reveal": false
+              }
+            ]
+          },
+          "shield": {
+            "uses": 1
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "next",
+      "would",
+      "instead"
+    ],
+    "examples": [
+      {
+        "text": "{5}, {T}: The next time you would draw a card this turn, instead put a card you own from outside the game into your hand."
+      },
+      {
+        "text": "{2}, Sacrifice ~: The next time you would draw a card this turn, instead put a card you own from outside the game into your hand."
+      }
+    ],
+    "counterExamples": [
+      "{5}, {T}: The next time you would draw a card this turn, put a card you own from outside the game into your hand.",
+      "{5}, {T}: The next time an opponent would draw a card this turn, instead put a card you own from outside the game into your hand.",
+      "{5}, {T}: If you would draw a card this turn, instead put a card you own from outside the game into your hand."
+    ]
+  },
+  {
+    "id": "eff.edhf7.return.firstCard.bf.owner.nextEnd",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 603.7",
+      "CR 603.7a",
+      "CR 400.7",
+      "CR 608.2c",
+      "CR 110.2a"
+    ],
+    "pattern": "return the first card to the battlefield under its owner 's control at the beginning of the next end step",
+    "build": {
+      "op": "delay",
+      "when": {
+        "at": "step",
+        "step": "end",
+        "next": true
+      },
+      "do": [
+        {
+          "op": "move",
+          "what": {
+            "ref": "event",
+            "role": "subject"
+          },
+          "to": {
+            "zone": "battlefield",
+            "controller": "owner"
+          },
+          "guard": {
+            "cond": "matches",
+            "object": {
+              "ref": "event",
+              "role": "subject"
+            },
+            "filter": {
+              "zone": "graveyard"
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "next"
+    ],
+    "examples": [
+      {
+        "text": "Whenever a nontoken creature dies, if another creature is on the battlefield, return the first card to the battlefield under its owner's control at the beginning of the next end step."
+      },
+      {
+        "text": "Whenever a creature you control dies, return the first card to the battlefield under its owner's control at the beginning of the next end step."
+      }
+    ],
+    "counterExamples": [
+      "Whenever a creature dies, return the first card to its owner's hand at the beginning of the next end step.",
+      "Whenever a creature dies, return the first card to the battlefield under your control at the beginning of the next end step.",
+      "Whenever a creature dies, return the first card to the battlefield under its owner's control."
+    ]
+  },
+  {
+    "id": "eff.edhf7.return.hand.ifUnearthExileThenReturn",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2c",
+      "CR 702.84a",
+      "CR 400.7",
+      "CR 614.1a"
+    ],
+    "pattern": "return {o:Obj} to its owner 's hand . if it has unearth , instead exile it , then return that card to its owner 's hand",
+    "build": {
+      "op": "if",
+      "cond": {
+        "cond": "matches",
+        "object": "$o",
+        "filter": {
+          "keyword": "unearth"
+        }
+      },
+      "then": [
+        {
+          "op": "move",
+          "what": "$o",
+          "to": {
+            "zone": "exile"
+          },
+          "as": "excavated"
+        },
+        {
+          "op": "move",
+          "what": {
+            "ref": "bound",
+            "name": "excavated"
+          },
+          "to": {
+            "zone": "hand"
+          }
+        }
+      ],
+      "else": [
+        {
+          "op": "move",
+          "what": "$o",
+          "to": {
+            "zone": "hand"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "instead",
+      "that",
+      "if",
+      "its",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "{2}{W}: Return target permanent you control to its owner's hand. If it has unearth, instead exile it, then return that card to its owner's hand."
+      },
+      {
+        "text": "When ~ enters, return target creature you control to its owner's hand. If it has unearth, instead exile it, then return that card to its owner's hand."
+      }
+    ],
+    "counterExamples": [
+      "{2}{W}: Return target permanent you control to its owner's hand. If it has unearth, instead exile it.",
+      "{2}{W}: Return target permanent you control to its owner's hand. If it has flying, instead exile it, then return that card to its owner's hand.",
+      "{2}{W}: Return target permanent you control to its owner's hand."
+    ]
+  },
+  {
+    "id": "eff.edhf7.player.revealsHand.exilesSameNameAs",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.20a",
+      "CR 201.2",
+      "CR 608.2c",
+      "CR 608.2h",
+      "CR 406.1"
+    ],
+    "pattern": "{p:Player} reveals their hand and exiles all cards from it with the same name as {o:Obj}",
+    "build": [
+      {
+        "op": "reveal",
+        "who": "$p",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": "$p"
+          }
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": "$p",
+            "sharesWith": {
+              "with": "$o",
+              "quality": "name"
+            }
+          }
+        },
+        "to": {
+          "zone": "exile"
+        }
+      }
+    ],
+    "consumes": [
+      "all",
+      "their",
+      "same"
+    ],
+    "examples": [
+      {
+        "text": "Exile target creature. If that creature was a Demon, its controller reveals their hand and exiles all cards from it with the same name as that creature."
+      },
+      {
+        "text": "Destroy target creature. Its controller reveals their hand and exiles all cards from it with the same name as that creature."
+      }
+    ],
+    "counterExamples": [
+      "Exile target creature. Its controller reveals their hand and discards all cards from it with the same name as that creature.",
+      "Exile target creature. Its controller reveals their hand.",
+      "Exile target creature. Its controller reveals their hand and exiles all cards from it with the same mana value as that creature."
+    ]
+  }
+]

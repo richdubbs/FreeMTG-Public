@@ -1,0 +1,61 @@
+[
+  {
+    "id": "rep.edhj517.enters.choose.colorAndOpponent",
+    "kind": "static",
+    "since": 10,
+    "status": "stable",
+    "cr": [
+      "CR 614.1c",
+      "CR 614.12",
+      "CR 607.2a",
+      "CR 105.1"
+    ],
+    "pattern": "as ~ enters , choose a color and an opponent",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "choose": [
+              {
+                "what": "color",
+                "link": "color"
+              },
+              {
+                "what": "opponent",
+                "link": "opponent"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "As this creature enters, choose a color and an opponent."
+      },
+      {
+        "text": "As this permanent enters, choose a color and an opponent."
+      }
+    ],
+    "counterExamples": [
+      "As this creature enters, choose a color and a player.",
+      "As this creature enters, choose two colors and an opponent.",
+      "As this creature enters, choose a color and an opponent at random.",
+      "As this creature enters, choose a color and two opponents."
+    ]
+  }
+]

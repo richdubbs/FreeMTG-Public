@@ -1,0 +1,105 @@
+// Elsha, Threefold Master — Jeskai Striker Upgraded
+// Format: Commander
+// Cover: Elsha, Threefold Master
+// Notes: Power up Elsha with cheap combat cantrips, evasion, and double strike to deal massive combat damage and spawn a lethal army of prowess Monks. Overrun opponents with Jeskai Ascendancy and Akroma's Will while refilling your hand through token-draw engines.
+
+Commander
+1 Elsha, Threefold Master
+
+Main
+1 Abrade
+1 Adarkar Wastes
+1 Akroma's Will
+1 Ancestral Anger
+1 Arcane Signet
+1 Archmage Emeritus
+1 Arid Mesa
+1 Azorius Signet
+1 Battlefield Forge
+1 Bennie Bracks, Zoologist
+1 Blacksmith's Skill
+1 Blasphemous Act
+1 Boros Charm
+1 Boros Signet
+1 Caretaker's Talent
+1 Command Tower
+1 Counterspell
+1 Crash Through
+1 Crimson Wisps
+1 Dawn's Truce
+1 Defiant Strike
+1 Deserted Beach
+1 Dovin's Veto
+1 Duelist's Heritage
+1 Eiganjo, Seat of the Empire
+1 Elegant Parlor
+1 Emeria's Call // Emeria, Shattered Skyclave
+1 Enduring Innocence
+1 Exotic Orchard
+1 Expedite
+1 Fabled Passage
+1 Fellwar Stone
+1 Flooded Strand
+1 Frantic Search
+1 Hallowed Fountain
+2 Island
+1 Izzet Signet
+1 Jeskai Ascendancy
+1 Leap
+1 Loran's Escape
+1 Meticulous Archive
+1 Mind Stone
+1 Monastery Mentor
+1 Monstrous Rage
+2 Mountain
+1 Mystic Monastery
+1 Otawara, Soaring City
+1 Path to Exile
+2 Plains
+1 Plaza of Heroes
+1 Ponder
+1 Pongify
+1 Preordain
+1 Professional Face-Breaker
+1 Psychotic Fury
+1 Rapid Hybridization
+1 Raugrin Triome
+1 Rogue's Passage
+1 Sacred Foundry
+1 Scalding Tarn
+1 Sea of Clouds
+1 Sejiri Shelter // Sejiri Glacier
+1 Shatterskull Smashing // Shatterskull, the Hammer Pass
+1 Shelter
+1 Shivan Reef
+1 Sink into Stupor // Soporific Springs
+1 Skullclamp
+1 Slip Out the Back
+1 Slip Through Space
+1 Sokenzan, Crucible of Defiance
+1 Sol Ring
+1 Spectator Seating
+1 Steam Vents
+1 Storm-Kiln Artist
+1 Stormcarved Coast
+1 Sundown Pass
+1 Sunhome, Fortress of the Legion
+1 Surge of Salvation
+1 Swords to Plowshares
+1 Talisman of Conviction
+1 Talisman of Creativity
+1 Talisman of Progress
+1 Temur Battle Rage
+1 Third Path Iconoclast
+1 Thought Vessel
+1 Thundering Falls
+1 Titan's Strength
+1 Tocasia's Welcome
+1 Training Center
+1 Twinferno
+1 Unleash Fury
+1 Untimely Malfunction
+1 Vanquish the Horde
+1 Veyran, Voice of Duality
+1 Welcoming Vampire
+1 Whirlwind of Thought

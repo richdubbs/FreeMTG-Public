@@ -1,0 +1,133 @@
+[
+  {
+    "id": "rep.edhk4.nextDraw.you.insteadEffects",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 614.6",
+      "CR 615.7",
+      "CR 121.1"
+    ],
+    "pattern": "the next time you would draw a card {d:Dur} , instead {e:Effects}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "draw",
+            "player": "you"
+          },
+          "body": {
+            "b": "instead",
+            "do": "$e"
+          },
+          "shield": {
+            "uses": 1
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "next",
+      "would",
+      "instead"
+    ],
+    "examples": [
+      {
+        "text": "{2}: The next time you would draw a card this turn, instead you gain 3 life."
+      },
+      {
+        "text": "The next time you would draw a card this turn, instead create a 1/1 white Spirit creature token."
+      }
+    ],
+    "counterExamples": [
+      "The next time you would draw a card this turn, you gain 3 life.",
+      "The next time an opponent would draw a card this turn, instead you gain 3 life.",
+      "If you would draw a card this turn, instead you gain 3 life."
+    ]
+  },
+  {
+    "id": "eff.edhk4.seen.allButOne.bottomRandom.draw",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20e",
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 401.4",
+      "CR 121.1"
+    ],
+    "pattern": "put all but one of {g:Seen} on the bottom of your library in a random order , then draw a card",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": "$g",
+            "zone": "library"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "kept"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": "$g",
+            "zone": "library",
+            "not": {
+              "is": {
+                "ref": "bound",
+                "name": "kept"
+              }
+            }
+          }
+        },
+        "to": {
+          "zone": "library",
+          "position": "bottom",
+          "order": "random"
+        }
+      },
+      {
+        "op": "draw",
+        "who": {
+          "ref": "you"
+        },
+        "count": 1
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "all",
+      "random",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "Look at the top six cards of your library. Put all but one of them on the bottom of your library in a random order, then draw a card."
+      },
+      {
+        "text": "Look at the top four cards of your library. Put all but one of those cards on the bottom of your library in a random order, then draw a card."
+      }
+    ],
+    "counterExamples": [
+      "Look at the top six cards of your library. Put all but one of them on the bottom of your library in any order, then draw a card.",
+      "Look at the top six cards of your library. Put all but two of them on the bottom of your library in a random order, then draw a card.",
+      "Look at the top six cards of your library. Put all but one of them on the bottom of your library in a random order."
+    ]
+  }
+]

@@ -1,0 +1,245 @@
+[
+  {
+    "id": "eff.edhh49.putCounterOnSelf.whenResolvesThirdTime.selfFights",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 603.12",
+      "CR 608.2c",
+      "CR 122.1",
+      "CR 701.14a",
+      "CR 115.1"
+    ],
+    "pattern": "put ( a | an ) {k:CounterKind} counter on ~ . when this ability resolves for the third time this turn , ~ fights {o:Obj}",
+    "build": [
+      {
+        "op": "putCounters",
+        "on": {
+          "ref": "self"
+        },
+        "kind": "$k",
+        "count": 1,
+        "as": "placed"
+      },
+      {
+        "op": "reflexive",
+        "when": {
+          "did": "placed",
+          "if": {
+            "cond": "compare",
+            "left": {
+              "q": "resolvedThisTurn"
+            },
+            "op": "==",
+            "right": 3
+          },
+          "always": true
+        },
+        "targets": [],
+        "do": [
+          {
+            "op": "fight",
+            "a": {
+              "ref": "self"
+            },
+            "b": "$o"
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "when",
+      "third"
+    ],
+    "examples": [
+      {
+        "text": "Whenever you gain life, put a shield counter on ~. When this ability resolves for the third time this turn, ~ fights target creature an opponent controls."
+      },
+      {
+        "text": "Whenever another creature you control dies, put a fuse counter on ~. When this ability resolves for the third time this turn, ~ fights up to one target creature."
+      }
+    ],
+    "counterExamples": [
+      "Whenever you gain life, put a shield counter on ~. When this ability resolves for the second time this turn, ~ fights target creature an opponent controls.",
+      "Whenever you gain life, put a shield counter on ~. When this ability resolves for the third time this turn, ~ deals 3 damage to target creature an opponent controls.",
+      "Whenever you gain life, put a shield counter on target creature. When this ability resolves for the third time this turn, ~ fights target creature an opponent controls."
+    ]
+  },
+  {
+    "id": "sta.edhh49.damageToSelf.whileCounter.prevent.removeThatMany.whenRemoved.damage",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 615.1",
+      "CR 615.5",
+      "CR 615.12",
+      "CR 603.12",
+      "CR 122.1",
+      "CR 120.3",
+      "CR 115.1",
+      "CR 510.2"
+    ],
+    "pattern": "if damage would be dealt to ~ while it has ( a | an ) {k:CounterKind} counter on it , prevent that damage and remove that many {j:CounterKind} counters from it . when one or more counters are removed from ~ this way , it deals that much damage to any target",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "recipient": {
+              "object": {
+                "self": true
+              }
+            }
+          },
+          "condition": {
+            "cond": "matches",
+            "object": {
+              "ref": "self"
+            },
+            "filter": {
+              "counters": {
+                "kind": "$k"
+              }
+            }
+          },
+          "body": {
+            "b": "prevent",
+            "amount": "all",
+            "then": [
+              {
+                "op": "removeCounters",
+                "from": {
+                  "ref": "self"
+                },
+                "kind": "$j",
+                "count": {
+                  "q": "preventedAmount",
+                  "thatMany": true
+                },
+                "as": "removed"
+              },
+              {
+                "op": "reflexive",
+                "when": {
+                  "did": "removed",
+                  "if": {
+                    "cond": "compare",
+                    "left": {
+                      "q": "countersRemoved",
+                      "step": "removed"
+                    },
+                    "op": ">=",
+                    "right": 1
+                  }
+                },
+                "targets": [
+                  {
+                    "id": "t0",
+                    "kind": "anyTarget",
+                    "min": 1,
+                    "max": 1,
+                    "text": "any target"
+                  }
+                ],
+                "do": [
+                  {
+                    "op": "damage",
+                    "source": {
+                      "ref": "self"
+                    },
+                    "to": {
+                      "ref": "target",
+                      "id": "t0"
+                    },
+                    "amount": {
+                      "q": "countersRemoved",
+                      "step": "removed"
+                    }
+                  }
+                ]
+              }
+            ],
+            "sumPerBatch": true
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "would",
+      "prevent",
+      "while",
+      "that many",
+      "this way",
+      "that much",
+      "when"
+    ],
+    "examples": [
+      {
+        "text": "If damage would be dealt to ~ while it has a shield counter on it, prevent that damage and remove that many shield counters from it. When one or more counters are removed from ~ this way, it deals that much damage to any target."
+      },
+      {
+        "text": "~ gets +0/+3 as long as you control four or more Forests.\nIf damage would be dealt to ~ while it has an ice counter on it, prevent that damage and remove that many ice counters from it. When one or more counters are removed from ~ this way, it deals that much damage to any target."
+      }
+    ],
+    "counterExamples": [
+      "If damage would be dealt to ~ while it has a shield counter on it, prevent that damage and remove that many shield counters from it.",
+      "If damage would be dealt to ~ while it has a shield counter on it, prevent that damage and remove that many shield counters from it. When one or more counters are removed from ~ this way, it deals that much damage to each opponent.",
+      "If damage would be dealt to ~ while it has a shield counter on it, prevent that damage and remove a shield counter from it. When one or more counters are removed from ~ this way, it deals that much damage to any target."
+    ]
+  },
+  {
+    "id": "eff.edhh49.dur.player.mayPlay.obj.free",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 611.2a",
+      "CR 118.9",
+      "CR 601.2f",
+      "CR 305.1",
+      "CR 608.2c"
+    ],
+    "pattern": "{d:Dur} , {p:Player} may play {o:Obj} without paying its mana cost",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "permit",
+          "who": "$p",
+          "action": "play",
+          "of": {
+            "is": "$o"
+          },
+          "costChange": {
+            "kind": "set",
+            "cost": {}
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "without"
+    ],
+    "examples": [
+      {
+        "text": "Target opponent exiles the top card of their library. Until that player's next end step, they may play that card without paying its mana cost."
+      },
+      {
+        "text": "Target player exiles the top card of their library. Until end of turn, that player may play that card without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "Target opponent exiles the top card of their library. Until that player's next end step, they may play that card by paying its mana cost.",
+      "Target opponent exiles the top card of their library. Until that player's next end step, they may cast that card without paying its mana cost.",
+      "Target opponent exiles the top card of their library. Until that player's next end step, you may play that card without paying its mana cost."
+    ]
+  }
+]

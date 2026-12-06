@@ -1,0 +1,386 @@
+[
+  {
+    "id": "eff.edhj335.put.anyAttached",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.3a",
+      "CR 303.4f",
+      "CR 608.2d",
+      "CR 110.2"
+    ],
+    "pattern": "put any number of {f:Filter} onto the battlefield attached to {o:Obj}",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": "$f"
+        },
+        "min": 0,
+        "max": "any",
+        "as": "put"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "put"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          },
+          "attachedTo": "$o"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "any number"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, you may put any number of Aura cards that could enchant it from your graveyard onto the battlefield attached to it."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, put any number of Aura cards from your graveyard onto the battlefield attached to it.",
+      "Whenever ~ attacks, you may put any number of Aura cards from your graveyard onto the battlefield."
+    ]
+  },
+  {
+    "id": "eff.edhj335.put.attachedAny",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.3a",
+      "CR 303.4f",
+      "CR 608.2d",
+      "CR 110.2"
+    ],
+    "pattern": "put onto the battlefield attached to {o:Obj} any number of {f:Filter}",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": "$f"
+        },
+        "min": 0,
+        "max": "any",
+        "as": "put"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "put"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          },
+          "attachedTo": "$o"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "any number"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, you may put onto the battlefield attached to it any number of Aura cards that could enchant it from your graveyard or hand."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, put onto the battlefield attached to it any number of Aura cards from your graveyard.",
+      "Whenever ~ attacks, you may put onto the battlefield any number of Aura cards from your graveyard."
+    ]
+  },
+  {
+    "id": "eff.edhj335.attach.toThenAny",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.3a",
+      "CR 701.3b",
+      "CR 608.2d"
+    ],
+    "pattern": "attach to {to:Obj} any number of {f:Filter}",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": "$f"
+        },
+        "min": 0,
+        "max": "any",
+        "as": "attachChoice"
+      },
+      {
+        "op": "attach",
+        "what": {
+          "ref": "bound",
+          "name": "attachChoice"
+        },
+        "to": "$to"
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "any number"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, attach to it any number of Auras on the battlefield."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, attach to it an Aura on the battlefield.",
+      "Whenever ~ attacks, attach any number of Auras on the battlefield."
+    ]
+  },
+  {
+    "id": "eff.edhj335.attachAny.andPutAny",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.3a",
+      "CR 303.4f",
+      "CR 608.2d",
+      "CR 603.5"
+    ],
+    "pattern": "you may attach to {to:Obj} any number of {f:Filter} and you may put onto the battlefield attached to {o:Obj} any number of {g:Filter}",
+    "build": [
+      {
+        "op": "may",
+        "who": {
+          "ref": "you"
+        },
+        "do": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "you"
+            },
+            "from": {
+              "ref": "each",
+              "filter": "$f"
+            },
+            "min": 0,
+            "max": "any",
+            "as": "attachChoice"
+          },
+          {
+            "op": "attach",
+            "what": {
+              "ref": "bound",
+              "name": "attachChoice"
+            },
+            "to": "$to"
+          }
+        ]
+      },
+      {
+        "op": "may",
+        "who": {
+          "ref": "you"
+        },
+        "do": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "you"
+            },
+            "from": {
+              "ref": "each",
+              "filter": "$g"
+            },
+            "min": 0,
+            "max": "any",
+            "as": "put"
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "put"
+            },
+            "to": {
+              "zone": "battlefield",
+              "controller": {
+                "ref": "you"
+              },
+              "attachedTo": "$o"
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "may",
+      "any number"
+    ],
+    "priority": 1,
+    "examples": [
+      {
+        "text": "Whenever ~ attacks or blocks, you may attach to it any number of Auras on the battlefield and you may put onto the battlefield attached to it any number of Aura cards that could enchant it from your graveyard and/or hand."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, you may attach to it any number of Auras on the battlefield and put onto the battlefield attached to it any number of Aura cards from your graveyard.",
+      "Whenever ~ attacks, you may attach to it an Aura on the battlefield and you may put onto the battlefield attached to it any number of Aura cards from your graveyard."
+    ]
+  },
+  {
+    "id": "eff.edhj335.return.anyAttached",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 303.4f",
+      "CR 608.2d",
+      "CR 603.10a",
+      "CR 400.7"
+    ],
+    "pattern": "return any number of {f:Filter} to the battlefield attached to {o:Obj}",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": "$f"
+        },
+        "min": 0,
+        "max": "any",
+        "as": "put"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "put"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          },
+          "attachedTo": "$o"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "any number"
+    ],
+    "examples": [
+      {
+        "text": "When ~ dies, return any number of Aura cards from your graveyard to the battlefield attached to target creature."
+      }
+    ],
+    "counterExamples": [
+      "When ~ dies, return an Aura card from your graveyard to the battlefield attached to target creature.",
+      "When ~ dies, return any number of Aura cards from your graveyard to the battlefield."
+    ]
+  },
+  {
+    "id": "eff.edhj335.return.anyAttached.thenAttachAny",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 303.4f",
+      "CR 701.3a",
+      "CR 608.2d",
+      "CR 603.10a"
+    ],
+    "pattern": "return any number of {f:Filter} to the battlefield attached to {o:Obj} , then attach any number of {g:Filter} to that creature",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": "$f"
+        },
+        "min": 0,
+        "max": "any",
+        "as": "put"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "put"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          },
+          "attachedTo": "$o"
+        }
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": "$g"
+        },
+        "min": 0,
+        "max": "any",
+        "as": "attachChoice"
+      },
+      {
+        "op": "attach",
+        "what": {
+          "ref": "bound",
+          "name": "attachChoice"
+        },
+        "to": "$o"
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "any number"
+    ],
+    "priority": 1,
+    "examples": [
+      {
+        "text": "When ~ dies, return any number of Aura cards that were attached to it from your graveyard to the battlefield attached to target creature, then attach any number of Equipment that were attached to it to that creature."
+      }
+    ],
+    "counterExamples": [
+      "When ~ dies, return any number of Aura cards from your graveyard to the battlefield attached to target creature, then attach an Equipment you control to that creature.",
+      "When ~ dies, return any number of Aura cards from your graveyard to the battlefield attached to target creature, then attach any number of Equipment you control to it."
+    ]
+  }
+]

@@ -1,0 +1,3 @@
+# edh-j-110 (Commander, group B/D, part 110): "if ~'s madness cost was paid, it deals X damage divided as you choose among those permanents and/or players instead". After editing: npm run cards -- fixtures
+Avacyn's Judgment
+Illuminated Folio

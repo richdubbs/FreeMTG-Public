@@ -1,0 +1,3 @@
+[
+{"card":"Time and Tide","expect":"full","verified":"edh-j-21 review (Commander worker K=1 of B/D; held-out), by hand against the Oracle text (eff.edhj21.phase.swap): one phaseIn step whose what is each phased-out creature (new filter phasedOut) and whose alsoOut is each creature with phasing; both sets are worked out before either change, so a creature with phasing that is phased out only phases in. CR 702.26b-c, 608.2c cited from memory: unverified","faces":[{"abilities":[{"effect":{"steps":[{"alsoOut":{"filter":{"keyword":"phasing","types":["Creature"]},"ref":"each"},"op":"phaseIn","what":{"filter":{"phasedOut":true,"types":["Creature"]},"ref":"each"}}],"targets":[]},"kind":"spell"}]}]}
+]

@@ -1,0 +1,434 @@
+[
+  {
+    "id": "eff.edhf51.forEachInExcess.chooseAndPhaseOut.landsArtifactsCreatures",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 608.2c",
+      "CR 702.26a",
+      "CR 107.1b"
+    ],
+    "pattern": "for each land target player controls in excess of the number you control , choose a land that player controls , then the chosen permanents phase out . repeat this process for artifacts and creatures",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Land"
+            ],
+            "controller": {
+              "ref": "target",
+              "id": "",
+              "$target": {
+                "kind": "player",
+                "players": {
+                  "who": "any"
+                },
+                "min": 1,
+                "max": 1,
+                "text": "target player"
+              }
+            }
+          }
+        },
+        "min": {
+          "q": "math",
+          "op": "max",
+          "args": [
+            0,
+            {
+              "q": "math",
+              "op": "-",
+              "args": [
+                {
+                  "q": "count",
+                  "of": {
+                    "ref": "each",
+                    "filter": {
+                      "types": [
+                        "Land"
+                      ],
+                      "controller": {
+                        "ref": "target",
+                        "id": "",
+                        "$target": {
+                          "kind": "player",
+                          "players": {
+                            "who": "any"
+                          },
+                          "min": 1,
+                          "max": 1,
+                          "text": "target player"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "q": "count",
+                  "of": {
+                    "ref": "each",
+                    "filter": {
+                      "types": [
+                        "Land"
+                      ],
+                      "controller": "you"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "max": {
+          "q": "math",
+          "op": "max",
+          "args": [
+            0,
+            {
+              "q": "math",
+              "op": "-",
+              "args": [
+                {
+                  "q": "count",
+                  "of": {
+                    "ref": "each",
+                    "filter": {
+                      "types": [
+                        "Land"
+                      ],
+                      "controller": {
+                        "ref": "target",
+                        "id": "",
+                        "$target": {
+                          "kind": "player",
+                          "players": {
+                            "who": "any"
+                          },
+                          "min": 1,
+                          "max": 1,
+                          "text": "target player"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "q": "count",
+                  "of": {
+                    "ref": "each",
+                    "filter": {
+                      "types": [
+                        "Land"
+                      ],
+                      "controller": "you"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "as": "balancedLands"
+      },
+      {
+        "op": "phaseOut",
+        "what": {
+          "ref": "bound",
+          "name": "balancedLands"
+        }
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Artifact"
+            ],
+            "controller": {
+              "ref": "target",
+              "id": "",
+              "$target": {
+                "kind": "player",
+                "players": {
+                  "who": "any"
+                },
+                "min": 1,
+                "max": 1,
+                "text": "target player"
+              }
+            }
+          }
+        },
+        "min": {
+          "q": "math",
+          "op": "max",
+          "args": [
+            0,
+            {
+              "q": "math",
+              "op": "-",
+              "args": [
+                {
+                  "q": "count",
+                  "of": {
+                    "ref": "each",
+                    "filter": {
+                      "types": [
+                        "Artifact"
+                      ],
+                      "controller": {
+                        "ref": "target",
+                        "id": "",
+                        "$target": {
+                          "kind": "player",
+                          "players": {
+                            "who": "any"
+                          },
+                          "min": 1,
+                          "max": 1,
+                          "text": "target player"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "q": "count",
+                  "of": {
+                    "ref": "each",
+                    "filter": {
+                      "types": [
+                        "Artifact"
+                      ],
+                      "controller": "you"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "max": {
+          "q": "math",
+          "op": "max",
+          "args": [
+            0,
+            {
+              "q": "math",
+              "op": "-",
+              "args": [
+                {
+                  "q": "count",
+                  "of": {
+                    "ref": "each",
+                    "filter": {
+                      "types": [
+                        "Artifact"
+                      ],
+                      "controller": {
+                        "ref": "target",
+                        "id": "",
+                        "$target": {
+                          "kind": "player",
+                          "players": {
+                            "who": "any"
+                          },
+                          "min": 1,
+                          "max": 1,
+                          "text": "target player"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "q": "count",
+                  "of": {
+                    "ref": "each",
+                    "filter": {
+                      "types": [
+                        "Artifact"
+                      ],
+                      "controller": "you"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "as": "balancedArtifacts"
+      },
+      {
+        "op": "phaseOut",
+        "what": {
+          "ref": "bound",
+          "name": "balancedArtifacts"
+        }
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "controller": {
+              "ref": "target",
+              "id": "",
+              "$target": {
+                "kind": "player",
+                "players": {
+                  "who": "any"
+                },
+                "min": 1,
+                "max": 1,
+                "text": "target player"
+              }
+            }
+          }
+        },
+        "min": {
+          "q": "math",
+          "op": "max",
+          "args": [
+            0,
+            {
+              "q": "math",
+              "op": "-",
+              "args": [
+                {
+                  "q": "count",
+                  "of": {
+                    "ref": "each",
+                    "filter": {
+                      "types": [
+                        "Creature"
+                      ],
+                      "controller": {
+                        "ref": "target",
+                        "id": "",
+                        "$target": {
+                          "kind": "player",
+                          "players": {
+                            "who": "any"
+                          },
+                          "min": 1,
+                          "max": 1,
+                          "text": "target player"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "q": "count",
+                  "of": {
+                    "ref": "each",
+                    "filter": {
+                      "types": [
+                        "Creature"
+                      ],
+                      "controller": "you"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "max": {
+          "q": "math",
+          "op": "max",
+          "args": [
+            0,
+            {
+              "q": "math",
+              "op": "-",
+              "args": [
+                {
+                  "q": "count",
+                  "of": {
+                    "ref": "each",
+                    "filter": {
+                      "types": [
+                        "Creature"
+                      ],
+                      "controller": {
+                        "ref": "target",
+                        "id": "",
+                        "$target": {
+                          "kind": "player",
+                          "players": {
+                            "who": "any"
+                          },
+                          "min": 1,
+                          "max": 1,
+                          "text": "target player"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "q": "count",
+                  "of": {
+                    "ref": "each",
+                    "filter": {
+                      "types": [
+                        "Creature"
+                      ],
+                      "controller": "you"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "as": "balancedCreatures"
+      },
+      {
+        "op": "phaseOut",
+        "what": {
+          "ref": "bound",
+          "name": "balancedCreatures"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "then",
+      "chosen"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, for each land target player controls in excess of the number you control, choose a land that player controls, then the chosen permanents phase out. Repeat this process for artifacts and creatures."
+      },
+      {
+        "text": "{3}, {T}: For each land target player controls in excess of the number you control, choose a land that player controls, then the chosen permanents phase out. Repeat this process for artifacts and creatures."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, for each land target player controls in excess of the number you control, choose a land that player controls, then the chosen permanents phase out.",
+      "When ~ enters, for each land target player controls in excess of the number you control, choose a land that player controls, then the chosen permanents phase out. Repeat this process for artifacts and enchantments."
+    ]
+  }
+]

@@ -1,0 +1,2 @@
+# edh-j-4 (Commander EDHREC top 30,000, part 4): draw an additional card per counter then damage, per-condition power and toughness, gain control of itself if, the opening-hand reveal for each opponent, an Aura that cannot attack or block and loses all abilities. After editing: npm run cards -- fixtures
+Chancellor of the Annex

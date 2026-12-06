@@ -1,0 +1,185 @@
+[
+  {
+    "id": "eff.edhj360.choose.anyNumber.revealed",
+    "kind": "effect",
+    "since": 360,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 701.20a",
+      "CR 401.4"
+    ],
+    "pattern": "choose any number of {f:Filter} cards {g:RevealedThisWay}",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$f"
+            ],
+            "is": "$g",
+            "zone": "library"
+          }
+        },
+        "min": 0,
+        "max": "any",
+        "as": "chosen"
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "any number"
+    ],
+    "examples": [
+      {
+        "text": "Reveal the top four cards of your library. Choose any number of artifact and/or land cards revealed this way. Put all nonland cards chosen this way onto the battlefield, then put all land cards chosen this way onto the battlefield tapped, then put the rest on the bottom of your library in a random order."
+      },
+      {
+        "text": "Reveal the top six cards of your library. Choose any number of creature and/or land cards revealed this way. Put all creature cards chosen this way onto the battlefield, then put all land cards chosen this way onto the battlefield tapped, then put the rest on the bottom of your library in a random order."
+      }
+    ],
+    "counterExamples": [
+      "Reveal the top four cards of your library. Choose up to two artifact and/or land cards revealed this way. Put all nonland cards chosen this way onto the battlefield, then put all land cards chosen this way onto the battlefield tapped, then put the rest on the bottom of your library in a random order.",
+      "Reveal the top four cards of your library. Choose any number of target artifact and/or land cards revealed this way. Put all nonland cards chosen this way onto the battlefield, then put all land cards chosen this way onto the battlefield tapped, then put the rest on the bottom of your library in a random order.",
+      "Reveal the top four cards of your library. Choose one artifact and/or land card revealed this way. Put all nonland cards chosen this way onto the battlefield, then put all land cards chosen this way onto the battlefield tapped, then put the rest on the bottom of your library in a random order."
+    ]
+  },
+  {
+    "id": "eff.edhj360.put.chosen.split.rest.bottomRandom",
+    "kind": "effect",
+    "since": 360,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 401.4",
+      "CR 110.2a"
+    ],
+    "pattern": "put all {f:CardsDesc} chosen this way onto the battlefield , then put all {h:CardsDesc} chosen this way onto the battlefield tapped , then put {r:Rest} on the bottom of your library in a random order",
+    "build": [
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "chosen",
+          "which": {
+            "anyOf": [
+              "$f"
+            ]
+          }
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          }
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "chosen",
+          "which": {
+            "anyOf": [
+              "$h"
+            ]
+          }
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          },
+          "tapped": true
+        }
+      },
+      {
+        "op": "move",
+        "what": "$r",
+        "to": {
+          "zone": "library",
+          "position": "bottom",
+          "order": "random"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "all",
+      "then",
+      "random",
+      "chosen",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "Reveal the top four cards of your library. Choose any number of artifact and/or land cards revealed this way. Put all nonland cards chosen this way onto the battlefield, then put all land cards chosen this way onto the battlefield tapped, then put the rest on the bottom of your library in a random order."
+      },
+      {
+        "text": "Reveal the top five cards of your library. Choose any number of artifact and/or creature cards revealed this way. Put all creature cards chosen this way onto the battlefield, then put all artifact cards chosen this way onto the battlefield tapped, then put the rest on the bottom of your library in a random order."
+      }
+    ],
+    "counterExamples": [
+      "Reveal the top four cards of your library. Choose any number of artifact and/or land cards revealed this way. Put all nonland cards chosen this way onto the battlefield, then put all land cards chosen this way onto the battlefield, then put the rest on the bottom of your library in a random order.",
+      "Reveal the top four cards of your library. Choose any number of artifact and/or land cards revealed this way. Put all nonland cards chosen this way onto the battlefield, then put all land cards chosen this way onto the battlefield tapped, then put the rest into your graveyard.",
+      "Reveal the top four cards of your library. Choose any number of artifact and/or land cards revealed this way. Put all nonland cards chosen this way onto the battlefield tapped, then put all land cards chosen this way onto the battlefield tapped, then put the rest on the bottom of your library in any order."
+    ]
+  },
+  {
+    "id": "rid.edhj360.grant.onlyYouActivate",
+    "kind": "rider",
+    "since": 360,
+    "status": "stable",
+    "cr": [
+      "CR 602.2",
+      "CR 611.2a"
+    ],
+    "attachTo": "effect",
+    "pattern": "only you may activate this ability",
+    "build": {
+      "$patchPrevious": {
+        "@require": {
+          "effects.0.mods.0.add.0.kind": "activated",
+          "effects.0.mods.0.add.1": null
+        },
+        "effects": [
+          {
+            "mods": [
+              {
+                "add": [
+                  {
+                    "onlyBy": {
+                      "ref": "grantCaster"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "consumes": [
+      "only",
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "Until end of turn, target creature you control gains \"{0}: Draw a card.\" Only you may activate this ability."
+      },
+      {
+        "text": "Until end of turn, target creature gains \"{1}, {T}: You gain 2 life.\" Only you may activate this ability."
+      }
+    ],
+    "counterExamples": [
+      "Until end of turn, target creature you control gains \"{0}: Draw a card.\" Only your opponents may activate this ability.",
+      "Until end of turn, target creature you control gains \"{0}: Draw a card.\" Any player may activate this ability.",
+      "Until end of turn, target creature you control gains flying. Only you may activate this ability."
+    ]
+  }
+]

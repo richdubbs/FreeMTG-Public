@@ -1,0 +1,115 @@
+[
+  {
+    "id": "sta.edhj345.landsCantEnter",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.17d",
+      "CR 101.2",
+      "CR 305.1"
+    ],
+    "pattern": "{f:Filter} can't enter the battlefield",
+    "build": {
+      "s": "restrict",
+      "subject": {
+        "ref": "each",
+        "filter": "$f"
+      },
+      "mode": "cant",
+      "action": "enter"
+    },
+    "consumes": [
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "Artifacts can't enter the battlefield."
+      },
+      {
+        "text": "Artifact creatures with flying can't enter the battlefield."
+      }
+    ],
+    "counterExamples": [
+      "Artifacts can enter the battlefield.",
+      "Artifacts can't leave the battlefield.",
+      "Artifacts can't enter the battlefield tapped."
+    ],
+    "weak": 1
+  },
+  {
+    "id": "eff.edhj345.anyPlayerMaySacrificeLandsOrHaveSelfDeal.ifDoesEither",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 120.3",
+      "CR 701.21a"
+    ],
+    "pattern": "any player may sacrifice {n:Qty} {f:Filter} of their choice or have ~ deal {m:Qty} damage to that player . if a player does either , {e:Effects}",
+    "build": [
+      {
+        "op": "may",
+        "who": {
+          "ref": "each",
+          "who": "player"
+        },
+        "anyOne": true,
+        "do": [
+          {
+            "op": "sacrificeChoice",
+            "who": {
+              "ref": "iterating"
+            },
+            "filter": "$f",
+            "count": "$n"
+          }
+        ],
+        "orDo": [
+          {
+            "op": "damage",
+            "source": {
+              "ref": "self"
+            },
+            "to": {
+              "ref": "iterating"
+            },
+            "amount": "$m"
+          }
+        ],
+        "as": "anyDidEither"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "did",
+          "step": "anyDidEither"
+        },
+        "then": "$e"
+      }
+    ],
+    "consumes": [
+      "any player",
+      "may",
+      "if",
+      "their",
+      "or"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of each end step, any player may sacrifice three lands of their choice or have ~ deal 3 damage to that player. If a player does either, draw a card."
+      },
+      {
+        "text": "At the beginning of your upkeep, any player may sacrifice two creatures of their choice or have ~ deal 4 damage to that player. If a player does either, destroy ~."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of each upkeep, any player may sacrifice two lands or have ~ deal 5 damage to that player. If a player does, destroy ~.",
+      "At the beginning of each upkeep, any opponent may sacrifice two lands of their choice or have ~ deal 5 damage to that player. If a player does either, destroy ~.",
+      "At the beginning of each upkeep, any player may sacrifice two lands of their choice or have ~ deal 5 damage to each player. If a player does either, destroy ~."
+    ]
+  }
+]

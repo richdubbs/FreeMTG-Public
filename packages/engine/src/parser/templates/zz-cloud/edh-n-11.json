@@ -1,0 +1,106 @@
+[
+  {
+    "id": "sta.edhnn11.assignUnblockedToCreature",
+    "kind": "static",
+    "since": 2,
+    "status": "stable",
+    "cr": [
+      "CR 510.1b",
+      "CR 609.4",
+      "CR 604.1"
+    ],
+    "pattern": "if ~ is unblocked , you may have it assign its combat damage to a creature defending player controls",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "assignUnblockedToCreature"
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "is",
+      "unblocked",
+      "may",
+      "have",
+      "it",
+      "assign",
+      "its",
+      "combat",
+      "damage",
+      "to",
+      "a",
+      "creature",
+      "defending",
+      "player",
+      "controls"
+    ],
+    "examples": [
+      {
+        "text": "If Example Relic is unblocked, you may have it assign its combat damage to a creature defending player controls."
+      },
+      {
+        "text": "If this permanent is unblocked, you may have it assign its combat damage to a creature defending player controls."
+      }
+    ],
+    "counterExamples": [
+      "If this creature is unblocked, you may have it assign its combat damage to a creature you control.",
+      "If this creature is unblocked, you may have it assign its combat damage to defending player.",
+      "If this creature is blocked, you may have it assign its combat damage to a creature defending player controls.",
+      "If this creature is unblocked, you may have it assign its combat damage to each creature defending player controls."
+    ]
+  },
+  {
+    "id": "sta.edhnn11.pump.unless",
+    "kind": "static",
+    "since": 2,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 611.3a",
+      "CR 613.4c"
+    ],
+    "pattern": "{o:Obj} get[s] {pt:PT} unless {c:Cond}",
+    "build": {
+      "kind": "static",
+      "condition": {
+        "cond": "not",
+        "of": "$c"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": "7c",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "unless"
+    ],
+    "examples": [
+      {
+        "text": "~ gets +4/+0 unless you control a Swamp."
+      },
+      {
+        "text": "Enchanted creature gets +3/+3 unless it's your turn."
+      }
+    ],
+    "counterExamples": [
+      "~ gets +4/+0 as long as you control a Swamp.",
+      "~ gets +4/+0 unless.",
+      "Enchanted creature gets +3/+3 unless you control a Swamp and."
+    ]
+  }
+]

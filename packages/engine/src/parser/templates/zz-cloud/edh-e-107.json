@@ -1,0 +1,226 @@
+[
+  {
+    "id": "eff.edhe107.thatPlayer.putsNoncreatureGraveyard.youPutHit",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 701.20b",
+      "CR 400.3",
+      "CR 608.2c",
+      "CR 110.2a"
+    ],
+    "pattern": "that player puts all noncreature cards revealed this way into their graveyard , then you put the creature card onto the battlefield under your control",
+    "build": [
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "revealed"
+            },
+            "zone": "library",
+            "notTypes": [
+              "Creature"
+            ]
+          }
+        },
+        "to": {
+          "zone": "graveyard"
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "hit"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          }
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "all",
+      "this way",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "{3}{B}, {T}: Target opponent reveals cards from the top of their library until they reveal a creature card. That player puts all noncreature cards revealed this way into their graveyard, then you put the creature card onto the battlefield under your control."
+      },
+      {
+        "text": "Target player reveals cards from the top of their library until they reveal a creature card. That player puts all noncreature cards revealed this way into their graveyard, then you put the creature card onto the battlefield under your control."
+      }
+    ],
+    "counterExamples": [
+      "Target opponent reveals cards from the top of their library until they reveal a creature card. That player puts all creature cards revealed this way into their graveyard, then you put the creature card onto the battlefield under your control.",
+      "Target opponent reveals cards from the top of their library until they reveal a creature card. That player puts all noncreature cards revealed this way into their hand, then you put the creature card onto the battlefield under your control."
+    ]
+  },
+  {
+    "id": "eff.edhe107.eachPlayer.revealNonlandPermanents.permanentsBfRestGraveyard",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 400.3",
+      "CR 608.2c",
+      "CR 109.4",
+      "CR 110.2a"
+    ],
+    "pattern": "each player reveals a number of cards from the top of their library equal to the number of nonland permanents they control , puts all permanent cards they revealed this way onto the battlefield , and puts the rest into their graveyard",
+    "build": [
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "each",
+          "who": "player"
+        },
+        "as": "each",
+        "gather": "revealed",
+        "do": [
+          {
+            "op": "reveal",
+            "who": {
+              "ref": "bound",
+              "name": "each"
+            },
+            "what": {
+              "ref": "topCards",
+              "player": {
+                "ref": "bound",
+                "name": "each"
+              },
+              "count": {
+                "q": "count",
+                "of": {
+                  "ref": "each",
+                  "filter": {
+                    "notTypes": [
+                      "Land"
+                    ],
+                    "controller": {
+                      "ref": "bound",
+                      "name": "each"
+                    }
+                  }
+                }
+              }
+            },
+            "as": "revealed"
+          }
+        ]
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Artifact",
+              "Creature",
+              "Enchantment",
+              "Land",
+              "Planeswalker",
+              "Battle"
+            ],
+            "is": {
+              "ref": "bound",
+              "name": "revealed"
+            },
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": "owner"
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "revealed"
+            },
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "graveyard"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "all",
+      "each",
+      "equal",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, each player reveals a number of cards from the top of their library equal to the number of nonland permanents they control, puts all permanent cards they revealed this way onto the battlefield, and puts the rest into their graveyard."
+      },
+      {
+        "text": "Whenever you cast a spell, each player reveals a number of cards from the top of their library equal to the number of nonland permanents they control, puts all permanent cards they revealed this way onto the battlefield, and puts the rest into their graveyard."
+      }
+    ],
+    "counterExamples": [
+      "Each player reveals a number of cards from the top of their library equal to the number of nonland permanents they control, puts all permanent cards they revealed this way into their hand, and puts the rest into their graveyard.",
+      "Each player reveals a number of cards from the top of their library equal to the number of lands they control, puts all permanent cards they revealed this way onto the battlefield, and puts the rest into their graveyard."
+    ]
+  },
+  {
+    "id": "sta.edhe107.obj.cantBeTargeted.abilitiesFromArtifactSources",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 115.1",
+      "CR 113.7a",
+      "CR 101.2"
+    ],
+    "pattern": "{o:Obj} can't be the target of abilities from artifact sources",
+    "build": {
+      "s": "restrict",
+      "subject": "$o",
+      "mode": "cant",
+      "action": "beTargeted",
+      "other": {
+        "stackKind": "ability",
+        "types": [
+          "Artifact"
+        ]
+      }
+    },
+    "consumes": [
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "Equipped creature can't be the target of abilities from artifact sources."
+      },
+      {
+        "text": "Enchanted land can't be the target of abilities from artifact sources."
+      }
+    ],
+    "counterExamples": [
+      "Equipped creature can't be the target of abilities from artifact sources you control.",
+      "Equipped creature can't be the target of abilities from creature sources.",
+      "Equipped creature can't be the target of spells or abilities from artifact sources."
+    ]
+  }
+]

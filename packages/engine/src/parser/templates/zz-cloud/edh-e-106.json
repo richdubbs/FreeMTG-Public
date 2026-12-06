@@ -1,0 +1,235 @@
+[
+  {
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "consumes": [
+      "each"
+    ],
+    "id": "eff.edhe106.eachFriend.copyOwn",
+    "cr": [
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 707.2",
+      "CR 111.1"
+    ],
+    "pattern": "each friend creates a token that's a copy of a creature they control",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "iterating"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "controller": {
+              "ref": "iterating"
+            }
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "perPlayer": {
+          "ref": "chose",
+          "link": "friendOrFoe",
+          "value": "friend"
+        },
+        "as": "copied"
+      },
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "chose",
+          "link": "friendOrFoe",
+          "value": "friend"
+        },
+        "as": "copier",
+        "do": [
+          {
+            "op": "copy",
+            "what": {
+              "ref": "each",
+              "filter": {
+                "is": {
+                  "ref": "bound",
+                  "name": "copied"
+                },
+                "controller": {
+                  "ref": "bound",
+                  "name": "copier"
+                }
+              }
+            },
+            "result": "token",
+            "who": {
+              "ref": "bound",
+              "name": "copier"
+            },
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "text": "For each player, choose friend or foe. Each friend creates a token that's a copy of a creature they control. Each foe discards a card."
+      },
+      {
+        "text": "For each player, choose friend or foe. Each foe loses 2 life. Each friend creates a token that's a copy of a creature they control."
+      }
+    ],
+    "counterExamples": [
+      "For each player, choose friend or foe. Each friend creates a token that's a copy of a creature you control.",
+      "For each player, choose friend or foe. Each friend creates a token that's a copy of a land they control.",
+      "For each player, choose friend or foe. Each friend creates a token that's a copy of a creature they control, except it's blue."
+    ],
+    "priority": 2
+  },
+  {
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "consumes": [
+      "each"
+    ],
+    "id": "eff.edhe106.eachFoe.returnsOwnToHand",
+    "cr": [
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 400.7",
+      "CR 109.4"
+    ],
+    "pattern": "each foe returns ( a | an ) {f:Filter} to its owner 's hand",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "iterating"
+        },
+        "from": {
+          "ref": "each",
+          "filter": "$f"
+        },
+        "min": 1,
+        "max": 1,
+        "perPlayer": {
+          "ref": "chose",
+          "link": "friendOrFoe",
+          "value": "foe"
+        },
+        "as": "returned"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "returned"
+        },
+        "to": {
+          "zone": "hand"
+        }
+      }
+    ],
+    "examples": [
+      {
+        "text": "For each player, choose friend or foe. Each friend gains 2 life. Each foe returns a land they control to its owner's hand."
+      },
+      {
+        "text": "For each player, choose friend or foe. Each foe returns an artifact they control to its owner's hand. Each friend draws a card."
+      }
+    ],
+    "counterExamples": [
+      "For each player, choose friend or foe. Each foe returns two creatures they control to its owner's hand.",
+      "For each player, choose friend or foe. Each foe returns a creature you control to its owner's hand.",
+      "For each player, choose friend or foe. Each foe returns a creature they control to the battlefield."
+    ],
+    "priority": 2
+  },
+  {
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "consumes": [
+      "each",
+      "then"
+    ],
+    "id": "eff.edhe106.eachFoe.chooseUntappedTapRest",
+    "cr": [
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 701.26a"
+    ],
+    "pattern": "each foe chooses one untapped creature they control , then taps the rest",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "iterating"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "tapped": false,
+            "controller": {
+              "ref": "iterating"
+            }
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "perPlayer": {
+          "ref": "chose",
+          "link": "friendOrFoe",
+          "value": "foe"
+        },
+        "as": "kept"
+      },
+      {
+        "op": "tap",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "controller": {
+              "ref": "chose",
+              "link": "friendOrFoe",
+              "value": "foe"
+            },
+            "not": {
+              "is": {
+                "ref": "bound",
+                "name": "kept"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "examples": [
+      {
+        "text": "For each player, choose friend or foe. Each friend gains 2 life. Each foe chooses one untapped creature they control, then taps the rest."
+      },
+      {
+        "text": "For each player, choose friend or foe. Each friend draws two cards. Each foe chooses one untapped creature they control, then taps the rest."
+      }
+    ],
+    "counterExamples": [
+      "For each player, choose friend or foe. Each foe chooses one creature they control, then taps the rest.",
+      "For each player, choose friend or foe. Each foe chooses two untapped creatures they control, then taps the rest.",
+      "For each player, choose friend or foe. Each foe chooses one untapped creature they control, then untaps the rest."
+    ],
+    "priority": 2
+  }
+]

@@ -1,0 +1,49 @@
+[
+  {
+    "id": "sta.edhj400.permit.discardSelf.instant",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 116.2",
+      "CR 701.9a",
+      "CR 604.1",
+      "CR 113.6",
+      "CR 117.1a"
+    ],
+    "pattern": "you may discard ~ ( any time | at any time ) you could cast an instant",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "hand"
+      ],
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "discardSelf"
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "any time",
+      "at any time"
+    ],
+    "examples": [
+      {
+        "text": "You may discard ~ at any time you could cast an instant."
+      },
+      {
+        "text": "You may discard this card at any time you could cast an instant."
+      }
+    ],
+    "counterExamples": [
+      "You may discard this card any time you could cast a sorcery.",
+      "You may discard a card any time you could cast an instant.",
+      "You may exile this card any time you could cast an instant."
+    ]
+  }
+]

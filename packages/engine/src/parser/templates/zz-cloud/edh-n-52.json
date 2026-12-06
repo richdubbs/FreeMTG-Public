@@ -1,0 +1,100 @@
+[
+  {
+    "id": "eff.edhn52.destroyBlockedByTarget.noRegen.putFromBlockerGraveyard",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 509.1h",
+      "CR 608.2c",
+      "CR 608.2h",
+      "CR 400.7",
+      "CR 110.2"
+    ],
+    "pattern": "destroy {o:Objs} . they can't be regenerated . for each creature that died this way , put a creature card from the graveyard of the player who controlled that creature the last time it became blocked by that wall onto the battlefield under its owner 's control",
+    "build": [
+      {
+        "op": "destroy",
+        "what": "$o",
+        "regeneration": "cant",
+        "as": "destroyedThisWay"
+      },
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "bound",
+          "name": "destroyedThisWay"
+        },
+        "as": "died",
+        "do": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "you"
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "types": [
+                  "Creature"
+                ],
+                "isCard": true,
+                "zone": "graveyard",
+                "ownerControlledBlockedBy": {
+                  "creature": {
+                    "ref": "bound",
+                    "name": "died"
+                  },
+                  "by": {
+                    "ref": "target",
+                    "id": "t0"
+                  }
+                }
+              }
+            },
+            "min": 1,
+            "max": 1,
+            "as": "revived"
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "revived"
+            },
+            "to": {
+              "zone": "battlefield",
+              "controller": "owner"
+            }
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "all",
+      "can't",
+      "for",
+      "each",
+      "this way",
+      "died",
+      "last",
+      "time",
+      "became",
+      "the"
+    ],
+    "examples": [
+      {
+        "text": "Destroy all creatures that were blocked by target Wall an opponent controls this turn. They can't be regenerated. For each creature that died this way, put a creature card from the graveyard of the player who controlled that creature the last time it became blocked by that Wall onto the battlefield under its owner's control."
+      },
+      {
+        "text": "Destroy all creatures that were blocked by target Wall you control this turn. They can't be regenerated. For each creature that died this way, put a creature card from the graveyard of the player who controlled that creature the last time it became blocked by that Wall onto the battlefield under its owner's control."
+      }
+    ],
+    "counterExamples": [
+      "Destroy all creatures that were blocked by target Wall this turn. For each creature that died this way, put a creature card from the graveyard of the player who controlled that creature onto the battlefield under its owner's control.",
+      "Destroy all creatures that were blocked by target Wall this turn. For each creature that died this way, put a creature card from the graveyard of the player who controlled that creature the last time it became blocked by that Wall onto the battlefield under your control.",
+      "Destroy all creatures that were blocked by target Wall this turn. For each creature that died this way, put a land card from the graveyard of the player who controlled that creature the last time it became blocked by that Wall onto the battlefield under its owner's control."
+    ],
+    "subject": "none"
+  }
+]

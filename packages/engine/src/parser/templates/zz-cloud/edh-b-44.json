@@ -1,0 +1,178 @@
+[
+  {
+    "id": "eff.edhb44.player.chooses.attackingCreature",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "weak": 1,
+    "cr": [
+      "CR 608.2d",
+      "CR 506.2",
+      "CR 508.1"
+    ],
+    "pattern": "{p:Player} choose[s] an attacking creature",
+    "build": {
+      "op": "chooseObjects",
+      "who": "$p",
+      "from": {
+        "ref": "each",
+        "filter": {
+          "types": [
+            "Creature"
+          ],
+          "attacking": true
+        }
+      },
+      "min": 1,
+      "max": 1,
+      "as": "chosen"
+    },
+    "subject": "player",
+    "examples": [
+      {
+        "text": "At the beginning of combat on each opponent's turn, that player chooses an attacking creature. It gets +1/+1 until end of turn."
+      },
+      {
+        "text": "{2}: Target player chooses an attacking creature. It gains trample until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "{2}: Target player chooses an attacking creature they control. It gains trample until end of turn.",
+      "{2}: Target player chooses two attacking creatures. They gain trample until end of turn.",
+      "{2}: Target player chooses a blocking creature. It gains trample until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhb44.choose.youThenOpponents.lesserPower.exileNotChosen",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 406.1",
+      "CR 208.1"
+    ],
+    "pattern": "choose ( a | an ) {f:Filter} you control , then each opponent chooses ( a | an ) {g:Filter} they control with equal or lesser power . if you chose ( a | an ) {h:Filter} this way , exile each {i:Filter} not chosen by any player this way",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "anyOf": [
+              "$f"
+            ],
+            "controller": "you"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "chosen"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "exists",
+          "of": {
+            "ref": "bound",
+            "name": "chosen"
+          }
+        },
+        "then": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "iterating"
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "anyOf": [
+                  "$g"
+                ],
+                "controller": {
+                  "ref": "iterating"
+                },
+                "power": {
+                  "op": "<=",
+                  "value": {
+                    "q": "stat",
+                    "stat": "power",
+                    "of": {
+                      "ref": "bound",
+                      "name": "chosen"
+                    }
+                  }
+                }
+              }
+            },
+            "min": 1,
+            "max": 1,
+            "perPlayer": {
+              "ref": "each",
+              "who": "opponent"
+            },
+            "as": "chosen2"
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "each",
+              "filter": {
+                "anyOf": [
+                  "$i"
+                ],
+                "not": {
+                  "is": {
+                    "ref": "union",
+                    "of": [
+                      {
+                        "ref": "bound",
+                        "name": "chosen"
+                      },
+                      {
+                        "ref": "bound",
+                        "name": "chosen2"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "to": {
+              "zone": "exile"
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "examples": [
+      {
+        "text": "Choose an artifact you control, then each opponent chooses an artifact they control with equal or lesser power. If you chose an artifact this way, exile each artifact not chosen by any player this way."
+      },
+      {
+        "text": "When ~ enters, choose a Goblin you control, then each opponent chooses a Goblin they control with equal or lesser power. If you chose a Goblin this way, exile each Goblin not chosen by any player this way."
+      }
+    ],
+    "counterExamples": [
+      "Choose a Goblin you control, then each opponent chooses a Goblin they control with equal or greater power. If you chose a Goblin this way, exile each Goblin not chosen by any player this way.",
+      "Choose a Goblin you control, then each opponent chooses a Goblin they control with equal or lesser power. If you chose a Goblin this way, destroy each Goblin not chosen by any player this way.",
+      "Choose a Goblin you control, then each opponent chooses a Goblin they control with equal or lesser power. If you chose a Goblin this way, exile each Goblin not chosen this way."
+    ],
+    "consumes": [
+      "each",
+      "they",
+      "if",
+      "then",
+      "this way",
+      "not",
+      "chosen"
+    ]
+  }
+]

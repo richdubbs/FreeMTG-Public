@@ -1,0 +1,97 @@
+[
+  {
+    "id": "eff.edhj349.forEach.itsControllerMayPay",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 118.12",
+      "CR 101.4"
+    ],
+    "pattern": "for each {f:Filter} , its controller may pay {c:ManaCost}",
+    "build": {
+      "op": "forEach",
+      "over": {
+        "ref": "each",
+        "filter": "$f"
+      },
+      "as": "eachOne",
+      "do": [
+        {
+          "op": "pay",
+          "who": {
+            "ref": "controllerOf",
+            "object": {
+              "ref": "bound",
+              "name": "eachOne"
+            }
+          },
+          "cost": {
+            "mana": "$c"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "each",
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of combat on your turn, for each attacking creature, its controller may pay {1}. If that player doesn't, you gain 1 life."
+      },
+      {
+        "text": "At the beginning of combat on your turn, for each creature, its controller may pay {2}. If that player doesn't, tap it."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of combat on your turn, for each attacking creature, its controller may pay {1}.",
+      "At the beginning of combat on your turn, for each attacking creature, its owner may pay {1}. If that player doesn't, tap that creature.",
+      "At the beginning of combat on your turn, for each attacking creature, you may pay {1}. If that player doesn't, tap that creature."
+    ]
+  },
+  {
+    "id": "rid.edhj349.forEach.pay.ifThatPlayerDoesnt",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 118.12",
+      "CR 101.4"
+    ],
+    "pattern": "if that player doesn't , {e:Effects}",
+    "build": {
+      "$patchPrevious": {
+        "@require": {
+          "do.0.op": "pay"
+        },
+        "do": [
+          {
+            "else": {
+              "@new": "$e"
+            }
+          }
+        ]
+      }
+    },
+    "consumes": [
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of combat on your turn, for each attacking creature, its controller may pay {1}. If that player doesn't, you gain 1 life."
+      },
+      {
+        "text": "At the beginning of combat on your turn, for each creature, its controller may pay {2}. If that player doesn't, tap it."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of combat on your turn, for each creature, its controller may pay {2}. If that player does, tap it.",
+      "At the beginning of combat on your turn, for each creature, its controller may pay {2}. If you don't, tap it."
+    ],
+    "attachTo": "forEach",
+    "priority": 1
+  }
+]

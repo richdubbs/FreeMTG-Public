@@ -1,0 +1,2 @@
+# edh-j-187 (Commander effort, round edh-j-187; test/cloud/edh-j-187, golden edh-j-187-review.json): foretelling costs less on any turn
+Cosmos Charger

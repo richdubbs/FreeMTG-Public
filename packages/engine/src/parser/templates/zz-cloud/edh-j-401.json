@@ -1,0 +1,74 @@
+[
+  {
+    "id": "sta.edhj401.creatures.cantAttackPlayerUnlessActed",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 508.1b",
+      "CR 508.1c",
+      "CR 506.2",
+      "CR 500.1",
+      "CR 604.1"
+    ],
+    "pattern": "creatures can't attack a player unless that player cast a spell or put a nontoken permanent onto the battlefield during their last turn",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ]
+            }
+          },
+          "mode": "cant",
+          "action": "attackPlayer",
+          "unlessDefender": {
+            "cond": "any",
+            "of": [
+              {
+                "cond": "happened",
+                "event": {
+                  "ev": "cast"
+                },
+                "scope": "yourLastTurn",
+                "by": "you"
+              },
+              {
+                "cond": "happened",
+                "event": {
+                  "ev": "zoneChange",
+                  "subject": {
+                    "token": false
+                  },
+                  "to": "battlefield",
+                  "putBy": "you"
+                },
+                "scope": "yourLastTurn"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "can't",
+      "unless"
+    ],
+    "examples": [
+      {
+        "text": "Creatures can't attack a player unless that player cast a spell or put a nontoken permanent onto the battlefield during their last turn."
+      }
+    ],
+    "counterExamples": [
+      "Creatures can't attack a player unless that player cast a spell during their last turn.",
+      "Creatures can't attack a player unless that player cast a spell or put a token onto the battlefield during their last turn.",
+      "Creatures can't attack you unless you cast a spell or put a nontoken permanent onto the battlefield during your last turn.",
+      "Creatures your opponents control can't attack a player unless that player cast a spell or put a nontoken permanent onto the battlefield during their last turn."
+    ]
+  }
+]

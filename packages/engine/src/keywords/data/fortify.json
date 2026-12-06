@@ -1,0 +1,53 @@
+{
+  "name": "fortify",
+  "rule": "702.67",
+  "params": [
+    {
+      "name": "cost",
+      "type": "cost"
+    }
+  ],
+  "mechanisms": [
+    "expands"
+  ],
+  "reminder": "{cost}: Attach to target land you control. Fortify only as a sorcery.",
+  "multiple": "independent",
+  "status": "implemented",
+  "expand": [
+    {
+      "kind": "activated",
+      "text": "{printed}",
+      "cost": "$cost",
+      "sorcerySpeed": true,
+      "effect": {
+        "targets": [
+          {
+            "id": "t0",
+            "kind": "object",
+            "filter": {
+              "types": [
+                "Land"
+              ],
+              "controller": "you"
+            },
+            "min": 1,
+            "max": 1,
+            "text": "target land you control"
+          }
+        ],
+        "steps": [
+          {
+            "op": "attach",
+            "what": {
+              "ref": "self"
+            },
+            "to": {
+              "ref": "target",
+              "id": "t0"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

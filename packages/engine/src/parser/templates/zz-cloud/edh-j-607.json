@@ -1,0 +1,68 @@
+[
+  {
+    "id": "sta.edhj607.spells.cast.have.stickerKicker",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 613.1f",
+      "CR 601.2b",
+      "CR 601.2f",
+      "CR 123.3",
+      "CR 107.17"
+    ],
+    "pattern": "{f:Filter} you cast have sticker kicker {m:ManaCost}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "each",
+            "filter": {
+              "anyOf": [
+                "$f"
+              ],
+              "controller": "you",
+              "not": {
+                "stackKind": "copy",
+                "zone": "stack"
+              },
+              "zone": "stack"
+            }
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "add": [
+                {
+                  "kind": "keyword",
+                  "keyword": "sticker kicker",
+                  "cost": {
+                    "mana": "$m"
+                  },
+                  "text": "sticker kicker"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "Enchantment spells you cast have sticker kicker {2}."
+      },
+      {
+        "text": "Instant spells you cast have sticker kicker {1}{R}."
+      }
+    ],
+    "counterExamples": [
+      "Creature spells your opponents cast have sticker kicker {1}.",
+      "Creature spells you cast have sticker kicker.",
+      "Creature spells you cast have kicker {1}."
+    ]
+  }
+]

@@ -1,0 +1,105 @@
+// Hashaton, Scarab's Fist — Eternal Might Upgraded
+// Format: Commander
+// Cover: Hashaton, Scarab's Fist
+// Notes: Exploits discard outlets and cycling behemoths to cheat out 4/4 Zombie copies of game-ending threats for just three mana. Deep looting, reanimation spells, and repeatable graveyard loops bury opponents under overwhelming board presence and enter-the-battlefield value.
+
+Commander
+1 Hashaton, Scarab's Fist
+
+Main
+1 Adarkar Wastes
+1 Angel of the Ruins
+1 Anguished Unmaking
+1 Animate Dead
+1 Arcane Sanctum
+1 Arcane Signet
+1 Archfiend of Ifnir
+1 Ashen Rider
+1 Azorius Signet
+1 Bitter Triumph
+1 Bojuka Bog
+1 Bone Miser
+1 Caves of Koilos
+1 Champion of Wits
+1 Cloudblazer
+1 Collector's Vault
+1 Command Tower
+1 Compulsive Research
+1 Counterspell
+1 Curator of Mysteries
+1 Currency Converter
+1 Damn
+1 Demon's Disciple
+1 Deserted Beach
+1 Dimir Signet
+1 Dovin's Veto
+1 Drowned Catacomb
+1 Eiganjo, Seat of the Empire
+1 Exotic Orchard
+1 Faith of the Devoted
+1 Faithful Mending
+1 Fell the Profane // Fell Mire
+1 Fellwar Stone
+1 Fetid Pools
+1 Flooded Strand
+1 Frantic Search
+1 Ghostly Pilferer
+1 Glacial Fortress
+1 Godless Shrine
+1 Grave Titan
+1 Gray Merchant of Asphodel
+1 Hallowed Fountain
+1 Hullbreaker Horror
+1 Irrigated Farmland
+2 Island
+1 Isolated Chapel
+1 Key to the City
+1 Living Death
+1 Malakir Rebirth // Malakir Mire
+1 Marsh Flats
+1 Massacre Wurm
+1 Mind Stone
+1 Morphic Pool
+1 Mulldrifter
+1 Necromancy
+1 Noxious Gearhulk
+1 Orzhov Signet
+1 Otawara, Soaring City
+1 Path to Exile
+2 Plains
+1 Plaguecrafter
+1 Polluted Delta
+1 Putrid Imp
+1 Raffine's Tower
+1 Reanimate
+1 Rhet-Tomb Mystic
+1 Sea of Clouds
+1 Shadow of the Grave
+1 Shattered Sanctum
+1 Shipwreck Marsh
+1 Sink into Stupor // Soporific Springs
+1 Smuggler's Copter
+1 Sol Ring
+1 Solemn Simulacrum
+1 Street Wraith
+1 Striped Riverwinder
+1 Sun Titan
+2 Swamp
+1 Swords to Plowshares
+1 Takenuma, Abandoned Mire
+1 Talisman of Dominance
+1 Talisman of Hierarchy
+1 Talisman of Progress
+1 The Scarab God
+1 Thirst for Discovery
+1 Thirst for Knowledge
+1 Timeless Dragon
+1 Tortured Existence
+1 Toxic Deluge
+1 Toxrill, the Corrosive
+1 Troll of Khazad-dûm
+1 Underground River
+1 Vault of Champions
+1 Watery Grave
+1 Windfall
+1 Zombie Infestation

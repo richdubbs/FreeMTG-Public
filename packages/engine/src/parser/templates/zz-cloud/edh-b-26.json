@@ -1,0 +1,113 @@
+[
+  {
+    "id": "eff.edhb26.cast.obj.fromYourGraveyard.thisTurn",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 601.3",
+      "CR 611.2a",
+      "CR 113.6m",
+      "CR 400.7"
+    ],
+    "pattern": "you may cast {o:Obj} from your graveyard this turn",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "cast",
+          "of": {
+            "is": "$o"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "Whenever a Forest you control enters, if ~ is in your graveyard, you may cast ~ from your graveyard this turn."
+      },
+      {
+        "text": "Whenever you gain life, if ~ is in your graveyard and it's your turn, you may cast it from your graveyard this turn."
+      }
+    ],
+    "counterExamples": [
+      "Whenever a Forest you control enters, if ~ is in your graveyard, you may cast ~ from your graveyard.",
+      "Whenever a Forest you control enters, if ~ is in your graveyard, you may cast ~ from your hand this turn.",
+      "Whenever a Forest you control enters, if ~ is in your graveyard, cast ~ from your graveyard this turn.",
+      "Whenever a Forest you control enters, you may cast target creature card from your graveyard this turn."
+    ],
+    "weak": 1
+  },
+  {
+    "id": "eff.edhb26.linked.returnOthers.battlefield",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 607.2a",
+      "CR 608.2c",
+      "CR 610.3",
+      "CR 110.2a",
+      "CR 400.7"
+    ],
+    "pattern": "return each other card exiled with ~ to the battlefield under its owner 's control",
+    "build": {
+      "op": "move",
+      "what": {
+        "ref": "each",
+        "filter": {
+          "is": {
+            "ref": "linked",
+            "link": "exiled"
+          },
+          "zone": "exile",
+          "not": {
+            "is": {
+              "ref": "bound",
+              "name": "",
+              "$anaphor": {
+                "sort": "object",
+                "number": "singular",
+                "text": "other"
+              }
+            }
+          }
+        }
+      },
+      "to": {
+        "zone": "battlefield",
+        "controller": "owner"
+      }
+    },
+    "consumes": [
+      "each",
+      "other",
+      "each other"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, exile up to one other target creature until ~ leaves the battlefield. If a creature is put into exile this way, return each other card exiled with ~ to the battlefield under its owner's control."
+      },
+      {
+        "text": "When ~ enters, exile target artifact an opponent controls until ~ leaves the battlefield. If an artifact is put into exile this way, return each other card exiled with ~ to the battlefield under its owner's control."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, exile up to one other target creature until ~ leaves the battlefield. If a creature is put into exile this way, return each card exiled with ~ to the battlefield under its owner's control.",
+      "Whenever ~ attacks, exile up to one other target creature until ~ leaves the battlefield. If a creature is put into exile this way, return each other card exiled with ~ to the battlefield under your control.",
+      "Whenever ~ attacks, exile up to one other target creature until ~ leaves the battlefield. Return each other card exiled with ~ to its owner's hand."
+    ]
+  }
+]

@@ -1,0 +1,69 @@
+[
+  {
+    "id": "eff.edhk47.mayHaveSelf.baseSticker.totals",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 123.8",
+      "CR 208.1",
+      "CR 611.2a",
+      "CR 611.2c",
+      "CR 613.4b"
+    ],
+    "pattern": "you may have {s:Obj} 's base power become equal to the total power of all stickers on {o:Objs} and its base toughness become equal to those stickers' total toughness",
+    "build": {
+      "op": "may",
+      "who": {
+        "ref": "you"
+      },
+      "do": [
+        {
+          "op": "effect",
+          "duration": {
+            "d": "permanent"
+          },
+          "effects": [
+            {
+              "s": "continuous",
+              "affects": "$s",
+              "mods": [
+                {
+                  "layer": "7b",
+                  "power": {
+                    "q": "stickerTotal",
+                    "stat": "power",
+                    "of": "$o"
+                  },
+                  "toughness": {
+                    "q": "stickerTotal",
+                    "stat": "toughness",
+                    "of": "$o"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "all"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your end step, you may have ~'s base power become equal to the total power of all stickers on permanents you control and its base toughness become equal to those stickers' total toughness."
+      },
+      {
+        "text": "At the beginning of your upkeep, you may have ~'s base power become equal to the total power of all stickers on creatures you control and its base toughness become equal to those stickers' total toughness."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your end step, you may have ~'s base power become equal to the total power of all stickers on permanents you control.",
+      "At the beginning of your end step, you may have ~'s base power become equal to the total toughness of all stickers on permanents you control and its base toughness become equal to those stickers' total toughness.",
+      "At the beginning of your end step, ~'s base power becomes equal to the total power of all stickers on permanents you control and its base toughness becomes equal to those stickers' total toughness."
+    ]
+  }
+]

@@ -1,0 +1,373 @@
+[
+  {
+    "id": "eff.edhj353.eachPlayer.sacrifices.oneOfEachFive",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 110.4",
+      "CR 205.2a",
+      "CR 608.2d",
+      "CR 608.2e",
+      "CR 701.21a"
+    ],
+    "pattern": "each player sacrifices an artifact , a creature , an enchantment , a land , and a planeswalker of their choice",
+    "build": {
+      "op": "sacrificeChoice",
+      "who": {
+        "ref": "each",
+        "who": "player"
+      },
+      "filter": {},
+      "count": 1,
+      "mode": "oneOfEach",
+      "keepTypes": [
+        "Artifact",
+        "Creature",
+        "Enchantment",
+        "Land",
+        "Planeswalker"
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "Each player sacrifices an artifact, a creature, an enchantment, a land, and a planeswalker of their choice."
+      },
+      {
+        "text": "You gain 1 life. Each player sacrifices an artifact, a creature, an enchantment, a land, and a planeswalker of their choice."
+      }
+    ],
+    "counterExamples": [
+      "Each opponent sacrifices an artifact, a creature, an enchantment, a land, and a planeswalker of their choice.",
+      "Each player sacrifices an artifact, a creature, an enchantment, and a land of their choice.",
+      "Each player sacrifices an artifact, a creature, an enchantment, a land, and a planeswalker.",
+      "Each player sacrifices an artifact, a creature, an enchantment, a land, and a planeswalker of your choice."
+    ]
+  },
+  {
+    "id": "rep.edhj353.enters.youAndOpponent.chooseNameOtherThanBasicLand",
+    "kind": "static",
+    "cr": [
+      "CR 614.1c",
+      "CR 614.12",
+      "CR 614.12a",
+      "CR 607.2d",
+      "CR 201.3",
+      "CR 205.4"
+    ],
+    "pattern": "as ~ enters , you and an opponent each choose a card name other than a basic land card name",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "choose": [
+              {
+                "what": "cardName",
+                "link": "cardName",
+                "cardKind": "notBasicLandName"
+              },
+              {
+                "what": "cardName",
+                "link": "cardName",
+                "cardKind": "notBasicLandName",
+                "chooser": "opponent",
+                "keepEarlier": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "As this enchantment enters, you and an opponent each choose a card name other than a basic land card name."
+      },
+      {
+        "text": "As this artifact enters, you and an opponent each choose a card name other than a basic land card name."
+      }
+    ],
+    "counterExamples": [
+      "As this enchantment enters, you and an opponent each choose a card name.",
+      "As this enchantment enters, you and each opponent each choose a card name other than a basic land card name.",
+      "As this enchantment enters, you and an opponent each choose a nonland card name other than a basic land card name.",
+      "As this enchantment attacks, you and an opponent each choose a card name other than a basic land card name."
+    ],
+    "status": "stable",
+    "since": 9,
+    "consumes": [
+      "each",
+      "other"
+    ]
+  },
+  {
+    "id": "sta.edhj353.cantCastCantPlay.chosenNames",
+    "kind": "static",
+    "cr": [
+      "CR 601.3",
+      "CR 305.1",
+      "CR 607.2d",
+      "CR 201.3",
+      "CR 101.2"
+    ],
+    "pattern": "spells with the chosen names can't be cast and lands with the chosen names can't be played",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "each",
+            "who": "player"
+          },
+          "mode": "cant",
+          "action": "cast",
+          "other": {
+            "chosen": {
+              "link": "cardName",
+              "quality": "cardName"
+            }
+          }
+        },
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "each",
+            "who": "player"
+          },
+          "mode": "cant",
+          "action": "playLand",
+          "other": {
+            "types": [
+              "Land"
+            ],
+            "chosen": {
+              "link": "cardName",
+              "quality": "cardName"
+            }
+          }
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "As this enchantment enters, you and an opponent each choose a card name other than a basic land card name.\nSpells with the chosen names can't be cast and lands with the chosen names can't be played."
+      }
+    ],
+    "counterExamples": [
+      "Spells with the chosen names can't be cast and lands with the chosen names can't be activated.",
+      "Spells with the chosen name can't be cast and lands with the chosen name can't be played.",
+      "Spells with the chosen names can't be cast.",
+      "Until end of turn, spells with the chosen names can't be cast and lands with the chosen names can't be played."
+    ],
+    "status": "stable",
+    "since": 9,
+    "consumes": [
+      "can't",
+      "chosen"
+    ]
+  },
+  {
+    "id": "sta.edhj353.you.drawFromBottom",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 121.1",
+      "CR 121.2",
+      "CR 614.1a",
+      "CR 604.1"
+    ],
+    "pattern": "you draw cards from the bottom of your library rather than the top",
+    "build": {
+      "s": "rule",
+      "rule": "drawFromBottom"
+    },
+    "consumes": [
+      "rather than"
+    ],
+    "examples": [
+      {
+        "text": "Flying\nYou draw cards from the bottom of your library rather than the top."
+      },
+      {
+        "text": "Creatures you control have haste. You draw cards from the bottom of your library rather than the top."
+      }
+    ],
+    "counterExamples": [
+      "You draw cards from the top of your library rather than the bottom.",
+      "Each player draws cards from the bottom of their library rather than the top.",
+      "You draw a card from the bottom of your library.",
+      "You may draw cards from the bottom of your library rather than the top."
+    ]
+  },
+  {
+    "id": "trg.edhj353.opponent.scrySurveilSearch",
+    "kind": "trigger",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.22a",
+      "CR 701.25a",
+      "CR 701.23a",
+      "CR 603.2"
+    ],
+    "pattern": "whenever an opponent scries , surveils , or searches their library",
+    "build": {
+      "on": [
+        {
+          "ev": "action",
+          "verb": "scry",
+          "actor": "opponent"
+        },
+        {
+          "ev": "action",
+          "verb": "surveil",
+          "actor": "opponent"
+        },
+        {
+          "ev": "action",
+          "verb": "search",
+          "actor": "opponent",
+          "searched": "ownLibrary"
+        }
+      ]
+    },
+    "consumes": [
+      "whenever"
+    ],
+    "examples": [
+      {
+        "text": "Whenever an opponent scries, surveils, or searches their library, put a +1/+1 counter on ~."
+      },
+      {
+        "text": "Whenever an opponent scries, surveils, or searches their library, you gain 1 life."
+      }
+    ],
+    "counterExamples": [
+      "Whenever you scry, surveil, or search your library, put a +1/+1 counter on ~.",
+      "Whenever an opponent scries or surveils, put a +1/+1 counter on ~.",
+      "Whenever an opponent scries, surveils, and searches their library, put a +1/+1 counter on ~.",
+      "Whenever a player scries, surveils, or searches their library, put a +1/+1 counter on ~."
+    ]
+  },
+  {
+    "id": "eff.edhj353.theyAre.artifacts.inAddition",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 205.1b",
+      "CR 613.1d",
+      "CR 611.2a",
+      "CR 611.2c"
+    ],
+    "pattern": "{o:TheyAre} artifacts in addition to their other types",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "permanent"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "types": {
+                "add": [
+                  "Artifact"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "in addition",
+      "other"
+    ],
+    "weak": 1,
+    "examples": [
+      {
+        "text": "Return up to two target creature cards from your graveyard to the battlefield. They're artifacts in addition to their other types."
+      },
+      {
+        "text": "Put any number of target creature cards from your graveyard onto the battlefield. They're artifacts in addition to their other types."
+      }
+    ],
+    "counterExamples": [
+      "Return up to two target creature cards from your graveyard to the battlefield. They're artifacts until end of turn in addition to their other types.",
+      "Return up to two target creature cards from your graveyard to the battlefield. They're artifacts.",
+      "Return up to two target creature cards from your graveyard to the battlefield. They're lands in addition to their other types."
+    ]
+  },
+  {
+    "id": "eff.edhj353.exile.allCards.opponentsHandsAndGraveyards",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 400.1",
+      "CR 406.1",
+      "CR 701.13a",
+      "CR 608.2c"
+    ],
+    "pattern": "exile all cards from all opponents' hands and graveyards",
+    "build": {
+      "op": "move",
+      "what": {
+        "ref": "each",
+        "filter": {
+          "zone": [
+            "hand",
+            "graveyard"
+          ],
+          "owner": "opponent",
+          "isCard": true
+        }
+      },
+      "to": {
+        "zone": "exile"
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "all"
+    ],
+    "examples": [
+      {
+        "text": "Exile all cards from all opponents' hands and graveyards."
+      },
+      {
+        "text": "Draw a card. Exile all cards from all opponents' hands and graveyards."
+      }
+    ],
+    "counterExamples": [
+      "Exile all cards from all opponents' hands.",
+      "Exile all cards from all opponents' graveyards.",
+      "Exile all cards from all players' hands and graveyards.",
+      "Exile all cards from all opponents' hands and libraries."
+    ]
+  }
+]

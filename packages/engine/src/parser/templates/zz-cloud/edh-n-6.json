@@ -1,0 +1,185 @@
+[
+  {
+    "id": "sta.edhnn6.players.cantCastOrPlayLand.nameArabianNights",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 101.2",
+      "CR 601.2",
+      "CR 305.1",
+      "CR 206.3a",
+      "CR 604.1"
+    ],
+    "pattern": "players can't cast spells or play lands with a name originally printed in the arabian nights expansion",
+    "build": [
+      {
+        "s": "restrict",
+        "subject": {
+          "ref": "each",
+          "who": "player"
+        },
+        "mode": "cant",
+        "action": "cast",
+        "other": {
+          "nameOriginallyIn": "Arabian Nights",
+          "stackKind": "spell",
+          "zone": "stack"
+        }
+      },
+      {
+        "s": "restrict",
+        "subject": {
+          "ref": "each",
+          "who": "player"
+        },
+        "mode": "cant",
+        "action": "playLand",
+        "other": {
+          "types": [
+            "Land"
+          ],
+          "nameOriginallyIn": "Arabian Nights"
+        }
+      }
+    ],
+    "consumes": [
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "Players can't cast spells or play lands with a name originally printed in the Arabian Nights expansion. ~ has flying."
+      },
+      {
+        "text": "~ has flying. Players can't cast spells or play lands with a name originally printed in the Arabian Nights expansion."
+      }
+    ],
+    "counterExamples": [
+      "Players can't cast spells or play lands with a name originally printed in the Antiquities expansion.",
+      "Your opponents can't cast spells or play lands with a name originally printed in the Arabian Nights expansion.",
+      "Players can't cast spells or activate abilities with a name originally printed in the Arabian Nights expansion."
+    ]
+  },
+  {
+    "id": "eff.edhnn6.sacrifice.theirControllers.them",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.21a",
+      "CR 608.2c",
+      "CR 109.4",
+      "CR 603.8"
+    ],
+    "pattern": "their controllers sacrifice {o:Them}",
+    "build": {
+      "op": "sacrifice",
+      "what": "$o",
+      "byControllers": true
+    },
+    "subject": "none",
+    "consumes": [],
+    "examples": [
+      {
+        "text": "Whenever one or more other nontoken permanents with a name originally printed in the Antiquities expansion are on the battlefield, their controllers sacrifice them."
+      },
+      {
+        "text": "Whenever one or more nontoken permanents with a name originally printed in the Homelands expansion are on the battlefield, their controllers sacrifice them."
+      }
+    ],
+    "counterExamples": [
+      "Whenever one or more other nontoken permanents with a name originally printed in the Antiquities expansion are on the battlefield, their controllers sacrifice it.",
+      "Whenever one or more other nontoken permanents with a name originally printed in the Antiquities expansion are on the battlefield, you sacrifice them.",
+      "Whenever one or more other nontoken permanents with a name originally printed in the Antiquities expansion are on the battlefield, their owners sacrifice them."
+    ]
+  },
+  {
+    "id": "sta.edhnn6.self.cantAttackOrBlock.unlessTapUntappedNotDeclared",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 508.1h",
+      "CR 509.1d",
+      "CR 508.1k",
+      "CR 509.1g",
+      "CR 604.1",
+      "CR 118.3"
+    ],
+    "pattern": "~ can't attack or block unless you tap an untapped creature you control not declared as an attacking or blocking creature this combat",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "attackTax",
+          "of": {
+            "is": {
+              "ref": "self"
+            }
+          },
+          "defenders": "any",
+          "cost": {
+            "other": [
+              {
+                "kind": "tapUntapped",
+                "filter": {
+                  "types": [
+                    "Creature"
+                  ],
+                  "controller": "you",
+                  "attacking": false,
+                  "blocking": false
+                },
+                "count": 1
+              }
+            ]
+          }
+        },
+        {
+          "s": "rule",
+          "rule": "blockTax",
+          "of": {
+            "is": {
+              "ref": "self"
+            }
+          },
+          "cost": {
+            "other": [
+              {
+                "kind": "tapUntapped",
+                "filter": {
+                  "types": [
+                    "Creature"
+                  ],
+                  "controller": "you",
+                  "attacking": false,
+                  "blocking": false
+                },
+                "count": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "can't",
+      "unless",
+      "not"
+    ],
+    "examples": [
+      {
+        "text": "~ can't attack or block unless you tap an untapped creature you control not declared as an attacking or blocking creature this combat."
+      },
+      {
+        "text": "Example Relic can't attack or block unless you tap an untapped creature you control not declared as an attacking or blocking creature this combat."
+      }
+    ],
+    "counterExamples": [
+      "~ can't attack unless you tap an untapped creature you control not declared as an attacking or blocking creature this combat.",
+      "~ can't attack or block unless you tap an untapped creature you control not declared as an attacking creature this combat.",
+      "~ can't attack or block unless you tap an untapped creature an opponent controls not declared as an attacking or blocking creature this combat."
+    ]
+  }
+]

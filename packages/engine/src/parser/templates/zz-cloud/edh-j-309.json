@@ -1,0 +1,139 @@
+[
+  {
+    "id": "eff.edhj309.choose.anyNumberTargetPlayersOrPlaneswalkers",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 115.1",
+      "CR 601.2c",
+      "CR 608.2c"
+    ],
+    "pattern": "choose any number of target players or planeswalkers",
+    "build": {
+      "lower": "chooseTargets",
+      "what": {
+        "ref": "target",
+        "id": "",
+        "$target": {
+          "kind": "objectOrPlayer",
+          "filter": {
+            "types": [
+              "Planeswalker"
+            ]
+          },
+          "players": {
+            "who": "any"
+          },
+          "min": 0,
+          "max": "any",
+          "text": "any number of target players or planeswalkers"
+        }
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "any number"
+    ],
+    "examples": [
+      {
+        "text": "Choose any number of target players or planeswalkers. For each of them, reveal cards from the top of your library until you reveal a nonland card, this sorcery deals damage equal to that card's mana value to that player or planeswalker, then you put the revealed cards on the bottom of your library in any order."
+      },
+      {
+        "text": "Choose any number of target players or planeswalkers. For each of them, reveal cards from the top of your library until you reveal a nonland card, this spell deals damage equal to that card's mana value to that player or planeswalker, then you put the revealed cards on the bottom of your library in any order."
+      }
+    ],
+    "counterExamples": [
+      "Choose any number of target players or planeswalkers.",
+      "Choose up to two target players or planeswalkers. For each of them, reveal cards from the top of your library until you reveal a nonland card, ~ deals damage equal to that card's mana value to that player or planeswalker, then you put the revealed cards on the bottom of your library in any order.",
+      "Choose any number of target players or creatures. For each of them, reveal cards from the top of your library until you reveal a nonland card, ~ deals damage equal to that card's mana value to that player or planeswalker, then you put the revealed cards on the bottom of your library in any order."
+    ]
+  },
+  {
+    "id": "eff.edhj309.forEachOfThem.revealUntilNonland.damageManaValue.bottom",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2f",
+      "CR 701.20a",
+      "CR 120.3",
+      "CR 202.3",
+      "CR 401.4"
+    ],
+    "pattern": "for each of {t:Them} , reveal cards from the top of your library until you reveal a nonland card , {src:Obj} deal[s] damage equal to that card 's mana value to that player or planeswalker , then you put the revealed cards on the bottom of your library in any order",
+    "build": {
+      "op": "forEach",
+      "over": "$t",
+      "as": "each",
+      "do": [
+        {
+          "op": "revealUntil",
+          "who": {
+            "ref": "you"
+          },
+          "filter": {
+            "notTypes": [
+              "Land"
+            ]
+          },
+          "as": "hit",
+          "revealed": "revealed"
+        },
+        {
+          "op": "damage",
+          "source": "$src",
+          "to": {
+            "ref": "bound",
+            "name": "each"
+          },
+          "amount": {
+            "q": "stat",
+            "stat": "manaValue",
+            "of": {
+              "ref": "bound",
+              "name": "hit"
+            }
+          }
+        },
+        {
+          "op": "move",
+          "what": {
+            "ref": "each",
+            "filter": {
+              "is": {
+                "ref": "bound",
+                "name": "revealed"
+              },
+              "zone": "library"
+            }
+          },
+          "to": {
+            "zone": "library",
+            "position": "bottom",
+            "order": "chosen"
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "until",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "Choose any number of target players or planeswalkers. For each of them, reveal cards from the top of your library until you reveal a nonland card, this sorcery deals damage equal to that card's mana value to that player or planeswalker, then you put the revealed cards on the bottom of your library in any order."
+      },
+      {
+        "text": "Choose any number of target players or planeswalkers. For each of them, reveal cards from the top of your library until you reveal a nonland card, this spell deals damage equal to that card's mana value to that player or planeswalker, then you put the revealed cards on the bottom of your library in any order."
+      }
+    ],
+    "counterExamples": [
+      "Choose any number of target players or planeswalkers. For each of them, reveal cards from the top of your library until you reveal a land card, ~ deals damage equal to that card's mana value to that player or planeswalker, then you put the revealed cards on the bottom of your library in any order.",
+      "Choose any number of target players or planeswalkers. For each of them, reveal cards from the top of your library until you reveal a nonland card, ~ deals damage equal to that card's power to that player or planeswalker, then you put the revealed cards on the bottom of your library in any order.",
+      "Choose any number of target players or planeswalkers. For each of them, reveal cards from the top of your library until you reveal a nonland card, ~ deals damage equal to that card's mana value to that player or planeswalker, then you put the revealed cards on top of your library in any order."
+    ]
+  }
+]

@@ -1,0 +1,115 @@
+[
+  {
+    "id": "eff.edhj117.eachMay.exileHandDraw",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 406.3",
+      "CR 121.1"
+    ],
+    "pattern": "each player may exile their hand and draw a number of cards equal to {n:Qty}",
+    "build": {
+      "op": "may",
+      "who": {
+        "ref": "each",
+        "who": "player"
+      },
+      "do": [
+        {
+          "op": "move",
+          "what": {
+            "ref": "each",
+            "filter": {
+              "zone": "hand",
+              "owner": {
+                "ref": "iterating"
+              },
+              "isCard": true
+            }
+          },
+          "to": {
+            "zone": "exile"
+          },
+          "as": "handExiled"
+        },
+        {
+          "op": "draw",
+          "who": {
+            "ref": "iterating"
+          },
+          "count": "$n"
+        }
+      ],
+      "gather": "handExiled"
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "You may pay any amount of {E}. Each player may exile their hand and draw a number of cards equal to the amount of {E} paid this way."
+      },
+      {
+        "text": "You get {E}{E}, then you may pay any amount of {E}. Each player may exile their hand and draw a number of cards equal to the amount of {E} paid this way."
+      }
+    ],
+    "counterExamples": [
+      "You may pay any amount of {E}. Each player exiles their hand and draws a number of cards equal to the amount of {E} paid this way.",
+      "Each opponent may exile their hand and draw a number of cards equal to the number of lands you control.",
+      "Each player may exile a card from their hand and draw a number of cards equal to the number of lands you control."
+    ]
+  },
+  {
+    "id": "eff.edhj117.forEachTarget.token.attachedToIt",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 111.1",
+      "CR 303.7",
+      "CR 115.1"
+    ],
+    "pattern": "for each of {t:Targets} , create {n:Qty} {k:TokenDesc} attached to that creature",
+    "build": {
+      "op": "forEach",
+      "over": "$t",
+      "as": "each",
+      "do": [
+        {
+          "op": "createToken",
+          "who": {
+            "ref": "you"
+          },
+          "count": "$n",
+          "token": "$k",
+          "attachTo": {
+            "ref": "bound",
+            "name": "each"
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "For each of up to two target creatures, create a white Aura enchantment token named Shield attached to that creature."
+      },
+      {
+        "text": "For each of up to three target creatures, create a blue Aura enchantment token named Veil attached to that creature."
+      }
+    ],
+    "counterExamples": [
+      "For each of up to two target creatures, create a white Aura enchantment token named Shield attached to target creature.",
+      "For each of up to two target lands, create a white Aura enchantment token named Shield attached to that creature."
+    ]
+  }
+]

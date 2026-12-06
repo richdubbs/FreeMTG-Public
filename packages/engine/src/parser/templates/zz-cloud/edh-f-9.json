@@ -1,0 +1,77 @@
+[
+  {
+    "id": "eff.edhf9.loseLife.unlessSacrificeAnotherOrDiscard",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 118.12a",
+      "CR 118.3",
+      "CR 119.3",
+      "CR 701.21a",
+      "CR 701.9a",
+      "CR 608.2c"
+    ],
+    "pattern": "{p:Player} lose[s] {n:Qty} life unless they sacrifice another {f:Filter} of their choice or discard a card",
+    "build": {
+      "op": "pay",
+      "who": "$p",
+      "cost": {
+        "other": [
+          {
+            "kind": "sacrifice",
+            "filter": {
+              "anyOf": [
+                "$f"
+              ],
+              "not": {
+                "is": "$p.object"
+              }
+            },
+            "count": 1
+          }
+        ]
+      },
+      "else": [
+        {
+          "op": "pay",
+          "who": "$p",
+          "cost": {
+            "other": [
+              {
+                "kind": "discard",
+                "count": 1
+              }
+            ]
+          },
+          "else": [
+            {
+              "op": "loseLife",
+              "who": "$p",
+              "amount": "$n"
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "player",
+    "consumes": [
+      "unless",
+      "another"
+    ],
+    "examples": [
+      {
+        "text": "Tap target creature. That creature's controller loses 2 life unless they sacrifice another creature of their choice or discard a card."
+      },
+      {
+        "text": "Untap target artifact. That artifact's controller loses 1 life unless they sacrifice another nonland permanent of their choice or discard a card."
+      }
+    ],
+    "counterExamples": [
+      "Tap target creature. That creature's controller loses 2 life unless they sacrifice a creature of their choice or discard a card.",
+      "Tap target creature. That creature's controller loses 2 life unless they sacrifice another creature of their choice.",
+      "Tap target creature. That creature's controller loses 2 life unless they sacrifice another creature of their choice or draw a card.",
+      "Target opponent loses 2 life unless they sacrifice another creature of their choice or discard a card."
+    ]
+  }
+]

@@ -1,0 +1,220 @@
+[
+  {
+    "id": "eff.edhb19.sacrifice.another.theirChoice",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "player",
+    "cr": [
+      "CR 701.21a",
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 109.2"
+    ],
+    "pattern": "{p:Player} sacrifice[s] another {f:Filter} of their choice",
+    "build": {
+      "op": "sacrificeChoice",
+      "who": "$p",
+      "filter": {
+        "$merge": [
+          "$f",
+          {
+            "not": {
+              "is": {
+                "ref": "bound",
+                "name": "",
+                "$anaphor": {
+                  "sort": "object",
+                  "number": "singular",
+                  "text": "other"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "count": 1
+    },
+    "consumes": [
+      "another"
+    ],
+    "examples": [
+      {
+        "text": "Destroy target artifact. If that artifact was legendary, its controller sacrifices another artifact of their choice."
+      },
+      {
+        "text": "Exile target creature. Its controller sacrifices another creature of their choice."
+      }
+    ],
+    "counterExamples": [
+      "Destroy target artifact. Its controller sacrifices another artifact of your choice.",
+      "Destroy target artifact. Its controller sacrifices two other artifacts of their choice.",
+      "Each opponent sacrifices another artifact of their choice."
+    ]
+  },
+  {
+    "id": "rep.edhb19.enters.choose.basicLandTypes",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1c",
+      "CR 614.12",
+      "CR 614.12a",
+      "CR 607.2a",
+      "CR 205.3i"
+    ],
+    "pattern": "as ~ enters , choose {o:BasicLandTypeChoices}",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "choose": [
+              {
+                "what": "landType",
+                "link": "landType",
+                "options": "$o"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "As ~ enters, choose Plains or Mountain."
+      },
+      {
+        "text": "As ~ enters, choose Forest, Island, or Swamp.\nWhenever a land of the chosen type becomes tapped, you gain 1 life."
+      }
+    ],
+    "counterExamples": [
+      "As ~ enters, choose Plains or Plains.",
+      "As ~ enters, choose Plains or Goblin.",
+      "As ~ enters, choose Plains, Island, Swamp, Mountain, or Forest.",
+      "As ~ enters, choose Plains and Mountain."
+    ]
+  },
+  {
+    "id": "sta.edhb19.obj.landwalk.eachBasicLandTypeAmongYourLands",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 702.14a",
+      "CR 702.14c",
+      "CR 305.6",
+      "CR 604.1",
+      "CR 613.1f"
+    ],
+    "pattern": "for each basic land type among lands you control , {o:Obj} has landwalk of that type",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 6,
+              "add": [
+                {
+                  "kind": "keyword",
+                  "keyword": "landwalk",
+                  "quality": "among:basicLandTypes",
+                  "text": "landwalk of that type"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "For each basic land type among lands you control, enchanted creature has landwalk of that type."
+      },
+      {
+        "text": "For each basic land type among lands you control, equipped creature has landwalk of that type."
+      }
+    ],
+    "counterExamples": [
+      "For each basic land type among lands you control, ~ has landwalk of the chosen type.",
+      "For each land type among lands you control, ~ has landwalk of that type.",
+      "For each basic land type among lands your opponents control, ~ has landwalk of that type.",
+      "For each basic land type among lands you control, ~ has protection from that type."
+    ]
+  },
+  {
+    "id": "sta.edhb19.grant.protectionFromColorsAmong.keepsAura",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 702.16a",
+      "CR 702.16c",
+      "CR 105.1",
+      "CR 604.1",
+      "CR 613.1f"
+    ],
+    "pattern": "{o:Obj} has protection from each color among {f:Filter} . this effect doesn't remove ~",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 6,
+              "protectionFromColorsAmong": {
+                "ref": "each",
+                "filter": "$f"
+              },
+              "protectionKeepsAttached": true
+            }
+          ]
+        }
+      ]
+    },
+    "needs": [
+      "feature:layer6.protectionFromColorsAmong",
+      "feature:layer6.protectionFromColorsAmong.keepsAttached"
+    ],
+    "consumes": [
+      "each",
+      "doesn't"
+    ],
+    "examples": [
+      {
+        "text": "Enchanted creature has protection from each color among creatures you control. This effect doesn't remove ~."
+      },
+      {
+        "text": "Enchanted creature has protection from each color among artifacts you control. This effect doesn't remove ~."
+      }
+    ],
+    "counterExamples": [
+      "Enchanted creature has protection from each color among creatures you control.",
+      "Enchanted creature has hexproof from each color among creatures you control. This effect doesn't remove ~.",
+      "Enchanted creature has protection from each color among creatures you control. This effect doesn't remove Auras.",
+      "Enchanted creature has protection from each color among creatures. This effect doesn't remove ~."
+    ]
+  }
+]

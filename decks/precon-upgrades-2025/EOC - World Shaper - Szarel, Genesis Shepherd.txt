@@ -1,0 +1,106 @@
+// Szarel, Genesis Shepherd — World Shaper Upgraded
+// Format: Commander
+// Cover: Szarel, Genesis Shepherd
+// Notes: Wins by replaying sacrificial lands, utility creatures, and baubles directly from the graveyard to repeatedly trigger Szarel's counter distribution during your turn. Counter doublers like Corpsejack Menace, Branching Evolution, and Mazirek rapidly transform trampling beaters like Kalonian Hydra and Managorger Hydra into lethal game-ending threats.
+
+Commander
+1 Szarel, Genesis Shepherd
+
+Main
+1 Birds of Paradise
+1 Bristly Bill, Spine Sower
+1 Cankerbloom
+1 Caustic Caterpillar
+1 Corpsejack Menace
+1 Delighted Halfling
+1 Demon's Disciple
+1 Evendo Brushrazer
+1 Forgotten Ancient
+1 Grim Haruspex
+1 Gyre Sage
+1 Halana and Alena, Partners
+1 Haywire Mite
+1 Ignoble Hierarch
+1 Incubation Druid
+1 Kalonian Hydra
+1 Kami of Whispered Hopes
+1 Kodama of the West Tree
+1 Krenko, Tin Street Kingpin
+1 Managorger Hydra
+1 Mayhem Devil
+1 Mazirek, Kraul Death Priest
+1 Morbid Opportunist
+1 Plaguecrafter
+1 Railway Brawler
+1 Rishkar, Peema Renegade
+1 Sakura-Tribe Elder
+1 Scute Swarm
+1 Spore Frog
+1 Wight of the Reliquary
+1 Arcane Signet
+1 Mishra's Bauble
+1 Ozolith, the Shattered Spire
+1 Sol Ring
+1 Soul-Guide Lantern
+1 The Ozolith
+1 Urza's Bauble
+1 Wayfarer's Bauble
+1 Branching Evolution
+1 Evolutionary Leap
+1 Garruk's Uprising
+1 Goblin Bombardment
+1 Greater Good
+1 Hardened Scales
+1 Seal of Primordium
+1 Bala Ged Recovery // Bala Ged Sanctuary
+1 Blasphemous Act
+1 Bridgeworks Battle // Tanglespan Bridgeworks
+1 Culling Ritual
+1 Farseek
+1 Nature's Lore
+1 Rishkar's Expertise
+1 Shatterskull Smashing // Shatterskull, the Hammer Pass
+1 Three Visits
+1 Toxic Deluge
+1 Abrupt Decay
+1 Assassin's Trophy
+1 Beast Within
+1 Bitter Triumph
+1 Fell the Profane // Fell Mire
+1 Heroic Intervention
+1 Infernal Grasp
+1 Inspiring Call
+1 Return of the Wildspeaker
+1 Tear Asunder
+1 Blood Crypt
+1 Bloodstained Mire
+1 Boseiju, Who Endures
+1 Cabaretti Courtyard
+1 Command Tower
+1 Demolition Field
+1 Escape Tunnel
+1 Evolving Wilds
+1 Exotic Orchard
+1 Fabled Passage
+1 Field of Ruin
+3 Forest
+1 Ghost Quarter
+1 High Market
+1 Karplusan Forest
+1 Llanowar Wastes
+1 Luxury Suite
+1 Maestros Theater
+1 Mountain
+1 Nurturing Peatland
+1 Overgrown Tomb
+1 Phyrexian Tower
+1 Prismatic Vista
+1 Riveteers Overlook
+1 Spire Garden
+1 Stomping Ground
+1 Sulfurous Springs
+1 Swamp
+1 Terramorphic Expanse
+1 Undergrowth Stadium
+1 Verdant Catacombs
+1 Wooded Foothills

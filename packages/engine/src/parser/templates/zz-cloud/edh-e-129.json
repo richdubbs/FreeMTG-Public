@@ -1,0 +1,285 @@
+[
+  {
+    "id": "eff.edhe129.ifClash.win.instead",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.30c",
+      "CR 614.1a",
+      "CR 608.2c"
+    ],
+    "pattern": "if you win , {e:Effects} instead",
+    "build": {
+      "op": "if",
+      "cond": {
+        "cond": "clash",
+        "won": true
+      },
+      "then": "$e",
+      "instead": true
+    },
+    "subject": "none",
+    "consumes": [
+      "if",
+      "instead"
+    ],
+    "examples": [
+      {
+        "text": "Clash with an opponent, then return target creature to its owner's hand. If you win, you may put that creature on top of its owner's library instead."
+      },
+      {
+        "text": "Clash with an opponent, then return target artifact to its owner's hand. If you win, you may put that artifact on top of its owner's library instead."
+      }
+    ],
+    "counterExamples": [
+      "If you win, you may put that creature on top of its owner's library instead.",
+      "Clash with an opponent, then return target creature to its owner's hand. If you lose, you may put that creature on top of its owner's library instead.",
+      "Clash with an opponent, then return target creature to its owner's hand. If you win the flip, you may put that creature on top of its owner's library instead."
+    ]
+  },
+  {
+    "id": "eff.edhe129.oath.choose",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 115.1",
+      "CR 601.2c",
+      "CR 603.3d",
+      "CR 608.2b",
+      "CR 102.3",
+      "CR 109.4"
+    ],
+    "pattern": "that player chooses {t:Player}",
+    "build": {
+      "lower": "chooseTargets",
+      "what": "$t"
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "At the beginning of each player's upkeep, that player chooses target player who controls more lands than they do and is their opponent. The first player may draw a card."
+      },
+      {
+        "text": "At the beginning of each player's upkeep, that player chooses target player who controls more creatures than they do and is their opponent. The first player may draw a card."
+      },
+      {
+        "text": "At the beginning of each player's upkeep, that player chooses target player who has more cards in hand than they do and is their opponent. The first player may draw a card."
+      },
+      {
+        "text": "At the beginning of each player's upkeep, that player chooses target player whose graveyard has fewer creature cards in it than their graveyard does and is their opponent. The first player may draw a card."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of each player's upkeep, that player chooses target player. The first player may draw a card.",
+      "At the beginning of each player's upkeep, that player chooses target player who controls fewer lands than they do and is their opponent. The first player may draw a card.",
+      "At the beginning of each player's upkeep, you choose target player who controls more lands than they do and is their opponent. The first player may draw a card."
+    ]
+  },
+  {
+    "id": "eff.edhe129.player.mayReturnFromGraveyard.toTheirHand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 404.1",
+      "CR 608.2d",
+      "CR 400.7",
+      "CR 400.3"
+    ],
+    "pattern": "{p:Player} may return {n:Qty} {f:Filter} to their hand",
+    "build": [
+      {
+        "op": "may",
+        "who": "$p",
+        "do": [
+          {
+            "op": "chooseObjects",
+            "who": "$p",
+            "from": {
+              "ref": "each",
+              "filter": "$f"
+            },
+            "min": "$n",
+            "max": "$n",
+            "as": "returned"
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "returned"
+            },
+            "to": {
+              "zone": "hand",
+              "owner": "$p"
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "player",
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "Whenever an opponent attacks with creatures, that player may return a creature card from their graveyard to their hand."
+      },
+      {
+        "text": "Whenever an opponent casts a spell, that player may return a land card from their graveyard to their hand."
+      }
+    ],
+    "counterExamples": [
+      "Whenever an opponent attacks with creatures, that player returns a creature card from their graveyard to their hand.",
+      "Whenever an opponent attacks with creatures, that player may return a creature card from their graveyard to their library.",
+      "Whenever an opponent attacks with creatures, that player may return a creature card from your graveyard to their hand."
+    ],
+    "weak": 1
+  },
+  {
+    "id": "eff.edhe129.player.mayDiscardHand.thenDraw",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.9a",
+      "CR 121.1",
+      "CR 608.2d"
+    ],
+    "pattern": "{p:Player} may discard their hand and draw {n:Qty} card[s]",
+    "build": [
+      {
+        "op": "may",
+        "who": "$p",
+        "do": [
+          {
+            "op": "discard",
+            "who": "$p",
+            "count": "hand"
+          },
+          {
+            "op": "draw",
+            "who": "$p",
+            "count": "$n"
+          }
+        ]
+      }
+    ],
+    "subject": "player",
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "Whenever an opponent attacks with creatures, that player may discard their hand and draw three cards."
+      },
+      {
+        "text": "Whenever an opponent casts a spell, that player may discard their hand and draw two cards."
+      }
+    ],
+    "counterExamples": [
+      "Whenever an opponent attacks with creatures, that player discards their hand and draws three cards.",
+      "Whenever an opponent attacks with creatures, that player may discard their hand and exile three cards.",
+      "Whenever an opponent attacks with creatures, that player may discard your hand and draw three cards."
+    ],
+    "weak": 1
+  },
+  {
+    "id": "eff.edhe129.player.mayRevealUntil",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 701.20b",
+      "CR 401.1",
+      "CR 608.2d"
+    ],
+    "pattern": "{p:Player} may reveal cards from the top of their library until they reveal {f:DiscardDesc}",
+    "build": [
+      {
+        "op": "may",
+        "who": "$p",
+        "do": [
+          {
+            "op": "revealUntil",
+            "who": "$p",
+            "filter": "$f",
+            "as": "hit",
+            "revealed": "revealed"
+          }
+        ]
+      }
+    ],
+    "subject": "player",
+    "consumes": [
+      "may",
+      "until"
+    ],
+    "examples": [
+      {
+        "text": "Whenever an opponent attacks with creatures, that player may reveal cards from the top of their library until they reveal a land card."
+      },
+      {
+        "text": "Whenever an opponent casts a spell, that player may reveal cards from the top of their library until they reveal an artifact card."
+      }
+    ],
+    "counterExamples": [
+      "Whenever an opponent attacks with creatures, that player reveals cards from the top of their library until they reveal a land card.",
+      "Whenever an opponent attacks with creatures, that player may reveal cards from the top of your library until they reveal a land card.",
+      "Whenever an opponent attacks with creatures, that player may exile cards from the top of their library until they exile a land card."
+    ],
+    "weak": 1
+  },
+  {
+    "id": "eff.edhe129.player.putsHit.bf.restGraveyard",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 608.2c",
+      "CR 110.2a",
+      "CR 400.3",
+      "CR 404.1"
+    ],
+    "pattern": "{p:Player} puts {o:Obj} onto the battlefield and {r:Rest} into their graveyard",
+    "build": [
+      {
+        "op": "move",
+        "what": "$o",
+        "to": {
+          "zone": "battlefield",
+          "controller": "owner"
+        }
+      },
+      {
+        "op": "move",
+        "what": "$r",
+        "to": {
+          "zone": "graveyard"
+        }
+      }
+    ],
+    "subject": "player",
+    "consumes": [
+      "and"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of each player's upkeep, that player chooses target player who controls more lands than they do and is their opponent. The first player may reveal cards from the top of their library until they reveal a land card. If the first player does, that player puts that card onto the battlefield and all other cards revealed this way into their graveyard."
+      },
+      {
+        "text": "At the beginning of each player's upkeep, that player chooses target player who controls more lands than they do and is their opponent. The first player may reveal cards from the top of their library until they reveal an artifact card. If the first player does, that player puts that card onto the battlefield and all other cards revealed this way into their graveyard."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of each player's upkeep, that player chooses target player who controls more lands than they do and is their opponent. The first player may reveal cards from the top of their library until they reveal a land card. If the first player does, that player puts that card into their hand and all other cards revealed this way into their graveyard.",
+      "At the beginning of each player's upkeep, that player chooses target player who controls more lands than they do and is their opponent. The first player may reveal cards from the top of their library until they reveal a land card. If the first player does, that player puts that card onto the battlefield and all other cards revealed this way into their library.",
+      "At the beginning of each player's upkeep, that player chooses target player who controls more lands than they do and is their opponent. The first player may reveal cards from the top of their library until they reveal a land card. If the first player does, that player puts that card onto the battlefield tapped and all other cards revealed this way into their graveyard."
+    ],
+    "weak": 1
+  }
+]

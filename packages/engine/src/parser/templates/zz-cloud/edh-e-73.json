@@ -1,0 +1,113 @@
+[
+  {
+    "id": "eff.edhe73.mayHave.object.lose.keyword.dur",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 611.2a",
+      "CR 611.2c",
+      "CR 613.1f",
+      "CR 702.1"
+    ],
+    "pattern": "you may have {o:Obj} lose {k:Keyword} {d:Dur}",
+    "build": {
+      "op": "may",
+      "who": {
+        "ref": "you"
+      },
+      "do": [
+        {
+          "op": "effect",
+          "duration": "$d",
+          "effects": [
+            {
+              "s": "continuous",
+              "affects": "$o",
+              "mods": [
+                {
+                  "layer": 6,
+                  "remove": [
+                    "$k.keyword"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, you may have target creature lose flying until end of turn."
+      },
+      {
+        "text": "Whenever ~ attacks, you may have target creature an opponent controls lose reach until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, target creature loses flying until end of turn.",
+      "When ~ enters, you may have target creature lose flying.",
+      "When ~ enters, you may have target creature gain flying until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhe73.object.loses.keyword.permanent",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 611.2a",
+      "CR 611.2c",
+      "CR 613.1f",
+      "CR 702.1"
+    ],
+    "pattern": "it loses {k:Keyword}",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "permanent"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "bound",
+            "name": "",
+            "$anaphor": {
+              "sort": "object",
+              "number": "singular",
+              "text": "it"
+            }
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "remove": [
+                "$k.keyword"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "examples": [
+      {
+        "text": "When ~ blocks, it loses reach."
+      },
+      {
+        "text": "Whenever ~ attacks, it loses flying."
+      }
+    ],
+    "counterExamples": [
+      "When ~ blocks, it loses reach until end of turn.",
+      "When ~ blocks, it gains reach.",
+      "When ~ blocks, it loses all abilities."
+    ]
+  }
+]

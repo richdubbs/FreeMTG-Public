@@ -1,0 +1,44 @@
+[
+  {
+    "id": "trg.edhj112.sacrifice.self.whileCastingEmerge",
+    "kind": "trigger",
+    "cr": [
+      "CR 603.1",
+      "CR 701.21a",
+      "CR 702.119c",
+      "CR 601.2h"
+    ],
+    "pattern": "when you sacrifice ~ while casting a spell with emerge",
+    "build": {
+      "on": [
+        {
+          "ev": "action",
+          "verb": "sacrifice",
+          "actor": "you",
+          "object": {
+            "self": true
+          },
+          "whileCasting": "emerge"
+        }
+      ]
+    },
+    "consumes": [
+      "when"
+    ],
+    "examples": [
+      {
+        "text": "When you sacrifice ~ while casting a spell with emerge, create a 1/1 colorless Spirit creature token."
+      },
+      {
+        "text": "When you sacrifice ~ while casting a spell with emerge, draw a card."
+      }
+    ],
+    "counterExamples": [
+      "When you sacrifice ~ while casting a spell, draw a card.",
+      "When an opponent sacrifices ~ while casting a spell with emerge, draw a card.",
+      "When you sacrifice another creature while casting a spell with emerge, draw a card."
+    ],
+    "status": "stable",
+    "since": 9
+  }
+]

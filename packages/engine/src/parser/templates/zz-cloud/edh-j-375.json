@@ -1,0 +1,140 @@
+[
+  {
+    "id": "eff.edhj375.exileSpell.exileUntilNonland.damageDifference.castFree",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 406.1",
+      "CR 608.2c",
+      "CR 608.2h",
+      "CR 400.7",
+      "CR 202.3",
+      "CR 120.3",
+      "CR 601.2",
+      "CR 118.9"
+    ],
+    "pattern": "exile it , then exile cards from the top of your library until you exile a nonland card . ~ deals damage to each opponent equal to the difference between that spell 's mana value and that nonland card 's mana value . you may cast that card without paying its mana cost",
+    "build": [
+      {
+        "op": "move",
+        "what": {
+          "ref": "event",
+          "role": "spell"
+        },
+        "to": {
+          "zone": "exile"
+        }
+      },
+      {
+        "op": "exileUntil",
+        "who": {
+          "ref": "you"
+        },
+        "filter": {
+          "notTypes": [
+            "Land"
+          ]
+        },
+        "as": "lokiHit"
+      },
+      {
+        "op": "damage",
+        "source": {
+          "ref": "self"
+        },
+        "to": {
+          "ref": "each",
+          "who": "opponent"
+        },
+        "amount": {
+          "q": "math",
+          "op": "-",
+          "args": [
+            {
+              "q": "math",
+              "op": "max",
+              "args": [
+                {
+                  "q": "stat",
+                  "stat": "manaValue",
+                  "of": {
+                    "ref": "event",
+                    "role": "spell"
+                  }
+                },
+                {
+                  "q": "stat",
+                  "stat": "manaValue",
+                  "of": {
+                    "ref": "bound",
+                    "name": "lokiHit"
+                  }
+                }
+              ]
+            },
+            {
+              "q": "math",
+              "op": "min",
+              "args": [
+                {
+                  "q": "stat",
+                  "stat": "manaValue",
+                  "of": {
+                    "ref": "event",
+                    "role": "spell"
+                  }
+                },
+                {
+                  "q": "stat",
+                  "stat": "manaValue",
+                  "of": {
+                    "ref": "bound",
+                    "name": "lokiHit"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "op": "cast",
+        "who": {
+          "ref": "you"
+        },
+        "what": {
+          "ref": "bound",
+          "name": "lokiHit"
+        },
+        "free": true,
+        "optional": true
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "until",
+      "may",
+      "without",
+      "difference",
+      "between",
+      "then",
+      "each",
+      "equal"
+    ],
+    "examples": [
+      {
+        "text": "Whenever you cast your first instant or sorcery spell each turn, exile it, then exile cards from the top of your library until you exile a nonland card. ~ deals damage to each opponent equal to the difference between that spell's mana value and that nonland card's mana value. You may cast that card without paying its mana cost."
+      },
+      {
+        "text": "Whenever you cast a creature spell, exile it, then exile cards from the top of your library until you exile a nonland card. ~ deals damage to each opponent equal to the difference between that spell's mana value and that nonland card's mana value. You may cast that card without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "Whenever you cast a creature spell, exile it, then exile cards from the top of your library until you exile a nonland card. ~ deals damage to each opponent equal to the difference between that spell's mana value and that nonland card's mana value. You may cast that card.",
+      "Whenever you cast a creature spell, exile it, then exile cards from the top of your library until you exile a creature card. ~ deals damage to each opponent equal to the difference between that spell's mana value and that creature card's mana value. You may cast that card without paying its mana cost.",
+      "Whenever you cast a creature spell, exile it, then exile cards from the top of your library until you exile a nonland card. ~ deals damage to you equal to the difference between that spell's mana value and that nonland card's mana value. You may cast that card without paying its mana cost."
+    ],
+    "priority": 1
+  }
+]

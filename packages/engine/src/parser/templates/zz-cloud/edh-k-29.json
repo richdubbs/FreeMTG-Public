@@ -1,0 +1,96 @@
+[
+  {
+    "id": "eff.edhk29.counter.self.andNoteManaSpent",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 122.1",
+      "CR 106.1",
+      "CR 602.2b",
+      "CR 607.2d"
+    ],
+    "pattern": "put ( a | an ) {k:CounterKind} counter on ~ and note the type and amount of mana spent to pay this activation cost",
+    "build": [
+      {
+        "op": "putCounters",
+        "on": {
+          "ref": "self"
+        },
+        "kind": "$k",
+        "count": 1
+      },
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "manaSpent",
+        "as": "notedMana",
+        "link": "notedMana"
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "note"
+    ],
+    "examples": [
+      {
+        "text": "{X}, {T}: Put a charge counter on this artifact and note the type and amount of mana spent to pay this activation cost."
+      },
+      {
+        "text": "{1}, {T}: Put a storage counter on this creature and note the type and amount of mana spent to pay this activation cost."
+      }
+    ],
+    "counterExamples": [
+      "{X}, {T}: Put a charge counter on this artifact and note the type of mana spent to pay this activation cost.",
+      "{X}, {T}: Put two charge counters on this artifact and note the type and amount of mana spent to pay this activation cost.",
+      "{X}, {T}: Put a charge counter on target artifact and note the type and amount of mana spent to pay this activation cost.",
+      "{X}, {T}: Put a charge counter on this artifact and note the type and amount of mana spent to cast this spell."
+    ]
+  },
+  {
+    "id": "eff.edhk29.mana.notedTypeAndAmount",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 106.1",
+      "CR 106.4",
+      "CR 607.2d",
+      "CR 605.1a"
+    ],
+    "pattern": "add ~ 's last noted type and amount of mana",
+    "build": {
+      "op": "addMana",
+      "who": {
+        "ref": "you"
+      },
+      "dynamic": {
+        "kind": "chosen",
+        "link": "notedMana",
+        "count": 1,
+        "noted": true,
+        "all": true
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "noted"
+    ],
+    "examples": [
+      {
+        "text": "{T}, Remove a charge counter from this artifact: Add this artifact's last noted type and amount of mana."
+      },
+      {
+        "text": "{2}, {T}: Add this creature's last noted type and amount of mana."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Add this artifact's first noted type and amount of mana.",
+      "{T}: Add this artifact's last noted type of mana.",
+      "{T}: Add target artifact's last noted type and amount of mana.",
+      "{T}: Add two of this artifact's last noted type and amount of mana."
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "id": "eff.edhe130.youLook.topN",
+    "kind": "effect",
+    "since": 105,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 401.2",
+      "CR 701.20e",
+      "CR 608.2c"
+    ],
+    "pattern": "you look at the top {n:Qty} cards of your library",
+    "build": {
+      "op": "look",
+      "who": {
+        "ref": "you"
+      },
+      "at": {
+        "ref": "topCards",
+        "player": {
+          "ref": "you"
+        },
+        "count": "$n"
+      }
+    },
+    "consumes": [
+      "you"
+    ],
+    "examples": [
+      {
+        "text": "You look at the top four cards of your library."
+      },
+      {
+        "text": "Draw a card. You look at the top three cards of your library."
+      }
+    ],
+    "counterExamples": [
+      "You look at the bottom four cards of your library.",
+      "You look at the top four cards of their library."
+    ]
+  }
+]

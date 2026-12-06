@@ -1,0 +1,48 @@
+[
+  {
+    "id": "eff.edhk24.note.creatureType.notNotedForThis",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 205.3m",
+      "CR 607.2d",
+      "CR 608.2d"
+    ],
+    "pattern": "note a creature type that hasn't been noted for ~",
+    "build": {
+      "op": "chooseValue",
+      "who": {
+        "ref": "you"
+      },
+      "what": "creatureType",
+      "as": "notedType",
+      "link": "notedTypes",
+      "keepEarlier": true,
+      "exclude": [
+        {
+          "chosen": "notedTypes"
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "note",
+      "noted"
+    ],
+    "examples": [
+      {
+        "text": "{T}: Note a creature type that hasn't been noted for this artifact."
+      },
+      {
+        "text": "{2}, {T}: Note a creature type that hasn't been noted for this creature."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Note a creature type that hasn't been noted for target artifact.",
+      "{T}: Note a land type that hasn't been noted for this artifact.",
+      "{T}: Note two creature types that haven't been noted for this artifact.",
+      "{T}: Note a creature type that hasn't been noted for this artifact twice."
+    ]
+  }
+]

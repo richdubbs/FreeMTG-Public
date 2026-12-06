@@ -1,0 +1,329 @@
+[
+  {
+    "id": "sta.edhg2.enchanted.cantAttackBlockActivate.controllerMaySacrificeToIgnore",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 116.2d",
+      "CR 604.1",
+      "CR 508.1c",
+      "CR 509.1b",
+      "CR 602.5",
+      "CR 101.2"
+    ],
+    "pattern": "{o:Obj} can't attack or block , and its activated abilities can't be activated . that creature 's controller may sacrifice a permanent of their choice for that player to ignore this effect until end of turn",
+    "build": [
+      {
+        "s": "restrict",
+        "subject": {
+          "ref": "attachedTo"
+        },
+        "mode": "cant",
+        "action": "attack",
+        "ignoreFor": {
+          "other": [
+            {
+              "kind": "sacrifice",
+              "filter": {},
+              "count": 1
+            }
+          ]
+        },
+        "ignoreBy": "affected"
+      },
+      {
+        "s": "restrict",
+        "subject": {
+          "ref": "attachedTo"
+        },
+        "mode": "cant",
+        "action": "block",
+        "ignoreFor": {
+          "other": [
+            {
+              "kind": "sacrifice",
+              "filter": {},
+              "count": 1
+            }
+          ]
+        },
+        "ignoreBy": "affected"
+      },
+      {
+        "s": "restrict",
+        "subject": {
+          "ref": "attachedTo"
+        },
+        "mode": "cant",
+        "action": "activate",
+        "ignoreFor": {
+          "other": [
+            {
+              "kind": "sacrifice",
+              "filter": {},
+              "count": 1
+            }
+          ]
+        },
+        "ignoreBy": "affected"
+      }
+    ],
+    "consumes": [
+      "can't",
+      "may",
+      "until"
+    ],
+    "examples": [
+      {
+        "text": "Enchant creature\nEnchanted creature can't attack or block, and its activated abilities can't be activated. That creature's controller may sacrifice a permanent of their choice for that player to ignore this effect until end of turn."
+      },
+      {
+        "text": "Enchant creature\nEnchanted creature can't attack or block, and its activated abilities can't be activated. That creature's controller may sacrifice a permanent of their choice for that player to ignore this effect until end of turn.\n{2}{B}: Return this Aura to its owner's hand."
+      }
+    ],
+    "counterExamples": [
+      "Enchant creature\nEnchanted creature can't attack or block, and its activated abilities can't be activated. Any player may sacrifice a permanent of their choice for that player to ignore this effect until end of turn.",
+      "Enchant creature\nEnchanted creature can't attack or block, and its activated abilities can't be activated. That creature's controller may sacrifice a permanent of their choice for that player to ignore this effect until your next turn."
+    ]
+  },
+  {
+    "id": "sta.edhg2.enchanted.cantAttackBlockActivate.controllerMayExileGraveyardToIgnore",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 116.2d",
+      "CR 604.1",
+      "CR 508.1c",
+      "CR 509.1b",
+      "CR 602.5",
+      "CR 101.2"
+    ],
+    "pattern": "{o:Obj} can't attack or block , and its activated abilities can't be activated . its controller may exile three cards from their graveyard for that player to ignore this effect until end of turn",
+    "build": [
+      {
+        "s": "restrict",
+        "subject": {
+          "ref": "attachedTo"
+        },
+        "mode": "cant",
+        "action": "attack",
+        "ignoreFor": {
+          "other": [
+            {
+              "kind": "exileFrom",
+              "zone": "graveyard",
+              "count": 3
+            }
+          ]
+        },
+        "ignoreBy": "affected"
+      },
+      {
+        "s": "restrict",
+        "subject": {
+          "ref": "attachedTo"
+        },
+        "mode": "cant",
+        "action": "block",
+        "ignoreFor": {
+          "other": [
+            {
+              "kind": "exileFrom",
+              "zone": "graveyard",
+              "count": 3
+            }
+          ]
+        },
+        "ignoreBy": "affected"
+      },
+      {
+        "s": "restrict",
+        "subject": {
+          "ref": "attachedTo"
+        },
+        "mode": "cant",
+        "action": "activate",
+        "ignoreFor": {
+          "other": [
+            {
+              "kind": "exileFrom",
+              "zone": "graveyard",
+              "count": 3
+            }
+          ]
+        },
+        "ignoreBy": "affected"
+      }
+    ],
+    "consumes": [
+      "can't",
+      "may",
+      "until"
+    ],
+    "examples": [
+      {
+        "text": "Enchant creature\nEnchanted creature can't attack or block, and its activated abilities can't be activated. Its controller may exile three cards from their graveyard for that player to ignore this effect until end of turn."
+      },
+      {
+        "text": "Enchant land\nEnchanted creature can't attack or block, and its activated abilities can't be activated. Its controller may exile three cards from their graveyard for that player to ignore this effect until end of turn.\nFlash"
+      }
+    ],
+    "counterExamples": [
+      "Enchant creature\nEnchanted creature can't attack or block, and its activated abilities can't be activated. Its controller may exile four cards from their graveyard for that player to ignore this effect until end of turn.",
+      "Enchant creature\nEnchanted creature can't attack or block, and its activated abilities can't be activated. Its controller may exile three cards from a graveyard for that player to ignore this effect until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhg2.counter.ifCond.mayCopyCountered.newTargets",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.6a",
+      "CR 707.10",
+      "CR 707.10c",
+      "CR 608.2c",
+      "CR 400.7"
+    ],
+    "pattern": "counter {o:Obj} . if {c:Cond} , you may copy the spell countered this way . you may choose new targets for the copy",
+    "build": [
+      {
+        "op": "counter",
+        "what": "$o",
+        "as": "countered"
+      },
+      {
+        "op": "if",
+        "cond": "$c",
+        "then": [
+          {
+            "op": "may",
+            "who": {
+              "ref": "you"
+            },
+            "do": [
+              {
+                "op": "copy",
+                "what": "$o",
+                "result": "spell",
+                "who": {
+                  "ref": "you"
+                },
+                "newTargets": "may"
+              }
+            ]
+          }
+        ],
+        "guard": {
+          "cond": "did",
+          "step": "countered"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "if",
+      "may",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "Counter target instant spell. If you control a creature, you may copy the spell countered this way. You may choose new targets for the copy."
+      },
+      {
+        "text": "Counter target spell that targets you. If there are two or more instant and/or sorcery cards in your graveyard, you may copy the spell countered this way. You may choose new targets for the copy."
+      }
+    ],
+    "counterExamples": [
+      "Counter target spell. If you control a creature, you may copy the spell countered this way. You may choose new targets for the copies.",
+      "Counter target spell. If you control a creature, you may copy the spell countered this way.",
+      "Counter target spell. If you control a creature, you may copy the spell countered this way."
+    ]
+  },
+  {
+    "id": "trg.edhg2.creaturePutOntoWithSelf.dies",
+    "kind": "trigger",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 603.6c",
+      "CR 603.10a",
+      "CR 607.2c",
+      "CR 700.4",
+      "CR 400.7"
+    ],
+    "pattern": "when the creature put onto the battlefield with ~ dies",
+    "build": {
+      "on": [
+        {
+          "ev": "zoneChange",
+          "subject": {
+            "types": [
+              "Creature"
+            ],
+            "is": {
+              "ref": "linked",
+              "link": "putOntoWith"
+            }
+          },
+          "from": "battlefield",
+          "to": "graveyard"
+        }
+      ]
+    },
+    "consumes": [
+      "when"
+    ],
+    "examples": [
+      {
+        "text": "When this enchantment enters, return target creature card from your graveyard to the battlefield.\nWhen the creature put onto the battlefield with this enchantment dies, draw a card."
+      },
+      {
+        "text": "When this enchantment enters, return up to one target creature card from your graveyard to the battlefield.\nWhen the creature put onto the battlefield with this enchantment dies, you lose 3 life."
+      }
+    ],
+    "counterExamples": [
+      "When the creature put onto the battlefield with this enchantment dies, draw a card.",
+      "When this enchantment enters, return target creature card from your graveyard to the battlefield.\nWhen the creature put onto the battlefield with this enchantment leaves the battlefield and dies, draw a card.",
+      "When this enchantment enters, return target creature card from your graveyard to your hand.\nWhen the creature put onto the battlefield with this enchantment dies, draw a card."
+    ]
+  },
+  {
+    "id": "eff.edhg2.exile.creaturePutOntoWithSelf",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 607.2c",
+      "CR 406.1",
+      "CR 400.7"
+    ],
+    "pattern": "exile the creature put onto the battlefield with ~",
+    "build": {
+      "op": "move",
+      "what": {
+        "ref": "linked",
+        "link": "putOntoWith"
+      },
+      "to": {
+        "zone": "exile"
+      }
+    },
+    "subject": "none",
+    "consumes": [],
+    "examples": [
+      {
+        "text": "When this enchantment enters, return target creature card from your graveyard to the battlefield.\nWhen this enchantment leaves the battlefield, exile the creature put onto the battlefield with this enchantment."
+      },
+      {
+        "text": "When this enchantment enters, return target creature card from your graveyard to the battlefield.\nWhen this enchantment leaves the battlefield, exile the creature put onto the battlefield with this enchantment."
+      }
+    ],
+    "counterExamples": [
+      "When this enchantment leaves the battlefield, exile the creature put onto the battlefield with this enchantment.",
+      "When this enchantment enters, return target creature card from your graveyard to the battlefield.\nWhen this enchantment leaves the battlefield, exile the creature put into your hand with this enchantment."
+    ]
+  }
+]

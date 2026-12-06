@@ -1,0 +1,56 @@
+[
+  {
+    "id": "cm.edhm1.additional.optional.payAnyNumber",
+    "kind": "static",
+    "since": 1,
+    "status": "stable",
+    "cr": ["CR 118.8", "CR 601.2b", "CR 601.2f", "CR 702.33c"],
+    "pattern": "as an additional cost to cast ~ , you may pay {a:PaidMana} any number of times",
+    "build": {
+      "kind": "static",
+      "zone": ["stack"],
+      "effects": [
+        { "s": "additionalCost", "cost": { "mana": "$a.cost" }, "optional": true, "repeatable": true, "name": "$a.name" }
+      ]
+    },
+    "consumes": ["additional", "may", "any number"],
+    "examples": [
+      { "text": "As an additional cost to cast this spell, you may pay {2}{U} any number of times.\nYou gain 2 life plus an additional 2 life for each additional {2}{U} you paid." },
+      { "text": "As an additional cost to cast this spell, you may pay {R} any number of times.\nYou gain 5 life plus an additional 1 life for each additional {R} you paid." }
+    ],
+    "counterExamples": [
+      "As an additional cost to cast this spell, you may pay {2}{U} any number of times.\nYou gain 2 life plus an additional 2 life for each additional {1}{U} you paid.",
+      "As an additional cost to cast this spell, you may pay {2}{U} once.\nYou gain 2 life plus an additional 2 life for each additional {2}{U} you paid."
+    ]
+  },
+  {
+    "id": "eff.edhm1.gainLife.plusPerPaid",
+    "kind": "effect",
+    "since": 1,
+    "status": "stable",
+    "cr": ["CR 601.2b", "CR 601.2f", "CR 119.3", "CR 118.8"],
+    "pattern": "you gain {n:Qty} life plus an additional {k:Qty} life for each additional {m:PaidMana} you paid",
+    "build": {
+      "op": "gainLife",
+      "who": { "ref": "you" },
+      "amount": {
+        "q": "math",
+        "op": "+",
+        "args": [
+          "$n",
+          { "q": "math", "op": "*", "args": ["$k", { "q": "kickCount", "name": "$m.name" }] }
+        ]
+      }
+    },
+    "subject": "none",
+    "consumes": ["additional", "each", "plus"],
+    "examples": [
+      { "text": "As an additional cost to cast this spell, you may pay {2}{U} any number of times.\nYou gain 2 life plus an additional 2 life for each additional {2}{U} you paid." },
+      { "text": "As an additional cost to cast this spell, you may pay {R} any number of times.\nYou gain 5 life plus an additional 1 life for each additional {R} you paid." }
+    ],
+    "counterExamples": [
+      "As an additional cost to cast this spell, you may pay {2}{U} any number of times.\nYou gain 2 life plus an additional 2 life for each additional {1}{U} you paid.",
+      "As an additional cost to cast this spell, you may pay {2}{U} any number of times.\nYou lose 2 life plus an additional 2 life for each additional {2}{U} you paid."
+    ]
+  }
+]

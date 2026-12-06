@@ -1,0 +1,92 @@
+[
+  {
+    "id": "sta.edhj316.cast.exile.opponentCounters.snowAnyColor",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 601.3",
+      "CR 609.4b",
+      "CR 107.4h",
+      "CR 122.1",
+      "CR 400.7",
+      "CR 611.3a"
+    ],
+    "pattern": "you may cast spells from among cards in exile your opponents own with {k:CounterKind} counters on them , and you may spend mana from snow sources as though it were mana of any color to cast those spells",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "cast",
+          "from": "exile",
+          "of": {
+            "owner": "opponent",
+            "counters": {
+              "kind": "$k"
+            },
+            "isCard": true
+          },
+          "snowAnyColor": true
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "and",
+      "as though"
+    ],
+    "examples": [
+      {
+        "text": "You may cast spells from among cards in exile your opponents own with frost counters on them, and you may spend mana from snow sources as though it were mana of any color to cast those spells."
+      },
+      {
+        "text": "Whenever a creature an opponent controls dies, exile it with a shard counter on it.\nYou may cast spells from among cards in exile your opponents own with shard counters on them, and you may spend mana from snow sources as though it were mana of any color to cast those spells."
+      }
+    ],
+    "counterExamples": [
+      "You may cast spells from among cards in exile your opponents own with frost counters on them, and you may spend mana from snow sources as though it were mana of any type to cast those spells.",
+      "You may cast spells from among cards in exile you own with frost counters on them, and you may spend mana from snow sources as though it were mana of any color to cast those spells.",
+      "You may cast spells from among cards in exile your opponents own with frost counters on them, and you may spend mana from lands as though it were mana of any color to cast those spells."
+    ]
+  },
+  {
+    "id": "eff.edhj316.exchange.textBoxes.dur",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.12h",
+      "CR 612.5",
+      "CR 613.1c",
+      "CR 611.2b",
+      "CR 115.1"
+    ],
+    "pattern": "{d:Dur} , exchange the text boxes of {o:Objs}",
+    "build": {
+      "op": "exchange",
+      "what": "textBoxes",
+      "a": "$o",
+      "b": "$o",
+      "duration": "$d"
+    },
+    "subject": "none",
+    "consumes": [],
+    "examples": [
+      {
+        "text": "When this enchantment enters, choose two target creatures. Until end of turn, exchange the text boxes of those creatures."
+      },
+      {
+        "text": "When this creature enters, choose two target creatures. Until your next turn, exchange the text boxes of those creatures."
+      }
+    ],
+    "counterExamples": [
+      "When this enchantment enters, choose two target creatures. Exchange the text boxes of those creatures.",
+      "When this enchantment enters, choose three target creatures. Until end of turn, exchange the text boxes of those creatures.",
+      "When this enchantment enters, choose two target creatures. Until end of turn, exchange the power of those creatures."
+    ]
+  }
+]

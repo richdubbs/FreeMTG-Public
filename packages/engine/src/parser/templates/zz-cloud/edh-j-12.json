@@ -1,0 +1,147 @@
+[
+  {
+    "id": "eff.edhj12.linked.turnFaceUp",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 406.3",
+      "CR 607.2a",
+      "CR 701.6a",
+      "CR 201.2"
+    ],
+    "note": "edh-j-12 (Grimoire Thief): every card exiled with the source is turned face up in exile, then every spell with a name in common with one of them is countered (sharesWith name, 'some', CR 201.2).",
+    "pattern": "turn all cards exiled with ~ face up",
+    "build": {
+      "op": "changeFace",
+      "what": {
+        "ref": "linked",
+        "link": "exiled"
+      },
+      "to": "faceUp",
+      "inExile": true
+    },
+    "subject": "none",
+    "consumes": [
+      "all"
+    ],
+    "needs": [
+      "op:changeFace.faceUp"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ becomes tapped, exile the top two cards of target opponent's library face down.\n{1}{U}, {T}: Turn all cards exiled with ~ face up. Counter all spells with those names."
+      },
+      {
+        "text": "Whenever ~ attacks, exile the top card of target opponent's library face down.\n{U}, {T}: Turn all cards exiled with ~ face up. Counter all spells with those names."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ becomes tapped, exile the top two cards of target opponent's library face down.\n{1}{U}, {T}: Turn all cards exiled with ~ face down. Counter all spells with those names.",
+      "Whenever ~ becomes tapped, exile the top two cards of target opponent's library face down.\n{1}{U}, {T}: Turn all cards you control face up. Counter all spells with those names."
+    ]
+  },
+  {
+    "id": "eff.edhj12.counterAllSpells.thoseNames",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 406.3",
+      "CR 607.2a",
+      "CR 701.6a",
+      "CR 201.2"
+    ],
+    "note": "edh-j-12 (Grimoire Thief): every card exiled with the source is turned face up in exile, then every spell with a name in common with one of them is countered (sharesWith name, 'some', CR 201.2).",
+    "pattern": "counter all spells with those names",
+    "build": {
+      "op": "counter",
+      "what": {
+        "ref": "each",
+        "filter": {
+          "zone": "stack",
+          "stackKind": "spell",
+          "sharesWith": {
+            "with": {
+              "ref": "linked",
+              "link": "exiled"
+            },
+            "quality": "name"
+          }
+        }
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "all"
+    ],
+    "needs": [],
+    "examples": [
+      {
+        "text": "Whenever ~ becomes tapped, exile the top two cards of target opponent's library face down.\n{1}{U}, {T}: Turn all cards exiled with ~ face up. Counter all spells with those names."
+      },
+      {
+        "text": "Whenever ~ attacks, exile the top card of target opponent's library face down.\n{U}, {T}: Turn all cards exiled with ~ face up. Counter all spells with those names."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ becomes tapped, exile the top two cards of target opponent's library face down.\n{1}{U}, {T}: Turn all cards exiled with ~ face up. Counter all spells with those names unless their controller pays {1}.",
+      "Whenever ~ becomes tapped, exile the top two cards of target opponent's library face down.\n{1}{U}, {T}: Turn all cards exiled with ~ face up. Counter target spell with one of those names."
+    ]
+  },
+  {
+    "id": "eff.edhj12.reselect.eachAttacker",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 508.7",
+      "CR 508.7a",
+      "CR 508.7b",
+      "CR 508.7c",
+      "CR 608.2d"
+    ],
+    "note": "edh-j-12 (Windshaper Planetar): for each attacking creature (every player's), its controller may reselect which player or permanent it is attacking (the existing reselectAttack op, run once for each).",
+    "pattern": "for each attacking creature , you may reselect which player or permanent that creature is attacking",
+    "build": {
+      "op": "forEach",
+      "over": {
+        "ref": "each",
+        "filter": {
+          "types": [
+            "Creature"
+          ],
+          "attacking": true
+        }
+      },
+      "as": "each",
+      "do": [
+        {
+          "op": "reselectAttack",
+          "what": {
+            "ref": "bound",
+            "name": "each"
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters during the declare attackers step, for each attacking creature, you may reselect which player or permanent that creature is attacking."
+      },
+      {
+        "text": "{2}{R}: For each attacking creature, you may reselect which player or permanent that creature is attacking."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters during the declare attackers step, for each attacking creature, reselect which player or permanent that creature is attacking.",
+      "When ~ enters during the declare attackers step, for each attacking creature, you may reselect which player that creature is attacking.",
+      "When ~ enters during the declare attackers step, for each creature, you may reselect which player or permanent that creature is attacking."
+    ]
+  }
+]

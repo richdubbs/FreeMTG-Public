@@ -1,0 +1,245 @@
+[
+  {
+    "id": "eff.edhb17.you.tap",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.26a",
+      "CR 608.2c",
+      "CR 109.5"
+    ],
+    "pattern": "you tap {o:Objs}",
+    "build": {
+      "op": "tap",
+      "what": "$o"
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "{T}: ~ deals 2 damage to target player and you tap target creature."
+      },
+      {
+        "text": "Target opponent discards a card and you tap all creatures that player controls."
+      }
+    ],
+    "counterExamples": [
+      "{T}: ~ deals 2 damage to target player and you untap target creature.",
+      "{T}: ~ deals 2 damage to target player and that player taps target creature.",
+      "{T}: ~ deals 2 damage to target player and you tap target creature at random."
+    ]
+  },
+  {
+    "id": "eff.edhb17.instructionChoice.tapOrUntap.noComma",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 701.26a",
+      "CR 701.26b"
+    ],
+    "pattern": "tap all {a:Filter} or untap all {b:Filter}",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "option",
+        "options": [
+          "first",
+          "second"
+        ],
+        "as": "instructionChoice",
+        "link": "instructionChoice"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "instructionChoice",
+          "equals": "first"
+        },
+        "then": [
+          {
+            "op": "tap",
+            "what": {
+              "ref": "each",
+              "filter": "$a"
+            }
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "instructionChoice",
+          "equals": "second"
+        },
+        "then": [
+          {
+            "op": "untap",
+            "what": {
+              "ref": "each",
+              "filter": "$b"
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "all",
+      "or"
+    ],
+    "examples": [
+      {
+        "text": "Whenever an artifact is put into a graveyard from the battlefield, tap all untapped artifacts or untap all tapped artifacts."
+      },
+      {
+        "text": "Tap all untapped Elves or untap all tapped Elves."
+      }
+    ],
+    "counterExamples": [
+      "Tap all untapped Elves and untap all tapped Elves.",
+      "Tap all untapped Elves or destroy all tapped Elves.",
+      "Tap all untapped Elves or untap all tapped Elves, then draw a card."
+    ]
+  },
+  {
+    "id": "eff.edhb17.instructionChoice.destroyAllOrAll",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 701.8a"
+    ],
+    "pattern": "destroy all {a:Filter} or all {b:Filter}",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "option",
+        "options": [
+          "first",
+          "second"
+        ],
+        "as": "instructionChoice",
+        "link": "instructionChoice"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "instructionChoice",
+          "equals": "first"
+        },
+        "then": [
+          {
+            "op": "destroy",
+            "what": {
+              "ref": "each",
+              "filter": "$a"
+            }
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "instructionChoice",
+          "equals": "second"
+        },
+        "then": [
+          {
+            "op": "destroy",
+            "what": {
+              "ref": "each",
+              "filter": "$b"
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "all",
+      "or"
+    ],
+    "examples": [
+      {
+        "text": "Destroy all artifacts or all nonblue artifacts."
+      },
+      {
+        "text": "Destroy all Elves or all Goblins."
+      }
+    ],
+    "counterExamples": [
+      "Destroy all artifacts and all nonblue artifacts.",
+      "Destroy all artifacts or exile all nonblue artifacts.",
+      "Destroy all artifacts or enchantments."
+    ],
+    "priority": 1
+  },
+  {
+    "id": "trg.edhb17.selfOrPaired.dealtDamage",
+    "kind": "trigger",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 603.2",
+      "CR 702.95b",
+      "CR 120.3"
+    ],
+    "pattern": "whenever ~ or a creature it's paired with is dealt damage",
+    "build": {
+      "on": [
+        {
+          "ev": "damage",
+          "recipient": {
+            "object": {
+              "self": true
+            }
+          }
+        },
+        {
+          "ev": "damage",
+          "recipient": {
+            "object": {
+              "types": [
+                "Creature"
+              ],
+              "is": {
+                "ref": "pair"
+              },
+              "other": true
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "whenever",
+      "or"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ or a creature it's paired with is dealt damage, ~ deals that much damage to each opponent."
+      },
+      {
+        "text": "Whenever ~ or a creature it's paired with is dealt damage, you gain that much life."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ or a creature it's paired with deals damage, you gain that much life.",
+      "Whenever ~ or another creature you control is dealt damage, you gain that much life.",
+      "Whenever a creature it's paired with is dealt damage, you gain that much life."
+    ]
+  }
+]

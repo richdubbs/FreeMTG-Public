@@ -1,0 +1,6 @@
+# edh-e-85 (Commander group E, third pass over the edh-e-68 leftover; test/cloud/edh-e-85, golden edh-e-85-review.json)
+# "that much damage minus N"; "each time ~ would deal damage to a permanent or player this turn, it deals double that damage ... instead"; "as ~ enters, you lose life equal to your life total"; "if you would gain life, draw that many cards instead"; "the next time damage would be dealt to ... this turn, destroy that creature instead"
+Benevolent Unicorn
+Overblaze
+Lich
+Kill-Suit Cultist

@@ -1,0 +1,229 @@
+[
+  {
+    "id": "sta.edhh1.cantAttackBlock.noActivateWithTapCost",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 602.5",
+      "CR 107.5",
+      "CR 508.1c",
+      "CR 509.1b",
+      "CR 101.2"
+    ],
+    "pattern": "{o:Obj} can't attack or block , and its activated abilities with {t} in their costs can't be activated",
+    "build": [
+      {
+        "s": "restrict",
+        "subject": "$o",
+        "mode": "cant",
+        "action": "attack"
+      },
+      {
+        "s": "restrict",
+        "subject": "$o",
+        "mode": "cant",
+        "action": "block"
+      },
+      {
+        "s": "restrict",
+        "subject": "$o",
+        "mode": "cant",
+        "action": "activate",
+        "tapCost": true
+      }
+    ],
+    "consumes": [
+      "can't",
+      "and"
+    ],
+    "examples": [
+      {
+        "text": "Equipped creature can't attack or block, and its activated abilities with {T} in their costs can't be activated."
+      },
+      {
+        "text": "Enchanted land can't attack or block, and its activated abilities with {T} in their costs can't be activated."
+      }
+    ],
+    "counterExamples": [
+      "Enchanted creature can't attack or block, and its activated abilities with {T} in their costs can be activated.",
+      "Enchanted creature can't attack or block, and its triggered abilities with {T} in their costs can't be activated.",
+      "Enchanted creature can't attack, and its activated abilities with {T} in their costs can't be activated."
+    ]
+  },
+  {
+    "id": "sta.edhh1.cantAttackBlock.unlessPairedWith",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 702.95b",
+      "CR 702.95e",
+      "CR 508.1c",
+      "CR 509.1b",
+      "CR 604.1"
+    ],
+    "pattern": "{o:Obj} can't attack or block unless it's paired with a {f:Filter}",
+    "build": [
+      {
+        "s": "restrict",
+        "subject": "$o",
+        "mode": "onlyIf",
+        "action": "attack",
+        "when": {
+          "cond": "matches",
+          "object": "$o",
+          "filter": {
+            "pairedWith": "$f"
+          }
+        }
+      },
+      {
+        "s": "restrict",
+        "subject": "$o",
+        "mode": "onlyIf",
+        "action": "block",
+        "when": {
+          "cond": "matches",
+          "object": "$o",
+          "filter": {
+            "pairedWith": "$f"
+          }
+        }
+      }
+    ],
+    "consumes": [
+      "can't",
+      "unless"
+    ],
+    "examples": [
+      {
+        "text": "~ can't attack or block unless it's paired with a creature with flying."
+      },
+      {
+        "text": "~ can't attack or block unless it's paired with a green creature."
+      }
+    ],
+    "counterExamples": [
+      "~ can't attack unless it's paired with a creature with flying.",
+      "~ can attack or block unless it's paired with a creature with flying.",
+      "~ can't attack or block as long as it's paired with a creature with flying."
+    ]
+  },
+  {
+    "id": "rep.edhh1.beginDrawStep.maySkip.gainLife",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 614.10",
+      "CR 504.1",
+      "CR 119.3"
+    ],
+    "pattern": "if you would begin your draw step , you may skip that step instead . if you do , you gain {n:Count} life",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "step",
+            "step": "draw",
+            "whose": "you"
+          },
+          "body": {
+            "b": "instead",
+            "do": [
+              {
+                "op": "gainLife",
+                "who": {
+                  "ref": "you"
+                },
+                "amount": "$n"
+              }
+            ]
+          },
+          "optional": true
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "would",
+      "may",
+      "instead"
+    ],
+    "examples": [
+      {
+        "text": "If you would begin your draw step, you may skip that step instead. If you do, you gain 3 life."
+      },
+      {
+        "text": "If you would begin your draw step, you may skip that step instead. If you do, you gain 1 life."
+      }
+    ],
+    "counterExamples": [
+      "If you would begin your draw step, skip that step instead. If you do, you gain 3 life.",
+      "If you would begin your upkeep step, you may skip that step instead. If you do, you gain 3 life.",
+      "If you would begin your draw step, you may skip that step instead. If you do, you lose 3 life."
+    ]
+  },
+  {
+    "id": "eff.edhh1.look.hand.choose.upToX.whereX",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 402.3",
+      "CR 701.20e",
+      "CR 608.2d",
+      "CR 107.3"
+    ],
+    "pattern": "look at {p:Player} 's hand and choose up to X {c:HandCardPlural} , where X is {q:Qty}",
+    "build": [
+      {
+        "op": "look",
+        "who": {
+          "ref": "you"
+        },
+        "at": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": "$p"
+          }
+        }
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": "$c",
+        "min": 0,
+        "max": "$q",
+        "as": "chosen"
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "look",
+      "and",
+      "choose",
+      "up to"
+    ],
+    "examples": [
+      {
+        "text": "{T}: Look at target opponent's hand and choose up to X nonland cards from it, where X is the number of creatures you control. That player discards those cards."
+      },
+      {
+        "text": "{T}: Look at target player's hand and choose up to X cards from it, where X is the number of charge counters on ~. That player discards those cards."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Look at target opponent's hand and choose X nonland cards from it, where X is the number of creatures you control. That player discards those cards.",
+      "{T}: Look at target opponent's library and choose up to X nonland cards from it, where X is the number of creatures you control. That player discards those cards.",
+      "{T}: Look at target opponent's hand and choose up to two nonland cards from it. That player discards those cards."
+    ]
+  }
+]

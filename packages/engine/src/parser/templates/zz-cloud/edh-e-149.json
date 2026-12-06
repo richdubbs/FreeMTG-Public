@@ -1,0 +1,223 @@
+[
+  {
+    "id": "eff.edhe149.player.chooseName.revealTopCard",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 608.2d",
+      "CR 201.2",
+      "CR 607.2d",
+      "CR 401.2"
+    ],
+    "pattern": "{p:Player} choose[s] a card name , then reveal[s] the top card of their library",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": "$p",
+        "what": "cardName",
+        "as": "chosenCardName",
+        "link": "chosenCardName"
+      },
+      {
+        "op": "reveal",
+        "who": "$p",
+        "what": {
+          "ref": "topCards",
+          "player": "$p",
+          "count": 1
+        },
+        "as": "picked"
+      }
+    ],
+    "subject": "player",
+    "consumes": [
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "{1}, {T}: Target player chooses a card name, then reveals the top card of their library. If that card has the chosen name, that player puts it into their hand. If it doesn't, the player puts it into their graveyard."
+      },
+      {
+        "text": "{1}, {T}: Target opponent chooses a card name, then reveals the top card of their library. If that card has the chosen name, that player puts it into their hand. If it doesn't, the player puts it into their graveyard."
+      }
+    ],
+    "counterExamples": [
+      "Target player chooses a card name, then reveals the top two cards of their library.",
+      "Target player chooses a card name, then reveals the top card of your library.",
+      "Target player chooses a card name, then reveals a card at random from their hand."
+    ]
+  },
+  {
+    "id": "eff.edhe149.ifThatCardHasChosenName.thatPlayerPutsItIntoTheirHand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 201.2",
+      "CR 607.2d",
+      "CR 400.3"
+    ],
+    "pattern": "if that card has the chosen name , that player put[s] {o:Obj} into their hand",
+    "build": {
+      "op": "if",
+      "cond": {
+        "cond": "matches",
+        "object": {
+          "ref": "bound",
+          "name": "picked"
+        },
+        "filter": {
+          "chosen": {
+            "link": "chosenCardName",
+            "quality": "cardName"
+          }
+        }
+      },
+      "then": [
+        {
+          "op": "move",
+          "what": "$o",
+          "to": {
+            "zone": "hand"
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "{1}, {T}: Target player chooses a card name, then reveals the top card of their library. If that card has the chosen name, that player puts it into their hand. If it doesn't, the player puts it into their graveyard."
+      },
+      {
+        "text": "{1}, {T}: Target opponent chooses a card name, then reveals the top card of their library. If that card has the chosen name, that player puts it into their hand. If it doesn't, the player puts it into their graveyard."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Target player chooses a card name, then reveals the top card of their library. If that card has the chosen name, you put it into their hand. If it doesn't, the player puts it into their graveyard.",
+      "{T}: Target player chooses a card name, then reveals the top card of their library. If that card has the chosen name, that player puts it onto the battlefield. If it doesn't, the player puts it into their graveyard."
+    ],
+    "consumes": [
+      "if",
+      "chosen"
+    ]
+  },
+  {
+    "id": "eff.edhe149.thePlayer.putsIt.intoTheirGraveyard",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 400.3",
+      "CR 404.1",
+      "CR 608.2c"
+    ],
+    "pattern": "the player put[s] {o:Obj} into their graveyard",
+    "build": {
+      "op": "move",
+      "what": "$o",
+      "to": {
+        "zone": "graveyard"
+      }
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "{1}, {T}: Target player chooses a card name, then reveals the top card of their library. If that card has the chosen name, that player puts it into their hand. If it doesn't, the player puts it into their graveyard."
+      },
+      {
+        "text": "{1}, {T}: Target opponent chooses a card name, then reveals the top card of their library. If that card has the chosen name, that player puts it into their hand. If it doesn't, the player puts it into their graveyard."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Target player reveals the top card of their library. If that card is a land card, you gain 1 life. If it doesn't, the player puts it into your graveyard.",
+      "{T}: Target player reveals the top card of their library. If that card is a land card, you gain 1 life. If it doesn't, the player puts it into their hand."
+    ]
+  },
+  {
+    "id": "eff.edhe149.ifItIs.restGraveyard.chosenNameTopLibrary",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 701.20d",
+      "CR 401.4",
+      "CR 608.2c",
+      "CR 201.2",
+      "CR 400.3"
+    ],
+    "pattern": "if it is , that player puts the rest of the revealed cards into their graveyard and puts the card with the chosen name on top of their library",
+    "build": {
+      "op": "if",
+      "cond": {
+        "cond": "compare",
+        "left": {
+          "q": "count",
+          "of": {
+            "ref": "bound",
+            "name": "hit"
+          }
+        },
+        "op": ">=",
+        "right": 1
+      },
+      "then": [
+        {
+          "op": "move",
+          "what": {
+            "ref": "each",
+            "filter": {
+              "is": {
+                "ref": "bound",
+                "name": "revealed"
+              },
+              "not": {
+                "is": {
+                  "ref": "bound",
+                  "name": "hit"
+                }
+              },
+              "zone": "library"
+            }
+          },
+          "to": {
+            "zone": "graveyard"
+          }
+        },
+        {
+          "op": "move",
+          "what": {
+            "ref": "bound",
+            "name": "hit"
+          },
+          "to": {
+            "zone": "library",
+            "position": "top"
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "chosen",
+      "if",
+      "rest",
+      "revealed"
+    ],
+    "examples": [
+      {
+        "text": "{1}, {T}: Choose a card name. Target player reveals cards from the top of their library until a card with that name is revealed. If it is, that player puts the rest of the revealed cards into their graveyard and puts the card with the chosen name on top of their library. Otherwise, the player shuffles."
+      },
+      {
+        "text": "{1}, {T}: Choose a card name. Target opponent reveals cards from the top of their library until a card with that name is revealed. If it is, that player puts the rest of the revealed cards into their graveyard and puts the card with the chosen name on top of their library. Otherwise, the player shuffles."
+      }
+    ],
+    "counterExamples": [
+      "Choose a card name. Target player reveals cards from the top of their library until a card with that name is revealed. If it is, that player puts the rest of the revealed cards into their hand and puts the card with the chosen name on top of their library.",
+      "Choose a card name. Target player reveals cards from the top of their library until a card with that name is revealed. That player puts the rest of the revealed cards into their graveyard and puts the card with the chosen name on top of their library."
+    ]
+  }
+]

@@ -1,0 +1,45 @@
+[
+  {
+    "id": "eff.edhh69.selfDealsDamage.fixedOnCreature",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 615.12",
+      "CR 614.9",
+      "CR 120.3",
+      "CR 608.2c",
+      "CR 115.1"
+    ],
+    "pattern": "~ deals {n:Qty} damage to {to:Recipient} . if ~ would deal damage to a creature , that damage can't be prevented or dealt instead to another permanent or player",
+    "build": {
+      "op": "damage",
+      "source": {
+        "ref": "self"
+      },
+      "to": "$to",
+      "amount": "$n",
+      "fixedOnCreature": true
+    },
+    "consumes": [
+      "if",
+      "would",
+      "can't",
+      "instead",
+      "another"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, ~ deals 3 damage to any target. If ~ would deal damage to a creature, that damage can't be prevented or dealt instead to another permanent or player."
+      },
+      {
+        "text": "Whenever ~ attacks, ~ deals 2 damage to target creature. If ~ would deal damage to a creature, that damage can't be prevented or dealt instead to another permanent or player."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, ~ deals 3 damage to any target. If ~ would deal damage to a creature, that damage can't be prevented.",
+      "When ~ enters, ~ deals 3 damage to any target. If ~ would deal damage to a player, that damage can't be prevented or dealt instead to another permanent or player.",
+      "When ~ enters, ~ deals 3 damage to any target. If ~ would deal damage to a creature, that damage can't be dealt instead to another permanent or player."
+    ]
+  }
+]

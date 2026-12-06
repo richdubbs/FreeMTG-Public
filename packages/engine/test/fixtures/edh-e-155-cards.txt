@@ -1,0 +1,10 @@
+# edh-e-155 (Commander group E, top-30,000 list): bands with other [quality], loses banding and all "bands with other" abilities, "you can't choose an untapped creature as this spell's target as you cast it". After editing: npm run cards -- fixtures
+Cathedral of Serra
+Adventurers' Guildhouse
+Mountain Stronghold
+Unholy Citadel
+Seafarer's Quay
+Master of the Hunt
+Tolaria
+Dream Leash
+Enthralling Hold

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "sta.edhj1.commander.chooseColor.isChosen",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 903.3",
+      "CR 604.3",
+      "CR 113.6",
+      "CR 105.3"
+    ],
+    "pattern": "if ~ is your commander , choose ( a | one ) color before the game begins . ~ is the chosen color",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "command"
+      ],
+      "effects": [
+        {
+          "s": "pregame",
+          "action": "chooseCommanderColor",
+          "optional": false
+        },
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "self"
+          },
+          "mods": [
+            {
+              "layer": 5,
+              "colors": {
+                "chosen": "color"
+              }
+            }
+          ],
+          "cda": true
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "chosen"
+    ],
+    "examples": [
+      {
+        "text": "If ~ is your commander, choose one color before the game begins. ~ is the chosen color."
+      },
+      {
+        "text": "If this creature is your commander, choose a color before the game begins. This creature is the chosen color."
+      }
+    ],
+    "counterExamples": [
+      "If ~ is your commander, choose one color before the game begins.",
+      "If ~ is your commander, choose one color before the game begins. ~ is the chosen color and has flying.",
+      "If ~ is in your opening hand, choose one color before the game begins. ~ is the chosen color."
+    ]
+  },
+  {
+    "id": "eff.edhj1.firstCast.thisTurn.thenEffects",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "weak": 1,
+    "cr": [
+      "CR 603.7",
+      "CR 603.7c",
+      "CR 601.2i",
+      "CR 603.3d"
+    ],
+    "pattern": "when you cast ( a | an ) {f:CastSpell} for the first time this turn , {x:Effects}",
+    "build": {
+      "op": "delay",
+      "when": {
+        "at": "event",
+        "event": {
+          "ev": "cast",
+          "player": "you",
+          "spell": "$f",
+          "nth": 1,
+          "nthMatching": true
+        }
+      },
+      "targets": [],
+      "do": "$x",
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "once": true
+    },
+    "subject": "none",
+    "consumes": [
+      "when",
+      "first",
+      "this turn"
+    ],
+    "examples": [
+      {
+        "text": "{T}: When you cast a creature spell for the first time this turn, you gain 3 life."
+      },
+      {
+        "text": "{T}: When you cast an artifact spell for the first time this turn, draw a card."
+      }
+    ],
+    "counterExamples": [
+      "{T}: When you cast a creature spell for the first time, you gain 3 life.",
+      "{T}: When an opponent casts a creature spell for the first time this turn, you gain 3 life.",
+      "{T}: When you cast a creature spell for the second time this turn, you gain 3 life."
+    ]
+  }
+]

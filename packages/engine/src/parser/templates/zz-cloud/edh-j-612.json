@@ -1,0 +1,128 @@
+[
+  {
+    "id": "eff.edhj612.playerChoosesAny.nextTurnForcedAttack.destroyIdle",
+    "kind": "effect",
+    "since": 612,
+    "status": "stable",
+    "cr": [
+      "CR 508.1d",
+      "CR 508.1a",
+      "CR 608.2d",
+      "CR 611.2a",
+      "CR 603.7a",
+      "CR 701.8a"
+    ],
+    "pattern": "{p:Player} chooses any number of creatures they control . during that player 's next turn , the chosen creatures attack if able , and other creatures can't attack . at the beginning of that turn 's end step , destroy each of the chosen creatures that didn't attack this turn",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": "$p",
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "controller": "$p"
+          }
+        },
+        "min": 0,
+        "max": "any",
+        "as": "chosen"
+      },
+      {
+        "op": "effect",
+        "duration": {
+          "d": "duringNextTurn",
+          "whose": "$p"
+        },
+        "effects": [
+          {
+            "s": "restrict",
+            "subject": {
+              "ref": "bound",
+              "name": "chosen"
+            },
+            "mode": "mustIfAble",
+            "action": "attack"
+          },
+          {
+            "s": "restrict",
+            "subject": {
+              "ref": "each",
+              "filter": {
+                "types": [
+                  "Creature"
+                ],
+                "not": {
+                  "is": {
+                    "ref": "bound",
+                    "name": "chosen"
+                  }
+                }
+              }
+            },
+            "mode": "cant",
+            "action": "attack"
+          }
+        ]
+      },
+      {
+        "op": "delay",
+        "when": {
+          "at": "step",
+          "step": "end",
+          "turn": "later",
+          "whose": "$p"
+        },
+        "do": [
+          {
+            "op": "destroy",
+            "what": {
+              "ref": "each",
+              "filter": {
+                "is": {
+                  "ref": "bound",
+                  "name": "chosen"
+                },
+                "attackedThisTurn": false
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "any number",
+      "attack",
+      "can't",
+      "chosen",
+      "destroy",
+      "didn't",
+      "during",
+      "each",
+      "end step",
+      "if",
+      "if able",
+      "next",
+      "other",
+      "that player",
+      "that turn",
+      "they"
+    ],
+    "examples": [
+      {
+        "text": "{T}: Target opponent chooses any number of creatures they control. During that player's next turn, the chosen creatures attack if able, and other creatures can't attack. At the beginning of that turn's end step, destroy each of the chosen creatures that didn't attack this turn."
+      },
+      {
+        "text": "{T}: Target player chooses any number of creatures they control. During that player's next turn, the chosen creatures attack if able, and other creatures can't attack. At the beginning of that turn's end step, destroy each of the chosen creatures that didn't attack this turn."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Target opponent chooses any number of creatures they control. During that player's next turn, the chosen creatures attack if able, and other creatures can't attack. At the beginning of that turn's end step, exile each of the chosen creatures that didn't attack this turn.",
+      "{T}: Target opponent chooses any number of creatures they control. During that player's next turn, the chosen creatures block if able, and other creatures can't block. At the beginning of that turn's end step, destroy each of the chosen creatures that didn't attack this turn.",
+      "{T}: Target opponent chooses any number of creatures they control. During that player's next turn, the chosen creatures attack if able, and other creatures can't attack. At the beginning of that turn's end step, destroy each of the chosen creatures that attacked this turn."
+    ]
+  }
+]

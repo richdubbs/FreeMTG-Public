@@ -1,0 +1,78 @@
+[
+  {
+    "id": "eff.edhj104.delay.nextMain.mayAddOfType.whereMV",
+    "kind": "effect",
+    "since": 9,
+    "priority": 1,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 603.7",
+      "CR 603.7a",
+      "CR 505.1",
+      "CR 608.2h",
+      "CR 106.1",
+      "CR 107.3"
+    ],
+    "pattern": "at the beginning of your next main phase , you may add an amount of {t:ManaSym} equal to {o:Obj} 's mana value",
+    "build": [
+      {
+        "op": "let",
+        "name": "delayedMana",
+        "value": {
+          "q": "stat",
+          "stat": "manaValue",
+          "of": "$o"
+        }
+      },
+      {
+        "op": "delay",
+        "when": {
+          "at": "step",
+          "step": "main1",
+          "whose": "you",
+          "next": true,
+          "anyMain": true
+        },
+        "do": [
+          {
+            "op": "may",
+            "who": {
+              "ref": "you"
+            },
+            "do": [
+              {
+                "op": "addMana",
+                "who": {
+                  "ref": "you"
+                },
+                "dynamic": {
+                  "kind": "ofType",
+                  "type": "$t",
+                  "count": {
+                    "q": "var",
+                    "name": "delayedMana"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "next",
+      "amount",
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "Counter target spell. At the beginning of your next main phase, you may add an amount of {C} equal to that spell's mana value."
+      }
+    ],
+    "counterExamples": [
+      "Counter target spell. At the beginning of your next main phase, you may add an amount of {C} equal to the number of cards in your hand.",
+      "Counter target spell. At the beginning of the next main phase, you may add an amount of {C} equal to that spell's mana value."
+    ]
+  }
+]

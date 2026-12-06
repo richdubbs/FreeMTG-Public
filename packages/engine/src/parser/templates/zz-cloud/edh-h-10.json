@@ -1,0 +1,96 @@
+[
+  {
+    "id": "sta.edhh10.self.cantAttack.unlessDescribedAlso",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "weak": 1,
+    "cr": [
+      "CR 508.1c",
+      "CR 506.5",
+      "CR 604.1"
+    ],
+    "pattern": "~ can't attack unless a {f:Filter} also attacks",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "self"
+          },
+          "mode": "cant",
+          "action": "attack",
+          "unlessAlso": "$f"
+        }
+      ]
+    },
+    "consumes": [
+      "can't",
+      "unless",
+      "also"
+    ],
+    "examples": [
+      {
+        "text": "~ can't attack unless a white or blue creature also attacks."
+      },
+      {
+        "text": "~ can't attack unless a red creature also attacks."
+      }
+    ],
+    "counterExamples": [
+      "~ can't block unless a white or blue creature also blocks.",
+      "~ can't attack unless a white or blue creature also blocks.",
+      "~ can't attack unless a creature you control also attacks.",
+      "~ can't attack unless a white or blue creature attacks."
+    ]
+  },
+  {
+    "id": "eff.edhh10.become.subtype.plural",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 305.7",
+      "CR 205.1a",
+      "CR 611.2a",
+      "CR 611.2c",
+      "CR 613.1d",
+      "CR 601.2c"
+    ],
+    "pattern": "{o:Objs} become {st:PluralSubtype} {d:Dur}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "subtypes": {
+                "set": "$st"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "examples": [
+      {
+        "text": "{X}{U}, {T}: X target lands become Islands until end of turn."
+      },
+      {
+        "text": "{2}{B}: Two target lands become Swamps until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Two target lands become Swamps.",
+      "{T}: Two target lands become Swamps in addition to their other types until end of turn.",
+      "{T}: Two target lands become Swamp creatures until end of turn.",
+      "{T}: Two target lands become a Swamp until end of turn."
+    ]
+  }
+]

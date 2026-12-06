@@ -1,0 +1,85 @@
+// Lathliss, Dragon Queen — Reign of Dragons Upgraded
+// Format: Commander
+// Cover: Lathliss, Dragon Queen
+// Notes: This upgraded build floods the battlefield with massive flying Dragon tokens whenever a nontoken Dragon enters, converting token swarms into immediate lethality through haste enablers and explosive ETB damage engines like Dragon Tempest, Scourge of Valkas, and Terror of the Peaks.
+
+Commander
+1 Lathliss, Dragon Queen
+
+Main
+1 Abrade
+1 Anger
+1 Arcane Signet
+1 Arena of Glory
+1 Atsushi, the Blazing Sky
+1 Balefire Dragon
+1 Big Score
+1 Bitter Reunion
+1 Blasphemous Act
+1 Bonders' Enclave
+1 Carnelian Orb of Dragonkind
+1 Cavern of Souls
+1 Chain Reaction
+1 Chandra's Ignition
+1 Chaos Dragon
+1 Chaos Warp
+1 Demand Answers
+1 Dragon Tempest
+1 Dragon's Hoard
+1 Dragonlord's Servant
+1 Dragonspeaker Shaman
+1 Drakuseth, Maw of Flames
+1 Faithless Looting
+1 Fellwar Stone
+1 Ganax, Astral Hunter
+1 Goldspan Dragon
+1 Haven of the Spirit Dragon
+1 Hellkite Charger
+1 Hellkite Tyrant
+1 Herald's Horn
+1 Knollspine Dragon
+1 Leyline Tyrant
+1 Lightning Bolt
+1 Lightning Greaves
+1 Liquimetal Torque
+1 Mana Geyser
+1 Mind Stone
+24 Mountain
+1 Nykthos, Shrine to Nyx
+1 Orb of Dragonkind
+1 Pinnacle Monk // Mystic Peak
+1 Plaza of Heroes
+1 Professional Face-Breaker
+1 Purphoros, Bronze-Blooded
+1 Rapacious Dragon
+1 Rising of the Day
+1 Roaming Throne
+1 Ruby Medallion
+1 Scourge of the Throne
+1 Scourge of Valkas
+1 Shatterskull Smashing // Shatterskull, the Hammer Pass
+1 Shivan Devastator
+1 Skyline Despot
+1 Sokenzan, Crucible of Defiance
+1 Sol Ring
+1 Spinerock Knoll
+1 Sundering Eruption // Volcanic Fissure
+1 Swiftfoot Boots
+1 Taurean Mauler
+1 Terror of Mount Velus
+1 Terror of the Peaks
+1 Three Tree City
+1 Thrill of Possibility
+1 Thunderbreak Regent
+1 Tibalt's Trickery
+1 Tyrant's Familiar
+1 Unexpected Windfall
+1 Untimely Malfunction
+1 Utvara Hellkite
+1 Valakut Exploration
+1 Valakut, the Molten Pinnacle
+1 Vandalblast
+1 War Room
+1 Warstorm Surge
+1 Wild Magic Surge
+1 Wrathful Red Dragon

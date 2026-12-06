@@ -1,0 +1,369 @@
+[
+  {
+    "id": "sta.edhe118.once.playHistoricLandOrCastHistoricPermanent.gy.entersAbilities",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 305.1",
+      "CR 601.3",
+      "CR 700.6",
+      "CR 614.1c",
+      "CR 404.1"
+    ],
+    "pattern": "once during each of your turns , you may play a historic land or cast a historic permanent spell from your graveyard . if you do , it gains {a:Abilities}",
+    "build": {
+      "kind": "static",
+      "condition": {
+        "cond": "turnOf",
+        "whose": "you"
+      },
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "play",
+          "of": {
+            "types": [
+              "Artifact",
+              "Battle",
+              "Creature",
+              "Enchantment",
+              "Land",
+              "Planeswalker"
+            ],
+            "anyOf": [
+              {
+                "types": [
+                  "Artifact"
+                ]
+              },
+              {
+                "supertypes": [
+                  "Legendary"
+                ]
+              },
+              {
+                "subtypes": [
+                  "Saga"
+                ]
+              }
+            ]
+          },
+          "from": "graveyard",
+          "oncePerTurn": true,
+          "entersAbilities": "$a"
+        }
+      ]
+    },
+    "consumes": [
+      "once",
+      "during",
+      "each",
+      "may",
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "Once during each of your turns, you may play a historic land or cast a historic permanent spell from your graveyard. If you do, it gains \"When this permanent is put into a graveyard from the battlefield, you draw a card.\""
+      },
+      {
+        "text": "{6}, {T}: You gain 7 life.\nOnce during each of your turns, you may play a historic land or cast a historic permanent spell from your graveyard. If you do, it gains \"When this permanent is put into a graveyard from the battlefield, you gain 2 life.\""
+      }
+    ],
+    "counterExamples": [
+      "Once during each of your turns, you may play a land or cast a historic permanent spell from your graveyard. If you do, it gains \"When this permanent is put into a graveyard from the battlefield, you draw a card.\"",
+      "Once during each of your turns, you may play a historic land or cast a historic permanent spell from your hand. If you do, it gains \"When this permanent is put into a graveyard from the battlefield, you draw a card.\""
+    ]
+  },
+  {
+    "id": "sta.edhe118.asLongAsCreatureCardInGraveyardHas.selfHas.sameFor",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 613.1f",
+      "CR 611.3a",
+      "CR 702.9",
+      "CR 702.16"
+    ],
+    "pattern": "as long as a creature card with {k:Abilities} is in a graveyard , ~ has {k2:Abilities} . the same is true for {a:Abilities}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "self"
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "keywordsOf": {
+                "ref": "each",
+                "filter": {
+                  "types": [
+                    "Creature"
+                  ],
+                  "zone": "graveyard"
+                }
+              },
+              "keywordsFirst": "$k",
+              "keywordsAmong": "$a"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "as long as",
+      "same",
+      "has"
+    ],
+    "examples": [
+      {
+        "text": "As long as a creature card with flying is in a graveyard, ~ has flying. The same is true for reach, trample, and vigilance."
+      },
+      {
+        "text": "As long as a creature card with haste is in a graveyard, ~ has haste. The same is true for first strike and menace."
+      }
+    ],
+    "counterExamples": [
+      "As long as a creature card with flying is in a graveyard, ~ has reach. The same is true for trample and vigilance.",
+      "As long as a creature card with flying is in your graveyard, ~ has flying. The same is true for reach and trample.",
+      "As long as an artifact card with flying is in a graveyard, ~ has flying. The same is true for reach and trample.",
+      "As long as a creature card with flying is in a graveyard, another creature has flying. The same is true for reach and trample."
+    ]
+  },
+  {
+    "id": "rep.edhe118.anyPlayer.draw.drawRevealCreatureDiscardUnlessPayLife",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 614.6",
+      "CR 121.1",
+      "CR 701.20a",
+      "CR 701.9a",
+      "CR 118.12"
+    ],
+    "pattern": "if a player would draw a card , instead they draw a card and reveal it . if it's a creature card , that player discards it unless they pay {n:Qty} life",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "draw",
+            "player": "any"
+          },
+          "body": {
+            "b": "instead",
+            "do": [
+              {
+                "op": "draw",
+                "who": {
+                  "ref": "event",
+                  "role": "player"
+                },
+                "count": 1,
+                "revealDrawn": true,
+                "as": "them"
+              },
+              {
+                "op": "if",
+                "cond": {
+                  "cond": "matches",
+                  "object": {
+                    "ref": "bound",
+                    "name": "them"
+                  },
+                  "filter": {
+                    "types": [
+                      "Creature"
+                    ],
+                    "isCard": true
+                  }
+                },
+                "then": [
+                  {
+                    "op": "pay",
+                    "who": {
+                      "ref": "event",
+                      "role": "player"
+                    },
+                    "cost": {
+                      "other": [
+                        {
+                          "kind": "payLife",
+                          "amount": "$n"
+                        }
+                      ]
+                    },
+                    "else": [
+                      {
+                        "op": "discard",
+                        "who": {
+                          "ref": "event",
+                          "role": "player"
+                        },
+                        "count": 1,
+                        "filter": {
+                          "is": {
+                            "ref": "bound",
+                            "name": "them"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "would",
+      "instead",
+      "they",
+      "unless",
+      "and"
+    ],
+    "examples": [
+      {
+        "text": "If a player would draw a card, instead they draw a card and reveal it. If it's a creature card, that player discards it unless they pay 2 life."
+      },
+      {
+        "text": "{2}: Scry 1.\nIf a player would draw a card, instead they draw a card and reveal it. If it's a creature card, that player discards it unless they pay 4 life."
+      }
+    ],
+    "counterExamples": [
+      "If you would draw a card, instead you draw a card and reveal it. If it's a creature card, you discard it unless you pay 3 life.",
+      "If a player would draw a card, instead they draw a card and reveal it. If it's a land card, that player discards it unless they pay 3 life.",
+      "If a player would draw a card, instead they draw a card. If it's a creature card, that player discards it unless they pay 3 life."
+    ]
+  },
+  {
+    "id": "sta.edhe118.groupCantAttackBlock.noActivateWithTapCost",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 602.5",
+      "CR 107.5",
+      "CR 508.1c",
+      "CR 509.1b",
+      "CR 101.2"
+    ],
+    "pattern": "{f:Filter} can't attack or block , and their activated abilities with {t} in their costs can't be activated",
+    "build": [
+      {
+        "s": "restrict",
+        "subject": {
+          "ref": "each",
+          "filter": "$f"
+        },
+        "mode": "cant",
+        "action": "attack"
+      },
+      {
+        "s": "restrict",
+        "subject": {
+          "ref": "each",
+          "filter": "$f"
+        },
+        "mode": "cant",
+        "action": "block"
+      },
+      {
+        "s": "restrict",
+        "subject": {
+          "ref": "each",
+          "filter": "$f"
+        },
+        "mode": "cant",
+        "action": "activate",
+        "tapCost": true
+      }
+    ],
+    "consumes": [
+      "can't",
+      "and"
+    ],
+    "examples": [
+      {
+        "text": "Creatures with haste can't attack or block, and their activated abilities with {T} in their costs can't be activated."
+      },
+      {
+        "text": "Artifact creatures can't attack or block, and their activated abilities with {T} in their costs can't be activated."
+      }
+    ],
+    "counterExamples": [
+      "Creatures with haste can't attack or block, and their activated abilities with {T} in their costs can be activated.",
+      "Creatures with haste can't attack or block, and their triggered abilities with {T} in their costs can't be activated.",
+      "Creatures with haste can't attack, and their activated abilities with {T} in their costs can't be activated."
+    ]
+  },
+  {
+    "id": "sta.edhe118.look.top.andFaceDownNotYours",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 401.5",
+      "CR 708.5",
+      "CR 702.37"
+    ],
+    "pattern": "you may look at the top card of your library and at face-down creatures you don't control any time",
+    "build": [
+      {
+        "s": "permit",
+        "who": {
+          "ref": "you"
+        },
+        "action": "lookAt"
+      },
+      {
+        "s": "permit",
+        "who": {
+          "ref": "you"
+        },
+        "action": "lookAt",
+        "of": {
+          "types": [
+            "Creature"
+          ],
+          "faceDown": true,
+          "not": {
+            "controller": "you"
+          }
+        }
+      }
+    ],
+    "consumes": [
+      "may",
+      "any",
+      "time",
+      "and"
+    ],
+    "examples": [
+      {
+        "text": "you may look at the top card of your library and at face-down creatures you don't control any time."
+      },
+      {
+        "text": "{3}: You gain 4 life.\nyou may look at the top card of your library and at face-down creatures you don't control any time."
+      }
+    ],
+    "counterExamples": [
+      "You may look at the top card of your library and at face-down creatures you control any time.",
+      "You may look at the top card of your library and at face-up creatures you don't control any time.",
+      "You may look at the top card of each library and at face-down creatures you don't control any time."
+    ]
+  }
+]

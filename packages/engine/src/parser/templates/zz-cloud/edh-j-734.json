@@ -1,0 +1,177 @@
+[
+  {
+    "id": "eff.edhj734.choose.landOfEachBasicType",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 205.3i",
+      "CR 608.2d",
+      "CR 305.6"
+    ],
+    "pattern": "choose a land of each basic land type",
+    "build": {
+      "op": "chooseObjects",
+      "who": {
+        "ref": "you"
+      },
+      "from": {
+        "ref": "each",
+        "filter": {
+          "types": [
+            "Land"
+          ]
+        }
+      },
+      "min": 1,
+      "max": 1,
+      "eachBasicLandType": true,
+      "as": "chosen"
+    },
+    "needs": [
+      "op:chooseObjects.eachBasicLandType"
+    ],
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, choose a land of each basic land type, then destroy those lands."
+      },
+      {
+        "text": "Choose a land of each basic land type, then destroy those lands."
+      }
+    ],
+    "counterExamples": [
+      "Choose a land of each color, then destroy those lands.",
+      "Choose a creature of each basic land type, then destroy those creatures.",
+      "Choose a land of each basic land type you control, then destroy those lands."
+    ]
+  },
+  {
+    "id": "eff.edhj734.eachPlayer.chooses.keep.sacrificesRest",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.21a",
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 107.1"
+    ],
+    "pattern": "each player chooses {n:Qty} {f:Filter} they control and sacrifices the rest",
+    "build": {
+      "op": "sacrificeChoice",
+      "who": {
+        "ref": "each",
+        "who": "player"
+      },
+      "filter": "$f",
+      "count": "$n",
+      "mode": "allBut"
+    },
+    "needs": [
+      "op:sacrificeChoice.allBut"
+    ],
+    "consumes": [
+      "each",
+      "they",
+      "rest"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, each player chooses four lands they control and sacrifices the rest."
+      },
+      {
+        "text": "Each player chooses three creatures they control and sacrifices the rest."
+      }
+    ],
+    "counterExamples": [
+      "Each opponent chooses four lands they control and sacrifices the rest.",
+      "Each player chooses four lands you control and sacrifices the rest.",
+      "Each player chooses four lands they control and exiles the rest."
+    ]
+  },
+  {
+    "id": "sta.edhj734.players.cantPlayLands.asLongAs",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 604.1",
+      "CR 305.2",
+      "CR 101.2"
+    ],
+    "pattern": "players can't play lands as long as {c:Cond}",
+    "build": {
+      "s": "restrict",
+      "subject": {
+        "ref": "each",
+        "who": "player"
+      },
+      "mode": "cant",
+      "action": "playLand",
+      "when": "$c"
+    },
+    "consumes": [
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "Players can't play lands as long as twelve or more lands are on the battlefield."
+      },
+      {
+        "text": "Players can't play lands as long as you control a creature."
+      }
+    ],
+    "counterExamples": [
+      "Players can play lands as long as twelve or more lands are on the battlefield.",
+      "Players can't play lands as long as twelve or more lands are on the battlefield and you control a creature.",
+      "Players can't play lands from your graveyard as long as twelve or more lands are on the battlefield."
+    ]
+  },
+  {
+    "id": "eff.edhj734.player.mayRepeatProcess.asManyTimes",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2c",
+      "CR 608.2d"
+    ],
+    "pattern": "{p:Player} may repeat this process as many times as they choose",
+    "build": {
+      "op": "repeat",
+      "times": 1,
+      "do": [],
+      "process": true,
+      "optional": true,
+      "by": "$p"
+    },
+    "needs": [
+      "op:repeat.by",
+      "op:repeat.optional"
+    ],
+    "consumes": [
+      "may",
+      "as many times as they choose"
+    ],
+    "examples": [
+      {
+        "text": "Target opponent draws three cards, then you draw up to five cards. That opponent may repeat this process as many times as they choose."
+      },
+      {
+        "text": "Target player gains 2 life. That player may repeat this process as many times as they choose."
+      }
+    ],
+    "counterExamples": [
+      "Target opponent draws two cards. You may repeat this process as many times as you choose.",
+      "Target opponent draws two cards. That opponent may repeat this process any number of times.",
+      "Target opponent draws two cards. That opponent repeats this process as many times as they choose."
+    ]
+  }
+]

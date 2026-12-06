@@ -1,0 +1,83 @@
+[
+  {
+    "id": "kw.edhj18.flashback.cost.xNotZero",
+    "kind": "ability",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 702.34a",
+      "CR 107.3a",
+      "CR 107.3b",
+      "CR 601.2b"
+    ],
+    "pattern": "flashback -- {c:Cost} . if you cast ~ this way , x can't be 0",
+    "build": {
+      "kind": "keyword",
+      "keyword": "flashback",
+      "cost": "$c",
+      "xMin": 1
+    },
+    "examples": [
+      {
+        "text": "Flashback--{2}{G}, Remove X loyalty counters from among planeswalkers you control. If you cast this spell this way, X can't be 0."
+      },
+      {
+        "text": "Flashback--{1}{U}, Pay X life. If you cast this spell this way, X can't be 0."
+      }
+    ],
+    "counterExamples": [
+      "Flashback--{2}{G}, Remove X loyalty counters from among planeswalkers you control.",
+      "Flashback--{2}{G}, Remove X loyalty counters from among planeswalkers you control. If you cast this spell this way, X can't be 1.",
+      "Flashback--{2}{G}, Remove X loyalty counters from among planeswalkers you control. If you cast this spell, X can't be 0."
+    ],
+    "consumes": [
+      "if",
+      "can't",
+      "this way"
+    ]
+  },
+  {
+    "id": "sta.edhj18.untap.counter.removeInstead",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 502.3",
+      "CR 614.1a",
+      "CR 122.1",
+      "CR 614.6"
+    ],
+    "pattern": "if a permanent with a {k:CounterKind} counter on it would untap during its controller 's untap step , remove all {k2:CounterKind} counters from it instead",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "untapCounterInstead",
+          "counter": "$k"
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "would",
+      "all",
+      "instead"
+    ],
+    "examples": [
+      {
+        "text": "If a permanent with a fog counter on it would untap during its controller's untap step, remove all fog counters from it instead."
+      },
+      {
+        "text": "If a permanent with a dust counter on it would untap during its controller's untap step, remove all dust counters from it instead."
+      }
+    ],
+    "counterExamples": [
+      "If a permanent with a fog counter on it would untap during its controller's untap step, remove a fog counter from it instead.",
+      "If a permanent with a fog counter on it would untap during its controller's untap step, remove all dust counters from it instead.",
+      "If a permanent with a fog counter on it would untap during your untap step, remove all fog counters from it instead.",
+      "If a creature with a fog counter on it would untap during its controller's untap step, remove all fog counters from it instead.",
+      "If a permanent with a fog counter on it would untap, remove all fog counters from it instead."
+    ]
+  }
+]

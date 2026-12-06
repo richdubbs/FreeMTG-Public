@@ -1,0 +1,243 @@
+[
+  {
+    "id": "sta.edhj305.linked.once.playLandOrSpell.free",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 607.2a",
+      "CR 305.1",
+      "CR 601.3",
+      "CR 118.9",
+      "CR 611.3a"
+    ],
+    "pattern": "once during each of your turns , you may play a land or cast a spell from among the cards exiled with ~ without paying its mana cost",
+    "build": {
+      "kind": "static",
+      "condition": {
+        "cond": "turnOf",
+        "whose": "you"
+      },
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "play",
+          "of": {
+            "is": {
+              "ref": "linked",
+              "link": "exiled"
+            }
+          },
+          "oncePerTurn": true,
+          "costChange": {
+            "kind": "set",
+            "cost": {}
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "once",
+      "during",
+      "each",
+      "may",
+      "without"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, exile the top card of your library face down.\nOnce during each of your turns, you may play a land or cast a spell from among the cards exiled with ~ without paying its mana cost."
+      },
+      {
+        "text": "At the beginning of your end step, exile the top card of your library.\nOnce during each of your turns, you may play a land or cast a spell from among the cards exiled with ~ without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "Once during each of your turns, you may play a land or cast a spell from among the cards exiled with ~.",
+      "Once during each of your turns, you may play a land or cast a spell from among cards in your graveyard without paying its mana cost.",
+      "Once during each of your turns, you may cast a spell from among the cards exiled with ~ without paying its mana cost, and you may spend mana as though it were mana of any color."
+    ]
+  },
+  {
+    "id": "eff.edhj305.choose.nonbasicLandType",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2d",
+      "CR 205.3i"
+    ],
+    "pattern": "choose a nonbasic land type",
+    "build": {
+      "op": "chooseValue",
+      "who": {
+        "ref": "you"
+      },
+      "what": "landType",
+      "options": [
+        "Cave",
+        "Desert",
+        "Gate",
+        "Lair",
+        "Locus",
+        "Mine",
+        "Planet",
+        "Power-Plant",
+        "Sphere",
+        "Tower",
+        "Town",
+        "Urza's"
+      ],
+      "as": "landType",
+      "link": "landType"
+    },
+    "consumes": [
+      "nonbasic"
+    ],
+    "examples": [
+      {
+        "text": "{2}: Choose a nonbasic land type. Each land you control of the chosen type gains haste until end of turn."
+      },
+      {
+        "text": "At the beginning of your end step, choose a nonbasic land type. Each land you control of that type gains hexproof until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "{2}: Choose a nonbasic land type at random. Each land you control of the chosen type gains haste until end of turn.",
+      "{2}: Choose a basic land type. Each land you control of the chosen type gains haste until end of turn.",
+      "{2}: Target opponent chooses a nonbasic land type. Each land you control of the chosen type gains haste until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhj305.each.becomeCopy.andGains.eot",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 707.2",
+      "CR 707.4",
+      "CR 611.2a",
+      "CR 611.2c",
+      "CR 613.1a",
+      "CR 613.1f"
+    ],
+    "pattern": "each {g:Filter} becomes a copy of {p:Obj} until end of turn and gains {a:Abilities} until end of turn",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "each",
+            "filter": "$g"
+          },
+          "mods": [
+            {
+              "layer": "1a",
+              "copyOf": "$p"
+            },
+            {
+              "layer": 6,
+              "add": "$a"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "each",
+      "until"
+    ],
+    "examples": [
+      {
+        "text": "{2}: Each Vehicle token you control becomes a copy of target Vehicle you control until end of turn and gains haste until end of turn."
+      },
+      {
+        "text": "{3}: Each Food token you control becomes a copy of target artifact you control until end of turn and gains trample until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "{2}: Each Vehicle token you control becomes a copy of target Vehicle you control until end of turn and gains haste.",
+      "{2}: Each Vehicle token you control becomes a copy of target Vehicle you control until your next turn and gains haste until end of turn.",
+      "{2}: Each Vehicle token you control becomes a copy of target Vehicle you control until end of turn and loses haste until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhj305.dig.exile.upToOne.nonland.restBottomRandom",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.20e",
+      "CR 608.2d",
+      "CR 406.1",
+      "CR 400.7"
+    ],
+    "pattern": "exile up to one nonland card from among {g:Seen} and put {r:Rest} on the bottom of your library in a random order",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "notTypes": [
+              "Land"
+            ],
+            "is": "$g",
+            "zone": "library"
+          }
+        },
+        "min": 0,
+        "max": 1,
+        "as": "chosen"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "chosen"
+        },
+        "to": {
+          "zone": "exile"
+        }
+      },
+      {
+        "op": "move",
+        "what": "$r",
+        "to": {
+          "zone": "library",
+          "position": "bottom",
+          "order": "random"
+        }
+      }
+    ],
+    "consumes": [
+      "up to",
+      "random"
+    ],
+    "examples": [
+      {
+        "text": "Look at the top eight cards of your library. Exile up to one nonland card from among them and put the rest on the bottom of your library in a random order."
+      },
+      {
+        "text": "Look at the top five cards of your library. Exile up to one nonland card from among them and put the rest on the bottom of your library in a random order. You may cast the exiled card without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "Look at the top eight cards of your library. Exile up to one land card from among them and put the rest on the bottom of your library in a random order.",
+      "Look at the top eight cards of your library. Exile up to two nonland cards from among them and put the rest on the bottom of your library in a random order.",
+      "Look at the top eight cards of your library. Exile up to one nonland card from among them and put the rest on the bottom of your library in any order."
+    ]
+  }
+]

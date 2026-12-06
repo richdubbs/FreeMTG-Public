@@ -1,0 +1,2 @@
+# edh-j-605 (Commander replacement worker): a copy of a spell for each other opponent (Zevlor, Elturel Exile). After editing: npm run cards -- fixtures
+Zevlor, Elturel Exile

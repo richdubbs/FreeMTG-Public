@@ -1,0 +1,107 @@
+[
+  {
+    "id": "rst.edhk1101.cast.self.yourDeclareAttackers",
+    "kind": "static",
+    "since": 1101,
+    "status": "stable",
+    "cr": [
+      "CR 601.3",
+      "CR 101.2",
+      "CR 508.1",
+      "CR 102.1"
+    ],
+    "pattern": "cast ~ only during your declare attackers step",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack"
+      ],
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "self"
+          },
+          "mode": "onlyIf",
+          "action": "cast",
+          "when": {
+            "cond": "turnOf",
+            "whose": "you",
+            "step": [
+              "declareAttackers"
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "only",
+      "during"
+    ],
+    "examples": [
+      {
+        "text": "Cast Example Subject only during your declare attackers step.\nYou gain 3 life and draw a card."
+      },
+      {
+        "text": "Cast Example Subject only during your declare attackers step.\nYou gain 2 life, then target player loses 1 life."
+      }
+    ],
+    "counterExamples": [
+      "Cast Example Subject only during the declare attackers step.\nYou gain 3 life and draw a card.",
+      "Cast Example Subject only during your declare blockers step.\nYou gain 3 life and draw a card.",
+      "Cast Example Subject only during your turn before attackers are declared.\nYou gain 3 life and draw a card."
+    ]
+  },
+  {
+    "id": "eff.edhk1101.pileBlocks",
+    "kind": "effect",
+    "since": 1101,
+    "status": "stable",
+    "cr": [
+      "CR 509.1",
+      "CR 509.1a",
+      "CR 509.1c",
+      "CR 506.2"
+    ],
+    "pattern": "this turn , instead of declaring blockers , each defending player chooses any number of creatures they control and divides them into a number of piles equal to the number of attacking creatures for whom that player is the defending player . creatures those players control that can block additional creatures may likewise be put into additional piles . assign each pile to a different one of those attacking creatures at random . each creature in a pile that can block the creature that pile is assigned to does so",
+    "build": {
+      "op": "pileBlocks"
+    },
+    "subject": "none",
+    "needs": [
+      "op:pileBlocks"
+    ],
+    "consumes": [
+      "instead",
+      "they",
+      "those",
+      "each",
+      "block",
+      "pile",
+      "random",
+      "additional",
+      "different",
+      "likewise",
+      "any number",
+      "may",
+      "can",
+      "equal to",
+      "if",
+      "unless",
+      "instead of"
+    ],
+    "examples": [
+      {
+        "text": "You gain 2 life. This turn, instead of declaring blockers, each defending player chooses any number of creatures they control and divides them into a number of piles equal to the number of attacking creatures for whom that player is the defending player. Creatures those players control that can block additional creatures may likewise be put into additional piles. Assign each pile to a different one of those attacking creatures at random. Each creature in a pile that can block the creature that pile is assigned to does so."
+      },
+      {
+        "text": "Draw a card. This turn, instead of declaring blockers, each defending player chooses any number of creatures they control and divides them into a number of piles equal to the number of attacking creatures for whom that player is the defending player. Creatures those players control that can block additional creatures may likewise be put into additional piles. Assign each pile to a different one of those attacking creatures at random. Each creature in a pile that can block the creature that pile is assigned to does so."
+      }
+    ],
+    "counterExamples": [
+      "You gain 2 life. Until your next turn, instead of declaring blockers, each defending player chooses any number of creatures they control and divides them into a number of piles equal to the number of attacking creatures for whom that player is the defending player. Creatures those players control that can block additional creatures may likewise be put into additional piles. Assign each pile to a different one of those attacking creatures at random. Each creature in a pile that can block the creature that pile is assigned to does so.",
+      "You gain 2 life. This turn, instead of declaring blockers, each defending player chooses any number of creatures they control and divides them into a number of piles equal to the number of attacking creatures for whom that player is the defending player. Creatures those players control that can block additional creatures may likewise be put into additional piles. Assign each pile to a different one of those attacking creatures in any order. Each creature in a pile that can block the creature that pile is assigned to does so.",
+      "You gain 2 life. This turn, instead of declaring blockers, each defending player chooses two creatures they control and divides them into a number of piles equal to the number of attacking creatures for whom that player is the defending player. Creatures those players control that can block additional creatures may likewise be put into additional piles. Assign each pile to a different one of those attacking creatures at random. Each creature in a pile that can block the creature that pile is assigned to does so."
+    ]
+  }
+]

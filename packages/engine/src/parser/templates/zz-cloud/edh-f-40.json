@@ -1,0 +1,366 @@
+[
+  {
+    "id": "eff.edhf40.return.rest.ownersHand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 115.1"
+    ],
+    "pattern": "return {r:Rest} to its owner 's hand",
+    "build": {
+      "op": "move",
+      "what": "$r",
+      "to": {
+        "zone": "hand"
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "other"
+    ],
+    "examples": [
+      {
+        "text": "Choose two target lands controlled by the same player. Their controller chooses and sacrifices one of them. Return the other to its owner's hand."
+      },
+      {
+        "text": "Choose two target artifacts controlled by the same player. Their controller chooses and sacrifices one of them. Return the other to its owner's hand."
+      }
+    ],
+    "counterExamples": [
+      "Choose two target creatures controlled by the same player. Their controller chooses and sacrifices one of them. Return the other to the battlefield.",
+      "Destroy target creature. Return the other to its owner's hand.",
+      "Choose two target creatures controlled by the same player. Their controller chooses and sacrifices one of them."
+    ]
+  },
+  {
+    "id": "eff.edhf40.theirController.choosesAndSacrificesOneOf",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 701.21a"
+    ],
+    "pattern": "their controller chooses and sacrifices one of {o:Objs}",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "controllerOf",
+          "object": "$o"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": "$o"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "chosen"
+      },
+      {
+        "op": "sacrifice",
+        "what": {
+          "ref": "bound",
+          "name": "chosen"
+        },
+        "byControllers": true
+      }
+    ],
+    "subject": "none",
+    "consumes": [],
+    "examples": [
+      {
+        "text": "Choose two target lands controlled by the same player. Their controller chooses and sacrifices one of them. Return the other to its owner's hand."
+      },
+      {
+        "text": "Choose two target artifacts controlled by the same player. Their controller chooses and sacrifices one of them. Return the other to its owner's hand."
+      }
+    ],
+    "counterExamples": [
+      "Choose two target creatures controlled by the same player. Their controller chooses one of them. Return the other to its owner's hand.",
+      "Choose two target creatures controlled by the same player. Their controller chooses and sacrifices two of them. Return the other to its owner's hand.",
+      "Choose two target creatures controlled by the same player. Their controller chooses and exiles one of them. Return the other to its owner's hand."
+    ]
+  },
+  {
+    "id": "eff.edhf40.opponentChoosesOne.thatToHand.otherToBattlefield.hasteExile",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 115.1",
+      "CR 603.7",
+      "CR 400.7"
+    ],
+    "pattern": "an opponent chooses one of {o:Objs} . return that card to your hand . return the other to the battlefield under your control . it gains haste . exile it at the beginning of the next end step",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "anOpponent"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": "$o",
+            "zone": "graveyard"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "chosen"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "chosen"
+        },
+        "to": {
+          "zone": "hand"
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": "$o",
+            "not": {
+              "is": {
+                "ref": "bound",
+                "name": "chosen"
+              }
+            },
+            "zone": "graveyard"
+          }
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          }
+        },
+        "as": "woken"
+      },
+      {
+        "op": "effect",
+        "duration": {
+          "d": "permanent"
+        },
+        "effects": [
+          {
+            "s": "continuous",
+            "affects": {
+              "ref": "bound",
+              "name": "woken"
+            },
+            "mods": [
+              {
+                "layer": 6,
+                "add": [
+                  {
+                    "kind": "keyword",
+                    "keyword": "haste",
+                    "text": "haste"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "delay",
+        "when": {
+          "at": "step",
+          "step": "end",
+          "next": true
+        },
+        "do": [
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "woken"
+            },
+            "to": {
+              "zone": "exile"
+            }
+          }
+        ],
+        "capture": [
+          "woken"
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "other",
+      "next"
+    ],
+    "examples": [
+      {
+        "text": "Choose up to two target Goblin cards in your graveyard. An opponent chooses one of them. Return that card to your hand. Return the other to the battlefield under your control. It gains haste. Exile it at the beginning of the next end step."
+      },
+      {
+        "text": "Choose up to two target artifact cards in your graveyard. An opponent chooses one of them. Return that card to your hand. Return the other to the battlefield under your control. It gains haste. Exile it at the beginning of the next end step."
+      }
+    ],
+    "counterExamples": [
+      "Choose up to two target creature cards in your graveyard. An opponent chooses one of them. Return that card to your hand. Return the other to the battlefield under your control. It gains haste.",
+      "Choose up to two target creature cards in your graveyard. You choose one of them. Return that card to your hand. Return the other to the battlefield under your control. It gains haste. Exile it at the beginning of the next end step.",
+      "Choose up to two target creature cards in your graveyard. An opponent chooses one of them. Return that card to your hand. Return the other to the battlefield under your control. It gains flying. Exile it at the beginning of the next end step."
+    ]
+  },
+  {
+    "id": "eff.edhf40.putOnTop.theirLibrary.anyOrder.thatPlayerDrawsNextUpkeep",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 115.1",
+      "CR 401.4",
+      "CR 404.1",
+      "CR 603.7"
+    ],
+    "pattern": "put {o:Objs} on top of their library in any order . that player draws a card at the beginning of the next turn 's upkeep",
+    "build": [
+      {
+        "op": "move",
+        "what": "$o",
+        "to": {
+          "zone": "library",
+          "position": "top",
+          "order": "chosen"
+        }
+      },
+      {
+        "op": "delay",
+        "when": {
+          "at": "step",
+          "step": "upkeep",
+          "next": true,
+          "turn": "next"
+        },
+        "do": [
+          {
+            "op": "draw",
+            "who": {
+              "ref": "ownerOf",
+              "object": "$o"
+            },
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "next"
+    ],
+    "examples": [
+      {
+        "text": "{T}: Put up to four target basic land cards from a player's graveyard on top of their library in any order. That player draws a card at the beginning of the next turn's upkeep."
+      },
+      {
+        "text": "{2}, {T}: Put up to two target creature cards from a player's graveyard on top of their library in any order. That player draws a card at the beginning of the next turn's upkeep."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Put up to four target basic land cards from a player's graveyard on top of their library in any order.",
+      "{T}: Put up to four target basic land cards from a player's graveyard on the bottom of their library in any order. That player draws a card at the beginning of the next turn's upkeep.",
+      "{T}: Put up to four target basic land cards from a player's graveyard on top of their library in any order. That player draws two cards at the beginning of the next turn's upkeep."
+    ],
+    "priority": 1
+  },
+  {
+    "id": "eff.edhf40.ifCond.returnThose.otherwiseOpponentChoosesTwo.restToHand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 115.1"
+    ],
+    "pattern": "if {c:Cond} , return {t:Them} to your hand . otherwise , an opponent chooses two of them . leave the chosen cards in your graveyard and put the rest into your hand",
+    "build": [
+      {
+        "op": "if",
+        "cond": "$c",
+        "then": [
+          {
+            "op": "move",
+            "what": "$t",
+            "to": {
+              "zone": "hand"
+            }
+          }
+        ],
+        "else": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "anOpponent"
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "is": "$t",
+                "zone": "graveyard"
+              }
+            },
+            "min": 2,
+            "max": 2,
+            "as": "kept"
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "each",
+              "filter": {
+                "is": "$t",
+                "not": {
+                  "is": {
+                    "ref": "bound",
+                    "name": "kept"
+                  }
+                },
+                "zone": "graveyard"
+              }
+            },
+            "to": {
+              "zone": "hand"
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "if",
+      "chosen"
+    ],
+    "examples": [
+      {
+        "text": "Choose up to four target cards in your graveyard. If you control a Forest, return those cards to your hand. Otherwise, an opponent chooses two of them. Leave the chosen cards in your graveyard and put the rest into your hand."
+      },
+      {
+        "text": "Choose up to three target creature cards in your graveyard. If you control an artifact, return those cards to your hand. Otherwise, an opponent chooses two of them. Leave the chosen cards in your graveyard and put the rest into your hand."
+      }
+    ],
+    "counterExamples": [
+      "Choose up to four target cards in your graveyard. If you control a Forest, return those cards to your hand. Otherwise, an opponent chooses two of them.",
+      "Choose up to four target cards in your graveyard. If you control a Forest, return those cards to your hand. Otherwise, an opponent chooses one of them. Leave the chosen cards in your graveyard and put the rest into your hand.",
+      "Choose up to four target cards in your graveyard. If you control a Forest, return those cards to your hand. Otherwise, you choose two of them. Leave the chosen cards in your graveyard and put the rest into your hand."
+    ]
+  }
+]

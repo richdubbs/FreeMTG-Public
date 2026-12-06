@@ -1,0 +1,51 @@
+[
+  {
+    "id": "eff.edhb37.destroy.unlessColorsDiffer",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.8a",
+      "CR 105.2",
+      "CR 608.2c",
+      "CR 608.2h"
+    ],
+    "pattern": "destroy {o:Objs} unless either one is a color the other isn't",
+    "build": {
+      "op": "if",
+      "cond": {
+        "cond": "share",
+        "what": "allColors",
+        "of": "$o",
+        "count": 2
+      },
+      "then": [
+        {
+          "op": "destroy",
+          "what": "$o"
+        }
+      ]
+    },
+    "consumes": [
+      "unless",
+      "either",
+      "other"
+    ],
+    "examples": [
+      {
+        "text": "Destroy two target creatures unless either one is a color the other isn't."
+      },
+      {
+        "text": "Destroy two target nonwhite artifacts unless either one is a color the other isn't."
+      }
+    ],
+    "counterExamples": [
+      "Destroy two target creatures unless either one is a color.",
+      "Destroy two target Golem creatures.",
+      "Destroy two target creatures unless they share a color.",
+      "Destroy target creature unless either one is a color the other isn't.",
+      "Destroy all creatures unless either one is a color the other isn't."
+    ]
+  }
+]

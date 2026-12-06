@@ -1,0 +1,143 @@
+[
+  {
+    "id": "eff.edhb59.player.chooses.aNumber",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "weak": 1,
+    "cr": [
+      "CR 608.2d",
+      "CR 107.1"
+    ],
+    "pattern": "{p:Player} choose[s] a number",
+    "build": {
+      "op": "chooseValue",
+      "who": "$p",
+      "what": "number",
+      "as": "chosenNumber",
+      "link": "chosenNumber"
+    },
+    "subject": "player",
+    "examples": [
+      {
+        "text": "Target opponent chooses a number. You may have that player lose that much life. If you don't, that player draws a card."
+      },
+      {
+        "text": "When ~ enters, target player chooses a number. That player loses that much life."
+      }
+    ],
+    "counterExamples": [
+      "Target opponent chooses a card name. That player loses that much life.",
+      "Target opponent chooses a number of cards. That player loses that much life.",
+      "That player loses that much life."
+    ]
+  },
+  {
+    "id": "eff.edhb59.player.sacrifices.allBut",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.21a",
+      "CR 608.2d",
+      "CR 107.1b"
+    ],
+    "pattern": "{p:Player} sacrifice[s] all but {n:Qty} {f:Filter} of their choice",
+    "build": {
+      "op": "sacrificeChoice",
+      "who": "$p",
+      "filter": "$f",
+      "count": {
+        "q": "math",
+        "op": "max",
+        "args": [
+          0,
+          {
+            "q": "math",
+            "op": "-",
+            "args": [
+              {
+                "q": "count",
+                "of": {
+                  "ref": "each",
+                  "filter": {
+                    "anyOf": [
+                      "$f"
+                    ],
+                    "controller": "$p"
+                  }
+                }
+              },
+              "$n"
+            ]
+          }
+        ]
+      }
+    },
+    "subject": "player",
+    "consumes": [
+      "all",
+      "their"
+    ],
+    "examples": [
+      {
+        "text": "Target opponent sacrifices all but two creatures of their choice."
+      },
+      {
+        "text": "When ~ enters, target player sacrifices all but three lands of their choice."
+      }
+    ],
+    "counterExamples": [
+      "Target opponent sacrifices two creatures of their choice.",
+      "Target opponent sacrifices all creatures.",
+      "Target opponent sacrifices all but two creatures of your choice."
+    ]
+  },
+  {
+    "id": "eff.edhb59.distribute.counters.itAndAnyNumber",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2d",
+      "CR 122.1",
+      "CR 903.3"
+    ],
+    "pattern": "distribute {n:Qty} {k:CounterKind} counters among it and any number of {f:Filter}",
+    "build": {
+      "op": "putCounters",
+      "on": {
+        "ref": "union",
+        "of": [
+          {
+            "ref": "self"
+          },
+          {
+            "ref": "each",
+            "filter": "$f"
+          }
+        ]
+      },
+      "kind": "$k",
+      "count": "$n",
+      "distribute": true
+    },
+    "consumes": [
+      "any number"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, distribute three +1/+1 counters among it and any number of creatures you control."
+      },
+      {
+        "text": "When ~ enters, distribute two charge counters among it and any number of artifacts."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, distribute three +1/+1 counters among any number of creatures you control.",
+      "When ~ enters, put three +1/+1 counters on it and any number of creatures you control.",
+      "When ~ enters, distribute three +1/+1 counters among it and up to two creatures you control."
+    ]
+  }
+]

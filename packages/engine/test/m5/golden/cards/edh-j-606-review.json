@@ -1,0 +1,106 @@
+[
+ {
+  "card": "Three Dog, Galaxy News DJ",
+  "expect": "full",
+  "verified": "edh-j-606 review (EDHREC #12,013), by hand against the Oracle text and the rules cited (trg.when, ch.maypay.sacrifice, rf.whenYouDo, eff.edhj606.forEach.copyOfSacrificedAttached): the payment sacrifices one Aura attached to the source; the reflexive trigger waits for it and makes a token copy of that Aura (as it last existed, CR 707.2, 608.2h) attached to each other attacking creature you control, none for the source; six four-player scenarios in edh-j-606-scenarios.test.ts; CR cites from memory, unverified",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "effect": {
+       "steps": [
+        {
+         "as": "paid",
+         "cost": {
+          "mana": [
+           {
+            "amount": 2,
+            "kind": "generic"
+           }
+          ],
+          "other": [
+           {
+            "count": 1,
+            "filter": {
+             "attachedToObject": {
+              "ref": "self"
+             },
+             "subtypes": [
+              "Aura"
+             ]
+            },
+            "kind": "sacrifice"
+           }
+          ]
+         },
+         "op": "pay",
+         "who": {
+          "ref": "you"
+         }
+        },
+        {
+         "do": [
+          {
+           "as": "attachedTo606",
+           "do": [
+            {
+             "attachTo": {
+              "name": "attachedTo606",
+              "ref": "bound"
+             },
+             "lastOnBattlefield": true,
+             "op": "copy",
+             "result": "token",
+             "what": {
+              "ref": "costSacrificed"
+             },
+             "who": {
+              "ref": "you"
+             }
+            }
+           ],
+           "op": "forEach",
+           "over": {
+            "filter": {
+             "attacking": true,
+             "controller": "you",
+             "other": true,
+             "types": [
+              "Creature"
+             ]
+            },
+            "ref": "each"
+           }
+          }
+         ],
+         "op": "reflexive",
+         "targets": [],
+         "when": {
+          "did": "paid"
+         }
+        }
+       ],
+       "targets": []
+      },
+      "kind": "triggered",
+      "trigger": {
+       "batch": true,
+       "on": [
+        {
+         "attacker": {
+          "controller": "you"
+         },
+         "count": {
+          "op": ">=",
+          "value": 1
+         },
+         "ev": "attacks"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

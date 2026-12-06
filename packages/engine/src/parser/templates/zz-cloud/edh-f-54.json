@@ -1,0 +1,67 @@
+[
+  {
+    "id": "eff.edhf54.chosentype.mustAttack",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 205.3m",
+      "CR 608.2d",
+      "CR 611.2a",
+      "CR 508.1d"
+    ],
+    "pattern": "creatures of the creature type of your choice attack {d:Dur} if able",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "creatureType",
+        "as": "chosenCreatureType",
+        "link": "chosenCreatureType"
+      },
+      {
+        "op": "effect",
+        "duration": "$d",
+        "effects": [
+          {
+            "s": "restrict",
+            "subject": {
+              "ref": "each",
+              "filter": {
+                "types": [
+                  "Creature"
+                ],
+                "chosen": {
+                  "link": "chosenCreatureType",
+                  "quality": "creatureType"
+                }
+              }
+            },
+            "mode": "mustIfAble",
+            "action": "attack"
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "if able",
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "{2}{R}: Creatures of the creature type of your choice attack this turn if able."
+      },
+      {
+        "text": "When ~ enters, creatures of the creature type of your choice attack this turn if able."
+      }
+    ],
+    "counterExamples": [
+      "{2}{R}: Creatures of the creature type of your choice attack this turn.",
+      "{2}{R}: Creatures of the creature type of your choice block this turn if able.",
+      "{2}{R}: Creatures of the creature type of your choice can't attack this turn."
+    ]
+  }
+]

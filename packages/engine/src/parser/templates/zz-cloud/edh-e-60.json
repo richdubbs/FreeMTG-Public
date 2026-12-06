@@ -1,0 +1,708 @@
+[
+  {
+    "id": "eff.edhe60.chosentype.pumpGain",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2d",
+      "CR 611.2c",
+      "CR 613.4c",
+      "CR 613.1f",
+      "CR 205.3m"
+    ],
+    "pattern": "creatures of the creature type of your choice get {pt:PT} and gain {a:Abilities} {d:Dur}",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "creatureType",
+        "as": "chosenCreatureType",
+        "link": "chosenCreatureType"
+      },
+      {
+        "op": "effect",
+        "duration": "$d",
+        "effects": [
+          {
+            "s": "continuous",
+            "affects": {
+              "ref": "each",
+              "filter": {
+                "types": [
+                  "Creature"
+                ],
+                "chosen": {
+                  "link": "chosenCreatureType",
+                  "quality": "creatureType"
+                }
+              }
+            },
+            "mods": [
+              {
+                "layer": "7c",
+                "power": "$pt.p",
+                "toughness": "$pt.t"
+              },
+              {
+                "layer": 6,
+                "add": "$a"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "text": "Creatures of the creature type of your choice get +1/+1 and gain flying until end of turn."
+      },
+      {
+        "text": "{2}{R}: Creatures of the creature type of your choice get +2/+0 and gain haste until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "Creatures of the creature type of your choice get +1/+1 and gain flying.",
+      "Creatures you control of the creature type of your choice get +1/+1 and gain flying until end of turn.",
+      "Creatures of the creature type of your choice get +1/+1 and lose flying until end of turn."
+    ]
+  },
+  {
+    "id": "sta.edhe60.ptEach.yourTurn",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 611.3a",
+      "CR 613.4b",
+      "CR 208.2",
+      "CR 500.1"
+    ],
+    "pattern": "during your turn , ~ 's power and toughness are each equal to {q:Qty}",
+    "build": {
+      "kind": "static",
+      "condition": {
+        "cond": "turnOf",
+        "whose": "you"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "self"
+          },
+          "mods": [
+            {
+              "layer": "7b",
+              "power": "$q",
+              "toughness": "$q"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "each",
+      "during"
+    ],
+    "examples": [
+      {
+        "text": "During your turn, ~'s power and toughness are each equal to the number of Golems you control."
+      },
+      {
+        "text": "During your turn, ~'s power and toughness are each equal to 2 plus the number of Auras your opponents control."
+      }
+    ],
+    "counterExamples": [
+      "During your turn, ~'s power and toughness are each equal to the number of Golems you control until end of turn.",
+      "During turns other than yours, ~'s power and toughness are each equal to the number of Golems you control."
+    ]
+  },
+  {
+    "id": "sta.edhe60.ptEach.otherTurns",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 611.3a",
+      "CR 613.4b",
+      "CR 208.2",
+      "CR 500.1"
+    ],
+    "pattern": "during turns other than yours , ~ 's power and toughness are each {q:Qty}",
+    "build": {
+      "kind": "static",
+      "condition": {
+        "cond": "not",
+        "of": {
+          "cond": "turnOf",
+          "whose": "you"
+        }
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "self"
+          },
+          "mods": [
+            {
+              "layer": "7b",
+              "power": "$q",
+              "toughness": "$q"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "each",
+      "during",
+      "other"
+    ],
+    "examples": [
+      {
+        "text": "During turns other than yours, ~'s power and toughness are each 2."
+      },
+      {
+        "text": "During turns other than yours, ~'s power and toughness are each 3."
+      }
+    ],
+    "counterExamples": [
+      "During your turn, ~'s power and toughness are each 2.",
+      "During turns other than yours, ~'s power and toughness are each 2 until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhe60.lose.each.ifCond",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "subject": "object",
+    "consumes": [
+      "if"
+    ],
+    "cr": [
+      "CR 611.2a",
+      "CR 611.2c",
+      "CR 613.1f",
+      "CR 702.1",
+      "CR 608.2c"
+    ],
+    "pattern": "{o:Objs} lose {k:Keyword} {d:Dur} if {c:Cond}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 6,
+              "remove": [
+                "$k.keyword"
+              ]
+            }
+          ]
+        }
+      ],
+      "guard": "$c"
+    },
+    "examples": [
+      {
+        "text": "At the beginning of your end step, Goblins you control lose menace until end of turn if you control an artifact."
+      },
+      {
+        "text": "Creatures your opponents control lose reach until end of turn if it's your turn."
+      }
+    ],
+    "counterExamples": [
+      "Creatures your opponents control lose reach until end of turn unless it's your turn.",
+      "Creatures your opponents control lose reach if it's your turn.",
+      "Creatures your opponents control gain reach until end of turn if it's your turn."
+    ]
+  },
+  {
+    "id": "eff.edhe60.damage.unlessPays.thenLess",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "subject": "object",
+    "consumes": [
+      "unless",
+      "if"
+    ],
+    "cr": [
+      "CR 118.12",
+      "CR 118.12a",
+      "CR 120.3",
+      "CR 608.2c"
+    ],
+    "pattern": "~ deals {n:Qty} damage to {to:Recipient} unless {p:Player} pay[s] {c:Cost} . if they do , ~ deals {m:Qty} damage to the permanent or player",
+    "build": {
+      "op": "pay",
+      "who": "$p",
+      "cost": "$c",
+      "then": [
+        {
+          "op": "damage",
+          "source": {
+            "ref": "self"
+          },
+          "to": "$to",
+          "amount": "$m"
+        }
+      ],
+      "else": [
+        {
+          "op": "damage",
+          "source": {
+            "ref": "self"
+          },
+          "to": "$to",
+          "amount": "$n"
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "~ deals 5 damage to any target unless that permanent's controller or that player pays {3}. If they do, ~ deals 1 damage to the permanent or player."
+      },
+      {
+        "text": "~ deals 3 damage to any target unless that permanent's controller or that player pays {1}. If they do, ~ deals 2 damage to the permanent or player."
+      }
+    ],
+    "counterExamples": [
+      "~ deals 4 damage to any target unless that permanent's controller or that player pays {2}. If they don't, ~ deals 2 damage to the permanent or player.",
+      "~ deals 4 damage to any target unless that permanent's controller or that player pays {2}.",
+      "~ deals 4 damage to any target if that permanent's controller or that player pays {2}. If they do, ~ deals 2 damage to the permanent or player."
+    ]
+  },
+  {
+    "id": "eff.edhe60.pump.group.thenOtherCreatures",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "subject": "none",
+    "consumes": [
+      "other",
+      "until"
+    ],
+    "cr": [
+      "CR 611.2a",
+      "CR 611.2c",
+      "CR 613.4c",
+      "CR 205.3m",
+      "CR 608.2c"
+    ],
+    "pattern": "{f:Filter} get {pt:PT} {d:Dur} . other-group creatures you control get {qt:PT} {e:Dur}",
+    "build": [
+      {
+        "op": "effect",
+        "duration": "$d",
+        "effects": [
+          {
+            "s": "continuous",
+            "affects": {
+              "ref": "each",
+              "filter": "$f"
+            },
+            "mods": [
+              {
+                "layer": "7c",
+                "power": "$pt.p",
+                "toughness": "$pt.t"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "effect",
+        "duration": "$e",
+        "effects": [
+          {
+            "s": "continuous",
+            "affects": {
+              "ref": "each",
+              "filter": {
+                "types": [
+                  "Creature"
+                ],
+                "controller": "you",
+                "not": "$f"
+              }
+            },
+            "mods": [
+              {
+                "layer": "7c",
+                "power": "$qt.p",
+                "toughness": "$qt.t"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "text": "Goblins you control get +2/+1 until end of turn. Other creatures you control get +1/+1 until end of turn."
+      },
+      {
+        "text": "Elves you control get +1/+1 until end of turn. Other creatures you control get +0/+1 until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "Goblins you control get +2/+1 until end of turn. Other creatures you control get +1/+1.",
+      "Goblins you control get +2/+1 until end of turn. Other creatures get +1/+1 until end of turn.",
+      "Goblins you control get +2/+1 until end of turn. Creatures you control get +1/+1 until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhe60.choose4.selfGain.thatAbility",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "subject": "none",
+    "consumes": [
+      "choose"
+    ],
+    "cr": [
+      "CR 608.2d",
+      "CR 607.2d",
+      "CR 611.2c",
+      "CR 613.1f",
+      "CR 702.1"
+    ],
+    "pattern": "choose {k1:Keyword} , {k2:Keyword} , {k3:Keyword} , or {k4:Keyword} . ~ gains that ability {d:Dur}",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "option",
+        "as": "keywordChoice",
+        "link": "keywordChoice",
+        "options": [
+          "$k1.text",
+          "$k2.text",
+          "$k3.text",
+          "$k4.text"
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "keywordChoice",
+          "equals": "$k1.text"
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": "$d",
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": {
+                  "ref": "self"
+                },
+                "mods": [
+                  {
+                    "layer": 6,
+                    "add": [
+                      "$k1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "keywordChoice",
+          "equals": "$k2.text"
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": "$d",
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": {
+                  "ref": "self"
+                },
+                "mods": [
+                  {
+                    "layer": 6,
+                    "add": [
+                      "$k2"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "keywordChoice",
+          "equals": "$k3.text"
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": "$d",
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": {
+                  "ref": "self"
+                },
+                "mods": [
+                  {
+                    "layer": 6,
+                    "add": [
+                      "$k3"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "keywordChoice",
+          "equals": "$k4.text"
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": "$d",
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": {
+                  "ref": "self"
+                },
+                "mods": [
+                  {
+                    "layer": 6,
+                    "add": [
+                      "$k4"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, choose flying, first strike, trample, or haste. ~ gains that ability until your next upkeep."
+      },
+      {
+        "text": "At the beginning of combat on your turn, choose vigilance, reach, lifelink, or menace. ~ gains that ability until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your upkeep, choose flying, first strike, trample, or haste. ~ gains that ability.",
+      "At the beginning of your upkeep, choose flying, first strike, or trample. ~ gains that ability until your next upkeep.",
+      "At the beginning of your upkeep, choose flying, first strike, trample, or haste. Creatures you control gain that ability until your next upkeep."
+    ]
+  },
+  {
+    "id": "eff.edhe60.pump.target.ifControllerNoOtherCreatures",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "subject": "object",
+    "consumes": [
+      "if",
+      "other"
+    ],
+    "cr": [
+      "CR 611.2a",
+      "CR 613.4c",
+      "CR 608.2c",
+      "CR 109.4",
+      "CR 608.2b"
+    ],
+    "pattern": "{o:Obj} gets {pt:PT} {d:Dur} if that opponent controls no other creatures",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": "7c",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            }
+          ]
+        }
+      ],
+      "guard": {
+        "cond": "compare",
+        "left": {
+          "q": "count",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "controller": {
+                "ref": "controllerOf",
+                "object": "$o"
+              },
+              "not": {
+                "is": "$o"
+              }
+            }
+          }
+        },
+        "op": "==",
+        "right": 0
+      }
+    },
+    "examples": [
+      {
+        "text": "When ~ enters, target creature an opponent controls gets -3/-3 until end of turn if that opponent controls no other creatures."
+      },
+      {
+        "text": "When ~ enters, target creature an opponent controls gets -3/-1 until end of turn if that opponent controls no other creatures."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, target creature an opponent controls gets -3/-3 until end of turn if that opponent controls no creatures.",
+      "When ~ enters, target creature an opponent controls gets -3/-3 if that opponent controls no other creatures.",
+      "When ~ enters, target creature an opponent controls gets -3/-3 until end of turn unless that opponent controls no other creatures.",
+      "When ~ enters, target creature an opponent controls gets -3/-3 until end of turn if you control no other creatures."
+    ]
+  },
+  {
+    "id": "sta.edhe60.self.perCondition.five",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "subject": "none",
+    "consumes": [
+      "as long as"
+    ],
+    "cr": [
+      "CR 611.3a",
+      "CR 613.4c",
+      "CR 613.1f",
+      "CR 604.2"
+    ],
+    "pattern": "~ gets {pt1:PT} as long as {c1:Cond} , has {a2:Abilities} as long as {c2:Cond} , gets {pt3:PT} as long as {c3:Cond} , has {a4:Abilities} as long as {c4:Cond} , and has {a5:Abilities} as long as {c5:Cond}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "when": "$c1",
+          "affects": {
+            "ref": "self"
+          },
+          "mods": [
+            {
+              "layer": "7c",
+              "power": "$pt1.p",
+              "toughness": "$pt1.t"
+            }
+          ]
+        },
+        {
+          "s": "continuous",
+          "when": "$c2",
+          "affects": {
+            "ref": "self"
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "add": "$a2"
+            }
+          ]
+        },
+        {
+          "s": "continuous",
+          "when": "$c3",
+          "affects": {
+            "ref": "self"
+          },
+          "mods": [
+            {
+              "layer": "7c",
+              "power": "$pt3.p",
+              "toughness": "$pt3.t"
+            }
+          ]
+        },
+        {
+          "s": "continuous",
+          "when": "$c4",
+          "affects": {
+            "ref": "self"
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "add": "$a4"
+            }
+          ]
+        },
+        {
+          "s": "continuous",
+          "when": "$c5",
+          "affects": {
+            "ref": "self"
+          },
+          "mods": [
+            {
+              "layer": 6,
+              "add": "$a5"
+            }
+          ]
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "~ gets +0/+2 as long as you control a Forest, has flying as long as you control an Island, gets +2/+0 as long as you control a Mountain, has haste as long as you control a Swamp, and has lifelink as long as you control a Plains."
+      },
+      {
+        "text": "~ gets +1/+1 as long as you control a Plains, has reach as long as you control an Island, gets +0/+3 as long as you control a Swamp, has menace as long as you control a Mountain, and has vigilance as long as you control a Forest."
+      }
+    ],
+    "counterExamples": [
+      "~ gets +0/+2 as long as you control a Forest, has flying as long as you control an Island, gets +2/+0 as long as you control a Mountain, has haste as long as you control a Swamp, and has lifelink.",
+      "~ gets +0/+2 as long as you control a Forest, has flying as long as you control an Island, gets +2/+0 as long as you control a Mountain, has haste as long as you control a Swamp, and loses lifelink as long as you control a Plains.",
+      "~ gets +0/+2 as long as you control a Forest, has flying as long as you control an Island, gets +2/+0 as long as you control a Mountain, and has haste as long as you control a Swamp."
+    ]
+  }
+]

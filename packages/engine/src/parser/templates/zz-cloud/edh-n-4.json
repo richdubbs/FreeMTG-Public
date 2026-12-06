@@ -1,0 +1,155 @@
+[
+  {
+    "id": "sta.edhn4.abilitiesOf.additionalSacrifice",
+    "kind": "static",
+    "since": 11,
+    "status": "stable",
+    "cr": [
+      "CR 602.2b",
+      "CR 601.2f",
+      "CR 118.8",
+      "CR 604.1"
+    ],
+    "pattern": "activated abilities of {f:Filter} cost an additional {c:SacrificeQuote} to activate",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "costMod",
+          "applies": {
+            "abilities": {
+              "source": "$f"
+            },
+            "caster": "any"
+          },
+          "change": {
+            "kind": "increase",
+            "sacrifice": "$c"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "additional"
+    ],
+    "subject": "none",
+    "examples": [
+      {
+        "text": "Activated abilities of nontoken Goblins cost an additional \"Sacrifice a land\" to activate."
+      },
+      {
+        "text": "Activated abilities of artifacts cost an additional \"Sacrifice a creature\" to activate."
+      }
+    ],
+    "counterExamples": [
+      "Activated abilities of nontoken Goblins cost an additional \"Sacrifice a land\" to cast.",
+      "Activated abilities of nontoken Goblins cost an additional \"Discard a card\" to activate.",
+      "Activated abilities cost an additional \"Sacrifice a land\" to activate for each blue mana symbol in their activation costs.",
+      "Spells of nontoken Goblins cost an additional \"Sacrifice a land\" to activate."
+    ]
+  },
+  {
+    "id": "sta.edhn4.payLifeMaxTail",
+    "kind": "static",
+    "since": 11,
+    "status": "stable",
+    "cr": [
+      "CR 614.12a",
+      "CR 119.4",
+      "CR 107.1b",
+      "CR 607.2d"
+    ],
+    "pattern": "the amount you pay can't be more than {q:Qty}",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "payLifeMax",
+          "max": "$q"
+        }
+      ]
+    },
+    "consumes": [
+      "can't",
+      "more"
+    ],
+    "examples": [
+      {
+        "text": "As this creature enters, pay any amount of life. The amount you pay can't be more than the number of artifacts you control.\n{3}, {T}: Draw X cards, where X is the life paid as it entered."
+      },
+      {
+        "text": "As this creature enters, pay any amount of life. The amount you pay can't be more than the number of creatures your opponents control.\n{4}, {T}: Create an X/X black Horror creature token, where X is the life paid as it entered."
+      }
+    ],
+    "counterExamples": [
+      "As ~ enters, pay any amount of life. The amount you pay can't be less than the number of artifacts you control.",
+      "As ~ enters, you may pay any amount of life. The amount you pay can't be more than the number of artifacts you control.",
+      "When ~ enters, pay any amount of life. The amount you pay can't be more than the number of artifacts you control.",
+      "The amount you pay can't be more than the number of artifacts you control."
+    ]
+  },
+  {
+    "id": "eff.edhn4.eachPlayer.returnLandOfEachBasicType",
+    "kind": "effect",
+    "since": 11,
+    "status": "stable",
+    "cr": [
+      "CR 101.4",
+      "CR 205.3i",
+      "CR 305.6",
+      "CR 608.2d",
+      "CR 608.2e",
+      "CR 400.3"
+    ],
+    "pattern": "each player chooses a land they control of each basic land type . return those lands to their owners' hands",
+    "build": {
+      "op": "sacrificeChoice",
+      "who": {
+        "ref": "each",
+        "who": "player"
+      },
+      "filter": {
+        "types": [
+          "Land"
+        ]
+      },
+      "count": 1,
+      "mode": "keepEachType",
+      "keepTypes": [
+        "Plains",
+        "Island",
+        "Swamp",
+        "Mountain",
+        "Forest"
+      ],
+      "returnChosen": true
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "those",
+      "chooses"
+    ],
+    "examples": [
+      {
+        "text": "Draw a card. Each player chooses a land they control of each basic land type. Return those lands to their owners' hands."
+      },
+      {
+        "text": "You gain 2 life. Each player chooses a land they control of each basic land type. Return those lands to their owners' hands."
+      }
+    ],
+    "counterExamples": [
+      "Each player chooses a land they control of each basic land type. Return those lands to your hand.",
+      "Each opponent chooses a land they control of each basic land type. Return those lands to their owners' hands.",
+      "Each player chooses a creature they control of each basic land type. Return those creatures to their owners' hands.",
+      "Each player chooses a land they control of each basic land type. Sacrifice those lands."
+    ]
+  }
+]

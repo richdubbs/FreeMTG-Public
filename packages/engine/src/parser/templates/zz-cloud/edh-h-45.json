@@ -1,0 +1,164 @@
+[
+  {
+    "id": "eff.edhh45.forEachOpponent.creatureCardFromLibraryThisTurn.graveyardToBattlefield",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 404.1",
+      "CR 400.7",
+      "CR 110.2"
+    ],
+    "pattern": "for each opponent , put a creature card from that player 's graveyard that was put there from their library this turn onto the battlefield under your control",
+    "build": [
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "each",
+          "who": "opponent"
+        },
+        "as": "robbed",
+        "gather": "woven",
+        "do": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "you"
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "types": [
+                  "Creature"
+                ],
+                "zone": "graveyard",
+                "owner": {
+                  "ref": "iterating"
+                },
+                "isCard": true,
+                "putThereThisTurn": true,
+                "putThereFrom": "library"
+              }
+            },
+            "min": 1,
+            "max": 1,
+            "as": "woven"
+          }
+        ]
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "woven"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          }
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "that player",
+      "this turn"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, each opponent mills two cards. Then for each opponent, put a creature card from that player's graveyard that was put there from their library this turn onto the battlefield under your control."
+      },
+      {
+        "text": "{5}, {T}: For each opponent, put a creature card from that player's graveyard that was put there from their library this turn onto the battlefield under your control."
+      }
+    ],
+    "counterExamples": [
+      "{5}, {T}: For each opponent, put a creature card from that player's graveyard that was put there from the battlefield this turn onto the battlefield under your control.",
+      "{5}, {T}: For each opponent, put a creature card from that player's graveyard that was put there from their library this turn into your hand.",
+      "{5}, {T}: For each player, put a creature card from that player's graveyard that was put there from their library this turn onto the battlefield under your control."
+    ]
+  },
+  {
+    "id": "eff.edhh45.player.revealsNAtRandom.discardsNamedRevealed",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 608.2d",
+      "CR 701.9a",
+      "CR 201.4",
+      "CR 402.1",
+      "CR 608.2c"
+    ],
+    "pattern": "{p:Player} reveals {n:Qty} cards at random from their hand . then that player discards all cards with that name revealed this way",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": "$p",
+        "from": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": "$p"
+          }
+        },
+        "min": "$n",
+        "max": "$n",
+        "random": true,
+        "as": "shownAtRandom"
+      },
+      {
+        "op": "reveal",
+        "who": "$p",
+        "what": {
+          "ref": "bound",
+          "name": "shownAtRandom"
+        }
+      },
+      {
+        "op": "discard",
+        "who": "$p",
+        "count": "hand",
+        "filter": {
+          "is": {
+            "ref": "bound",
+            "name": "shownAtRandom"
+          },
+          "chosen": {
+            "link": "chosenCardName",
+            "quality": "cardName"
+          },
+          "isCard": true
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "random",
+      "this way",
+      "all",
+      "then",
+      "that player",
+      "that name"
+    ],
+    "examples": [
+      {
+        "text": "{3}, {T}: Choose a card name. Target opponent reveals three cards at random from their hand. Then that player discards all cards with that name revealed this way."
+      },
+      {
+        "text": "{X}, {T}: Choose a card name. Target player reveals X cards at random from their hand. Then that player discards all cards with that name revealed this way."
+      }
+    ],
+    "counterExamples": [
+      "{3}, {T}: Choose a card name. Target opponent reveals three cards at random from their hand. Then that player discards all cards revealed this way.",
+      "{3}, {T}: Choose a card name. Target opponent reveals three cards from their hand. Then that player discards all cards with that name revealed this way.",
+      "{3}, {T}: Target opponent reveals three cards at random from their hand. Then that player discards all cards with that name revealed this way."
+    ]
+  }
+]

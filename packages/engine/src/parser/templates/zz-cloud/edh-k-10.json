@@ -1,0 +1,56 @@
+[
+  {
+    "id": "eff.edhk10.dur.mayHaveBecomeCopy",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 707.2",
+      "CR 613.1a",
+      "CR 611.2a",
+      "CR 608.2d"
+    ],
+    "pattern": "{d:Dur} , you may have {o:Obj} become a copy of {p:Obj}",
+    "build": {
+      "op": "may",
+      "who": {
+        "ref": "you"
+      },
+      "do": [
+        {
+          "op": "effect",
+          "duration": "$d",
+          "effects": [
+            {
+              "s": "continuous",
+              "affects": "$o",
+              "mods": [
+                {
+                  "layer": "1a",
+                  "copyOf": "$p"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ becomes attached to a creature, for as long as ~ remains attached to it, you may have that creature become a copy of another target Goblin you control."
+      },
+      {
+        "text": "Whenever ~ becomes attached to a creature, for as long as ~ remains attached to it, you may have that creature become a copy of another target Elf you control."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ becomes attached to a creature, you may have that creature become a copy of another target Goblin you control.",
+      "Whenever ~ becomes attached to a creature, until end of turn, you may have that creature gain a copy of another target Goblin you control.",
+      "Whenever ~ becomes attached to a creature, until end of turn, you may have that creature become a copy of another target Goblin you control, except it has flying."
+    ]
+  }
+]

@@ -1,0 +1,97 @@
+// Quintorius, History Chaser — Lorehold Spirit Upgraded
+// Format: Commander
+// Cover: Quintorius, History Chaser
+// Notes: Quintorius manufactures an overwhelming army of 3/2 Spirit tokens whenever cards leave your graveyard through discard-exile tech, flashback spells, and exile engines. The deck dominates the skies with token anthems and uses Quintorius's minus four loyalty ability to deliver a lethal double-striking alpha strike.
+
+Commander
+1 Quintorius, History Chaser
+
+Main
+1 Sol Ring
+1 Arcane Signet
+1 Talisman of Conviction
+1 Boros Signet
+1 Fellwar Stone
+1 Mind Stone
+1 Liquimetal Torque
+1 Thought Vessel
+1 Archaeomancer's Map
+1 Claim Jumper
+1 Loyal Warhound
+1 Containment Construct
+1 Conspiracy Theorist
+1 Currency Converter
+1 Bag of Holding
+1 Squee, Goblin Nabob
+1 Lion Sash
+1 Unlicensed Hearse
+1 Scrabbling Claws
+1 Soul-Guide Lantern
+1 Relic Retriever
+1 Phlage, Titan of Fire's Fury
+1 Ox of Agonas
+1 Sevinne's Reclamation
+1 Faithless Looting
+1 Throes of Chaos
+1 Prismatic Strands
+1 Battle Screech
+1 Sun Titan
+1 Serra Paragon
+1 Karmic Guide
+1 Recommission
+1 Quintorius, Field Historian
+1 Hofri Ghostforge
+1 Balefire Liege
+1 Desecrated Tomb
+1 Kirol, History Buff // Pack a Punch
+1 Spirit of Resilience
+1 Advanced Reconstruction
+1 Intangible Virtue
+1 Warleader's Call
+1 Caretaker's Talent
+1 Skullclamp
+1 Tocasia's Welcome
+1 Welcoming Vampire
+1 Enduring Innocence
+1 Bennie Bracks, Zoologist
+1 Demand Answers
+1 Big Score
+1 Unexpected Windfall
+1 Swords to Plowshares
+1 Path to Exile
+1 Stroke of Midnight
+1 Generous Gift
+1 Get Lost
+1 Abrade
+1 Boros Charm
+1 Dawn's Truce
+1 Clever Concealment
+1 Blasphemous Act
+1 Ceaseless Conflict
+1 Moonshaker Cavalry
+1 Akroma's Will
+1 Emeria's Call // Emeria, Shattered Skyclave
+1 Shatterskull Smashing // Shatterskull, the Hammer Pass
+1 Witch Enchanter // Witch-Blessed Meadow
+1 Sacred Foundry
+1 Spectator Seating
+1 Sundown Pass
+1 Sunbillow Verge
+1 Battlefield Forge
+1 Clifftop Retreat
+1 Rugged Prairie
+1 Radiant Summit
+1 Elegant Parlor
+1 Command Tower
+1 Exotic Orchard
+1 Fabled Passage
+1 Prismatic Vista
+1 Arid Mesa
+1 Mistveil Plains
+1 Mines of Moria
+1 Three Tree City
+1 Eiganjo, Seat of the Empire
+1 Sokenzan, Crucible of Defiance
+1 Buried Ruin
+7 Plains
+6 Mountain

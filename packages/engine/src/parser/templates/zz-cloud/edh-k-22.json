@@ -1,0 +1,45 @@
+[
+  {
+    "id": "eff.edhk22.copyEachExiled.mayCastFree",
+    "kind": "effect",
+    "since": 22,
+    "status": "stable",
+    "cr": [
+      "CR 707.12",
+      "CR 601.2",
+      "CR 118.9",
+      "CR 607.2a"
+    ],
+    "pattern": "then that player copies {o:Objs} . for each copy , the player may cast the copy without paying its mana cost",
+    "build": {
+      "op": "cast",
+      "who": {
+        "ref": "event",
+        "role": "player"
+      },
+      "what": "$o",
+      "copyIn": "exile",
+      "optional": true,
+      "free": true
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "may",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "Whenever a player casts a creature card, exile it. Then that player copies each creature card exiled with this enchantment. For each copy, the player may cast the copy without paying its mana cost."
+      },
+      {
+        "text": "Whenever a player casts an artifact or enchantment card, exile it. Then that player copies each artifact or enchantment card exiled with this enchantment. For each copy, the player may cast the copy without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "Whenever a player casts a creature card, exile it. Then that player copies each creature card exiled with this enchantment. For each copy, the player may cast the copy by paying its mana cost.",
+      "Whenever a player casts a creature card, exile it. Then you copy each creature card exiled with this enchantment. For each copy, the player may cast the copy without paying its mana cost.",
+      "Whenever a player casts a creature card, exile it. Then that player draws each creature card exiled with this enchantment. For each copy, the player may cast the copy without paying its mana cost."
+    ]
+  }
+]

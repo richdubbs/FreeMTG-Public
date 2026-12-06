@@ -1,0 +1,288 @@
+[
+  {
+    "id": "sta.edhh11.lure.subtype",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 509.1c",
+      "CR 205.3m"
+    ],
+    "pattern": "all {st:PluralSubtype} able to block {o:Obj} do so",
+    "build": {
+      "s": "restrict",
+      "subject": {
+        "ref": "each",
+        "filter": {
+          "types": [
+            "Creature"
+          ],
+          "subtypes": "$st"
+        }
+      },
+      "mode": "mustIfAble",
+      "action": "block",
+      "other": {
+        "is": "$o"
+      }
+    },
+    "consumes": [
+      "all",
+      "able",
+      "do so"
+    ],
+    "examples": [
+      {
+        "text": "All Goblins able to block ~ do so."
+      },
+      {
+        "text": "All Zombies able to block enchanted creature do so."
+      }
+    ],
+    "counterExamples": [
+      "All Goblins able to block ~ can do so.",
+      "All Goblins able to attack ~ do so.",
+      "All Goblins and Zombies able to block ~ do so.",
+      "All Elves able to block ~ do so."
+    ]
+  },
+  {
+    "id": "eff.edhh11.count.thatNumber",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 608.2h",
+      "CR 611.2d"
+    ],
+    "pattern": "count {q:Qty}",
+    "build": {
+      "op": "let",
+      "name": "countedNumber",
+      "value": "$q"
+    },
+    "subject": "none",
+    "consumes": [],
+    "examples": [
+      {
+        "text": "Count the number of artifacts you control. Creatures your opponents control with power less than or equal to that number can't block this turn."
+      },
+      {
+        "text": "Count the number of creatures you control. Creatures your opponents control with power less than or equal to that number can't block this turn."
+      }
+    ],
+    "counterExamples": [
+      "Count the number of artifacts you control. Creatures your opponents control with power less than or equal to 2 can't block this turn.",
+      "Count the number of lands you control. Creatures your opponents control with power less than or equal to that number can't block this turn.",
+      "Count the number of artifacts you control. Creatures your opponents control with power greater than or equal to that number can't block this turn."
+    ],
+    "weak": 1
+  },
+  {
+    "id": "sta.edhh11.asLongAs.gets.has.andHasQuoted",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 611.3a",
+      "CR 613.4c",
+      "CR 613.1f",
+      "CR 113.1a"
+    ],
+    "pattern": "as long as {c:Cond} , {o:Obj} gets {pt:PT} , has {a:Abilities} , and has {b:Abilities}",
+    "build": {
+      "kind": "static",
+      "condition": "$c",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": "7c",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            },
+            {
+              "layer": 6,
+              "add": {
+                "$concat": [
+                  "$a",
+                  "$b"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "as long as"
+    ],
+    "examples": [
+      {
+        "text": "As long as you control a Mountain, ~ gets +1/+1, has haste, and has \"{G}: ~ gets +0/+1 until end of turn.\""
+      },
+      {
+        "text": "As long as ~ is equipped, it gets +2/+0, has flying and vigilance, and has \"{1}{W}: ~ gains lifelink until end of turn.\""
+      }
+    ],
+    "counterExamples": [
+      "As long as you control a Mountain, ~ gets +1/+1, has haste, and has menace.",
+      "As long as you control a Mountain, ~ gets +1/+1, loses haste, and has \"{G}: ~ gets +0/+1 until end of turn.\"",
+      "As long as you control a Mountain, ~ gets +1/+1, has haste, and has \"{G}: ~ gets +0/+2 until end of turn.\""
+    ]
+  },
+  {
+    "id": "eff.edhh11.look.topN.player.oneGraveyard.restTop",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20e",
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 401.4",
+      "CR 404.1"
+    ],
+    "pattern": "look at the top {n:Qty} cards of {p:Player} 's library . put one of those cards into that player 's graveyard and the rest on top of their library in any order",
+    "build": [
+      {
+        "op": "look",
+        "who": {
+          "ref": "you"
+        },
+        "at": {
+          "ref": "topCards",
+          "player": "$p",
+          "count": "$n"
+        },
+        "as": "fateSeen"
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "fateSeen"
+            },
+            "zone": "library"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "fatePick"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "fatePick"
+        },
+        "to": {
+          "zone": "graveyard"
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "fateSeen"
+            },
+            "not": {
+              "is": {
+                "ref": "bound",
+                "name": "fatePick"
+              }
+            },
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "library",
+          "position": "top",
+          "order": "chosen",
+          "arrangedBy": {
+            "ref": "you"
+          }
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "rest",
+      "any"
+    ],
+    "examples": [
+      {
+        "text": "Look at the top four cards of target player's library. Put one of those cards into that player's graveyard and the rest on top of their library in any order."
+      },
+      {
+        "text": "Look at the top three cards of target opponent's library. Put one of those cards into that player's graveyard and the rest on top of their library in any order. Draw a card."
+      }
+    ],
+    "counterExamples": [
+      "Look at the top four cards of target player's library. Put one of those cards into your graveyard and the rest on top of their library in any order.",
+      "Look at the top four cards of target player's library. Put one of those cards into that player's graveyard and the rest on the bottom of their library in any order.",
+      "Look at the top four cards of target player's library. Put two of those cards into that player's graveyard and the rest on top of their library in any order.",
+      "Look at the top four cards of each opponent's library. Put one of those cards into that player's graveyard and the rest on top of their library in any order."
+    ]
+  },
+  {
+    "id": "sta.edhh11.blockAsThough.anyLandwalk",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 609.4",
+      "CR 702.14a",
+      "CR 702.14c"
+    ],
+    "pattern": "( creatures | all creatures ) with landwalk abilities can be blocked as though they didn't have those abilities",
+    "build": {
+      "s": "permit",
+      "who": {
+        "ref": "each",
+        "who": "player"
+      },
+      "action": "blockAsThough",
+      "attacker": {
+        "types": [
+          "Creature"
+        ]
+      },
+      "asThough": "landwalk abilities"
+    },
+    "consumes": [
+      "all",
+      "as though",
+      "not"
+    ],
+    "examples": [
+      {
+        "text": "All creatures with landwalk abilities can be blocked as though they didn't have those abilities."
+      },
+      {
+        "text": "All creatures with landwalk abilities can be blocked as though they didn't have those abilities.\n{9}, {T}: You gain 13 life."
+      }
+    ],
+    "counterExamples": [
+      "All creatures with landwalk abilities can be blocked as though they had those abilities.",
+      "All creatures with landwalk abilities can block as though they didn't have those abilities.",
+      "All creatures with flying abilities can be blocked as though they didn't have those abilities.",
+      "All creatures with landwalk abilities can be blocked this turn as though they didn't have those abilities."
+    ]
+  }
+]

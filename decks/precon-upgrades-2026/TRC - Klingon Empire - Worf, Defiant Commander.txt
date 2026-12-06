@@ -1,0 +1,102 @@
+// Worf, Defiant Commander — Klingon Empire Upgraded
+// Format: Commander
+// Cover: Worf, Defiant Commander
+// Notes: Aggressively attacks across all three opponents to trigger Battlefront for massive impulse card advantage and extra combat steps. Scales board presence with exile-cast payoffs like Prosper, Tome-Bound, Passionate Archaeologist, and anthem-wielding Klingon warriors.
+
+Commander
+1 Worf, Defiant Commander
+
+Main
+1 Adeline, Resplendent Cathar
+1 Adriana, Captain of the Guard
+1 Akroma's Will
+1 Anguished Unmaking
+1 Arcane Signet
+1 Arena of Glory
+1 Aurelia, the Law Above
+1 Battlefield Forge
+1 Battle Angels of Tyr
+1 Beckett Mariner, Impetuous Ensign
+1 Blade of Selves
+1 Blasphemous Act
+1 Blood Crypt
+1 Bojuka Bog
+1 Boros Charm
+1 Boros Signet
+1 Brutal Hordechief
+1 Caves of Koilos
+1 Chancellor Gorkon
+1 City of Brass
+1 Command Tower
+1 Curzon Dax, Bound by Blood
+1 Dawn's Truce
+1 Defense Force Aggressor
+1 Despark
+1 Exotic Orchard
+1 Fell the Profane // Fell Mire
+1 Fellwar Stone
+1 Fracture
+1 Glory to the Empire!
+1 Gnarling Targ
+1 Godless Shrine
+1 Great Train Heist
+1 Hammers of Moradin
+1 Haunted Ridge
+1 Hero of Bladehold
+1 I.K.S. Negh'Var, Imperial Flagship
+1 Imperial Hullbreachers
+1 Karlach, Fury of Avernus
+1 Keeper of Secrets
+1 Korok, Liberated Rage
+1 Kurn, Son of Mogh
+1 Liquimetal Torque
+1 Luxury Suite
+1 Mana Confluence
+1 Minas Tirith
+1 Mind Stone
+1 Mines of Moria
+1 Morbid Opportunist
+3 Mountain
+1 Munitions Enthusiast
+1 Night's Whisper
+1 Orzhov Signet
+1 Passionate Archaeologist
+1 Path of Ancestry
+1 Path to Exile
+1 Pia Nalaar, Consul of Revival
+3 Plains
+1 Plaza of Heroes
+1 Professional Face-Breaker
+1 Prosper, Tome-Bound
+1 Rakdos Signet
+1 Reflecting Pool
+1 Rite of Ascension
+1 Rogue's Passage
+1 Sacred Foundry
+1 Savai Triome
+1 Sejiri Shelter // Sejiri Glacier
+1 Shattered Sanctum
+1 Skyhunter Strike Force
+1 Sol Ring
+1 Spectator Seating
+1 Stadium Headliner
+1 Sulfurous Springs
+1 Sundown Pass
+3 Swamp
+1 Swords to Plowshares
+1 Talisman of Conviction
+1 Talisman of Hierarchy
+1 Talisman of Indulgence
+1 Tasha Yar, Out of Time
+1 Terminate
+1 The Duras Sisters
+1 The Sword of Kahless
+1 Tocasia's Welcome
+1 Toxic Deluge
+1 Valakut Exploration
+1 Vault of Champions
+1 Wear // Tear
+1 Welcoming Vampire
+1 Witch Enchanter // Witch-Blessed Meadow
+1 Worf, Honor-Bound Warrior
+1 World at War

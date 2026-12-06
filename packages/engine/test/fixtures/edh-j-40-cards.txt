@@ -1,0 +1,2 @@
+# edh-j-40 (Commander, group B/D, part 20): "you choose target creature an opponent controls, and that opponent chooses target creature. Flip a coin. ..." After editing: npm run cards -- fixtures
+Mogg Assassin

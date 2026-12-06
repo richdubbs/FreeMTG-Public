@@ -1,0 +1,76 @@
+[
+  {
+    "id": "trg.edhj178.stackPut.singleTarget",
+    "kind": "trigger",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 405.1",
+      "CR 603.2",
+      "CR 603.4",
+      "CR 115.9a"
+    ],
+    "pattern": "whenever a spell or ability is put onto the stack , if it has a single target",
+    "build": {
+      "on": [
+        {
+          "ev": "stackPut",
+          "spell": {
+            "targetCount": {
+              "op": "==",
+              "value": 1
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "whenever",
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "Whenever a spell or ability is put onto the stack, if it has a single target, reselect its target at random."
+      }
+    ],
+    "counterExamples": [
+      "Whenever a spell or ability is put onto the stack, reselect its target at random.",
+      "Whenever a spell is put onto the stack, if it has a single target, reselect its target at random."
+    ]
+  },
+  {
+    "id": "eff.edhj178.reselectItsTargetAtRandom",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 115.7",
+      "CR 608.2c"
+    ],
+    "pattern": "reselect its target at random",
+    "build": {
+      "op": "chooseNewTargets",
+      "who": {
+        "ref": "you"
+      },
+      "what": {
+        "ref": "event",
+        "role": "spell"
+      },
+      "random": true
+    },
+    "consumes": [
+      "random"
+    ],
+    "examples": [
+      {
+        "text": "Whenever a spell or ability is put onto the stack, if it has a single target, reselect its target at random."
+      }
+    ],
+    "counterExamples": [
+      "Reselect the targets at random for target spell.",
+      "Choose new targets for it at random."
+    ]
+  }
+]

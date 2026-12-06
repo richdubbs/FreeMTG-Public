@@ -1,0 +1,70 @@
+[
+  {
+    "id": "sta.edhn14.aslong.topGraveyard.fullText.and",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 611.3a",
+      "CR 613.1c",
+      "CR 613.1f",
+      "CR 404.1"
+    ],
+    "pattern": "as long as the top card of your graveyard is ( a | an ) {f:Filter} , {o:Obj} has the full text of that card and has the text {a:Abilities}",
+    "build": {
+      "kind": "static",
+      "condition": {
+        "cond": "matches",
+        "object": {
+          "ref": "topCards",
+          "player": {
+            "ref": "you"
+          },
+          "count": 1,
+          "zone": "graveyard"
+        },
+        "filter": "$f"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 3,
+              "rulesTextOf": {
+                "ref": "topCards",
+                "player": {
+                  "ref": "you"
+                },
+                "count": 1,
+                "zone": "graveyard"
+              }
+            },
+            {
+              "layer": 6,
+              "add": "$a"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "and"
+    ],
+    "examples": [
+      {
+        "text": "As long as the top card of your graveyard is a creature card, ~ has the full text of that card and has the text \"{1}: You gain 1 life.\""
+      },
+      {
+        "text": "As long as the top card of your graveyard is an artifact card, ~ has the full text of that card and has the text \"{3}: Draw a card.\""
+      }
+    ],
+    "counterExamples": [
+      "As long as the top card of your library is a creature card, ~ has the full text of that card and has the text \"{1}: You gain 1 life.\"",
+      "As long as the top card of an opponent's graveyard is a creature card, ~ has the full text of that card and has the text \"{1}: You gain 1 life.\"",
+      "As long as the top card of your graveyard is a creature card, ~ has the full text of that card."
+    ]
+  }
+]

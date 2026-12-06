@@ -1,0 +1,114 @@
+[
+  {
+    "id": "rst.edhh6.cantAttackOrBlock.if",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": ["CR 604.1", "CR 508.1c", "CR 509.1b", "CR 101.2"],
+    "pattern": "~ can't attack or block if {c:Cond}",
+    "build": [
+      { "s": "restrict", "subject": { "ref": "self" }, "mode": "cant", "action": "attack", "when": "$c" },
+      { "s": "restrict", "subject": { "ref": "self" }, "mode": "cant", "action": "block", "when": "$c" }
+    ],
+    "consumes": ["can't", "if"],
+    "examples": [
+      { "text": "~ can't attack or block if an artifact is on the battlefield." },
+      { "text": "~ can't attack or block if you control four or more lands." }
+    ],
+    "counterExamples": [
+      "~ can't attack if an artifact is on the battlefield.",
+      "~ can't attack or block unless an artifact is on the battlefield.",
+      "~ can attack or block if an artifact is on the battlefield."
+    ]
+  },
+  {
+    "id": "rid.edhh6.instead.damage.eachOfThose.if",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": ["CR 614.15", "CR 608.2c", "CR 115.1", "CR 120.3"],
+    "pattern": "( it | ~ ) deals {n:Qty} damage to each of those permanents and/or players instead if {c:Cond}",
+    "build": {
+      "$patchPrevious": {
+        "@replace": true,
+        "op": "if",
+        "cond": "$c",
+        "then": [{ "op": "damage", "source": "@previous.source", "to": "@previous.to", "amount": "$n" }],
+        "else": ["@previous"]
+      }
+    },
+    "attachTo": "damage",
+    "priority": 1,
+    "consumes": ["instead", "if", "each"],
+    "examples": [
+      { "text": "~ deals 1 damage to each of up to two targets. ~ deals 3 damage to each of those permanents and/or players instead if you control a Wizard." },
+      { "text": "~ deals 2 damage to each of up to four targets. ~ deals 5 damage to each of those permanents and/or players instead if it's your turn." }
+    ],
+    "counterExamples": [
+      "~ deals 1 damage to each of up to two targets. ~ deals 3 damage to each of those permanents and/or players if you control a Wizard.",
+      "~ deals 1 damage to any target. ~ deals 3 damage to each of those permanents and/or players instead if you control a Wizard.",
+      "~ deals 1 damage to each of up to two targets. ~ deals 3 damage to each opponent instead if you control a Wizard."
+    ]
+  },
+  {
+    "id": "eff.edhh6.choose.landType",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": ["CR 608.2d", "CR 205.3i", "CR 702.14a"],
+    "pattern": "choose a land type",
+    "build": { "op": "chooseValue", "who": { "ref": "you" }, "what": "landType", "as": "landType", "link": "landType" },
+    "subject": "none",
+    "examples": [
+      { "text": "{2}: Choose a land type. ~ gains landwalk of the chosen type until end of turn." },
+      { "text": "At the beginning of your end step, choose a land type. ~ gains landwalk of the chosen type until end of turn." }
+    ],
+    "counterExamples": [
+      "{2}: Choose a land type at random. ~ gains landwalk of the chosen type until end of turn.",
+      "{2}: Choose a basic land type. ~ gains landwalk of the chosen type until end of turn.",
+      "{2}: Target opponent chooses a land type. ~ gains landwalk of the chosen type until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhh6.revealHand.damagePerChosenName.searchZones.exile",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": ["CR 701.20a", "CR 402.3", "CR 120.3", "CR 607.2d", "CR 201.4", "CR 701.23a", "CR 406.1", "CR 608.2c"],
+    "pattern": "{p:Player} reveal[s] their hand . ~ deal[s] {n:Qty} damage to that player for each card with the chosen name revealed this way . search that player 's graveyard , hand , and library for all cards with that name and exile them",
+    "build": [
+      { "op": "reveal", "who": "$p", "what": { "ref": "each", "filter": { "zone": "hand", "owner": "$p" } }, "as": "revealedHand" },
+      {
+        "op": "damage",
+        "source": { "ref": "self" },
+        "to": "$p",
+        "amount": { "q": "math", "op": "*", "args": ["$n", { "q": "count", "of": { "ref": "each", "filter": { "is": { "ref": "bound", "name": "revealedHand" }, "zone": "hand", "chosen": { "link": "cardName", "quality": "cardName" } } } }] }
+      },
+      {
+        "op": "search",
+        "who": { "ref": "you" },
+        "owner": "$p",
+        "zone": "graveyard",
+        "alsoZones": ["hand", "library"],
+        "allZones": true,
+        "publicRequired": true,
+        "filter": { "chosen": { "link": "cardName", "quality": "cardName" } },
+        "min": 0,
+        "max": "any",
+        "as": "search"
+      },
+      { "op": "move", "what": { "ref": "bound", "name": "search" }, "to": { "zone": "exile" } }
+    ],
+    "subject": "none",
+    "consumes": ["each", "chosen", "this way", "their", "all"],
+    "examples": [
+      { "text": "Choose a nonland card name. Target opponent reveals their hand. ~ deals 2 damage to that player for each card with the chosen name revealed this way. Search that player's graveyard, hand, and library for all cards with that name and exile them. Then that player shuffles." },
+      { "text": "Choose a nonland card name. Target player reveals their hand. ~ deals 4 damage to that player for each card with the chosen name revealed this way. Search that player's graveyard, hand, and library for all cards with that name and exile them. Then that player shuffles." }
+    ],
+    "counterExamples": [
+      "Choose a nonland card name. Target opponent reveals their hand. ~ deals 2 damage to you for each card with the chosen name revealed this way. Search that player's graveyard, hand, and library for all cards with that name and exile them. Then that player shuffles.",
+      "Choose a nonland card name. Target opponent reveals their hand. ~ deals 2 damage to that player for each card with the chosen name revealed this way. Search that player's graveyard and library for all cards with that name and exile them. Then that player shuffles.",
+      "Choose a nonland card name. Target opponent reveals their hand. ~ deals 2 damage to that player for each card revealed this way. Search that player's graveyard, hand, and library for all cards with that name and exile them. Then that player shuffles."
+    ]
+  }
+]

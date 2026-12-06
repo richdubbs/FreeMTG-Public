@@ -1,0 +1,104 @@
+[
+  {
+    "id": "eff.edhj611.whileAnyExiled.eachUpkeep.thatPlayerReturnsOne",
+    "kind": "effect",
+    "since": 611,
+    "status": "stable",
+    "cr": [
+      "CR 603.7",
+      "CR 603.7b",
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 400.7",
+      "CR 110.2"
+    ],
+    "pattern": "for as long as any of those cards remain exiled , at the beginning of each player 's upkeep , that player returns one of the exiled cards they own to the battlefield",
+    "build": {
+      "op": "delay",
+      "when": {
+        "at": "step",
+        "step": "upkeep"
+      },
+      "duration": {
+        "d": "asLongAs",
+        "cond": {
+          "cond": "exists",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "is": {
+                "ref": "bound",
+                "name": "",
+                "$anaphor": {
+                  "sort": "set",
+                  "number": "plural",
+                  "head": "card",
+                  "text": "those cards"
+                }
+              },
+              "zone": "exile"
+            }
+          }
+        }
+      },
+      "do": [
+        {
+          "op": "chooseObjects",
+          "who": {
+            "ref": "active"
+          },
+          "from": {
+            "ref": "each",
+            "filter": {
+              "is": {
+                "ref": "bound",
+                "name": "",
+                "$anaphor": {
+                  "sort": "set",
+                  "number": "plural",
+                  "head": "card",
+                  "text": "those cards"
+                }
+              },
+              "zone": "exile",
+              "owner": {
+                "ref": "active"
+              }
+            }
+          },
+          "min": 1,
+          "max": 1,
+          "as": "returnedOne"
+        },
+        {
+          "op": "move",
+          "what": {
+            "ref": "bound",
+            "name": "returnedOne"
+          },
+          "to": {
+            "zone": "battlefield",
+            "controller": "owner"
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "Exile all creatures. For as long as any of those cards remain exiled, at the beginning of each player's upkeep, that player returns one of the exiled cards they own to the battlefield."
+      },
+      {
+        "text": "Exile all artifacts. For as long as any of those cards remain exiled, at the beginning of each player's upkeep, that player returns one of the exiled cards they own to the battlefield."
+      }
+    ],
+    "counterExamples": [
+      "Exile all creatures. For as long as any of those cards remain exiled, at the beginning of your upkeep, that player returns one of the exiled cards they own to the battlefield.",
+      "Exile all creatures. For as long as any of those cards remain exiled, at the beginning of each player's upkeep, that player returns two of the exiled cards they own to the battlefield.",
+      "Exile all creatures. For as long as all of those cards remain exiled, at the beginning of each player's upkeep, that player returns one of the exiled cards they own to the battlefield."
+    ],
+    "consumes": [
+      "each"
+    ]
+  }
+]

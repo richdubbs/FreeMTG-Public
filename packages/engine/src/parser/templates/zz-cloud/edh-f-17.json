@@ -1,0 +1,549 @@
+[
+  {
+    "id": "eff.edhf17.chooseExiled.exileLibrary.chosenOnTop",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 406.3",
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 401.4"
+    ],
+    "pattern": "choose up to seven face-up exiled cards you own . exile all the cards from your library , then put the chosen cards on top of your library",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "isCard": true,
+            "owner": "you",
+            "zone": "exile",
+            "faceDown": false
+          }
+        },
+        "min": 0,
+        "max": 7,
+        "as": "mirrored"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "library",
+            "owner": "you",
+            "isCard": true
+          }
+        },
+        "to": {
+          "zone": "exile"
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "mirrored"
+        },
+        "to": {
+          "zone": "library",
+          "position": "top",
+          "order": "chosen"
+        }
+      }
+    ],
+    "consumes": [
+      "up to",
+      "all",
+      "then",
+      "chosen"
+    ],
+    "examples": [
+      {
+        "text": "{T}, Sacrifice ~: Choose up to seven face-up exiled cards you own. Exile all the cards from your library, then put the chosen cards on top of your library."
+      },
+      {
+        "text": "{2}, {T}: Choose up to seven face-up exiled cards you own. Exile all the cards from your library, then put the chosen cards on top of your library."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Choose up to seven face-up exiled cards you own. Exile all the cards from your library, then put the chosen cards into your hand.",
+      "{T}: Choose up to seven face-up exiled cards you own.",
+      "{T}: Choose up to seven face-up exiled cards you own. Exile all the cards from your graveyard, then put the chosen cards on top of your library."
+    ]
+  },
+  {
+    "id": "eff.edhf17.exileTop.ifCreature.selfGetsItsPT",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2c",
+      "CR 608.2h",
+      "CR 208.1",
+      "CR 613.4c",
+      "CR 406.1"
+    ],
+    "pattern": "exile the top card of your library . if it's a creature card , ~ gets +x / + y until end of turn , where x is the exiled creature card 's power and y is its toughness",
+    "build": [
+      {
+        "op": "move",
+        "what": {
+          "ref": "topCards",
+          "player": {
+            "ref": "you"
+          },
+          "count": 1
+        },
+        "to": {
+          "zone": "exile"
+        },
+        "as": "plasm"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "matches",
+          "object": {
+            "ref": "bound",
+            "name": "plasm"
+          },
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "isCard": true
+          }
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": {
+              "d": "endOfTurn"
+            },
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": {
+                  "ref": "self"
+                },
+                "mods": [
+                  {
+                    "layer": "7c",
+                    "power": {
+                      "q": "stat",
+                      "stat": "power",
+                      "of": {
+                        "ref": "bound",
+                        "name": "plasm"
+                      }
+                    },
+                    "toughness": {
+                      "q": "stat",
+                      "stat": "toughness",
+                      "of": {
+                        "ref": "bound",
+                        "name": "plasm"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "if",
+      "until",
+      "where"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, exile the top card of your library. If it's a creature card, ~ gets +X/+Y until end of turn, where X is the exiled creature card's power and Y is its toughness."
+      },
+      {
+        "text": "Whenever ~ blocks, exile the top card of your library. If it's a creature card, ~ gets +X/+Y until end of turn, where X is the exiled creature card's power and Y is its toughness."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, exile the top card of your library. If it's a land card, ~ gets +X/+Y until end of turn, where X is the exiled creature card's power and Y is its toughness.",
+      "Whenever ~ attacks, exile the top card of your library.",
+      "Whenever ~ attacks, exile the top card of your library. If it's a creature card, ~ gets +X/+Y until end of turn, where X is the exiled creature card's toughness and Y is its power."
+    ]
+  },
+  {
+    "id": "eff.edhf17.returnThose.nextEnd.landsEnterTapped",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 603.7",
+      "CR 603.7c",
+      "CR 608.2c",
+      "CR 614.1c",
+      "CR 110.2a"
+    ],
+    "pattern": "return {o:Objs} to the battlefield under their owner 's control at the beginning of the next end step . if a land enters this way , it enters tapped",
+    "build": {
+      "op": "delay",
+      "when": {
+        "at": "step",
+        "step": "end",
+        "next": true
+      },
+      "do": [
+        {
+          "op": "move",
+          "what": "$o",
+          "to": {
+            "zone": "battlefield",
+            "controller": "owner",
+            "tapped": true,
+            "statusIf": {
+              "types": [
+                "Land"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "needs": [
+      "op:move.statusIf"
+    ],
+    "consumes": [
+      "next",
+      "if",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, exile any number of other target permanents you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step. If a land enters this way, it enters tapped."
+      },
+      {
+        "text": "{T}: Exile up to two target permanents you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step. If a land enters this way, it enters tapped."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, exile any number of other target permanents you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step.",
+      "When ~ enters, exile any number of other target permanents you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step. If a creature enters this way, it enters tapped.",
+      "When ~ enters, exile any number of other target permanents you control. Return those cards to the battlefield under your control at the beginning of the next end step. If a land enters this way, it enters tapped."
+    ]
+  },
+  {
+    "id": "eff.edhf17.putHit.loseLifeItsManaValue.restBottomRandom",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2c",
+      "CR 202.3",
+      "CR 119.3",
+      "CR 401.4",
+      "CR 701.20a"
+    ],
+    "pattern": "you put that card onto the battlefield under your control and lose life equal to that permanent 's mana value . that player puts the rest of the revealed cards on the bottom of their library in a random order",
+    "build": [
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "hit"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          }
+        },
+        "as": "jhoiraPut"
+      },
+      {
+        "op": "loseLife",
+        "who": {
+          "ref": "you"
+        },
+        "amount": {
+          "q": "stat",
+          "stat": "manaValue",
+          "of": {
+            "ref": "bound",
+            "name": "jhoiraPut"
+          }
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "revealed"
+            },
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "library",
+          "position": "bottom",
+          "order": "random"
+        }
+      }
+    ],
+    "consumes": [
+      "that",
+      "random",
+      "their"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, target opponent reveals cards from the top of their library until they reveal a historic permanent card. You put that card onto the battlefield under your control and lose life equal to that permanent's mana value. That player puts the rest of the revealed cards on the bottom of their library in a random order."
+      },
+      {
+        "text": "When ~ enters, target opponent reveals cards from the top of their library until they reveal a creature card. You put that card onto the battlefield under your control and lose life equal to that permanent's mana value. That player puts the rest of the revealed cards on the bottom of their library in a random order."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, target opponent reveals cards from the top of their library until they reveal a historic permanent card. You put that card onto the battlefield under your control and lose life equal to that permanent's mana value.",
+      "Whenever ~ attacks, target opponent reveals cards from the top of their library until they reveal a historic permanent card. You put that card into your hand and lose life equal to that permanent's mana value. That player puts the rest of the revealed cards on the bottom of their library in a random order.",
+      "Whenever ~ attacks, you put that card onto the battlefield under your control and lose life equal to that permanent's mana value. That player puts the rest of the revealed cards on the bottom of their library in a random order."
+    ]
+  },
+  {
+    "id": "eff.edhf17.dig.upToOneTop.rest.bottomRandom",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 401.4",
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 701.20e"
+    ],
+    "pattern": "put up to one of {g:Seen} on top of your library and the rest on the bottom in a random order",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": "$g",
+            "zone": "library"
+          }
+        },
+        "min": 0,
+        "max": 1,
+        "as": "naelTop"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": "$g",
+            "not": {
+              "is": {
+                "ref": "bound",
+                "name": "naelTop"
+              }
+            },
+            "zone": "library"
+          }
+        },
+        "to": {
+          "zone": "library",
+          "position": "bottom",
+          "order": "random"
+        }
+      }
+    ],
+    "consumes": [
+      "random",
+      "up to"
+    ],
+    "examples": [
+      {
+        "text": "Look at the top four cards of your library. Put up to one of them on top of your library and the rest on the bottom in a random order."
+      },
+      {
+        "text": "You gain 1 life. Look at the top three cards of your library. Put up to one of them on top of your library and the rest on the bottom in a random order."
+      }
+    ],
+    "counterExamples": [
+      "Look at the top four cards of your library. Put up to one of them into your hand and the rest on the bottom in a random order.",
+      "Look at the top four cards of your library. Put one of them on top of your library and the rest on the bottom in a random order.",
+      "Look at the top four cards of your library. Put up to one of them on top of your library and the rest into your graveyard."
+    ]
+  },
+  {
+    "id": "eff.edhf17.thenIf.fiveBasicLandTypes",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 305.6",
+      "CR 608.2c",
+      "CR 207.2c"
+    ],
+    "pattern": "then if there are five basic land types among lands you control , {x:Effects}",
+    "build": {
+      "op": "if",
+      "cond": {
+        "cond": "compare",
+        "left": {
+          "q": "math",
+          "op": "+",
+          "args": [
+            {
+              "q": "math",
+              "op": "min",
+              "args": [
+                1,
+                {
+                  "q": "count",
+                  "of": {
+                    "ref": "each",
+                    "filter": {
+                      "types": [
+                        "Land"
+                      ],
+                      "controller": "you",
+                      "subtypes": [
+                        "Plains"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "q": "math",
+              "op": "min",
+              "args": [
+                1,
+                {
+                  "q": "count",
+                  "of": {
+                    "ref": "each",
+                    "filter": {
+                      "types": [
+                        "Land"
+                      ],
+                      "controller": "you",
+                      "subtypes": [
+                        "Island"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "q": "math",
+              "op": "min",
+              "args": [
+                1,
+                {
+                  "q": "count",
+                  "of": {
+                    "ref": "each",
+                    "filter": {
+                      "types": [
+                        "Land"
+                      ],
+                      "controller": "you",
+                      "subtypes": [
+                        "Swamp"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "q": "math",
+              "op": "min",
+              "args": [
+                1,
+                {
+                  "q": "count",
+                  "of": {
+                    "ref": "each",
+                    "filter": {
+                      "types": [
+                        "Land"
+                      ],
+                      "controller": "you",
+                      "subtypes": [
+                        "Mountain"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "q": "math",
+              "op": "min",
+              "args": [
+                1,
+                {
+                  "q": "count",
+                  "of": {
+                    "ref": "each",
+                    "filter": {
+                      "types": [
+                        "Land"
+                      ],
+                      "controller": "you",
+                      "subtypes": [
+                        "Forest"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "op": "==",
+        "right": 5
+      },
+      "then": "$x"
+    },
+    "consumes": [
+      "then",
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "Scry 1. Then if there are five basic land types among lands you control, draw a card."
+      },
+      {
+        "text": "You gain 2 life. Then if there are five basic land types among lands you control, create a Treasure token."
+      }
+    ],
+    "counterExamples": [
+      "Scry 1. Then if there are four basic land types among lands you control, draw a card.",
+      "Scry 1. Then if there are five basic land types among lands your opponents control, draw a card.",
+      "Scry 1. Then draw a card."
+    ]
+  }
+]

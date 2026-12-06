@@ -1,0 +1,3 @@
+# edh-j-314 (Commander replacement worker of B/D; test/cloud/edh-j-314, golden edh-j-314-review.json): a cost increase of a cast permission unless the spell's targets include a match
+Mavinda, Students' Advocate
+Dream Halls

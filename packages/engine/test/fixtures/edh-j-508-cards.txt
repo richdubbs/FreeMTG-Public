@@ -1,0 +1,2 @@
+# edh-j-508 (Commander replacement worker; test/cloud/edh-j-508, golden edh-j-508-review.json): pay life for {C} until end of turn
+Yavimaya Bloomsage // Channel

@@ -1,0 +1,154 @@
+[
+  {
+    "id": "rep.edhj504.enters.choose.colorWord",
+    "kind": "static",
+    "cr": [
+      "CR 614.1c",
+      "CR 614.12",
+      "CR 614.12a",
+      "CR 607.2a"
+    ],
+    "pattern": "as ~ enters , choose a color word",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "choose": [
+              {
+                "what": "color",
+                "link": "color"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "As ~ enters, choose a color word."
+      },
+      {
+        "text": "As this creature enters, choose a color word."
+      }
+    ],
+    "counterExamples": [
+      "As ~ enters, choose two color words.",
+      "As ~ enters, choose a creature type word.",
+      "As ~ enters, choose a basic land type word."
+    ],
+    "status": "stable",
+    "since": 504,
+    "consumes": [
+      "word"
+    ]
+  },
+  {
+    "id": "sta.edhj504.allSpellsPermanents.colorWordsChangedToChosen",
+    "kind": "static",
+    "since": 504,
+    "status": "stable",
+    "cr": [
+      "CR 612.1",
+      "CR 612.2",
+      "CR 613.1c",
+      "CR 105.1",
+      "CR 607.2d"
+    ],
+    "pattern": "all instances of color words in the text of spells and permanents are changed to the chosen color word",
+    "build": {
+      "s": "continuous",
+      "affects": {
+        "ref": "each",
+        "filter": {
+          "zone": [
+            "stack",
+            "battlefield"
+          ]
+        }
+      },
+      "mods": [
+        {
+          "layer": 3,
+          "changeWord": {
+            "kind": "color",
+            "from": "W",
+            "to": {
+              "chosen": "color"
+            }
+          }
+        },
+        {
+          "layer": 3,
+          "changeWord": {
+            "kind": "color",
+            "from": "U",
+            "to": {
+              "chosen": "color"
+            }
+          }
+        },
+        {
+          "layer": 3,
+          "changeWord": {
+            "kind": "color",
+            "from": "B",
+            "to": {
+              "chosen": "color"
+            }
+          }
+        },
+        {
+          "layer": 3,
+          "changeWord": {
+            "kind": "color",
+            "from": "R",
+            "to": {
+              "chosen": "color"
+            }
+          }
+        },
+        {
+          "layer": 3,
+          "changeWord": {
+            "kind": "color",
+            "from": "G",
+            "to": {
+              "chosen": "color"
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "all",
+      "chosen"
+    ],
+    "examples": [
+      {
+        "text": "As ~ enters, choose a color word.\nAll instances of color words in the text of spells and permanents are changed to the chosen color word."
+      },
+      {
+        "text": "Flash\nAs this creature enters, choose a color word.\nAll instances of color words in the text of spells and permanents are changed to the chosen color word."
+      }
+    ],
+    "counterExamples": [
+      "All instances of color words in the text of spells are changed to the chosen color word.",
+      "All instances of color words in the text of spells and permanents are changed to white.",
+      "All instances of land types in the text of spells and permanents are changed to the chosen land type."
+    ]
+  }
+]

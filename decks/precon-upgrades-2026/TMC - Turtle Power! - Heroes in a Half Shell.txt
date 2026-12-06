@@ -1,0 +1,108 @@
+// Heroes in a Half Shell — Turtle Power! Upgraded
+// Format: Commander
+// Cover: Heroes in a Half Shell
+// Notes: This upgraded Mutant, Ninja, and Turtle tribal deck leverages evasive ninja-sneak attackers and saboteurs to draw cards and distribute +1/+1 counters with Heroes in a Half Shell. It accelerates into overwhelming combat pressure using damage doublers like Raphael, the Muscle, counter multipliers like Corpsejack Menace, and one-sided blowouts like Wave Goodbye.
+
+Commander
+1 Heroes in a Half Shell
+
+Main
+1 April O'Neil, Live on the Scene
+1 Baxter, Fly in the Ointment
+1 Benthic Biomancer
+1 Cloudfin Raptor
+1 Corpsejack Menace
+1 Dark Leo & Shredder
+1 Don & Raph, Hard Science
+1 Donatello, Gadget Master
+1 Donatello, the Brains
+1 Ingenious Infiltrator
+1 Leatherhead, Iron Gator
+1 Leonardo, Big Brother
+1 Leonardo, Cutting Edge
+1 Leonardo, Leader in Blue
+1 Lita, Little Orphan Amphibian
+1 Michelangelo, Game Master
+1 Michelangelo, Mutant BFF
+1 Michelangelo, the Heart
+1 Mikey & Don, Party Planners
+1 Mikey & Leo, Chaos & Order
+1 Mutagen Man, Living Ooze
+1 Prosperous Thief
+1 Raph & Leo, Sibling Rivals
+1 Raphael, the Muscle
+1 Raphael, Tough Turtle
+1 Roaming Throne
+1 Satoru, the Infiltrator
+1 Shredder, Shadow Master
+1 Silver-Fur Master
+1 Splinter, Radical Rat
+1 Splinter, the Mentor
+1 Steelbane Hydra
+1 Thousand-Faced Shadow
+1 The Ooze
+1 Hardened Scales
+1 Ozolith, the Shattered Spire
+1 Bred for the Hunt
+1 Kutzil, Malamet Exemplar
+1 Kodama of the West Tree
+1 Sol Ring
+1 Arcane Signet
+1 Fellwar Stone
+1 Birds of Paradise
+1 Delighted Halfling
+1 Bloom Tender
+1 Faeburrow Elder
+1 Farseek
+1 Nature's Lore
+1 Three Visits
+1 Swords to Plowshares
+1 Assassin's Trophy
+1 Anguished Unmaking
+1 Beast Within
+1 Dovin's Veto
+1 Heroic Intervention
+1 Clever Concealment
+1 Boros Charm
+1 Wave Goodbye
+1 Toxic Deluge
+1 Blasphemous Act
+1 Inspiring Call
+1 Bala Ged Recovery // Bala Ged Sanctuary
+1 Sink into Stupor // Soporific Springs
+1 Fell the Profane // Fell Mire
+1 Witch Enchanter // Witch-Blessed Meadow
+1 Command Tower
+1 Exotic Orchard
+1 Path of Ancestry
+1 Mana Confluence
+1 City of Brass
+1 Reflecting Pool
+1 Plaza of Heroes
+1 Cavern of Souls
+1 Turtle Lair
+1 Fabled Passage
+1 Prismatic Vista
+1 Flooded Strand
+1 Polluted Delta
+1 Bloodstained Mire
+1 Wooded Foothills
+1 Windswept Heath
+1 Marsh Flats
+1 Scalding Tarn
+1 Verdant Catacombs
+1 Arid Mesa
+1 Misty Rainforest
+1 Hallowed Fountain
+1 Watery Grave
+1 Blood Crypt
+1 Stomping Ground
+1 Temple Garden
+1 Godless Shrine
+1 Steam Vents
+1 Overgrown Tomb
+1 Sacred Foundry
+1 Breeding Pool
+1 Boseiju, Who Endures
+1 Otawara, Soaring City
+1 Forest

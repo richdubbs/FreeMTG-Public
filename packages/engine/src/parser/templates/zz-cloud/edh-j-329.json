@@ -1,0 +1,99 @@
+[
+  {
+    "id": "eff.edhj329.chooseTwoPlayers.controlEachOthersTurn",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 724.1",
+      "CR 724.1b",
+      "CR 724.5",
+      "CR 115.1"
+    ],
+    "pattern": "choose target player and another target player . the first player controls the second player during the second player 's next turn , and the second player controls the first player during the first player 's next turn",
+    "build": [
+      {
+        "op": "controlPlayer",
+        "who": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "player",
+            "players": {
+              "who": "any"
+            },
+            "min": 1,
+            "max": 1,
+            "text": "another target player",
+            "another": true
+          }
+        },
+        "controller": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "player",
+            "players": {
+              "who": "any"
+            },
+            "min": 1,
+            "max": 1,
+            "text": "target player"
+          }
+        },
+        "during": "turn"
+      },
+      {
+        "op": "controlPlayer",
+        "who": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "player",
+            "players": {
+              "who": "any"
+            },
+            "min": 1,
+            "max": 1,
+            "text": "target player"
+          }
+        },
+        "controller": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "player",
+            "players": {
+              "who": "any"
+            },
+            "min": 1,
+            "max": 1,
+            "text": "another target player",
+            "another": true
+          }
+        },
+        "during": "turn"
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "choose",
+    "another",
+      "first",
+      "second",
+      "control",
+      "next",
+      "during"
+    ],
+    "examples": [
+      {
+        "text": "Choose target player and another target player. The first player controls the second player during the second player's next turn, and the second player controls the first player during the first player's next turn."
+      }
+    ],
+    "counterExamples": [
+      "Choose target player and another target player. The first player controls the second player during the second player's next turn.",
+      "Choose target player and another target player. The first player controls the second player during the second player's next turn, and the second player controls the first player during the second player's next turn.",
+      "Choose target player and another target player. The second player controls the first player during the first player's next turn, and the first player controls the second player during the second player's next turn."
+    ]
+  }
+]

@@ -1,0 +1,211 @@
+[
+  {
+    "id": "sta.edhe72.prevent.dealtBySelf.toFilter",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 615.1",
+      "CR 615.6",
+      "CR 120.3",
+      "CR 604.1"
+    ],
+    "pattern": "prevent all damage that ~ would deal to {f:Filter}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "source": {
+              "self": true
+            },
+            "recipient": {
+              "object": "$f"
+            }
+          },
+          "body": {
+            "b": "prevent",
+            "amount": "all"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "prevent",
+      "all",
+      "would"
+    ],
+    "examples": [
+      {
+        "text": "Prevent all damage that ~ would deal to Elves."
+      },
+      {
+        "text": "Prevent all damage that ~ would deal to white creatures."
+      }
+    ],
+    "counterExamples": [
+      "Prevent all damage that ~ would deal to white creatures this turn.",
+      "Prevent all damage that ~ would take from white creatures.",
+      "Prevent all combat damage that ~ would deal to white creatures."
+    ]
+  },
+  {
+    "id": "sta.edhe72.self.cantAttack.unlessSacrifice",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 508.1h",
+      "CR 509.1d",
+      "CR 118.3",
+      "CR 604.1"
+    ],
+    "pattern": "~ can't attack unless you sacrifice ( a | an ) {f:Filter}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "attackTax",
+          "of": {
+            "is": {
+              "ref": "self"
+            }
+          },
+          "cost": {
+            "other": [
+              {
+                "kind": "sacrifice",
+                "filter": "$f",
+                "count": 1
+              }
+            ]
+          },
+          "defenders": "any"
+        }
+      ]
+    },
+    "consumes": [
+      "can't",
+      "unless"
+    ],
+    "examples": [
+      {
+        "text": "~ can't attack unless you sacrifice a Forest."
+      },
+      {
+        "text": "~ can't attack unless you sacrifice an artifact."
+      }
+    ],
+    "counterExamples": [
+      "~ can't attack unless you sacrifice two Forests.",
+      "~ can't block unless you sacrifice a Forest.",
+      "~ can't attack or block unless you sacrifice a Forest."
+    ]
+  },
+  {
+    "id": "sta.edhe72.self.cantAttack.unlessReturn",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 508.1h",
+      "CR 509.1d",
+      "CR 118.3",
+      "CR 604.1"
+    ],
+    "pattern": "~ can't attack unless you return ( a | an ) {f:Filter} to its owner 's hand",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "attackTax",
+          "of": {
+            "is": {
+              "ref": "self"
+            }
+          },
+          "cost": {
+            "other": [
+              {
+                "kind": "returnToHand",
+                "filter": "$f",
+                "count": 1
+              }
+            ]
+          },
+          "defenders": "any"
+        }
+      ]
+    },
+    "consumes": [
+      "can't",
+      "unless"
+    ],
+    "examples": [
+      {
+        "text": "~ can't attack unless you return a Forest you control to its owner's hand."
+      },
+      {
+        "text": "~ can't attack unless you return an artifact you control to its owner's hand."
+      }
+    ],
+    "counterExamples": [
+      "~ can't attack unless you return two Forests you control to their owner's hand.",
+      "~ can't block unless you return a Forest you control to its owner's hand.",
+      "~ can't attack unless you return a Forest to its owner's hand."
+    ]
+  },
+  {
+    "id": "eff.edhe72.untilEot.yourLand.tapped.onlyType",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 106.12",
+      "CR 614.1a",
+      "CR 106.1b",
+      "CR 611.2a"
+    ],
+    "pattern": "until end of turn , if you tap a land you control for mana , it produces {m:ManaSym} instead of any other type",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "tappedLandManaOnlyType",
+          "manaType": "$m",
+          "player": {
+            "ref": "you"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "until",
+      "if",
+      "instead",
+      "other"
+    ],
+    "examples": [
+      {
+        "text": "Draw a card. Until end of turn, if you tap a land you control for mana, it produces {G} instead of any other type."
+      },
+      {
+        "text": "Scry 1. Until end of turn, if you tap a land you control for mana, it produces {R} instead of any other type."
+      }
+    ],
+    "counterExamples": [
+      "Draw a card. Until end of turn, if you tap a land you control for mana, it produces {G} instead of any other type and amount.",
+      "Draw a card. Until end of turn, if a player taps a land for mana, it produces {G} instead of any other type.",
+      "Draw a card. If you tap a land you control for mana, it produces {G} instead of any other type."
+    ]
+  }
+]

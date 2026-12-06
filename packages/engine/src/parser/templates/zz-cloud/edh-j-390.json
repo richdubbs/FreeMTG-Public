@@ -1,0 +1,374 @@
+[
+ {
+  "id": "eff.edhj390.searchLibraryGraveyard.differentNames.opponentChooses.shuffleRestBattlefield",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 701.23a",
+   "CR 701.20a",
+   "CR 201.2",
+   "CR 202.3",
+   "CR 107.3a",
+   "CR 608.2d",
+   "CR 701.24a"
+  ],
+  "pattern": "search your library and graveyard for up to {n:Qty} {f:Filter} cards with different names that each have mana value x or less and reveal them . an opponent chooses {m:Qty} of those cards . shuffle the chosen cards into your library and put the rest onto the battlefield",
+  "build": [
+   {
+    "op": "search",
+    "who": {
+     "ref": "you"
+    },
+    "zone": "library",
+    "alsoZones": [
+     "graveyard"
+    ],
+    "allZones": true,
+    "filter": {
+     "$merge": [
+      "$f",
+      {
+       "manaValue": {
+        "op": "<=",
+        "value": {
+         "q": "X"
+        }
+       }
+      }
+     ]
+    },
+    "max": "$n",
+    "differentNames": true,
+    "reveal": true,
+    "as": "found"
+   },
+   {
+    "op": "chooseObjects",
+    "who": {
+     "ref": "anOpponent"
+    },
+    "from": {
+     "ref": "each",
+     "filter": {
+      "is": {
+       "ref": "bound",
+       "name": "found"
+      },
+      "zone": [
+       "library",
+       "graveyard"
+      ]
+     }
+    },
+    "min": "$m",
+    "max": "$m",
+    "as": "chosen"
+   },
+   {
+    "op": "move",
+    "what": {
+     "ref": "each",
+     "filter": {
+      "is": {
+       "ref": "bound",
+       "name": "found"
+      },
+      "not": {
+       "is": {
+        "ref": "bound",
+        "name": "chosen"
+       }
+      },
+      "zone": [
+       "library",
+       "graveyard"
+      ]
+     }
+    },
+    "to": {
+     "zone": "battlefield",
+     "controller": {
+      "ref": "you"
+     }
+    }
+   },
+   {
+    "op": "move",
+    "what": {
+     "ref": "bound",
+     "name": "chosen"
+    },
+    "to": {
+     "zone": "library",
+     "owner": {
+      "ref": "you"
+     }
+    },
+    "as": "shuffled"
+   },
+   {
+    "op": "shuffle",
+    "who": {
+     "ref": "you"
+    }
+   }
+  ],
+  "subject": "none",
+  "consumes": [
+   "up to",
+   "different",
+   "each",
+   "them",
+   "those",
+   "chosen",
+   "rest"
+  ],
+  "examples": [
+   {
+    "text": "Search your library and graveyard for up to four creature cards with different names that each have mana value X or less and reveal them. An opponent chooses two of those cards. Shuffle the chosen cards into your library and put the rest onto the battlefield."
+   },
+   {
+    "text": "Search your library and graveyard for up to three artifact cards with different names that each have mana value X or less and reveal them. An opponent chooses one of those cards. Shuffle the chosen cards into your library and put the rest onto the battlefield."
+   }
+  ],
+  "counterExamples": [
+   "Search your library and graveyard for up to four creature cards with different names that each have mana value X or less and reveal them. An opponent chooses two of those cards. Shuffle the chosen cards into your library and put the rest into your hand.",
+   "Search your library for up to four creature cards with different names that each have mana value X or less and reveal them. An opponent chooses two of those cards. Shuffle the chosen cards into your library and put the rest onto the battlefield.",
+   "Search your library and graveyard for up to four creature cards with different names that each have mana value X or less and reveal them. You choose two of those cards. Shuffle the chosen cards into your library and put the rest onto the battlefield."
+  ]
+ },
+ {
+  "id": "eff.edhj390.mayHaveTargetPlayerOtherThanItsController.copyToken.thenDrawIfOpponent",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 115.1",
+   "CR 707.2",
+   "CR 111.2",
+   "CR 608.2c",
+   "CR 102.3"
+  ],
+  "pattern": "you may have target player other than its controller create a token that's a copy of it , then you draw a card if an opponent created a token this way",
+  "build": {
+   "op": "may",
+   "who": {
+    "ref": "you"
+   },
+   "do": [
+    {
+     "op": "copy",
+     "what": {
+      "ref": "event",
+      "role": "subject"
+     },
+     "result": "token",
+     "who": {
+      "ref": "target",
+      "id": "",
+      "$target": {
+       "kind": "player",
+       "players": {
+        "who": "any",
+        "otherThan": {
+         "ref": "controllerOf",
+         "object": {
+          "ref": "event",
+          "role": "subject"
+         }
+        }
+       },
+       "min": 1,
+       "max": 1,
+       "text": "target player"
+      }
+     }
+    },
+    {
+     "op": "if",
+     "cond": {
+      "cond": "playerIs",
+      "who": {
+       "ref": "target",
+       "id": "",
+       "$target": {
+        "kind": "player",
+        "players": {
+         "who": "any",
+         "otherThan": {
+          "ref": "controllerOf",
+          "object": {
+           "ref": "event",
+           "role": "subject"
+          }
+         }
+        },
+        "min": 1,
+        "max": 1,
+        "text": "target player"
+       }
+      },
+      "is": "opponent"
+     },
+     "then": [
+      {
+       "op": "draw",
+       "who": {
+        "ref": "you"
+       },
+       "count": 1
+      }
+     ]
+    }
+   ],
+   "as": "once"
+  },
+  "subject": "none",
+  "consumes": [
+   "may",
+   "other",
+   "then",
+   "if",
+   "this way"
+  ],
+  "examples": [
+   {
+    "text": "Whenever a token enters, you may have target player other than its controller create a token that's a copy of it, then you draw a card if an opponent created a token this way. Do this only once each turn."
+   },
+   {
+    "text": "Whenever a token enters under your control, you may have target player other than its controller create a token that's a copy of it, then you draw a card if an opponent created a token this way."
+   }
+  ],
+  "counterExamples": [
+   "Whenever a token enters, you may have target player other than its controller create a token that's a copy of it, then you draw two cards if an opponent created a token this way.",
+   "Whenever a token enters, you may have target player create a token that's a copy of it, then you draw a card if an opponent created a token this way.",
+   "Whenever a token enters, you may have target opponent create a token that's a copy of it, then you draw a card if a creature died this way."
+  ]
+ },
+ {
+  "id": "eff.edhj390.chooseCardPerKeyword.oneBattlefieldOthersHandRestGraveyard",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 608.2d",
+   "CR 701.20a",
+   "CR 702.9a",
+   "CR 401.4",
+   "CR 400.7"
+  ],
+  "pattern": "choose from among {g:Seen} a card with flying , a card with first strike , and so on for double strike , deathtouch , haste , hexproof , indestructible , lifelink , menace , reach , trample , and vigilance . put one of the chosen cards onto the battlefield , the other chosen cards into your hand , and the rest into your graveyard",
+  "build": [
+   {
+    "op": "chooseObjects",
+    "who": {
+     "ref": "you"
+    },
+    "from": {
+     "ref": "each",
+     "filter": {
+      "is": "$g",
+      "zone": "library"
+     }
+    },
+    "min": 0,
+    "max": "any",
+    "as": "chosen",
+    "eachKeyword": true
+   },
+   {
+    "op": "chooseObjects",
+    "who": {
+     "ref": "you"
+    },
+    "from": {
+     "ref": "bound",
+     "name": "chosen"
+    },
+    "min": 1,
+    "max": 1,
+    "as": "onto"
+   },
+   {
+    "op": "move",
+    "what": {
+     "ref": "bound",
+     "name": "onto"
+    },
+    "to": {
+     "zone": "battlefield",
+     "controller": {
+      "ref": "you"
+     }
+    }
+   },
+   {
+    "op": "move",
+    "what": {
+     "ref": "each",
+     "filter": {
+      "is": {
+       "ref": "bound",
+       "name": "chosen"
+      },
+      "not": {
+       "is": {
+        "ref": "bound",
+        "name": "onto"
+       }
+      },
+      "zone": "library"
+     }
+    },
+    "to": {
+     "zone": "hand"
+    }
+   },
+   {
+    "op": "move",
+    "what": {
+     "ref": "each",
+     "filter": {
+      "is": "$g",
+      "not": {
+       "is": {
+        "ref": "bound",
+        "name": "chosen"
+       }
+      },
+      "zone": "library"
+     }
+    },
+    "to": {
+     "zone": "graveyard"
+    }
+   }
+  ],
+  "subject": "none",
+  "consumes": [
+   "double",
+   "and so on",
+   "them",
+   "one",
+   "other",
+   "chosen",
+   "the chosen cards",
+   "rest",
+   "the rest"
+  ],
+  "examples": [
+   {
+    "text": "Reveal the top six cards of your library. Choose from among them a card with flying, a card with first strike, and so on for double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, reach, trample, and vigilance. Put one of the chosen cards onto the battlefield, the other chosen cards into your hand, and the rest into your graveyard."
+   },
+   {
+    "text": "Reveal the top four cards of your library. Choose from among them a card with flying, a card with first strike, and so on for double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, reach, trample, and vigilance. Put one of the chosen cards onto the battlefield, the other chosen cards into your hand, and the rest into your graveyard."
+   }
+  ],
+  "counterExamples": [
+   "Reveal the top seven cards of your library. Choose from among them a card with flying, a card with first strike, and so on for double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, reach, trample, and vigilance. Put one of the chosen cards onto the battlefield, the other chosen cards into your hand, and the rest on the bottom of your library.",
+   "Reveal the top seven cards of your library. Choose from among them a card with flying, a card with first strike, and so on for deathtouch, haste, hexproof, indestructible, lifelink, menace, reach, trample, and vigilance. Put one of the chosen cards onto the battlefield, the other chosen cards into your hand, and the rest into your graveyard.",
+   "Look at the top seven cards of your library. Choose from among them a card with flying, a card with first strike, and so on for double strike, deathtouch, haste, hexproof, indestructible, lifelink, menace, reach, trample, and vigilance. Put one of the chosen cards onto the battlefield, the other chosen cards into your hand, and the rest into your graveyard."
+  ]
+ }
+]

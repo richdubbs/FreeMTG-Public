@@ -1,0 +1,4 @@
+# edh-j-315 (Commander, replacement group B/D, part 315): cost "Put two cards from a single graveyard on the bottom of their owner's library", destroy each creature that dealt damage to ~ unless its controller pays life, for as long as ~ remains tapped and that creature's power stays at most ~'s power. After editing: npm run cards -- fixtures
+Jötun Grunt
+Giant Albatross
+Old Man of the Sea

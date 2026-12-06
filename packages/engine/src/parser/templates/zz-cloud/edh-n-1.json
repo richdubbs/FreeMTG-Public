@@ -1,0 +1,231 @@
+[
+  {
+    "id": "eff.edhn1.opponentRevealsHand.alternateExile.returnTheirs",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.20a",
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 406.1",
+      "CR 402.3"
+    ],
+    "pattern": "target opponent reveals their hand . that player exiles a card from it , then you exile a card from it . repeat this process until all cards in that hand have been exiled . that player returns the cards they exiled this way to their hand and puts the rest into their graveyard",
+    "build": [
+      {
+        "op": "reveal",
+        "who": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "player",
+            "players": {
+              "who": "opponent"
+            },
+            "min": 1,
+            "max": 1,
+            "text": "target opponent"
+          }
+        },
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": {
+              "ref": "target",
+              "id": "",
+              "$target": {
+                "kind": "player",
+                "players": {
+                  "who": "opponent"
+                },
+                "min": 1,
+                "max": 1,
+                "text": "target opponent"
+              }
+            }
+          }
+        }
+      },
+      {
+        "op": "repeat",
+        "times": 1,
+        "process": true,
+        "until": {
+          "cond": "compare",
+          "left": {
+            "q": "count",
+            "of": {
+              "ref": "each",
+              "filter": {
+                "zone": "hand",
+                "owner": {
+                  "ref": "target",
+                  "id": "",
+                  "$target": {
+                    "kind": "player",
+                    "players": {
+                      "who": "opponent"
+                    },
+                    "min": 1,
+                    "max": 1,
+                    "text": "target opponent"
+                  }
+                }
+              }
+            }
+          },
+          "op": "==",
+          "right": 0
+        },
+        "gather": {
+          "as": "theirExiled",
+          "of": "theirPick"
+        },
+        "do": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "target",
+              "id": "",
+              "$target": {
+                "kind": "player",
+                "players": {
+                  "who": "opponent"
+                },
+                "min": 1,
+                "max": 1,
+                "text": "target opponent"
+              }
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "zone": "hand",
+                "owner": {
+                  "ref": "target",
+                  "id": "",
+                  "$target": {
+                    "kind": "player",
+                    "players": {
+                      "who": "opponent"
+                    },
+                    "min": 1,
+                    "max": 1,
+                    "text": "target opponent"
+                  }
+                }
+              }
+            },
+            "min": 1,
+            "max": 1,
+            "as": "theirPick"
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "theirPick"
+            },
+            "to": {
+              "zone": "exile"
+            },
+            "link": "struggle"
+          },
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "you"
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "zone": "hand",
+                "owner": {
+                  "ref": "target",
+                  "id": "",
+                  "$target": {
+                    "kind": "player",
+                    "players": {
+                      "who": "opponent"
+                    },
+                    "min": 1,
+                    "max": 1,
+                    "text": "target opponent"
+                  }
+                }
+              }
+            },
+            "min": 1,
+            "max": 1,
+            "as": "myPick"
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "myPick"
+            },
+            "to": {
+              "zone": "exile"
+            },
+            "link": "struggle"
+          }
+        ]
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "theirExiled"
+        },
+        "to": {
+          "zone": "hand"
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "exile",
+            "is": {
+              "ref": "linked",
+              "link": "struggle"
+            }
+          }
+        },
+        "to": {
+          "zone": "graveyard"
+        }
+      }
+    ],
+    "consumes": [
+      "their",
+      "then",
+      "this way",
+      "until",
+      "all",
+      "rest",
+      "returns"
+    ],
+    "needs": [
+      "op:repeat.until"
+    ],
+    "examples": [
+      {
+        "text": "Target opponent reveals their hand. That player exiles a card from it, then you exile a card from it. Repeat this process until all cards in that hand have been exiled. That player returns the cards they exiled this way to their hand and puts the rest into their graveyard."
+      },
+      {
+        "text": "{2}, {T}: Target opponent reveals their hand. That player exiles a card from it, then you exile a card from it. Repeat this process until all cards in that hand have been exiled. That player returns the cards they exiled this way to their hand and puts the rest into their graveyard."
+      }
+    ],
+    "counterExamples": [
+      "Target player reveals their hand. That player exiles a card from it, then you exile a card from it. Repeat this process until all cards in that hand have been exiled. That player returns the cards they exiled this way to their hand and puts the rest into their graveyard.",
+      "Target opponent reveals their hand. You exile a card from it, then that player exiles a card from it. Repeat this process until all cards in that hand have been exiled. That player returns the cards they exiled this way to their hand and puts the rest into their graveyard.",
+      "Target opponent reveals their hand. That player exiles a card from it, then you exile a card from it. Repeat this process until all cards in that hand have been exiled. That player returns the cards you exiled this way to their hand and puts the rest into their graveyard."
+    ]
+  }
+]

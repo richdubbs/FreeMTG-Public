@@ -1,0 +1,270 @@
+[
+ {
+  "id": "eff.edhj323.eachOtherPlayerMayDraw",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 608.2d",
+   "CR 121.1",
+   "CR 102.1"
+  ],
+  "pattern": "each other player may draw {n:Qty} card[s]",
+  "build": {
+   "op": "may",
+   "who": {
+    "ref": "each",
+    "who": "otherPlayer"
+   },
+   "do": [
+    {
+     "op": "draw",
+     "who": {
+      "ref": "iterating"
+     },
+     "count": "$n"
+    }
+   ]
+  },
+  "subject": "none",
+  "consumes": [
+   "may",
+   "each",
+   "each other",
+   "other"
+  ],
+  "examples": [
+   {
+    "text": "Draw two cards, then each other player may draw two cards."
+   },
+   {
+    "text": "Each other player may draw two cards."
+   }
+  ],
+  "counterExamples": [
+   "Each other player draws a card.",
+   "Each player may draw a card.",
+   "Each other player may discard a card."
+  ]
+ },
+ {
+  "id": "eff.edhj323.whenever.cardDrawnThisWay.thenEffects",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "weak": 1,
+  "cr": [
+   "CR 603.7",
+   "CR 603.2",
+   "CR 121.1",
+   "CR 603.3d"
+  ],
+  "pattern": "whenever ( a | an ) card is drawn this way , {x:Effects}",
+  "build": {
+   "op": "delay",
+   "when": {
+    "at": "event",
+    "event": {
+     "ev": "draw"
+    }
+   },
+   "targets": [],
+   "do": "$x",
+   "thisResolution": true
+  },
+  "subject": "none",
+  "consumes": [
+   "whenever",
+   "this way"
+  ],
+  "examples": [
+   {
+    "text": "Draw a card, then each other player may draw a card. Whenever a card is drawn this way, ~ deals 2 damage to target opponent chosen at random from among your opponents."
+   },
+   {
+    "text": "Draw a card, then each other player may draw a card. Whenever a card is drawn this way, ~ deals 4 damage to target opponent chosen at random from among your opponents."
+   }
+  ],
+  "counterExamples": [
+   "Draw two cards, then each other player may draw two cards. Whenever a card is drawn, you gain 2 life.",
+   "Draw two cards, then each other player may draw two cards. Whenever a creature card is drawn this way, you gain 2 life.",
+   "Draw two cards, then each other player may draw two cards. Whenever two cards are drawn this way, you gain 2 life."
+  ]
+ },
+ {
+  "id": "eff.edhj323.you.destroy.objs",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "weak": 1,
+  "cr": [
+   "CR 701.8",
+   "CR 700.2e"
+  ],
+  "pattern": "you destroy {o:Objs}",
+  "build": {
+   "op": "destroy",
+   "what": "$o",
+   "saidYou": true
+  },
+  "subject": "none",
+  "consumes": [],
+  "examples": [
+   {
+    "text": "An opponent chooses one --\n\u2022 You draw two cards.\n\u2022 You destroy up to two target creatures that player controls."
+   },
+   {
+    "text": "Choose one --\n\u2022 You destroy target creature.\n\u2022 You draw a card."
+   }
+  ],
+  "counterExamples": [
+   "An opponent chooses one --\n\u2022 You draw two cards.\n\u2022 You destroys up to two target creatures that player controls.",
+   "An opponent chooses one --\n\u2022 You draw two cards.\n\u2022 They destroy up to two target creatures that player controls."
+  ]
+ },
+ {
+  "id": "eff.edhj323.player.draws.upTo",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "weak": 1,
+  "cr": [
+   "CR 121.1",
+   "CR 608.2d"
+  ],
+  "pattern": "{p:Player} draw[s] up to {n:Qty} card[s]",
+  "build": {
+   "op": "draw",
+   "who": "$p",
+   "count": "$n",
+   "upTo": true
+  },
+  "subject": "none",
+  "consumes": [
+   "up to"
+  ],
+  "examples": [
+   {
+    "text": "Destroy target creature. Its controller draws up to two cards."
+   },
+   {
+    "text": "Destroy target artifact. Its controller draws up to three cards."
+   }
+  ],
+  "counterExamples": [
+   "Target player draws seven cards, then discards one.",
+   "Target player may draw up to three cards.",
+   "Target player discards up to three cards."
+  ]
+ },
+ {
+  "id": "eff.edhj323.revealTop.startingNextOpp.eachChoosesDifferentNonland.toHand.restBottomRandom",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 101.4",
+   "CR 701.20a",
+   "CR 608.2d",
+   "CR 401.4"
+  ],
+  "pattern": "reveal the top {n:Qty} cards of your library . starting with the next opponent in turn order , each opponent chooses a different nonland card from among them . put the chosen cards into your hand and the rest on the bottom of your library in a random order",
+  "build": [
+   {
+    "op": "reveal",
+    "who": {
+     "ref": "you"
+    },
+    "what": {
+     "ref": "topCards",
+     "player": {
+      "ref": "you"
+     },
+     "count": "$n"
+    },
+    "as": "edhj323Seen"
+   },
+   {
+    "op": "chooseObjects",
+    "who": {
+     "ref": "each",
+     "who": "opponent"
+    },
+    "startingWith": {
+     "ref": "you"
+    },
+    "from": {
+     "ref": "each",
+     "filter": {
+      "is": {
+       "ref": "bound",
+       "name": "edhj323Seen"
+      },
+      "zone": "library",
+      "notTypes": [
+       "Land"
+      ]
+     }
+    },
+    "min": 1,
+    "max": 1,
+    "unchosen": true,
+    "as": "edhj323Chosen"
+   },
+   {
+    "op": "move",
+    "what": {
+     "ref": "bound",
+     "name": "edhj323Chosen"
+    },
+    "to": {
+     "zone": "hand"
+    }
+   },
+   {
+    "op": "move",
+    "what": {
+     "ref": "each",
+     "filter": {
+      "is": {
+       "ref": "bound",
+       "name": "edhj323Seen"
+      },
+      "zone": "library"
+     }
+    },
+    "to": {
+     "zone": "library",
+     "position": "bottom",
+     "order": "random"
+    }
+   }
+  ],
+  "subject": "none",
+  "needs": [
+   "op:chooseObjects.unchosen",
+   "op:chooseObjects.startingWith"
+  ],
+  "consumes": [
+   "each",
+   "next",
+   "different",
+   "random",
+   "then",
+   "chosen"
+  ],
+  "examples": [
+   {
+    "text": "Reveal the top eight cards of your library. Starting with the next opponent in turn order, each opponent chooses a different nonland card from among them. Put the chosen cards into your hand and the rest on the bottom of your library in a random order."
+   },
+   {
+    "text": "Reveal the top six cards of your library. Starting with the next opponent in turn order, each opponent chooses a different nonland card from among them. Put the chosen cards into your hand and the rest on the bottom of your library in a random order."
+   }
+  ],
+  "counterExamples": [
+   "Reveal the top eight cards of your library. Starting with the next opponent in turn order, each opponent chooses a different land card from among them. Put the chosen cards into your hand and the rest on the bottom of your library in a random order.",
+   "Reveal the top eight cards of your library. Each opponent chooses a different nonland card from among them. Put the chosen cards into your hand and the rest on the bottom of your library in a random order.",
+   "Reveal the top eight cards of your library. Starting with the next opponent in turn order, each opponent chooses a different nonland card from among them. Put the chosen cards into your hand and the rest on top of your library in a random order."
+  ]
+ }
+]

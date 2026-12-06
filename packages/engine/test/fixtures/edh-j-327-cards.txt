@@ -1,0 +1,3 @@
+# edh-j-327 (Commander replacement worker; test/cloud/edh-j-327, golden edh-j-327-review.json): an ordered one-at-a-time choice with a bonus by place; a named-Equipment condition, a named token and attaching those Equipment
+Starlight Spectacular
+Helm of Kaldra

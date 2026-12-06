@@ -1,0 +1,147 @@
+[
+ {
+  "id": "eff.edhj19.extraTurn.damageUnpreventable",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 500.7",
+   "CR 614.1",
+   "CR 615.12",
+   "CR 611.2a"
+  ],
+  "pattern": "take an extra turn after this one . during that turn , damage can't be prevented",
+  "build": [
+   {
+    "op": "extraTurn",
+    "who": {
+     "ref": "you"
+    },
+    "count": 1
+   },
+   {
+    "op": "effect",
+    "duration": {
+     "d": "duringNextTurn"
+    },
+    "effects": [
+     {
+      "s": "restrict",
+      "subject": {
+       "ref": "each",
+       "filter": {}
+      },
+      "mode": "cant",
+      "action": "preventDamage"
+     },
+     {
+      "s": "restrict",
+      "subject": {
+       "ref": "each",
+       "who": "player"
+      },
+      "mode": "cant",
+      "action": "preventDamage"
+     }
+    ]
+   }
+  ],
+  "subject": "none",
+  "consumes": [
+   "extra",
+   "can't",
+   "during"
+  ],
+  "examples": [
+   {
+    "text": "Draw a card. Take an extra turn after this one. During that turn, damage can't be prevented."
+   },
+   {
+    "text": "Scry 2. Take an extra turn after this one. During that turn, damage can't be prevented."
+   }
+  ],
+  "counterExamples": [
+   "Draw a card. Take an extra turn after this one. During that turn, damage can be prevented.",
+   "Draw a card. Take an extra turn after this one. During that turn, combat damage can't be prevented.",
+   "Draw a card. Take an extra turn after this one. During your next turn, damage can't be prevented."
+  ]
+ },
+ {
+  "id": "sta.edhj19.once.cast.graveyard.sac.exileInstead",
+  "kind": "static",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 601.3",
+   "CR 601.3e",
+   "CR 601.2a",
+   "CR 601.2f",
+   "CR 118.8",
+   "CR 404.1",
+   "CR 611.3a",
+   "CR 614.1a",
+   "CR 400.7",
+   "CR 701.21a"
+  ],
+  "pattern": "once during each of your turns , you may cast {f:Filter} from your graveyard by sacrificing {g:Filter} in addition to paying its other costs . if a spell cast this way would be put into your graveyard , exile it instead",
+  "build": {
+   "kind": "static",
+   "condition": {
+    "cond": "turnOf",
+    "whose": "you"
+   },
+   "effects": [
+    {
+     "s": "permit",
+     "who": {
+      "ref": "you"
+     },
+     "action": "cast",
+     "of": "$f",
+     "from": "graveyard",
+     "oncePerTurn": true,
+     "addCost": {
+      "other": [
+       {
+        "kind": "sacrifice",
+        "filter": "$g",
+        "count": 1
+       }
+      ]
+     },
+     "graveyardInstead": {
+      "to": {
+       "zone": "exile"
+      },
+      "yours": true
+     }
+    }
+   ]
+  },
+  "consumes": [
+   "once",
+   "during",
+   "each",
+   "may",
+   "in addition",
+   "other",
+   "if",
+   "would",
+   "instead",
+   "this way"
+  ],
+  "examples": [
+   {
+    "text": "Once during each of your turns, you may cast a creature spell from your graveyard by sacrificing a land in addition to paying its other costs. If a spell cast this way would be put into your graveyard, exile it instead."
+   },
+   {
+    "text": "Once during each of your turns, you may cast an artifact spell from your graveyard by sacrificing an artifact in addition to paying its other costs. If a spell cast this way would be put into your graveyard, exile it instead."
+   }
+  ],
+  "counterExamples": [
+   "Once during each of your turns, you may cast a creature spell from your graveyard by sacrificing a land in addition to paying its other costs. If a spell cast this way would be put into your graveyard, return it to your hand instead.",
+   "Once during each of your turns, you may cast a creature spell from your graveyard by sacrificing a land in addition to paying its other costs.",
+   "Once during each of your turns, you may cast a creature spell from your hand by sacrificing a land in addition to paying its other costs. If a spell cast this way would be put into your graveyard, exile it instead."
+  ]
+ }
+]

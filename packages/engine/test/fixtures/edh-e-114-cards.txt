@@ -1,0 +1,2 @@
+# edh-e-114 (Commander effort, group E, reveal-until puts; EDHREC top 30,000). After editing: npm run cards -- fixtures
+Rohirrim Chargers

@@ -1,0 +1,12 @@
+# edh-e-60 (Commander group E, rest 2/3; test/cloud/edh-e-60, golden edh-e-60-review.json)
+# "creatures of the creature type of your choice get +X/+Y and gain K"; "X if {G} was spent to cast this spell, and Y if {U} was spent"; "During your turn ~'s power and toughness are each equal to X";
+# "<group> get ... Other creatures you control get ..."; "unless ... pays {2}. If they do, ~ deals N damage to the permanent or player"; "choose A, B, C, or D. ~ gains that ability until your next upkeep";
+# "if that opponent controls no other creatures"; "gets +0/+2 as long as ..., has flying as long as ..., and ..."
+Tribal Forcemage
+Invert the Skies
+Angry Mob
+In Oketra's Name
+Rhystic Lightning
+Gabriel Angelfire
+Skulking Killer
+Tek

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "rep.edhj35.counters.plus.byModular",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 702.43a",
+      "CR 614.1a",
+      "CR 122.6",
+      "CR 616.1e"
+    ],
+    "pattern": "if a modular triggered ability would put one or more {k:CounterKind} counters on {f:Filter} , that many plus {n:Qty} {k2:CounterKind} counters are put on ( it | that creature | that permanent ) instead",
+    "build": {
+      "s": "replace",
+      "replaces": {
+        "ev": "counters",
+        "change": "put",
+        "kind": "$k",
+        "on": "$f",
+        "byKeywordAbility": "modular"
+      },
+      "body": {
+        "b": "modify",
+        "count": {
+          "add": "$n"
+        }
+      }
+    },
+    "consumes": [
+      "if",
+      "would",
+      "that many",
+      "instead"
+    ],
+    "examples": [
+      {
+        "text": "If a modular triggered ability would put one or more +1/+1 counters on a Soldier you control, that many plus one +1/+1 counters are put on it instead."
+      },
+      {
+        "text": "If a modular triggered ability would put one or more +1/+1 counters on an artifact creature you control, that many plus two +1/+1 counters are put on that creature instead."
+      }
+    ],
+    "counterExamples": [
+      "If a modular triggered ability would put one or more +1/+1 counters on a creature you control, that many plus one -1/-1 counters are put on it instead.",
+      "If a modular triggered ability would put one or more +1/+1 counters on a creature you control, that many minus one +1/+1 counters are put on it instead.",
+      "If a modular triggered ability would remove one or more +1/+1 counters from a creature you control, that many plus one +1/+1 counters are put on it instead."
+    ]
+  }
+]

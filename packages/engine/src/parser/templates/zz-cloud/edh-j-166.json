@@ -1,0 +1,104 @@
+[
+ {
+  "id": "sta.edhj166.asLongAsOpponentControlsCreatureWithNotNamed.selfHas.sameFor",
+  "kind": "static",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 613.1f",
+   "CR 702.9",
+   "CR 702.16",
+   "CR 201.2"
+  ],
+  "pattern": "as long as an opponent controls a creature with {k:Abilities} not named {nm:Name} , ~ has {k2:Abilities} . the same is true for {a:Abilities}",
+  "build": {
+   "kind": "static",
+   "effects": [
+    {
+     "s": "continuous",
+     "affects": {
+      "ref": "self"
+     },
+     "mods": [
+      {
+       "layer": 6,
+       "keywordsOf": {
+        "ref": "each",
+        "filter": {
+         "types": [
+          "Creature"
+         ],
+         "controller": "opponent",
+         "notName": "$nm"
+        }
+       },
+       "keywordsFirst": "$k",
+       "keywordsAmong": "$a"
+      }
+     ]
+    }
+   ]
+  },
+  "consumes": [
+   "as long as",
+   "same",
+   "has",
+   "named",
+   "not",
+   "opponent",
+   "controls"
+  ],
+  "examples": [
+   {
+    "text": "As long as an opponent controls a creature with flying not named Test Shifter, ~ has flying. The same is true for first strike, trample, and protection from any color."
+   }
+  ],
+  "counterExamples": [
+   "As long as an opponent controls a creature with flying not named Test Shifter, ~ has reach. The same is true for trample and vigilance.",
+   "As long as you control a creature with flying not named Test Shifter, ~ has flying. The same is true for reach and trample.",
+   "As long as an opponent controls a creature with flying not named Test Shifter, another creature has flying. The same is true for reach and trample."
+  ]
+ },
+ {
+  "id": "eff.edhj166.putOfEachKind.plusOrKind",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 122.1",
+   "CR 122.6",
+   "CR 608.2d"
+  ],
+  "pattern": "for each kind of counter on {o:Recipient} , you may put your choice of a +1/+1 counter or a counter of that kind on ~",
+  "build": {
+   "op": "action",
+   "action": "putOfEachKind",
+   "subject": "$o",
+   "onto": {
+    "ref": "self"
+   },
+   "who": {
+    "ref": "you"
+   },
+   "upTo": true,
+   "arg": "plusOrKind"
+  },
+  "subject": "none",
+  "consumes": [
+   "each",
+   "your",
+   "may",
+   "choice"
+  ],
+  "examples": [
+   {
+    "text": "When this creature enters, for each kind of counter on permanents you control, you may put your choice of a +1/+1 counter or a counter of that kind on this creature."
+   }
+  ],
+  "counterExamples": [
+   "When this creature enters, for each kind of counter on permanents you control, you may put your choice of a +1/+1 counter or a counter of that kind on target creature.",
+   "When this creature enters, for each kind of counter on permanents you control, you may put your choice of a +1/+1 counter or two counters of that kind on this creature.",
+   "When this creature enters, for each counter on permanents you control, you may put your choice of a +1/+1 counter or a counter of that kind on this creature."
+  ]
+ }
+]

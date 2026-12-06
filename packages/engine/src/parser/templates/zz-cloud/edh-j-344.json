@@ -1,0 +1,53 @@
+[
+  {
+    "id": "eff.edhj344.player.putsSelf.fromOwnerGraveyard.nextEnd",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 603.7",
+      "CR 603.7c",
+      "CR 110.2",
+      "CR 400.7",
+      "CR 608.2c"
+    ],
+    "pattern": "{p:Player} puts ~ from its owner 's graveyard onto the battlefield under their control at the beginning of the next end step",
+    "build": {
+      "op": "delay",
+      "when": {
+        "at": "step",
+        "step": "end",
+        "next": true
+      },
+      "do": [
+        {
+          "op": "move",
+          "what": {
+            "ref": "self"
+          },
+          "to": {
+            "zone": "battlefield",
+            "controller": "$p"
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "next"
+    ],
+    "examples": [
+      {
+        "text": "When ~ dies, choose target opponent. That player puts ~ from its owner's graveyard onto the battlefield under their control at the beginning of the next end step."
+      },
+      {
+        "text": "When ~ dies, choose target player. That player puts ~ from its owner's graveyard onto the battlefield under their control at the beginning of the next end step."
+      }
+    ],
+    "counterExamples": [
+      "When ~ dies, choose target opponent. That player puts ~ from its owner's graveyard onto the battlefield under their control.",
+      "When ~ dies, choose target opponent. That player puts ~ from its owner's graveyard onto the battlefield under your control at the beginning of the next end step.",
+      "When ~ dies, choose target opponent. That player puts ~ from its owner's graveyard into their hand at the beginning of the next end step."
+    ]
+  }
+]

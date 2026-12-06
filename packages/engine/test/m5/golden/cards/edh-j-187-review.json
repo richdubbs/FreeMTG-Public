@@ -1,0 +1,3 @@
+[
+{"card":"Cosmos Charger","expect":"full","verified":"edh-j-187 review, by hand against the Oracle text and the rules cited (sta.edhj187.foretell.cheaperAnyTurn, the foretell keyword; CR 702.143a, 116.2h, 604.1): the static is a rule modification of its controller: their foretell special action costs {1} less (the {2} becomes {1}) and is offered on any player's turn when they have priority; the opponent without the permanent keeps {2} and their own turn.","faces":[{"abilities":[{"keyword":"flash","kind":"keyword"},{"keyword":"flying","kind":"keyword"},{"effects":[{"rule":"foretellEase","s":"rule","value":1}],"kind":"static"},{"cost":{"mana":[{"amount":2,"kind":"generic"},{"color":"U","kind":"colored"}]},"keyword":"foretell","kind":"keyword"}]}]}
+]

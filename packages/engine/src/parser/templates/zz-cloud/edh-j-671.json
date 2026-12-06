@@ -1,0 +1,103 @@
+[
+  {
+    "id": "eff.edhj671.choose.playerCastSorceries",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 601.2",
+      "CR 307.1"
+    ],
+    "pattern": "choose a player who cast one or more sorcery spells this turn",
+    "build": {
+      "op": "chooseValue",
+      "who": {
+        "ref": "you"
+      },
+      "what": "player",
+      "castThisTurn": {
+        "types": [
+          "Sorcery"
+        ]
+      },
+      "as": "chosenPlayer"
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "You gain 1 life. Choose a player who cast one or more sorcery spells this turn. ~ deals damage to that player equal to half the damage dealt by one of those sorcery spells this turn, rounded down."
+      },
+      {
+        "text": "Draw a card. Choose a player who cast one or more sorcery spells this turn. ~ deals damage to that player equal to half the damage dealt by one of those sorcery spells this turn, rounded down."
+      }
+    ],
+    "counterExamples": [
+      "Choose a player who cast one or more instant spells this turn.",
+      "Choose a player who cast one or more sorcery spells last turn.",
+      "Choose an opponent who cast one or more sorcery spells this turn.",
+      "Choose a player who cast two or more sorcery spells this turn."
+    ]
+  },
+  {
+    "id": "eff.edhj671.damage.halfSorceryDamage",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 120.3",
+      "CR 307.1",
+      "CR 107.1a",
+      "CR 608.2h"
+    ],
+    "pattern": "{src:Obj} deal[s] damage to {p:Player} equal to half the damage dealt by one of those sorcery spells this turn , rounded down",
+    "build": {
+      "op": "damage",
+      "source": "$src",
+      "to": "$p",
+      "amount": {
+        "q": "math",
+        "op": "floorDiv",
+        "args": [
+          {
+            "q": "happenedCount",
+            "event": {
+              "ev": "damage",
+              "source": {
+                "types": [
+                  "Sorcery"
+                ],
+                "stackKind": "spell",
+                "isCard": true,
+                "controller": "$p"
+              }
+            },
+            "scope": "turn",
+            "per": "source",
+            "sum": "amount"
+          },
+          2
+        ]
+      }
+    },
+    "subject": "object",
+    "examples": [
+      {
+        "text": "You gain 1 life. Choose a player who cast one or more sorcery spells this turn. ~ deals damage to that player equal to half the damage dealt by one of those sorcery spells this turn, rounded down."
+      },
+      {
+        "text": "Draw a card. Choose a player who cast one or more sorcery spells this turn. ~ deals damage to that player equal to half the damage dealt by one of those sorcery spells this turn, rounded down."
+      }
+    ],
+    "counterExamples": [
+      "Choose a player who cast one or more sorcery spells this turn. ~ deals damage to that player equal to half the damage dealt by one of those instant spells this turn, rounded down.",
+      "Choose a player who cast one or more sorcery spells this turn. ~ deals damage to that player equal to half the damage dealt by one of those sorcery spells this turn, rounded up.",
+      "Choose a player who cast one or more sorcery spells this turn. ~ deals damage to each player equal to half the damage dealt by one of those sorcery spells this turn, rounded down.",
+      "Choose a player who cast one or more sorcery spells this turn. ~ deals damage to that player equal to the damage dealt by one of those sorcery spells this turn."
+    ],
+    "consumes": [
+      "half",
+      "those"
+    ]
+  }
+]

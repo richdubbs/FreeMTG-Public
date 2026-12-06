@@ -1,0 +1,183 @@
+[
+  {
+    "id": "eff.edhj109.thisTurn.whenObj.attacksUnblocked.mayGainPower.noCombatDamage",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 603.7",
+      "CR 603.7c",
+      "CR 506.4",
+      "CR 119.1",
+      "CR 510.1"
+    ],
+    "pattern": "this turn , when {o:Obj} attacks and isn't blocked , you may gain life equal to its power . if you do , it assigns no combat damage this turn",
+    "build": {
+      "op": "delay",
+      "when": {
+        "at": "event",
+        "event": {
+          "ev": "attacksUnblocked",
+          "attacker": {
+            "is": "$o"
+          }
+        }
+      },
+      "do": [
+        {
+          "op": "may",
+          "who": {
+            "ref": "you"
+          },
+          "do": [
+            {
+              "op": "gainLife",
+              "who": {
+                "ref": "you"
+              },
+              "amount": {
+                "q": "stat",
+                "stat": "power",
+                "of": {
+                  "ref": "event",
+                  "role": "attacker"
+                }
+              }
+            }
+          ],
+          "as": "gained"
+        },
+        {
+          "op": "if",
+          "cond": {
+            "cond": "did",
+            "step": "gained"
+          },
+          "then": [
+            {
+              "op": "effect",
+              "duration": {
+                "d": "endOfTurn"
+              },
+              "effects": [
+                {
+                  "s": "rule",
+                  "rule": "assignsNoCombatDamage",
+                  "of": {
+                    "is": {
+                      "ref": "event",
+                      "role": "attacker"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "duration": {
+        "d": "endOfTurn"
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "this turn",
+      "when",
+      "may",
+      "if",
+      "isn't"
+    ],
+    "examples": [
+      {
+        "text": "This turn, when target creature attacks and isn't blocked, you may gain life equal to its power. If you do, it assigns no combat damage this turn."
+      },
+      {
+        "text": "This turn, when target Elf you control attacks and isn't blocked, you may gain life equal to its power. If you do, it assigns no combat damage this turn."
+      }
+    ],
+    "counterExamples": [
+      "This turn, when target creature attacks, you may gain life equal to its power. If you do, it assigns no combat damage this turn.",
+      "This turn, when target creature attacks and isn't blocked, you gain life equal to its power. If you do, it assigns no combat damage this turn.",
+      "This turn, when target creature attacks and isn't blocked, you may gain life equal to its toughness. If you do, it assigns no combat damage this turn."
+    ]
+  },
+  {
+    "id": "eff.edhj109.chooseTwoPlayers.untilYourNextTurn.theirCreaturesAttackTheOther",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 508.1d",
+      "CR 115.1",
+      "CR 611.2a",
+      "CR 500.1"
+    ],
+    "pattern": "choose {t:Player} . until your next turn , each creature they control attacks the other chosen player each combat if able",
+    "build": {
+      "op": "forEach",
+      "over": "$t",
+      "as": "chosen",
+      "do": [
+        {
+          "op": "effect",
+          "duration": {
+            "d": "untilNextTurn",
+            "whose": {
+              "ref": "you"
+            }
+          },
+          "effects": [
+            {
+              "s": "restrict",
+              "subject": {
+                "ref": "each",
+                "filter": {
+                  "types": [
+                    "Creature"
+                  ],
+                  "controller": {
+                    "ref": "bound",
+                    "name": "chosen"
+                  }
+                }
+              },
+              "mode": "mustIfAble",
+              "action": "attack",
+              "otherPlayer": {
+                "ref": "otherOf",
+                "of": "$t",
+                "than": {
+                  "ref": "bound",
+                  "name": "chosen"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "until",
+      "next",
+      "each",
+      "other",
+      "if",
+      "if able",
+      "chosen"
+    ],
+    "examples": [
+      {
+        "text": "Choose two target opponents. Until your next turn, each creature they control attacks the other chosen player each combat if able."
+      },
+      {
+        "text": "You gain 2 life. Choose two target opponents. Until your next turn, each creature they control attacks the other chosen player each combat if able."
+      }
+    ],
+    "counterExamples": [
+      "Choose two target players. Until your next turn, each creature they control attacks you each combat if able.",
+      "Choose target player. Until your next turn, each creature they control attacks the other chosen player each combat if able.",
+      "Choose two target players. Until end of turn, each creature they control attacks the other chosen player each combat if able."
+    ]
+  }
+]

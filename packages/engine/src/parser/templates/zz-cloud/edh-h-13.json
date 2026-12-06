@@ -1,0 +1,446 @@
+[
+  {
+    "id": "sta.edhh13.damage.nOrLess.toSelf.prevent",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 615.1",
+      "CR 615.6",
+      "CR 120.3"
+    ],
+    "pattern": "if a source would deal {n:Qty} or less damage to ~ , prevent that damage",
+    "build": {
+      "s": "replace",
+      "replaces": {
+        "ev": "damage",
+        "recipient": {
+          "object": {
+            "self": true
+          }
+        },
+        "amount": {
+          "op": "<=",
+          "value": "$n"
+        }
+      },
+      "body": {
+        "b": "prevent",
+        "amount": "all"
+      }
+    },
+    "consumes": [
+      "if",
+      "would"
+    ],
+    "examples": [
+      {
+        "text": "If a source would deal 2 or less damage to ~, prevent that damage."
+      },
+      {
+        "text": "If a source would deal 4 or less damage to ~, prevent that damage."
+      }
+    ],
+    "counterExamples": [
+      "If a source would deal 2 or more damage to ~, prevent that damage.",
+      "If a source would deal 2 or less damage to you, prevent that damage.",
+      "If a source would deal 2 or less damage to ~, prevent 1 of that damage."
+    ]
+  },
+  {
+    "id": "rid.edhh13.instead.prevent.next.ifCond",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 615.7",
+      "CR 608.2c",
+      "CR 608.2h"
+    ],
+    "pattern": "if {c:Cond} , prevent the next {n:Qty} damage instead",
+    "build": {
+      "$patchPrevious": {
+        "@replace": true,
+        "@require": {
+          "op": "effect",
+          "effects.0.s": "replace",
+          "effects.0.body.b": "prevent",
+          "effects.0.shield.uses": "all",
+          "effects.1": null
+        },
+        "op": "if",
+        "cond": "$c",
+        "then": [
+          {
+            "@previousMerged": {
+              "effects": [
+                {
+                  "body": {
+                    "amount": "$n"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "else": [
+          "@previous"
+        ]
+      }
+    },
+    "attachTo": "effect",
+    "consumes": [
+      "if",
+      "next",
+      "instead"
+    ],
+    "examples": [
+      {
+        "text": "{T}: Prevent the next 1 damage that would be dealt to any target this turn. If it's a white creature, prevent the next 3 damage instead."
+      },
+      {
+        "text": "{1}, {T}: Prevent the next 2 damage that would be dealt to any target this turn. If it's a blue creature, prevent the next 4 damage instead."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Prevent the next 1 damage that would be dealt to any target this turn. If it's a white creature, prevent the next 3 damage.",
+      "{T}: Prevent the next 1 damage that would be dealt to any target this turn. If it's a white creature, prevent all damage instead."
+    ]
+  },
+  {
+    "id": "eff.edhh13.player.revealsTop.ifLand.destroy.otherwise.pump",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20a",
+      "CR 608.2c",
+      "CR 701.8a",
+      "CR 611.2a"
+    ],
+    "pattern": "{p:Player} reveals the top card of their library . if that card is a land card , destroy {o:Obj} . otherwise , it gets {pt:PT} until end of turn",
+    "build": [
+      {
+        "op": "reveal",
+        "who": "$p",
+        "what": {
+          "ref": "topCards",
+          "player": "$p",
+          "count": 1
+        },
+        "as": "revealed"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "matches",
+          "object": {
+            "ref": "bound",
+            "name": "revealed"
+          },
+          "filter": {
+            "types": [
+              "Land"
+            ],
+            "isCard": true
+          }
+        },
+        "then": [
+          {
+            "op": "destroy",
+            "what": "$o"
+          }
+        ],
+        "else": [
+          {
+            "op": "effect",
+            "duration": {
+              "d": "endOfTurn"
+            },
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": "$o",
+                "mods": [
+                  {
+                    "layer": "7c",
+                    "power": "$pt.p",
+                    "toughness": "$pt.t"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "if",
+      "otherwise",
+      "until"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of the upkeep of enchanted creature's controller, that player reveals the top card of their library. If that card is a land card, destroy that creature. Otherwise, it gets +1/+1 until end of turn."
+      },
+      {
+        "text": "At the beginning of the upkeep of enchanted creature's controller, that player reveals the top card of their library. If that card is a land card, destroy that creature. Otherwise, it gets +2/+0 until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of the upkeep of enchanted creature's controller, that player reveals the top card of their library. If that card is a creature card, destroy that creature. Otherwise, it gets +1/+1 until end of turn.",
+      "At the beginning of the upkeep of enchanted creature's controller, that player reveals the top card of their library. If that card is a land card, exile that creature. Otherwise, it gets +1/+1 until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhh13.player.drawsAdditional.forEachCounterOnSelf.thenDamage.cardsDrewThisWay",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 121.1",
+      "CR 122.1",
+      "CR 608.2c",
+      "CR 608.2h",
+      "CR 120.3"
+    ],
+    "pattern": "{p:Player} draws an additional card for each {k:CounterKind} counter on ~ , then ~ deals damage to the player equal to the number of cards they drew this way",
+    "build": [
+      {
+        "op": "draw",
+        "who": "$p",
+        "count": {
+          "q": "counters",
+          "on": {
+            "ref": "self"
+          },
+          "kind": "$k"
+        },
+        "as": "drawn"
+      },
+      {
+        "op": "damage",
+        "source": {
+          "ref": "self"
+        },
+        "to": "$p",
+        "amount": {
+          "q": "resultCount",
+          "step": "drawn"
+        }
+      }
+    ],
+    "consumes": [
+      "additional",
+      "each",
+      "then",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of each opponent's draw step, that player draws an additional card for each spore counter on ~, then ~ deals damage to the player equal to the number of cards they drew this way."
+      },
+      {
+        "text": "At the beginning of each player's draw step, that player draws an additional card for each charge counter on ~, then ~ deals damage to the player equal to the number of cards they drew this way."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of each opponent's draw step, that player draws an additional card for each spore counter on ~, then ~ deals damage to the player equal to the number of cards in their hand.",
+      "At the beginning of each opponent's draw step, that player draws an additional card for each spore counter on ~, then ~ deals damage to you equal to the number of cards they drew this way."
+    ]
+  },
+  {
+    "id": "trg.edhh13.self.attacks.playerWithMoreLifeThanYou",
+    "kind": "trigger",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 508.1a",
+      "CR 603.2",
+      "CR 119.1",
+      "CR 506.2"
+    ],
+    "pattern": "whenever ~ attacks a player who has more life than you",
+    "build": {
+      "on": [
+        {
+          "ev": "attacks",
+          "attacker": {
+            "self": true
+          },
+          "defender": "any"
+        }
+      ],
+      "while": {
+        "cond": "compare",
+        "left": {
+          "q": "life",
+          "of": {
+            "ref": "event",
+            "role": "defender"
+          }
+        },
+        "op": ">",
+        "right": {
+          "q": "life",
+          "of": {
+            "ref": "you"
+          }
+        }
+      }
+    },
+    "needs": [
+      "feature:trigger.while"
+    ],
+    "consumes": [
+      "whenever"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks a player who has more life than you, draw a card."
+      },
+      {
+        "text": "Whenever ~ attacks a player who has more life than you, you gain 2 life."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks a player who has less life than you, draw a card.",
+      "Whenever ~ attacks a player, draw a card.",
+      "Whenever ~ attacks a player who has more cards in hand than you, draw a card."
+    ]
+  },
+  {
+    "id": "rid.edhh13.gainLife.forEachColorSymbol.inThoseCardsCosts",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 107.4",
+      "CR 202.1",
+      "CR 119.1",
+      "CR 608.2c",
+      "CR 701.20a"
+    ],
+    "pattern": "you gain {n:Qty} life for each {c:Color} mana symbol in those cards' mana costs",
+    "build": {
+      "$patchPrevious": {
+        "@require": {
+          "op": "reveal",
+          "who.ref": "you",
+          "what.ref": "bound"
+        },
+        "@after": [
+          {
+            "op": "gainLife",
+            "who": {
+              "ref": "you"
+            },
+            "amount": {
+              "q": "math",
+              "op": "*",
+              "args": [
+                "$n",
+                {
+                  "q": "symbolsAmong",
+                  "color": "$c",
+                  "of": {
+                    "ref": "bound",
+                    "name": "@previous.as"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "attachTo": "reveal",
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "Reveal any number of cards in your hand. You gain 3 life for each white mana symbol in those cards' mana costs."
+      },
+      {
+        "text": "Reveal any number of cards in your hand. You gain 1 life for each black mana symbol in those cards' mana costs."
+      }
+    ],
+    "counterExamples": [
+      "Reveal any number of cards in your hand. You gain 3 life for each white mana symbol in those cards' mana costs, then draw a card.",
+      "Reveal any number of cards in your hand. You gain 3 life for each white card revealed this way.",
+      "You gain 3 life for each white mana symbol in those cards' mana costs."
+    ]
+  },
+  {
+    "id": "eff.edhh13.search.playersGraveyardHandLibrary.sameName.exileThose.thenShuffles",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.23a",
+      "CR 701.23b",
+      "CR 201.2",
+      "CR 701.24a",
+      "CR 400.2"
+    ],
+    "pattern": "search {p:Player} 's graveyard , hand [,] and library for any number of cards with the same name as {o:Obj} , exile those cards , then that player shuffles",
+    "build": [
+      {
+        "op": "search",
+        "who": {
+          "ref": "you"
+        },
+        "owner": "$p",
+        "zone": "graveyard",
+        "alsoZones": [
+          "hand",
+          "library"
+        ],
+        "allZones": true,
+        "filter": {
+          "sharesWith": {
+            "with": "$o",
+            "quality": "name"
+          }
+        },
+        "min": 0,
+        "max": "any",
+        "as": "search"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "search"
+        },
+        "to": {
+          "zone": "exile"
+        }
+      },
+      {
+        "op": "shuffle",
+        "who": "$p"
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "any number",
+      "same",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "Target opponent reveals their hand. You choose a nonland card from it and exile that card. If you control an artifact, search that player's graveyard, hand, and library for any number of cards with the same name as the exiled card, exile those cards, then that player shuffles."
+      },
+      {
+        "text": "Target opponent reveals their hand. You choose a creature card from it and exile that card. If you control an artifact, search that player's graveyard, hand, and library for any number of cards with the same name as the exiled card, exile those cards, then that player shuffles."
+      }
+    ],
+    "counterExamples": [
+      "Target opponent reveals their hand. You choose a nonland card from it and exile that card. If you control an artifact, search that player's graveyard, hand, and library for any number of cards with the same name as the exiled card, exile those cards, then you shuffle.",
+      "Target opponent reveals their hand. You choose a nonland card from it and exile that card. If you control an artifact, search that player's graveyard and library for any number of cards with the same name as the exiled card, exile those cards, then that player shuffles.",
+      "Target opponent reveals their hand. You choose a nonland card from it and exile that card. If you control an artifact, search that player's graveyard, hand, and library for up to two cards with the same name as the exiled card, exile those cards, then that player shuffles."
+    ]
+  }
+]

@@ -1,0 +1,249 @@
+[
+  {
+    "id": "eff.edhj507.untilEot.pump.andWhenever",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 611.2a",
+      "CR 613.4c",
+      "CR 603.7",
+      "CR 603.7c"
+    ],
+    "pattern": "until end of turn , {o:Objs} get {pt:PT} and whenever {e:Event} , {x:Effects}",
+    "build": [
+      {
+        "op": "effect",
+        "duration": {
+          "d": "endOfTurn"
+        },
+        "effects": [
+          {
+            "s": "continuous",
+            "affects": "$o",
+            "mods": [
+              {
+                "layer": "7c",
+                "power": "$pt.p",
+                "toughness": "$pt.t"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "delay",
+        "when": {
+          "at": "event",
+          "event": "$e.0"
+        },
+        "do": "$x",
+        "duration": {
+          "d": "endOfTurn"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "until",
+      "whenever"
+    ],
+    "examples": [
+      {
+        "text": "Until end of turn, green creatures get +1/+1 and whenever a player taps a Mountain for mana, that player adds an additional {R}."
+      },
+      {
+        "text": "Until end of turn, blue creatures get +2/+0 and whenever a player taps a Mountain for mana, that player adds an additional {R}."
+      }
+    ],
+    "counterExamples": [
+      "Until end of turn, green creatures get +1/+1 and whenever a player taps a Forest for mana, that player adds an additional {G}.",
+      "Green creatures get +1/+1 and whenever a player taps a Mountain for mana, that player adds an additional {R}.",
+      "Until end of turn, green creatures get +1/+1 and whenever a player taps a Forest for mana."
+    ]
+  },
+  {
+    "id": "eff.edhj507.untilEot.pump.andIfMountainTapped.colorless",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 611.2a",
+      "CR 613.4c",
+      "CR 106.12",
+      "CR 614.1a",
+      "CR 205.3i"
+    ],
+    "pattern": "until end of turn , {o:Objs} get {pt:PT} and if a player taps a mountain for mana , that mountain produces colorless mana instead of any other type",
+    "build": [
+      {
+        "op": "effect",
+        "duration": {
+          "d": "endOfTurn"
+        },
+        "effects": [
+          {
+            "s": "continuous",
+            "affects": "$o",
+            "mods": [
+              {
+                "layer": "7c",
+                "power": "$pt.p",
+                "toughness": "$pt.t"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "effect",
+        "duration": {
+          "d": "endOfTurn"
+        },
+        "effects": [
+          {
+            "s": "rule",
+            "rule": "tappedLandManaOnlyColorless",
+            "player": {
+              "ref": "each",
+              "who": "player"
+            },
+            "of": {
+              "subtypes": [
+                "Mountain"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "until",
+      "if",
+      "instead",
+      "other"
+    ],
+    "examples": [
+      {
+        "text": "Until end of turn, green creatures get -1/-1 and if a player taps a Mountain for mana, that Mountain produces colorless mana instead of any other type."
+      },
+      {
+        "text": "Until end of turn, white creatures get -2/-0 and if a player taps a Mountain for mana, that Mountain produces colorless mana instead of any other type."
+      }
+    ],
+    "counterExamples": [
+      "Until end of turn, green creatures get -1/-1 and if a player taps a Forest for mana, that Forest produces colorless mana instead of any other type.",
+      "Green creatures get -1/-1 and if a player taps a Mountain for mana, that Mountain produces colorless mana instead of any other type.",
+      "Until end of turn, green creatures get -1/-1 and if a player taps a Mountain for mana, that Mountain produces colorless mana instead of any other type and amount."
+    ]
+  },
+  {
+    "id": "eff.edhj507.create.unlessAnyOpponentHasYouDraw",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 121.1",
+      "CR 111.1",
+      "CR 608.2c"
+    ],
+    "pattern": "create {n:Qty} {t:TokenDesc} unless any opponent has you draw a card",
+    "build": [
+      {
+        "op": "may",
+        "who": {
+          "ref": "each",
+          "who": "opponent"
+        },
+        "anyOne": true,
+        "do": [
+          {
+            "op": "draw",
+            "who": {
+              "ref": "you"
+            },
+            "count": 1
+          }
+        ],
+        "as": "did"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "did",
+          "step": "did",
+          "not": true
+        },
+        "then": [
+          {
+            "op": "createToken",
+            "who": {
+              "ref": "you"
+            },
+            "count": "$n",
+            "token": "$t"
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "unless",
+      "any opponent",
+      "more"
+    ],
+    "examples": [
+      {
+        "text": "Create a 2/2 blue Merfolk creature token unless any opponent has you draw a card."
+      },
+      {
+        "text": "Draw a card. Create a 1/1 white Soldier creature token unless any opponent has you draw a card. Repeat this process once."
+      }
+    ],
+    "counterExamples": [
+      "Create a 2/2 blue Merfolk creature token unless any player has you draw a card.",
+      "Create a 2/2 blue Merfolk creature token unless an opponent has you draw two cards.",
+      "Create a 2/2 blue Merfolk creature token if any opponent has you draw a card."
+    ]
+  },
+  {
+    "id": "eff.edhj507.wish.shuffleUpToN",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 400.11b",
+      "CR 701.24a",
+      "CR 608.2d"
+    ],
+    "pattern": "shuffle up to {n:Count} cards you own from outside the game into your library",
+    "build": {
+      "op": "fromOutside",
+      "who": {
+        "ref": "you"
+      },
+      "reveal": false,
+      "shuffleIn": "$n"
+    },
+    "consumes": [
+      "up to"
+    ],
+    "examples": [
+      {
+        "text": "Shuffle up to three cards you own from outside the game into your library."
+      },
+      {
+        "text": "Draw a card. Shuffle up to two cards you own from outside the game into your library."
+      }
+    ],
+    "counterExamples": [
+      "Shuffle four cards you own from outside the game into your library.",
+      "Shuffle up to four cards you own from outside the game into your hand.",
+      "Shuffle up to four cards you own from outside the game into target player's library."
+    ]
+  }
+]

@@ -1,0 +1,49 @@
+[
+ {
+  "id": "trg.edhh97.opponentsEffectPutsYourLandIntoYourGraveyard",
+  "kind": "trigger",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 608.2",
+   "CR 109.5",
+   "CR 700.4",
+   "CR 603.2"
+  ],
+  "pattern": "whenever a spell or ability an opponent controls causes a land to be put into your graveyard from the battlefield",
+  "build": {
+   "on": [
+    {
+     "ev": "zoneChange",
+     "subject": {
+      "types": [
+       "Land"
+      ],
+      "owner": "you"
+     },
+     "from": "battlefield",
+     "to": "graveyard",
+     "causedBy": "opponent"
+    }
+   ]
+  },
+  "consumes": [
+   "whenever",
+   "an opponent"
+  ],
+  "examples": [
+   {
+    "text": "Whenever a spell or ability an opponent controls causes a land to be put into your graveyard from the battlefield, draw a card."
+   },
+   {
+    "text": "Whenever a spell or ability an opponent controls causes a land to be put into your graveyard from the battlefield, you gain 2 life."
+   }
+  ],
+  "counterExamples": [
+   "Whenever a spell or ability you control causes a land to be put into your graveyard from the battlefield, draw a card.",
+   "Whenever a spell or ability an opponent controls causes a creature to be put into your graveyard from the battlefield, draw a card.",
+   "Whenever a spell or ability an opponent controls causes a land to be put into your graveyard from your hand, draw a card.",
+   "Whenever a land is put into your graveyard from the battlefield, draw a card."
+  ]
+ }
+]

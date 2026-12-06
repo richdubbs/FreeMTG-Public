@@ -1,0 +1,71 @@
+[
+  {
+    "id": "rep.edhj503.learn.returnSelfFromGraveyard",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 113.6b",
+      "CR 614.1a",
+      "CR 614.6",
+      "CR 701.48a",
+      "CR 400.7"
+    ],
+    "pattern": "as long as ~ is in your graveyard , if you would learn , you may instead return ~ to the battlefield",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "graveyard"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "action",
+            "verb": "learn",
+            "actor": "you"
+          },
+          "optional": true,
+          "body": {
+            "b": "instead",
+            "do": [
+              {
+                "op": "move",
+                "what": {
+                  "ref": "self"
+                },
+                "to": {
+                  "zone": "battlefield",
+                  "controller": {
+                    "ref": "you"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "as long as",
+      "if",
+      "would",
+      "may",
+      "instead"
+    ],
+    "examples": [
+      {
+        "text": "As long as this creature is in your graveyard, if you would learn, you may instead return this creature to the battlefield."
+      },
+      {
+        "text": "Vigilance, trample, reach\nAs long as this creature is in your graveyard, if you would learn, you may instead return this creature to the battlefield."
+      }
+    ],
+    "counterExamples": [
+      "As long as this card is on the battlefield, if you would learn, you may instead return this card to the battlefield.",
+      "As long as this card is in your graveyard, if you would learn, you may instead return this card to your hand.",
+      "As long as this card is in your graveyard, if an opponent would learn, you may instead return this card to the battlefield.",
+      "As long as this card is in your graveyard, if you would learn, instead return this card to the battlefield."
+    ]
+  }
+]

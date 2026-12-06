@@ -1,0 +1,258 @@
+[
+ {
+  "id": "eff.edhm21.sacrificeIfNoCounters.otherwiseOppMayReplaceDamage",
+  "kind": "effect",
+  "since": 21,
+  "status": "stable",
+  "cr": [
+   "CR 614.1a",
+   "CR 615.1",
+   "CR 122.1",
+   "CR 701.17a",
+   "CR 608.2c"
+  ],
+  "pattern": "sacrifice ~ if there are no {k:CounterKind} counters on ~ . otherwise , target opponent may choose that for each 1 damage that would be dealt to you until your next upkeep , you remove ( a | an ) {k2:CounterKind} counter from ~ instead",
+  "build": {
+   "op": "if",
+   "cond": {
+    "cond": "compare",
+    "left": {
+     "q": "counters",
+     "on": {
+      "ref": "self"
+     },
+     "kind": "$k"
+    },
+    "op": "==",
+    "right": 0
+   },
+   "then": [
+    {
+     "op": "sacrifice",
+     "what": {
+      "ref": "self"
+     }
+    }
+   ],
+   "else": [
+    {
+     "op": "may",
+     "who": {
+      "ref": "target",
+      "id": "",
+      "$target": {
+       "kind": "player",
+       "players": {
+        "who": "opponent"
+       },
+       "min": 1,
+       "max": 1,
+       "text": "target opponent"
+      }
+     },
+     "do": [
+      {
+       "op": "effect",
+       "duration": {
+        "d": "untilNextStep",
+        "step": "upkeep",
+        "whose": "you"
+       },
+       "effects": [
+        {
+         "s": "replace",
+         "replaces": {
+          "ev": "damage",
+          "recipient": {
+           "player": "you"
+          }
+         },
+         "body": {
+          "b": "instead",
+          "do": [
+           {
+            "op": "removeCounters",
+            "from": {
+             "ref": "self"
+            },
+            "kind": "$k2",
+            "count": {
+             "q": "eventAmount"
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "subject": "none",
+  "consumes": [
+   "would",
+   "if",
+   "otherwise",
+   "may",
+   "instead",
+   "each",
+   "until",
+   "next"
+  ],
+  "examples": [
+   {
+    "text": "At the beginning of your upkeep, sacrifice this artifact if there are no sand counters on it. Otherwise, target opponent may choose that for each 1 damage that would be dealt to you until your next upkeep, you remove a sand counter from this artifact instead."
+   },
+   {
+    "text": "At the beginning of your upkeep, sacrifice this artifact if there are no ward counters on it. Otherwise, target opponent may choose that for each 1 damage that would be dealt to you until your next upkeep, you remove a ward counter from this artifact instead."
+   }
+  ],
+  "counterExamples": [
+   "At the beginning of your upkeep, sacrifice this artifact if there are no echo counters on it. Otherwise, target opponent may choose that for each 1 damage that would be dealt to you until your next upkeep, that player removes an echo counter from this artifact instead.",
+   "At the beginning of your upkeep, exile this artifact if there are no echo counters on it. Otherwise, target opponent may choose that for each 1 damage that would be dealt to you until your next upkeep, you remove an echo counter from this artifact instead."
+  ]
+ },
+ {
+  "id": "eff.edhm21.exileWithAurasNoteCountersReturn.untapOrLeave",
+  "kind": "effect",
+  "since": 21,
+  "status": "stable",
+  "cr": [
+   "CR 603.7",
+   "CR 603.7c",
+   "CR 400.7",
+   "CR 303.4",
+   "CR 122.1",
+   "CR 607.2a",
+   "CR 608.2c",
+   "CR 608.2h"
+  ],
+  "pattern": "exile {o:Obj} and all auras attached to it . note the number and kind of counters that were on that creature . when ~ leaves the battlefield or becomes untapped , return that exiled card to the battlefield under its owner 's control tapped with the noted number and kind of counters on it . if you do , return the other exiled cards to the battlefield under their owner 's control attached to that permanent",
+  "build": [
+   {
+    "op": "move",
+    "what": {
+     "ref": "union",
+     "of": [
+      "$o",
+      {
+       "ref": "each",
+       "filter": {
+        "subtypes": [
+         "Aura"
+        ],
+        "attachedToObject": "$o"
+       }
+      }
+     ]
+    },
+    "to": {
+     "zone": "exile"
+    },
+    "as": "coffined"
+   },
+   {
+    "op": "delay",
+    "when": {
+     "at": "event",
+     "event": {
+      "ev": "zoneChange",
+      "subject": {
+       "self": true
+      },
+      "from": "battlefield"
+     },
+     "or": [
+      {
+       "ev": "becomes",
+       "what": "untapped",
+       "object": {
+        "self": true
+       }
+      }
+     ]
+    },
+    "do": [
+     {
+      "op": "move",
+      "what": {
+       "ref": "each",
+       "filter": {
+        "is": {
+         "ref": "bound",
+         "name": "coffined"
+        },
+        "zone": "exile",
+        "not": {
+         "subtypes": [
+          "Aura"
+         ]
+        }
+       }
+      },
+      "to": {
+       "zone": "battlefield",
+       "controller": "owner",
+       "tapped": true,
+       "countersLastKnown": true
+      },
+      "as": "coffinBack"
+     },
+     {
+      "op": "move",
+      "what": {
+       "ref": "each",
+       "filter": {
+        "is": {
+         "ref": "bound",
+         "name": "coffined"
+        },
+        "zone": "exile",
+        "subtypes": [
+         "Aura"
+        ]
+       }
+      },
+      "to": {
+       "zone": "battlefield",
+       "controller": "owner",
+       "attachedTo": {
+        "ref": "bound",
+        "name": "coffinBack"
+       }
+      },
+      "guard": {
+       "cond": "did",
+       "step": "coffinBack"
+      }
+     }
+    ]
+   }
+  ],
+  "subject": "none",
+  "consumes": [
+   "all",
+   "if",
+   "other",
+   "that",
+   "its",
+   "their",
+   "when",
+   "note",
+   "noted"
+  ],
+  "examples": [
+   {
+    "text": "{1}, {T}: Exile target creature and all Auras attached to it. Note the number and kind of counters that were on that creature. When this artifact leaves the battlefield or becomes untapped, return that exiled card to the battlefield under its owner's control tapped with the noted number and kind of counters on it. If you do, return the other exiled cards to the battlefield under their owner's control attached to that permanent."
+   },
+   {
+    "text": "{2}{W}, {T}: Exile target creature and all Auras attached to it. Note the number and kind of counters that were on that creature. When this artifact leaves the battlefield or becomes untapped, return that exiled card to the battlefield under its owner's control tapped with the noted number and kind of counters on it. If you do, return the other exiled cards to the battlefield under their owner's control attached to that permanent."
+   }
+  ],
+  "counterExamples": [
+   "{3}, {T}: Exile target creature and all Auras attached to it. Note the number and kind of counters that were on that creature. When this artifact leaves the battlefield, return that exiled card to the battlefield under its owner's control tapped with the noted number and kind of counters on it. If you do, return the other exiled cards to the battlefield under their owner's control attached to that permanent.",
+   "{3}, {T}: Exile target creature and all Auras attached to it. Note the number and kind of counters that were on that creature. When this artifact leaves the battlefield or becomes untapped, return that exiled card to the battlefield under its owner's control tapped. If you do, return the other exiled cards to the battlefield under their owner's control attached to that permanent."
+  ]
+ }
+]

@@ -1,0 +1,118 @@
+[
+  {
+    "id": "eff.edhj108.cast.anyNumber.totalMV.free.fromAmong",
+    "kind": "effect",
+    "since": 108,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2g",
+      "CR 601.2",
+      "CR 118.9",
+      "CR 202.3",
+      "CR 608.2d"
+    ],
+    "pattern": "you may cast any number of spells with total mana value {n:Count} or less from among {g:Them} without paying their mana costs",
+    "build": {
+      "op": "cast",
+      "who": {
+        "ref": "you"
+      },
+      "what": {
+        "ref": "each",
+        "filter": {
+          "notTypes": [
+            "Land"
+          ],
+          "is": "$g",
+          "zone": "exile"
+        }
+      },
+      "free": true,
+      "select": {
+        "totalManaValue": "$n"
+      }
+    },
+    "consumes": [
+      "may",
+      "any number",
+      "without"
+    ],
+    "examples": [
+      {
+        "text": "Exile the top eight cards of your library. You may cast any number of spells with total mana value 6 or less from among them without paying their mana costs."
+      },
+      {
+        "text": "Exile the top four cards of your library. You may cast any number of spells with total mana value 3 or less from among them without paying their mana costs."
+      }
+    ],
+    "counterExamples": [
+      "Exile the top eight cards of your library. You may cast any number of spells with total mana value 6 or greater from among them without paying their mana costs.",
+      "Exile the top eight cards of your library. You may cast any number of spells with total mana value 6 or less from among them.",
+      "Exile the top eight cards of your library. You may cast any number of creature spells with total mana value 6 or less from among them without paying their mana costs."
+    ]
+  },
+  {
+    "id": "rep.edhj108.self.enters.notCastOrNoMana.exile",
+    "kind": "static",
+    "since": 108,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 614.6",
+      "CR 601.2a",
+      "CR 601.2h",
+      "CR 400.7"
+    ],
+    "pattern": "if ~ would enter and it wasn't cast or no mana was spent to cast it , exile it instead",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "condition": {
+            "cond": "matches",
+            "object": {
+              "ref": "event",
+              "role": "subject"
+            },
+            "filter": {
+              "castWithMana": false
+            }
+          },
+          "body": {
+            "b": "modify",
+            "destination": {
+              "zone": "exile"
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "would",
+      "instead"
+    ],
+    "examples": [
+      {
+        "text": "If ~ would enter and it wasn't cast or no mana was spent to cast it, exile it instead."
+      },
+      {
+        "text": "If ~ would enter and it wasn't cast or no mana was spent to cast it, exile it instead.\nFlying"
+      }
+    ],
+    "counterExamples": [
+      "If ~ would enter and it wasn't cast, exile it instead.",
+      "If ~ would enter and it wasn't cast or no mana was spent to cast it, return it to its owner's hand instead.",
+      "If ~ would enter and it was cast or no mana was spent to cast it, exile it instead."
+    ]
+  }
+]

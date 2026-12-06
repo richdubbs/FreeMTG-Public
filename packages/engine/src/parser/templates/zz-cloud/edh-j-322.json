@@ -1,0 +1,244 @@
+[
+  {
+    "id": "eff.edhj322.chooseN.forEachMySearch.sameName.putTapped.shuffle",
+    "kind": "effect",
+    "since": 322,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.23a",
+      "CR 201.2a",
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 701.24a"
+    ],
+    "needs": [
+      "op:search.oneForEachNameOf"
+    ],
+    "pattern": "choose {n:Qty} permanents you control . for each of those permanents , you may search your library for a card with the same name as that permanent . put those cards onto the battlefield tapped , then shuffle",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "controller": "you"
+          }
+        },
+        "min": "$n",
+        "max": "$n",
+        "as": "chosen"
+      },
+      {
+        "op": "may",
+        "who": {
+          "ref": "you"
+        },
+        "do": [
+          {
+            "op": "search",
+            "who": {
+              "ref": "you"
+            },
+            "zone": "library",
+            "filter": {},
+            "min": 0,
+            "max": {
+              "q": "count",
+              "of": {
+                "ref": "bound",
+                "name": "chosen"
+              }
+            },
+            "oneForEachNameOf": {
+              "ref": "bound",
+              "name": "chosen"
+            },
+            "as": "found"
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "found"
+            },
+            "to": {
+              "zone": "battlefield",
+              "controller": {
+                "ref": "you"
+              },
+              "tapped": true
+            }
+          }
+        ]
+      },
+      {
+        "op": "shuffle",
+        "who": {
+          "ref": "you"
+        }
+      }
+    ],
+    "consumes": [
+      "each",
+      "may",
+      "then",
+      "same"
+    ],
+    "examples": [
+      {
+        "text": "Choose four permanents you control. For each of those permanents, you may search your library for a card with the same name as that permanent. Put those cards onto the battlefield tapped, then shuffle."
+      },
+      {
+        "text": "When ~ enters, choose two permanents you control. For each of those permanents, you may search your library for a card with the same name as that permanent. Put those cards onto the battlefield tapped, then shuffle."
+      }
+    ],
+    "counterExamples": [
+      "Choose five permanents you control. For each of those permanents, you may search your library for a card with the same name as that permanent. Put those cards onto the battlefield, then shuffle.",
+      "Choose five permanents you control. For each of those permanents, you may search your library for a card with the same mana value as that permanent. Put those cards onto the battlefield tapped, then shuffle.",
+      "Choose five permanents your opponents control. For each of those permanents, you may search your library for a card with the same name as that permanent. Put those cards onto the battlefield tapped, then shuffle.",
+      "Choose five permanents you control. For each of those permanents, search your library for a card with the same name as that permanent. Put those cards onto the battlefield tapped, then shuffle."
+    ]
+  },
+  {
+    "id": "eff.edhj322.forEachTargetOppPermanent.searchTheirs.sameName.putUnderYourControl",
+    "kind": "effect",
+    "since": 322,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.23a",
+      "CR 201.2a",
+      "CR 608.2c",
+      "CR 701.24a",
+      "CR 110.2a"
+    ],
+    "needs": [
+      "op:search.oneForEachNameOf.owner"
+    ],
+    "pattern": "for each tapped nonland permanent target opponent controls , search that player 's library for a card with the same name as that permanent . put those cards onto the battlefield under your control , then that player shuffles",
+    "build": [
+      {
+        "op": "search",
+        "who": {
+          "ref": "you"
+        },
+        "owner": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "player",
+            "players": {
+              "who": "opponent"
+            },
+            "min": 1,
+            "max": 1,
+            "text": "target opponent"
+          }
+        },
+        "zone": "library",
+        "filter": {},
+        "min": 0,
+        "max": {
+          "q": "count",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "tapped": true,
+              "notTypes": [
+                "Land"
+              ],
+              "controller": {
+                "ref": "target",
+                "id": "",
+                "$target": {
+                  "kind": "player",
+                  "players": {
+                    "who": "opponent"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "text": "target opponent"
+                }
+              }
+            }
+          }
+        },
+        "oneForEachNameOf": {
+          "ref": "each",
+          "filter": {
+            "tapped": true,
+            "notTypes": [
+              "Land"
+            ],
+            "controller": {
+              "ref": "target",
+              "id": "",
+              "$target": {
+                "kind": "player",
+                "players": {
+                  "who": "opponent"
+                },
+                "min": 1,
+                "max": 1,
+                "text": "target opponent"
+              }
+            }
+          }
+        },
+        "as": "found"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "found"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          }
+        }
+      },
+      {
+        "op": "shuffle",
+        "who": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "player",
+            "players": {
+              "who": "opponent"
+            },
+            "min": 1,
+            "max": 1,
+            "text": "target opponent"
+          }
+        }
+      }
+    ],
+    "consumes": [
+      "each",
+      "then",
+      "same"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, for each tapped nonland permanent target opponent controls, search that player's library for a card with the same name as that permanent. Put those cards onto the battlefield under your control, then that player shuffles."
+      },
+      {
+        "text": "At the beginning of your upkeep, for each tapped nonland permanent target opponent controls, search that player's library for a card with the same name as that permanent. Put those cards onto the battlefield under your control, then that player shuffles."
+      }
+    ],
+    "counterExamples": [
+      "For each tapped nonland permanent target opponent controls, search that player's library for a card with the same name as that permanent. Put those cards onto the battlefield under their control, then that player shuffles.",
+      "For each tapped nonland permanent target opponent controls, search that player's library for a card with the same mana value as that permanent. Put those cards onto the battlefield under your control, then that player shuffles.",
+      "For each untapped nonland permanent target opponent controls, search that player's library for a card with the same name as that permanent. Put those cards onto the battlefield under your control, then that player shuffles.",
+      "For each tapped nonland permanent target opponent controls, search that player's library for a card with the same name as that permanent. Put those cards into your hand, then that player shuffles."
+    ]
+  }
+]

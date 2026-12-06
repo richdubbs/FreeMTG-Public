@@ -1,0 +1,98 @@
+// Excava, the Risen Past — Lorehold Spirit Upgraded
+// Format: Commander
+// Cover: Excava, the Risen Past
+// Notes: Excava attacks immediately with haste and flying to resurrect cheap permanents from the graveyard as flying Spirit creatures, utilizing Reconnaissance and Dolmen Gate for risk-free aggression. The deck circumvents finality counters through flicker effects, Nesting Grounds, and Power Conduit while burying opponents under repeated value, removal, and Spirit air strikes.
+
+Commander
+1 Excava, the Risen Past
+
+Main
+1 Reconnaissance
+1 Dolmen Gate
+1 Lightning Greaves
+1 Swiftfoot Boots
+1 Power Conduit
+1 Ephemerate
+1 Charming Prince
+1 Flickerwisp
+1 Touch the Spirit Realm
+1 Cathar Commando
+1 Skyclave Apparition
+1 Selfless Spirit
+1 Dauntless Bodyguard
+1 Benevolent Bodyguard
+1 Kami of Ancient Law
+1 White Orchid Phantom
+1 Seal of Cleansing
+1 Aura of Silence
+1 Esper Sentinel
+1 Skullclamp
+1 Spirited Companion
+1 Inspiring Overseer
+1 Circuit Mender
+1 Fable of the Mirror-Breaker // Reflection of Kiki-Jiki
+1 Wedding Announcement // Wedding Festivity
+1 Tocasia's Welcome
+1 Caretaker's Talent
+1 Welcoming Vampire
+1 Enduring Innocence
+1 Perpetual Timepiece
+1 Millikin
+1 Dragon's Rage Channeler
+1 Bitter Reunion
+1 Faithless Looting
+1 Wayfarer's Bauble
+1 Burnished Hart
+1 Mind Stone
+1 Sol Ring
+1 Arcane Signet
+1 Talisman of Conviction
+1 Boros Signet
+1 Fellwar Stone
+1 Liquimetal Torque
+1 Loyal Warhound
+1 Claim Jumper
+1 Augusta, Order Returned
+1 Vanguard of the Restless
+1 Warleader's Call
+1 Balefire Liege
+1 Moonshaker Cavalry
+1 Swords to Plowshares
+1 Path to Exile
+1 Stroke of Midnight
+1 Generous Gift
+1 Get Lost
+1 Wear // Tear
+1 Boros Charm
+1 Dawn's Truce
+1 Flawless Maneuver
+1 Akroma's Will
+1 Blasphemous Act
+1 Tragic Arrogance
+1 Ceaseless Conflict
+1 Witch Enchanter // Witch-Blessed Meadow
+1 Razorgrass Ambush // Razorgrass Field
+1 Sundering Eruption // Volcanic Fissure
+1 Nesting Grounds
+1 Sacred Foundry
+1 Spectator Seating
+1 Sundown Pass
+1 Sunbillow Verge
+1 Battlefield Forge
+1 Clifftop Retreat
+1 Rugged Prairie
+1 Radiant Summit
+1 Elegant Parlor
+1 Command Tower
+1 Exotic Orchard
+1 Fabled Passage
+1 Prismatic Vista
+1 Arid Mesa
+1 Arena of Glory
+1 Eiganjo, Seat of the Empire
+1 Sokenzan, Crucible of Defiance
+1 High Market
+1 Minas Tirith
+1 War Room
+6 Plains
+6 Mountain

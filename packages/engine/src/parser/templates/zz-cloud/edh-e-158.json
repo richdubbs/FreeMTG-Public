@@ -1,0 +1,123 @@
+[
+  {
+    "id": "eff.edhe158.ifFlip.heads",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 705.1",
+      "CR 705.2",
+      "CR 608.2c"
+    ],
+    "pattern": "if it comes up heads , {e:Effects}",
+    "build": {
+      "op": "if",
+      "cond": {
+        "cond": "flip",
+        "side": "heads"
+      },
+      "then": "$e"
+    },
+    "subject": "none",
+    "consumes": [
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "Flip a coin. If it comes up heads, you gain 3 life. If it comes up tails, you lose 3 life."
+      },
+      {
+        "text": "Flip a coin. If it comes up heads, draw two cards."
+      }
+    ],
+    "counterExamples": [
+      "If it comes up heads, draw two cards.",
+      "Draw a card. If it comes up heads, draw two cards."
+    ]
+  },
+  {
+    "id": "eff.edhe158.ifFlip.tails",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 705.1",
+      "CR 705.2",
+      "CR 608.2c"
+    ],
+    "pattern": "if it comes up tails , {e:Effects}",
+    "build": {
+      "op": "if",
+      "cond": {
+        "cond": "flip",
+        "side": "tails"
+      },
+      "then": "$e"
+    },
+    "subject": "none",
+    "consumes": [
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "Flip a coin. If it comes up tails, you lose 3 life."
+      },
+      {
+        "text": "Flip a coin. If it comes up heads, you gain 3 life. If it comes up tails, you lose 3 life."
+      }
+    ],
+    "counterExamples": [
+      "If it comes up tails, you lose 3 life.",
+      "Draw a card. If it comes up tails, discard a card."
+    ]
+  },
+  {
+    "id": "eff.edhe158.mayHave.obj.assignsNoCombatDamage",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 510.1",
+      "CR 611.2a",
+      "CR 608.2d"
+    ],
+    "pattern": "you may have {o:Obj} assign no combat damage {d:Dur}",
+    "build": {
+      "op": "may",
+      "who": {
+        "ref": "you"
+      },
+      "do": [
+        {
+          "op": "effect",
+          "duration": "$d",
+          "effects": [
+            {
+              "s": "rule",
+              "rule": "assignsNoCombatDamage",
+              "of": {
+                "is": "$o"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks and isn't blocked, you may have it assign no combat damage this turn."
+      },
+      {
+        "text": "When ~ enters, you may have it assign no combat damage this turn."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks and isn't blocked, you may have it assign no combat damage.",
+      "Whenever ~ attacks, you may have it assign combat damage equal to its toughness this turn."
+    ]
+  }
+]

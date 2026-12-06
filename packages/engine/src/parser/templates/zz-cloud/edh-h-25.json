@@ -1,0 +1,243 @@
+[
+  {
+    "id": "eff.edhh25.anOpponentChooses.targetCreatureTheyControl",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 115.1",
+      "CR 601.2c",
+      "CR 601.7",
+      "CR 601.7a",
+      "CR 602.2b"
+    ],
+    "pattern": "an opponent chooses target creature they control",
+    "build": {
+      "lower": "chooseTargets",
+      "what": {
+        "ref": "target",
+        "id": "",
+        "$target": {
+          "kind": "object",
+          "min": 1,
+          "max": 1,
+          "text": "target creature they control",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "controller": "opponent"
+          },
+          "chooser": {
+            "ref": "anOpponent"
+          },
+          "chooserControls": true
+        }
+      }
+    },
+    "subject": "none",
+    "consumes": [],
+    "examples": [
+      {
+        "text": "{3}, {T}: An opponent chooses target creature they control. Tap that creature."
+      },
+      {
+        "text": "When ~ enters, an opponent chooses target creature they control. Put a +1/+1 counter on that creature."
+      }
+    ],
+    "counterExamples": [
+      "{3}, {T}: An opponent chooses target creature you control. Tap that creature.",
+      "{3}, {T}: An opponent chooses target artifact they control. Tap that artifact.",
+      "{3}, {T}: Each opponent chooses target creature they control. Tap that creature."
+    ]
+  },
+  {
+    "id": "eff.edhh25.exileGraveyardButBasicLands.thenAllSameNameInLibrary",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.23a",
+      "CR 701.23b",
+      "CR 201.2",
+      "CR 608.2c",
+      "CR 406.1",
+      "CR 205.4a"
+    ],
+    "pattern": "exile all cards from target player 's graveyard other than basic land cards . for each card exiled this way , search that player 's library for all cards with the same name as that card and exile them . then that player ( shuffles | shuffles their library )",
+    "build": [
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "graveyard",
+            "owner": {
+              "ref": "target",
+              "id": "",
+              "$target": {
+                "kind": "player",
+                "players": {
+                  "who": "any"
+                },
+                "min": 1,
+                "max": 1,
+                "text": "target player"
+              }
+            },
+            "isCard": true,
+            "not": {
+              "supertypes": [
+                "Basic"
+              ],
+              "types": [
+                "Land"
+              ]
+            }
+          }
+        },
+        "to": {
+          "zone": "exile"
+        },
+        "as": "echoed"
+      },
+      {
+        "op": "search",
+        "who": {
+          "ref": "you"
+        },
+        "owner": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "player",
+            "players": {
+              "who": "any"
+            },
+            "min": 1,
+            "max": 1,
+            "text": "target player"
+          }
+        },
+        "zone": "library",
+        "filter": {
+          "sharesWith": {
+            "with": {
+              "ref": "bound",
+              "name": "echoed"
+            },
+            "quality": "name"
+          }
+        },
+        "min": 0,
+        "max": "any",
+        "as": "echoes"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "echoes"
+        },
+        "to": {
+          "zone": "exile"
+        }
+      },
+      {
+        "op": "shuffle",
+        "who": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "player",
+            "players": {
+              "who": "any"
+            },
+            "min": 1,
+            "max": 1,
+            "text": "target player"
+          }
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "all",
+      "each",
+      "other",
+      "then",
+      "same",
+      "this way",
+      "that player"
+    ],
+    "examples": [
+      {
+        "text": "Exile all cards from target player's graveyard other than basic land cards. For each card exiled this way, search that player's library for all cards with the same name as that card and exile them. Then that player shuffles their library."
+      },
+      {
+        "text": "When ~ enters, exile all cards from target player's graveyard other than basic land cards. For each card exiled this way, search that player's library for all cards with the same name as that card and exile them. Then that player shuffles their library."
+      }
+    ],
+    "counterExamples": [
+      "Exile all cards from target player's graveyard other than basic land cards. For each card exiled this way, search that player's hand for all cards with the same name as that card and exile them. Then that player shuffles.",
+      "Exile all cards from target player's graveyard other than land cards. For each card exiled this way, search that player's library for all cards with the same name as that card and exile them. Then that player shuffles.",
+      "Exile all cards from target player's graveyard other than basic land cards. For each card exiled this way, search that player's library for a card with the same name as that card and exile it. Then that player shuffles."
+    ]
+  },
+  {
+    "id": "eff.edhh25.return.linkedExiled.atRandom.ownersHand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 607.2a",
+      "CR 608.2d",
+      "CR 700.1",
+      "CR 400.3"
+    ],
+    "pattern": "return a card exiled with ( ~ | it ) at random to its owner 's hand",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "linked",
+          "link": "exiled"
+        },
+        "min": 1,
+        "max": 1,
+        "random": true,
+        "as": "freed"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "freed"
+        },
+        "to": {
+          "zone": "hand"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "random"
+    ],
+    "examples": [
+      {
+        "text": "{5}, {T}: Exile target Wizard card from a graveyard.\nAt the beginning of your end step, return a card exiled with ~ at random to its owner's hand."
+      },
+      {
+        "text": "{5}, {T}: Exile target Wizard card from a graveyard.\nWhen ~ leaves the battlefield, return a card exiled with it at random to its owner's hand."
+      }
+    ],
+    "counterExamples": [
+      "{5}, {T}: Exile target Wizard card from a graveyard.\nAt the beginning of your end step, return a card exiled with ~ to its owner's hand.",
+      "{5}, {T}: Exile target Wizard card from a graveyard.\nAt the beginning of your end step, return a card exiled with ~ at random to the battlefield.",
+      "At the beginning of your end step, return a card exiled with ~ at random to its owner's hand."
+    ]
+  }
+]

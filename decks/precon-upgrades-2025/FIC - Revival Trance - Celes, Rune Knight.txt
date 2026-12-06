@@ -1,0 +1,103 @@
+// Celes, Rune Knight — Revival Trance Upgraded
+// Format: Commander
+// Cover: Celes, Rune Knight
+// Notes: Uses Celes to sculpt the hand and fill the graveyard, repeatedly triggering team-wide +1/+1 counters as recursive creatures enter or are cast from the graveyard. Sac outlets loop resilient threats while Abzan Falconer, Krenko, and mass reanimation spells overwhelm the board.
+
+Commander
+1 Celes, Rune Knight
+
+Main
+1 Abzan Falconer
+1 Agadeem's Awakening // Agadeem, the Undercrypt
+1 Anger
+1 Anguished Unmaking
+1 Animate Dead
+1 Arcane Signet
+1 Arid Mesa
+1 Bastion of Remembrance
+1 Battlefield Forge
+1 Big Score
+1 Blasphemous Act
+1 Blood Artist
+1 Blood Crypt
+1 Bloodghast
+1 Bloodsoaked Champion
+1 Bloodstained Mire
+1 Bojuka Bog
+1 Boros Charm
+1 Boros Signet
+1 Caretaker's Talent
+1 Carrion Feeder
+1 Caves of Koilos
+1 Chthonian Nightmare
+1 City of Brass
+1 Clever Concealment
+1 Command Tower
+1 Cruel Celebrant
+1 Cult Conscript
+1 Dusk Legion Duelist
+1 Eiganjo, Seat of the Empire
+1 Ephemerate
+1 Exotic Orchard
+1 Fell the Profane // Fell Mire
+1 Fellwar Stone
+1 Flayer of the Hatebound
+1 Generous Gift
+1 Goblin Bombardment
+1 Godless Shrine
+1 Grim Haruspex
+1 Haunted Ridge
+1 High Market
+1 Krenko, Tin Street Kingpin
+1 Living Death
+1 Luxury Suite
+1 Malakir Rebirth // Malakir Mire
+1 Mana Confluence
+1 Marionette Apprentice
+1 Marsh Flats
+1 Midnight Reaper
+1 Mind Stone
+1 Morbid Opportunist
+2 Mountain
+1 Necromancy
+1 Nether Traitor
+1 Night's Whisper
+1 Orzhov Signet
+1 Path to Exile
+1 Phyrexian Altar
+3 Plains
+1 Rakdos Signet
+1 Rally the Ancestors
+1 Reanimate
+1 Reassembling Skeleton
+1 Reflecting Pool
+1 Rise of the Dark Realms
+1 Sacred Foundry
+1 Savai Triome
+1 Shattered Sanctum
+1 Shizo, Death's Storehouse
+1 Skullclamp
+1 Skyfire Phoenix
+1 Sokenzan, Crucible of Defiance
+1 Sol Ring
+1 Spectator Seating
+1 Squee, the Immortal
+1 Stroke of Midnight
+1 Sulfurous Springs
+1 Sundown Pass
+3 Swamp
+1 Swords to Plowshares
+1 Takenuma, Abandoned Mire
+1 Talisman of Conviction
+1 Talisman of Hierarchy
+1 Talisman of Indulgence
+1 Teleportation Circle
+1 Tenacious Underdog
+1 Tocasia's Welcome
+1 Toxic Deluge
+1 Vault of Champions
+1 Viscera Seer
+1 Wake the Dead
+1 Welcoming Vampire
+1 Withering Torment
+1 Yahenni, Undying Partisan

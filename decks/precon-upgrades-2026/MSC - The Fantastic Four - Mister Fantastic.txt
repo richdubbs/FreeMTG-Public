@@ -1,0 +1,108 @@
+// Mister Fantastic — The Fantastic Four Upgraded
+// Format: Commander
+// Cover: Mister Fantastic
+// Notes: Cast noncreature spells to draw extra cards with Mister Fantastic, then utilize his activated ability to triple game-breaking triggered abilities across the battlefield. Overwhelm the table with copied landfall triggers from Omnath, cascading discoveries from Franklin Richards, and untap loops via Minamo and Thousand-Year Elixir.
+
+Commander
+1 Mister Fantastic
+
+Main
+1 Omnath, Locus of Creation
+1 Franklin Richards, Ascendant
+1 The Thing
+1 Human Torch
+1 Valeria Richards, Precocious
+1 Alicia Masters, Skilled Sculptor
+1 Council of Reeds
+1 Into the Time Vortex
+1 Maelstrom Wanderer
+1 Trumpeting Carnosaur
+1 Thousand-Year Elixir
+1 Patriar's Seal
+1 Sting, the Glinting Dagger
+1 Wilderness Reclamation
+1 Annie Joins Up
+1 Elesh Norn, Mother of Machines
+1 Roaming Throne
+1 Strionic Resonator
+1 Lotus Cobra
+1 Tireless Provisioner
+1 Scute Swarm
+1 Felidar Retreat
+1 Tatyova, Benthic Druid
+1 Aesi, Tyrant of Gyre Strait
+1 Peregrine Drake
+1 Sun Titan
+1 Mulldrifter
+1 Eternal Witness
+1 Whirlwind of Thought
+1 Sylvan Library
+1 Expressive Iteration
+1 Growth Spiral
+1 Preordain
+1 Ponder
+1 Brainstorm
+1 Sol Ring
+1 Arcane Signet
+1 Fellwar Stone
+1 Talisman of Curiosity
+1 Bloom Tender
+1 Faeburrow Elder
+1 Birds of Paradise
+1 Delighted Halfling
+1 Nature's Lore
+1 Three Visits
+1 Farseek
+1 Swords to Plowshares
+1 Path to Exile
+1 Stroke of Midnight
+1 Beast Within
+1 Wear // Tear
+1 Counterspell
+1 Dovin's Veto
+1 Swan Song
+1 Arcane Denial
+1 Heroic Intervention
+1 Dawn's Truce
+1 Clever Concealment
+1 Invisible Force Field
+1 Blasphemous Act
+1 Supreme Verdict
+1 Farewell
+1 Sink into Stupor // Soporific Springs
+1 Bala Ged Recovery // Bala Ged Sanctuary
+1 Witch Enchanter // Witch-Blessed Meadow
+1 Disciple of Freyalise // Garden of Freyalise
+1 Minamo, School at Water's Edge
+1 Baxter Building
+1 Command Tower
+1 Exotic Orchard
+1 Mana Confluence
+1 City of Brass
+1 Reflecting Pool
+1 Plaza of Heroes
+1 Boseiju, Who Endures
+1 Otawara, Soaring City
+1 Breeding Pool
+1 Stomping Ground
+1 Temple Garden
+1 Steam Vents
+1 Hallowed Fountain
+1 Sacred Foundry
+1 Rejuvenating Springs
+1 Bountiful Promenade
+1 Sea of Clouds
+1 Spire Garden
+1 Training Center
+1 Misty Rainforest
+1 Wooded Foothills
+1 Windswept Heath
+1 Flooded Strand
+1 Ketria Triome
+1 Spara's Headquarters
+1 Jetmir's Garden
+1 Raugrin Triome
+1 Forest
+1 Island
+1 Plains
+1 Mountain

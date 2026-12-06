@@ -1,0 +1,269 @@
+[
+  {
+    "id": "eff.edhe97.forEach.controllerRevealsUntil.putsBf.shuffles",
+    "kind": "effect",
+    "since": 97,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 608.2f",
+      "CR 701.20a",
+      "CR 701.24a",
+      "CR 110.2a",
+      "CR 400.3"
+    ],
+    "pattern": "for each {f:Filter} , its controller reveals cards from the top of their library until they reveal {d:DiscardDesc} , puts that card onto the battlefield , then shuffles",
+    "build": [
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "each",
+          "filter": "$f"
+        },
+        "as": "subject",
+        "do": [
+          {
+            "op": "revealUntil",
+            "who": {
+              "ref": "controllerOf",
+              "object": {
+                "ref": "bound",
+                "name": "subject"
+              }
+            },
+            "filter": "$d",
+            "as": "hit",
+            "revealed": "revealed"
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "hit"
+            },
+            "to": {
+              "zone": "battlefield",
+              "controller": "owner"
+            }
+          },
+          {
+            "op": "shuffle",
+            "who": {
+              "ref": "controllerOf",
+              "object": {
+                "ref": "bound",
+                "name": "subject"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "this way",
+      "their",
+      "until",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "Exile two target creatures. For each creature exiled this way, its controller reveals cards from the top of their library until they reveal a creature card, puts that card onto the battlefield, then shuffles."
+      },
+      {
+        "text": "Exile two target artifacts. For each artifact exiled this way, its controller reveals cards from the top of their library until they reveal an artifact card, puts that card onto the battlefield, then shuffles."
+      }
+    ],
+    "counterExamples": [
+      "Exile two target creatures. For each creature exiled this way, its controller reveals cards from the top of their library until they reveal a creature card, puts that card into their hand, then shuffles.",
+      "Exile two target creatures. For each creature exiled this way, its controller reveals cards from the top of their library until they reveal a creature card, puts that card onto the battlefield, then exiles the rest."
+    ]
+  },
+  {
+    "id": "eff.edhe97.becomes.twoColors.subtypes.creature.thatsStillLand",
+    "kind": "effect",
+    "since": 97,
+    "status": "stable",
+    "cr": [
+      "CR 205.1a",
+      "CR 205.1b",
+      "CR 611.2a",
+      "CR 613.1d",
+      "CR 613.1e",
+      "CR 613.4b"
+    ],
+    "pattern": "{o:Obj} becomes ( a | an ) {pt:BasePT} {c:Color} and {c2:Color} {st:Subtypes} creature that's still a land",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "permanent"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "types": {
+                "add": [
+                  "Creature"
+                ]
+              },
+              "subtypes": {
+                "add": "$st"
+              }
+            },
+            {
+              "layer": 5,
+              "colors": {
+                "set": [
+                  "$c",
+                  "$c2"
+                ]
+              }
+            },
+            {
+              "layer": "7b",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "still"
+    ],
+    "examples": [
+      {
+        "text": "{1}{G}: Target land you control becomes a 2/2 green and blue Fractal creature that's still a land."
+      },
+      {
+        "text": "{T}: Target land becomes a 1/1 white and black Spirit creature that's still a land."
+      }
+    ],
+    "counterExamples": [
+      "{1}{G}: Target land you control becomes a 2/2 green and blue Fractal creature that's a land.",
+      "{1}{G}: Target land you control becomes a 2/2 green and blue Fractal creature.",
+      "{1}{G}: Target land you control becomes a 2/2 green and blue Fractal creature that's still a land until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhe97.if.objPlayer.exilesUntil.thenMayCastFree",
+    "kind": "effect",
+    "since": 97,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 608.2e",
+      "CR 406.1",
+      "CR 601.2",
+      "CR 118.9",
+      "CR 701.8a"
+    ],
+    "pattern": "if {c:Cond} , {p:ObjPlayer} exiles cards from the top of their library until they exile {f:DiscardDesc} , then they may cast that card without paying its mana cost",
+    "build": [
+      {
+        "op": "if",
+        "cond": "$c",
+        "then": [
+          {
+            "op": "exileUntil",
+            "who": "$p",
+            "filter": "$f",
+            "as": "hit"
+          },
+          {
+            "op": "cast",
+            "who": "$p",
+            "what": {
+              "ref": "bound",
+              "name": "hit"
+            },
+            "free": true,
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "if",
+      "may",
+      "until",
+      "then",
+      "without",
+      "their"
+    ],
+    "examples": [
+      {
+        "text": "Destroy target creature. If that creature is destroyed this way, its controller exiles cards from the top of their library until they exile a nonland card, then they may cast that card without paying its mana cost."
+      },
+      {
+        "text": "Destroy target artifact. If that artifact is destroyed this way, its controller exiles cards from the top of their library until they exile a creature card, then they may cast that card without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "Destroy target creature. If that creature is destroyed this way, its controller exiles cards from the top of their library until they exile a nonland card, then they may cast that card.",
+      "Destroy target creature. If that creature is destroyed this way, its controller exiles cards from the top of their library until they exile a nonland card, then you may cast that card without paying its mana cost."
+    ],
+    "priority": 1
+  },
+  {
+    "id": "eff.edhe97.cast.free.optional.ifSpellManaValue",
+    "kind": "effect",
+    "since": 97,
+    "status": "stable",
+    "cr": [
+      "CR 118.9",
+      "CR 601.2",
+      "CR 202.3",
+      "CR 608.2c"
+    ],
+    "pattern": "you may cast {o:Obj} without paying its mana cost if it's a spell with mana value less than or equal to {q:Qty}",
+    "build": {
+      "op": "cast",
+      "who": {
+        "ref": "you"
+      },
+      "what": "$o",
+      "free": true,
+      "optional": true,
+      "guard": {
+        "cond": "matches",
+        "object": "$o",
+        "filter": {
+          "notTypes": [
+            "Land"
+          ],
+          "manaValue": {
+            "op": "<=",
+            "value": "$q"
+          }
+        }
+      }
+    },
+    "subject": "none",
+    "priority": 1,
+    "consumes": [
+      "may",
+      "if",
+      "without"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, exile cards from the top of your library until you exile a nonland card. You may cast that card without paying its mana cost if it's a spell with mana value less than or equal to ~'s power."
+      },
+      {
+        "text": "Whenever ~ attacks, exile cards from the top of your library until you exile a nonland card. You may cast that card without paying its mana cost if it's a spell with mana value less than or equal to the number of creatures you control."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, exile cards from the top of your library until you exile a nonland card. You may cast that card without paying its mana cost if it's a spell with mana value greater than ~'s power.",
+      "Whenever ~ attacks, exile cards from the top of your library until you exile a nonland card. You must cast that card without paying its mana cost if it's a spell with mana value less than or equal to ~'s power."
+    ]
+  }
+]

@@ -1,0 +1,199 @@
+[
+ {
+  "id": "eff.edhk1016.flipOnto.orbFlip",
+  "kind": "effect",
+  "since": 20,
+  "status": "stable",
+  "cr": [
+   "CR 705"
+  ],
+  "pattern": "if ~ is on the battlefield , flip it onto the battlefield from a height of at least one foot",
+  "build": {
+   "op": "flipOnto",
+   "variant": "chaosOrb",
+   "part": "flip"
+  },
+  "subject": "none",
+  "consumes": [
+   "at least",
+   "if",
+   "it"
+  ],
+  "examples": [
+   {
+    "text": "{3}, {T}: If ~ is on the battlefield, flip it onto the battlefield from a height of at least one foot."
+   },
+   {
+    "text": "{2}, {T}: If ~ is on the battlefield, flip it onto the battlefield from a height of at least one foot."
+   }
+  ],
+  "counterExamples": [
+   "{1}, {T}: If ~ is on the battlefield, flip it onto the battlefield from a height of at least two feet.",
+   "{1}, {T}: If ~ is on the battlefield, flip it onto the stack from a height of at least one foot."
+  ]
+ },
+ {
+  "id": "eff.edhk1016.flipOnto.orbDestroy",
+  "kind": "effect",
+  "since": 20,
+  "status": "stable",
+  "cr": [
+   "CR 705"
+  ],
+  "pattern": "if ~ turns over completely at least once during the flip , destroy all nontoken permanents it touches",
+  "build": {
+   "op": "flipOnto",
+   "variant": "chaosOrb",
+   "part": "orbDestroy"
+  },
+  "subject": "none",
+  "consumes": [
+   "all",
+   "at least",
+   "during",
+   "if",
+   "it",
+   "touches"
+  ],
+  "examples": [
+   {
+    "text": "{3}, {T}: If ~ turns over completely at least once during the flip, destroy all nontoken permanents it touches."
+   },
+   {
+    "text": "{2}, {T}: If ~ turns over completely at least once during the flip, destroy all nontoken permanents it touches."
+   }
+  ],
+  "counterExamples": [
+   "{1}, {T}: If ~ turns over completely at least once during the flip, destroy all permanents it touches.",
+   "{1}, {T}: If ~ turns over completely at least twice during the flip, destroy all nontoken permanents it touches."
+  ]
+ },
+ {
+  "id": "eff.edhk1016.flipOnto.starFlip",
+  "kind": "effect",
+  "since": 20,
+  "status": "stable",
+  "cr": [
+   "CR 705"
+  ],
+  "pattern": "flip ~ onto the playing area from a height of at least one foot",
+  "build": {
+   "op": "flipOnto",
+   "variant": "fallingStar",
+   "part": "flip"
+  },
+  "subject": "none",
+  "examples": [
+   {
+    "text": "Draw a card. Flip ~ onto the playing area from a height of at least one foot."
+   },
+   {
+    "text": "Scry 1. Flip ~ onto the playing area from a height of at least one foot."
+   }
+  ],
+  "counterExamples": [
+   "Flip ~ onto the playing area from a height of at least two feet.",
+   "Flip ~ onto the battlefield from a height of at least one foot."
+  ],
+  "consumes": [
+   "at least"
+  ]
+ },
+ {
+  "id": "eff.edhk1016.flipOnto.starDamage",
+  "kind": "effect",
+  "since": 20,
+  "status": "stable",
+  "cr": [
+   "CR 705"
+  ],
+  "pattern": "~ deals 3 damage to each creature it lands on",
+  "build": {
+   "op": "flipOnto",
+   "variant": "fallingStar",
+   "part": "starDamage"
+  },
+  "subject": "none",
+  "consumes": [
+   "each",
+   "it"
+  ],
+  "examples": [
+   {
+    "text": "Draw a card. ~ deals 3 damage to each creature it lands on."
+   },
+   {
+    "text": "Scry 1. ~ deals 3 damage to each creature it lands on."
+   }
+  ],
+  "counterExamples": [
+   "~ deals 4 damage to each creature it lands on.",
+   "~ deals 3 damage to each creature it touches."
+  ]
+ },
+ {
+  "id": "eff.edhk1016.flipOnto.starTap",
+  "kind": "effect",
+  "since": 20,
+  "status": "stable",
+  "cr": [
+   "CR 705"
+  ],
+  "pattern": "tap all creatures dealt damage by ~",
+  "build": {
+   "op": "flipOnto",
+   "variant": "fallingStar",
+   "part": "starTap"
+  },
+  "subject": "none",
+  "consumes": [
+   "all"
+  ],
+  "examples": [
+   {
+    "text": "Draw a card. Tap all creatures dealt damage by ~."
+   },
+   {
+    "text": "Scry 1. Tap all creatures dealt damage by ~."
+   }
+  ],
+  "counterExamples": [
+   "Untap all creatures dealt damage by ~.",
+   "Tap all creatures dealt damage by this turn."
+  ]
+ },
+ {
+  "id": "eff.edhk1016.flipOnto.starNoEffect",
+  "kind": "effect",
+  "since": 20,
+  "status": "stable",
+  "cr": [
+   "CR 705"
+  ],
+  "pattern": "if ~ doesn't turn completely over at least once during the flip , it has no effect",
+  "build": {
+   "op": "flipOnto",
+   "variant": "fallingStar",
+   "part": "starNoEffect"
+  },
+  "subject": "none",
+  "consumes": [
+   "at least",
+   "during",
+   "if",
+   "it"
+  ],
+  "examples": [
+   {
+    "text": "Draw a card. If ~ doesn't turn completely over at least once during the flip, it has no effect."
+   },
+   {
+    "text": "Scry 1. If ~ doesn't turn completely over at least once during the flip, it has no effect."
+   }
+  ],
+  "counterExamples": [
+   "If ~ doesn't turn completely over at least twice during the flip, it has no effect.",
+   "If ~ doesn't turn completely over at least once during the flip, it has an effect."
+  ]
+ }
+]

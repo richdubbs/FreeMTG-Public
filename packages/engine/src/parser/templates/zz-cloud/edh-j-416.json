@@ -1,0 +1,110 @@
+[
+ {
+  "id": "eff.edhj416.forEachOpponent.tap.upToOne.chosen",
+  "kind": "effect",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 701.26a",
+   "CR 608.2d",
+   "CR 603.12"
+  ],
+  "pattern": "for each opponent , tap up to one {f:Filter}",
+  "build": {
+   "op": "forEach",
+   "over": {
+    "ref": "each",
+    "who": "opponent"
+   },
+   "as": "each",
+   "do": [
+    {
+     "op": "chooseObjects",
+     "who": {
+      "ref": "you"
+     },
+     "from": {
+      "ref": "each",
+      "filter": "$f"
+     },
+     "min": 0,
+     "max": 1,
+     "as": "tapChoice"
+    },
+    {
+     "op": "tap",
+     "what": {
+      "ref": "bound",
+      "name": "tapChoice"
+     },
+     "as": "tappedThisWay"
+    }
+   ]
+  },
+  "consumes": [
+   "each",
+   "up to"
+  ],
+  "examples": [
+   {
+    "text": "When ~ enters, for each opponent, tap up to one untapped creature you control."
+   },
+   {
+    "text": "When ~ enters, for each opponent, tap up to one untapped artifact you control."
+   }
+  ],
+  "counterExamples": [
+   "When ~ enters, for each opponent, tap one untapped creature you control.",
+   "When ~ enters, for each opponent, tap up to two untapped creatures you control.",
+   "When ~ enters, for each opponent, tap up to one target creature you control.",
+   "When ~ enters, for each player, tap up to one untapped creature you control.",
+   "When ~ enters, tap up to one untapped creature you control."
+  ],
+  "priority": 1
+ },
+ {
+  "id": "trg.edhj416.youAttackWith.creatureOpponentOwns",
+  "kind": "trigger",
+  "since": 9,
+  "status": "stable",
+  "cr": [
+   "CR 508.1",
+   "CR 508.3a",
+   "CR 603.2",
+   "CR 108.3"
+  ],
+  "pattern": "whenever you attack with a creature an opponent owns",
+  "build": {
+   "on": [
+    {
+     "ev": "attacks",
+     "attacker": {
+      "types": [
+       "Creature"
+      ],
+      "controller": "you",
+      "owner": "opponent"
+     },
+     "defender": "any"
+    }
+   ]
+  },
+  "consumes": [
+   "whenever"
+  ],
+  "examples": [
+   {
+    "text": "Whenever you attack with a creature an opponent owns, you gain 2 life."
+   },
+   {
+    "text": "Whenever you attack with a creature an opponent owns, draw a card."
+   }
+  ],
+  "counterExamples": [
+   "Whenever you attack with a creature, you gain 2 life.",
+   "Whenever you attack with a creature you own, you gain 2 life.",
+   "Whenever you attack with creatures an opponent owns, you gain 2 life.",
+   "Whenever a creature an opponent owns attacks, you gain 2 life."
+  ]
+ }
+]

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "eff.edhh29.player.gainsControlOfSelf.ifPermanentsEven",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 110.2",
+      "CR 613.1b",
+      "CR 608.2c",
+      "CR 611.2a",
+      "CR 107.1"
+    ],
+    "pattern": "{p:Player} gains control of ~ if the number of permanents is even",
+    "build": {
+      "op": "if",
+      "cond": {
+        "cond": "compare",
+        "left": {
+          "q": "count",
+          "of": {
+            "ref": "each",
+            "filter": {
+              "zone": "battlefield"
+            }
+          }
+        },
+        "op": "==",
+        "right": {
+          "q": "math",
+          "op": "*",
+          "args": [
+            2,
+            {
+              "q": "math",
+              "op": "floorDiv",
+              "args": [
+                {
+                  "q": "count",
+                  "of": {
+                    "ref": "each",
+                    "filter": {
+                      "zone": "battlefield"
+                    }
+                  }
+                },
+                2
+              ]
+            }
+          ]
+        }
+      },
+      "then": [
+        {
+          "op": "effect",
+          "duration": {
+            "d": "permanent"
+          },
+          "effects": [
+            {
+              "s": "continuous",
+              "affects": {
+                "ref": "self"
+              },
+              "mods": [
+                {
+                  "layer": 2,
+                  "controller": "$p"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "even"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your end step, target opponent gains control of ~ if the number of permanents is even."
+      },
+      {
+        "text": "Whenever ~ attacks, target player gains control of ~ if the number of permanents is even."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your end step, target opponent gains control of ~ if the number of permanents is odd.",
+      "At the beginning of your end step, target opponent gains control of ~ if the number of creatures is even.",
+      "At the beginning of your end step, target opponent gains control of ~ unless the number of permanents is even."
+    ]
+  },
+  {
+    "id": "sta.edhh29.self.attackAsThoughHaste.unlessEnteredThisTurn",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 302.6",
+      "CR 508.1a",
+      "CR 609.4",
+      "CR 611.3a",
+      "CR 702.10b"
+    ],
+    "pattern": "~ can attack as though it had haste unless it entered ( this turn | the battlefield this turn )",
+    "build": {
+      "kind": "static",
+      "condition": {
+        "cond": "not",
+        "of": {
+          "cond": "matches",
+          "object": {
+            "ref": "self"
+          },
+          "filter": {
+            "enteredThisTurn": true
+          }
+        }
+      },
+      "effects": [
+        {
+          "s": "permit",
+          "who": {
+            "ref": "you"
+          },
+          "action": "attackAsThoughHaste",
+          "of": {
+            "self": true
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "unless",
+      "as though"
+    ],
+    "examples": [
+      {
+        "text": "~ can attack as though it had haste unless it entered the battlefield this turn."
+      },
+      {
+        "text": "~ gets +0/+3 as long as you control four or more Forests.\n~ can attack as though it had haste unless it entered the battlefield this turn."
+      }
+    ],
+    "counterExamples": [
+      "~ can attack as though it had haste if it entered the battlefield this turn.",
+      "~ can block as though it had haste unless it entered the battlefield this turn.",
+      "~ can attack as though it had flying unless it entered the battlefield this turn."
+    ]
+  }
+]

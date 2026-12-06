@@ -1,0 +1,57 @@
+[
+  {
+    "id": "sta.edhe109.each.pump.aslongNotAttacking",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 613.4c",
+      "CR 508.1k"
+    ],
+    "pattern": "each {f:Filter} gets {pt:PT} as long as it's not attacking",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "each",
+            "filter": {
+              "$merge": [
+                "$f",
+                {
+                  "attacking": false
+                }
+              ]
+            }
+          },
+          "mods": [
+            {
+              "layer": "7c",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "each",
+      "not"
+    ],
+    "examples": [
+      {
+        "text": "Each tapped Wall you control gets +1/+1 as long as it's not attacking."
+      },
+      {
+        "text": "Each creature you control gets +2/+0 as long as it's not attacking."
+      }
+    ],
+    "counterExamples": [
+      "Each untapped creature you control gets +0/+2 as long as it's attacking.",
+      "Each untapped creature you control gets +0/+2 as long as it's not blocking.",
+      "Each untapped creature you control gets +0/+2 as long as it's not attacking until end of turn."
+    ]
+  }
+]

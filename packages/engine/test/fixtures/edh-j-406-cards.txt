@@ -1,0 +1,3 @@
+# edh-j-406 (Commander EDHREC top 30,000, replacement worker, round 406): Celestial Dawn (lands you control are Plains, a color set over permanents/spells/cards you own, white mana as any color and other mana as colorless only). After editing: npm run cards -- fixtures
+Celestial Dawn
+Snowfall

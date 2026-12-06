@@ -1,0 +1,84 @@
+[
+  {
+    "id": "sta.edhj367.loseAll.becomeArtifactCreature.mvPT.lingers",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 611.3a",
+      "CR 613.1d",
+      "CR 613.1f",
+      "CR 613.4b",
+      "CR 205.1a",
+      "CR 202.3",
+      "CR 400.7"
+    ],
+    "pattern": "{o:Objs} loses all abilities and becomes an artifact creature with power and toughness each equal to its mana value . if ~ leaves the battlefield , this effect continues {d:Dur}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "types": {
+                "set": [
+                  "Artifact",
+                  "Creature"
+                ]
+              }
+            },
+            {
+              "layer": 6,
+              "removeAll": true
+            },
+            {
+              "layer": "7b",
+              "power": {
+                "q": "stat",
+                "stat": "manaValue",
+                "of": {
+                  "ref": "subject"
+                }
+              },
+              "toughness": {
+                "q": "stat",
+                "stat": "manaValue",
+                "of": {
+                  "ref": "subject"
+                }
+              }
+            }
+          ],
+          "lingers": "$d"
+        }
+      ]
+    },
+    "needs": [
+      "feature:static.lingers"
+    ],
+    "consumes": [
+      "all",
+      "each",
+      "and",
+      "if",
+      "leaves"
+    ],
+    "examples": [
+      {
+        "text": "Each artifact you control loses all abilities and becomes an artifact creature with power and toughness each equal to its mana value. If this enchantment leaves the battlefield, this effect continues until end of turn."
+      },
+      {
+        "text": "Each noncreature artifact you control loses all abilities and becomes an artifact creature with power and toughness each equal to its mana value. If this enchantment leaves the battlefield, this effect continues until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "Each artifact you control loses all abilities and becomes an artifact creature with power and toughness each equal to its mana value. If this enchantment leaves the battlefield, this effect continues until your next turn.",
+      "Each artifact you control loses all abilities and becomes an artifact creature with power and toughness each equal to its mana value.",
+      "Each artifact you control loses all abilities and becomes an artifact creature with power and toughness each equal to its power. If this enchantment leaves the battlefield, this effect continues until end of turn.",
+      "Each artifact you control loses all abilities and becomes an artifact creature with power and toughness each equal to its mana value. If this enchantment leaves the battlefield, this effect continues until end of turn and you draw a card."
+    ]
+  }
+]

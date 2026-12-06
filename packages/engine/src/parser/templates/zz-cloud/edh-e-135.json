@@ -1,0 +1,39 @@
+[
+  {
+    "id": "eff.edhe135.turn.obj.faceup.ifFaceDown",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "subject": "none",
+    "consumes": [
+      "if"
+    ],
+    "cr": [
+      "CR 708.7",
+      "CR 708.8",
+      "CR 608.2c"
+    ],
+    "pattern": "turn {o:Obj} face up if ( it's | it is ) face down",
+    "build": {
+      "op": "changeFace",
+      "what": "$o",
+      "to": "faceUp"
+    },
+    "needs": [
+      "op:changeFace.faceUp"
+    ],
+    "examples": [
+      {
+        "text": "Choose target creature you control. Turn it face up if it's face down. Then it gets +2/+2 until end of turn."
+      },
+      {
+        "text": "Choose target creature you control. Turn it face up if it is face down. Then it deals damage equal to its power to target opponent."
+      }
+    ],
+    "counterExamples": [
+      "Choose target creature you control. Turn it face down if it's face up. Then it gets +2/+2 until end of turn.",
+      "Choose target creature you control. Turn it face up if it's tapped. Then it gets +2/+2 until end of turn.",
+      "Choose target creature you control. Turn it face up if it's face down and untapped. Then it gets +2/+2 until end of turn."
+    ]
+  }
+]

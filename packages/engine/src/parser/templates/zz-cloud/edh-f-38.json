@@ -1,0 +1,103 @@
+[
+  {
+    "id": "eff.edhf38.discardRandom.ifCreature.returnIt.unlessAnyPlayerPaysLife",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.9a",
+      "CR 701.9b",
+      "CR 608.2c",
+      "CR 118.12",
+      "CR 119.4",
+      "CR 400.7"
+    ],
+    "pattern": "discard a card at random . if you discard a creature card this way , return it from your graveyard to the battlefield unless any player pays {n:Qty} life",
+    "build": [
+      {
+        "op": "discard",
+        "who": {
+          "ref": "you"
+        },
+        "count": 1,
+        "mode": "random",
+        "as": "did"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "did",
+          "step": "did",
+          "which": {
+            "types": [
+              "Creature"
+            ],
+            "isCard": true,
+            "owner": "you"
+          }
+        },
+        "then": [
+          {
+            "op": "pay",
+            "who": {
+              "ref": "each",
+              "who": "player"
+            },
+            "cost": {
+              "other": [
+                {
+                  "kind": "payLife",
+                  "amount": "$n"
+                }
+              ]
+            },
+            "else": [
+              {
+                "op": "move",
+                "what": {
+                  "ref": "each",
+                  "filter": {
+                    "is": {
+                      "ref": "bound",
+                      "name": "did"
+                    },
+                    "zone": "graveyard",
+                    "owner": "you"
+                  }
+                },
+                "to": {
+                  "zone": "battlefield",
+                  "controller": {
+                    "ref": "you"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "priority": 2,
+    "consumes": [
+      "random",
+      "if",
+      "this way",
+      "it",
+      "unless"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, discard a card at random. If you discard a creature card this way, return it from your graveyard to the battlefield unless any player pays 3 life."
+      },
+      {
+        "text": "Discard a card at random. If you discard a creature card this way, return it from your graveyard to the battlefield unless any player pays 7 life."
+      }
+    ],
+    "counterExamples": [
+      "Discard a card at random. If you discard a land card this way, return it from your graveyard to the battlefield unless any player pays 3 life.",
+      "Discard a card at random. If you discard a creature card this way, return it from your graveyard to your hand unless any player pays 3 life.",
+      "Discard a card. If you discard a creature card this way, return it from your graveyard to the battlefield unless any player pays 3 life."
+    ]
+  }
+]

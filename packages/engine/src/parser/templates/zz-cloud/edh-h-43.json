@@ -1,0 +1,125 @@
+[
+  {
+    "id": "sta.edhh43.attached.pump.blockAsThoughNoLandwalk",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 509.1b",
+      "CR 609.4",
+      "CR 702.14c",
+      "CR 613.4c"
+    ],
+    "pattern": "( enchanted | equipped ) creature gets {pt:PT} and can block creatures with landwalk abilities as though they didn't have those abilities",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "attachedTo"
+          },
+          "mods": [
+            {
+              "layer": "7c",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            }
+          ]
+        },
+        {
+          "s": "permit",
+          "who": {
+            "ref": "controllerOf",
+            "object": {
+              "ref": "attachedTo"
+            }
+          },
+          "action": "blockAsThough",
+          "of": {
+            "attachedToSource": true
+          },
+          "attacker": {
+            "types": [
+              "Creature"
+            ]
+          },
+          "asThough": "landwalk"
+        }
+      ]
+    },
+    "consumes": [
+      "as though",
+      "not"
+    ],
+    "examples": [
+      {
+        "text": "Enchanted creature gets +1/+3 and can block creatures with landwalk abilities as though they didn't have those abilities."
+      },
+      {
+        "text": "Equipped creature gets +1/+1 and can block creatures with landwalk abilities as though they didn't have those abilities."
+      }
+    ],
+    "counterExamples": [
+      "Enchanted creature gets +1/+3 and can block creatures with flying as though they didn't have those abilities.",
+      "Enchanted creature gets +1/+3 and can block creatures with landwalk abilities as though they had those abilities.",
+      "Enchanted creature gets +1/+3 and can't block creatures with landwalk abilities as though they didn't have those abilities."
+    ]
+  },
+  {
+    "id": "sta.edhh43.selfAndOthers.have",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 613.1f",
+      "CR 702.110a"
+    ],
+    "pattern": "~ and other {f:Filter} have {a:Abilities}",
+    "build": {
+      "s": "continuous",
+      "affects": {
+        "ref": "union",
+        "of": [
+          {
+            "ref": "self"
+          },
+          {
+            "ref": "each",
+            "filter": {
+              "$merge": [
+                "$f",
+                {
+                  "other": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "mods": [
+        {
+          "layer": 6,
+          "add": "$a"
+        }
+      ]
+    },
+    "consumes": [
+      "other"
+    ],
+    "examples": [
+      {
+        "text": "~ and other Goblin creatures you control have haste."
+      },
+      {
+        "text": "~ and other Zombie creatures you control have exploit."
+      }
+    ],
+    "counterExamples": [
+      "~ and Goblin creatures you control have haste.",
+      "Other Goblin creatures you control have haste.",
+      "~ and other Goblin creatures you control gain haste until end of turn."
+    ]
+  }
+]

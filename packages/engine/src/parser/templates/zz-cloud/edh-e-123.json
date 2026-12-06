@@ -1,0 +1,661 @@
+[
+  {
+    "id": "eff.edhe123.mayExileSelf.thenExileTarget.timeCounters.gainSuspend",
+    "kind": "effect",
+    "since": 123,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 122.1",
+      "CR 608.2c",
+      "CR 608.2e",
+      "CR 702.62a",
+      "CR 702.62b",
+      "CR 611.2c",
+      "CR 613.1f"
+    ],
+    "pattern": "you may exile ( it | ~ ) and put {n:Qty} time counters on it . if you do , exile {o:Obj} and put {m:Qty} time counters on it . each card exiled this way that doesn't have suspend gains suspend",
+    "build": [
+      {
+        "op": "may",
+        "who": {
+          "ref": "you"
+        },
+        "do": [
+          {
+            "op": "move",
+            "what": {
+              "ref": "event",
+              "role": "subject"
+            },
+            "to": {
+              "zone": "exile"
+            },
+            "as": "exiledSelf"
+          },
+          {
+            "op": "putCounters",
+            "on": {
+              "ref": "bound",
+              "name": "exiledSelf"
+            },
+            "kind": "time",
+            "count": "$n"
+          },
+          {
+            "op": "if",
+            "cond": {
+              "cond": "not",
+              "of": {
+                "cond": "matches",
+                "object": {
+                  "ref": "bound",
+                  "name": "exiledSelf"
+                },
+                "filter": {
+                  "keyword": "suspend"
+                }
+              }
+            },
+            "then": [
+              {
+                "op": "effect",
+                "duration": {
+                  "d": "permanent"
+                },
+                "effects": [
+                  {
+                    "s": "continuous",
+                    "affects": {
+                      "ref": "bound",
+                      "name": "exiledSelf"
+                    },
+                    "mods": [
+                      {
+                        "layer": 6,
+                        "add": [
+                          {
+                            "kind": "keyword",
+                            "keyword": "suspend",
+                            "text": "suspend"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "as": "did"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "did",
+          "step": "did"
+        },
+        "then": [
+          {
+            "op": "move",
+            "what": "$o",
+            "to": {
+              "zone": "exile"
+            },
+            "as": "exiledOther"
+          },
+          {
+            "op": "putCounters",
+            "on": {
+              "ref": "bound",
+              "name": "exiledOther"
+            },
+            "kind": "time",
+            "count": "$m"
+          },
+          {
+            "op": "if",
+            "cond": {
+              "cond": "not",
+              "of": {
+                "cond": "matches",
+                "object": {
+                  "ref": "bound",
+                  "name": "exiledOther"
+                },
+                "filter": {
+                  "keyword": "suspend"
+                }
+              }
+            },
+            "then": [
+              {
+                "op": "effect",
+                "duration": {
+                  "d": "permanent"
+                },
+                "effects": [
+                  {
+                    "s": "continuous",
+                    "affects": {
+                      "ref": "bound",
+                      "name": "exiledOther"
+                    },
+                    "mods": [
+                      {
+                        "layer": 6,
+                        "add": [
+                          {
+                            "kind": "keyword",
+                            "keyword": "suspend",
+                            "text": "suspend"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "may",
+      "if",
+      "this way",
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "When this creature dies, you may exile it and put two time counters on it. If you do, exile up to one target creature and put two time counters on it. Each card exiled this way that doesn't have suspend gains suspend."
+      },
+      {
+        "text": "When this creature dies, you may exile it and put four time counters on it. If you do, exile target artifact and put three time counters on it. Each card exiled this way that doesn't have suspend gains suspend."
+      }
+    ],
+    "counterExamples": [
+      "When this creature dies, you may exile it and put three time counters on it. If you do, exile up to one target creature and put three time counters on it. Each card exiled this way that doesn't have suspend gains flying.",
+      "When this creature dies, you may exile it and put three time counters on it. If you do, exile up to one target creature and put three time counters on it.",
+      "When this creature dies, you may exile it and put three charge counters on it. If you do, exile up to one target creature and put three charge counters on it. Each card exiled this way that doesn't have suspend gains suspend."
+    ]
+  },
+  {
+    "id": "eff.edhe123.castSpell.exileWithTimeCountersAsItResolves.gainSuspend",
+    "kind": "effect",
+    "since": 123,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 614.1a",
+      "CR 608.2n",
+      "CR 122.1",
+      "CR 702.62a",
+      "CR 702.62b",
+      "CR 611.2c",
+      "CR 613.1f",
+      "CR 400.7"
+    ],
+    "pattern": "exile that card with {n:Qty} time counters on it instead of putting it into your graveyard as it resolves . then if the exiled card doesn't have suspend , it gains suspend",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "permanent"
+      },
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "is": {
+                "ref": "event",
+                "role": "spell"
+              }
+            },
+            "from": "stack",
+            "to": "graveyard",
+            "cause": "resolve"
+          },
+          "body": {
+            "b": "modify",
+            "destination": {
+              "zone": "exile"
+            },
+            "then": {
+              "as": "exiledCard",
+              "do": [
+                {
+                  "op": "putCounters",
+                  "on": {
+                    "ref": "bound",
+                    "name": "exiledCard"
+                  },
+                  "kind": "time",
+                  "count": "$n"
+                },
+                {
+                  "op": "if",
+                  "cond": {
+                    "cond": "not",
+                    "of": {
+                      "cond": "matches",
+                      "object": {
+                        "ref": "bound",
+                        "name": "exiledCard"
+                      },
+                      "filter": {
+                        "keyword": "suspend"
+                      }
+                    }
+                  },
+                  "then": [
+                    {
+                      "op": "effect",
+                      "duration": {
+                        "d": "permanent"
+                      },
+                      "effects": [
+                        {
+                          "s": "continuous",
+                          "affects": {
+                            "ref": "bound",
+                            "name": "exiledCard"
+                          },
+                          "mods": [
+                            {
+                              "layer": 6,
+                              "add": [
+                                {
+                                  "kind": "keyword",
+                                  "keyword": "suspend",
+                                  "text": "suspend"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "instead",
+      "then",
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "Whenever you cast a blue instant spell, exile that card with four time counters on it instead of putting it into your graveyard as it resolves. Then if the exiled card doesn't have suspend, it gains suspend."
+      },
+      {
+        "text": "Whenever you cast a green sorcery spell, exile that card with two time counters on it instead of putting it into your graveyard as it resolves. Then if the exiled card doesn't have suspend, it gains suspend."
+      }
+    ],
+    "counterExamples": [
+      "Whenever you cast an instant or sorcery spell, exile that card with three time counters on it instead of putting it into your graveyard as it resolves. Then if the exiled card doesn't have suspend, it gains flying.",
+      "Whenever you cast an instant or sorcery spell, exile that card with three time counters on it instead of putting it into your graveyard as it resolves.",
+      "Whenever you cast an instant or sorcery spell, exile that card with three charge counters on it instead of putting it into your graveyard as it resolves. Then if the exiled card doesn't have suspend, it gains suspend."
+    ]
+  },
+  {
+    "id": "eff.edhe123.drawThenEachExileHandCard.timeCountersEqualMv.gainSuspend",
+    "kind": "effect",
+    "since": 123,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 121.1",
+      "CR 122.1",
+      "CR 202.3",
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 702.62a",
+      "CR 702.62b",
+      "CR 611.2c",
+      "CR 613.1f"
+    ],
+    "pattern": "draw {n:Qty} cards , then you may exile a nonland card from your hand with a number of time counters on it equal to its mana value . then target opponent does the same . cards exiled this way that don't have suspend gain suspend",
+    "build": [
+      {
+        "op": "draw",
+        "who": {
+          "ref": "you"
+        },
+        "count": "$n"
+      },
+      {
+        "op": "may",
+        "who": {
+          "ref": "you"
+        },
+        "do": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "you"
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "zone": "hand",
+                "owner": {
+                  "ref": "you"
+                },
+                "notTypes": [
+                  "Land"
+                ]
+              }
+            },
+            "min": 1,
+            "max": 1,
+            "as": "pickedYou"
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "pickedYou"
+            },
+            "to": {
+              "zone": "exile"
+            },
+            "as": "exiledYou"
+          },
+          {
+            "op": "putCounters",
+            "on": {
+              "ref": "bound",
+              "name": "exiledYou"
+            },
+            "kind": "time",
+            "count": {
+              "q": "stat",
+              "stat": "manaValue",
+              "of": {
+                "ref": "bound",
+                "name": "exiledYou"
+              }
+            }
+          },
+          {
+            "op": "if",
+            "cond": {
+              "cond": "not",
+              "of": {
+                "cond": "matches",
+                "object": {
+                  "ref": "bound",
+                  "name": "exiledYou"
+                },
+                "filter": {
+                  "keyword": "suspend"
+                }
+              }
+            },
+            "then": [
+              {
+                "op": "effect",
+                "duration": {
+                  "d": "permanent"
+                },
+                "effects": [
+                  {
+                    "s": "continuous",
+                    "affects": {
+                      "ref": "bound",
+                      "name": "exiledYou"
+                    },
+                    "mods": [
+                      {
+                        "layer": 6,
+                        "add": [
+                          {
+                            "kind": "keyword",
+                            "keyword": "suspend",
+                            "text": "suspend"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "draw",
+        "who": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "player",
+            "players": {
+              "who": "opponent"
+            },
+            "min": 1,
+            "max": 1,
+            "text": "target opponent"
+          }
+        },
+        "count": "$n"
+      },
+      {
+        "op": "may",
+        "who": {
+          "ref": "target",
+          "id": "",
+          "$target": {
+            "kind": "player",
+            "players": {
+              "who": "opponent"
+            },
+            "min": 1,
+            "max": 1,
+            "text": "target opponent"
+          }
+        },
+        "do": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "target",
+              "id": "",
+              "$target": {
+                "kind": "player",
+                "players": {
+                  "who": "opponent"
+                },
+                "min": 1,
+                "max": 1,
+                "text": "target opponent"
+              }
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "zone": "hand",
+                "owner": {
+                  "ref": "target",
+                  "id": "",
+                  "$target": {
+                    "kind": "player",
+                    "players": {
+                      "who": "opponent"
+                    },
+                    "min": 1,
+                    "max": 1,
+                    "text": "target opponent"
+                  }
+                },
+                "notTypes": [
+                  "Land"
+                ]
+              }
+            },
+            "min": 1,
+            "max": 1,
+            "as": "pickedOpp"
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "pickedOpp"
+            },
+            "to": {
+              "zone": "exile"
+            },
+            "as": "exiledOpp"
+          },
+          {
+            "op": "putCounters",
+            "on": {
+              "ref": "bound",
+              "name": "exiledOpp"
+            },
+            "kind": "time",
+            "count": {
+              "q": "stat",
+              "stat": "manaValue",
+              "of": {
+                "ref": "bound",
+                "name": "exiledOpp"
+              }
+            }
+          },
+          {
+            "op": "if",
+            "cond": {
+              "cond": "not",
+              "of": {
+                "cond": "matches",
+                "object": {
+                  "ref": "bound",
+                  "name": "exiledOpp"
+                },
+                "filter": {
+                  "keyword": "suspend"
+                }
+              }
+            },
+            "then": [
+              {
+                "op": "effect",
+                "duration": {
+                  "d": "permanent"
+                },
+                "effects": [
+                  {
+                    "s": "continuous",
+                    "affects": {
+                      "ref": "bound",
+                      "name": "exiledOpp"
+                    },
+                    "mods": [
+                      {
+                        "layer": 6,
+                        "add": [
+                          {
+                            "kind": "keyword",
+                            "keyword": "suspend",
+                            "text": "suspend"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "then",
+      "may",
+      "this way",
+      "same"
+    ],
+    "examples": [
+      {
+        "text": "Draw three cards, then you may exile a nonland card from your hand with a number of time counters on it equal to its mana value. Then target opponent does the same. Cards exiled this way that don't have suspend gain suspend."
+      },
+      {
+        "text": "Draw four cards, then you may exile a nonland card from your hand with a number of time counters on it equal to its mana value. Then target opponent does the same. Cards exiled this way that don't have suspend gain suspend."
+      }
+    ],
+    "counterExamples": [
+      "Draw two cards, then you may exile a nonland card from your hand with a number of time counters on it equal to its mana value. Then target opponent does the same. Cards exiled this way that don't have suspend gain flying.",
+      "Draw two cards, then you may exile a nonland card from your hand with a number of time counters on it equal to its mana value. Then target opponent does the same.",
+      "Draw two cards, then you may exile a nonland card from your hand with a number of time counters on it equal to its power. Then target opponent does the same. Cards exiled this way that don't have suspend gain suspend."
+    ]
+  },
+  {
+    "id": "eff.edhe123.cast.anyNumber.linkedExiled.totalMv.free",
+    "kind": "effect",
+    "since": 123,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 607.2a",
+      "CR 608.2d",
+      "CR 601.2",
+      "CR 202.3",
+      "CR 118.9"
+    ],
+    "pattern": "you may cast any number of spells from among cards exiled with ~ with total mana value {n:Qty} or less without paying their mana costs",
+    "build": {
+      "op": "cast",
+      "who": {
+        "ref": "you"
+      },
+      "what": {
+        "ref": "each",
+        "filter": {
+          "notTypes": [
+            "Land"
+          ],
+          "is": {
+            "ref": "linked",
+            "link": "exiled"
+          },
+          "zone": "exile"
+        }
+      },
+      "free": true,
+      "optional": true,
+      "select": {
+        "totalManaValue": "$n"
+      }
+    },
+    "consumes": [
+      "may",
+      "any number"
+    ],
+    "examples": [
+      {
+        "text": "Whenever a player casts a sorcery spell, exile it instead of putting it into a graveyard as it resolves.\n{X}, {T}: You may cast any number of spells from among cards exiled with this creature with total mana value X or less without paying their mana costs."
+      },
+      {
+        "text": "Whenever a player casts a sorcery spell, exile it instead of putting it into a graveyard as it resolves.\n{2}, {T}: You may cast any number of spells from among cards exiled with this creature with total mana value 5 or less without paying their mana costs."
+      }
+    ],
+    "counterExamples": [
+      "Whenever a player casts a sorcery spell, exile it instead of putting it into a graveyard as it resolves.\n{2}, {T}: You may cast any number of spells from among cards exiled with this creature with total mana value 5 or greater without paying their mana costs.",
+      "Whenever a player casts a sorcery spell, exile it instead of putting it into a graveyard as it resolves.\n{2}, {T}: You may cast any number of spells from among cards exiled with this creature with total mana value 5 or less.",
+      "Whenever a player casts a sorcery spell, exile it instead of putting it into a graveyard as it resolves.\n{2}, {T}: You may cast any number of spells from among cards exiled with this creature with total power 5 or less without paying their mana costs."
+    ]
+  }
+]

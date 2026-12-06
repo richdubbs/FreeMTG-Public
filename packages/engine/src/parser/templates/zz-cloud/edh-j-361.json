@@ -1,0 +1,134 @@
+[
+  {
+    "id": "eff.edhj361.mana.chooseColor.unlessAnyPlayerPays",
+    "kind": "effect",
+    "since": 361,
+    "status": "stable",
+    "cr": [
+      "CR 605.3b",
+      "CR 118.12",
+      "CR 106.1",
+      "CR 607.2d"
+    ],
+    "pattern": "choose a color . add one mana of that color unless any player pays {m:ManaCost}",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "color",
+        "as": "color",
+        "link": "color"
+      },
+      {
+        "op": "pay",
+        "who": {
+          "ref": "each",
+          "who": "player"
+        },
+        "cost": {
+          "mana": "$m"
+        },
+        "else": [
+          {
+            "op": "addMana",
+            "who": {
+              "ref": "you"
+            },
+            "dynamic": {
+              "kind": "chosen",
+              "link": "color",
+              "count": 1
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "unless",
+      "any player"
+    ],
+    "examples": [
+      {
+        "text": "{T}: Choose a color. Add one mana of that color unless any player pays {2}."
+      },
+      {
+        "text": "{T}, Sacrifice ~: Choose a color. Add one mana of that color unless any player pays {1}{G}."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Choose a color. Add one mana of that color unless each player pays {2}.",
+      "{T}: Choose a color. Add one mana of that color unless any opponent pays {2}.",
+      "{T}: Choose a color. Add two mana of that color unless any player pays {2}.",
+      "{T}: Choose a color. Add one mana of that color unless any player pays."
+    ]
+  },
+  {
+    "id": "eff.edhj361.untapStep.whileTapped.andDrawStepCounter",
+    "kind": "effect",
+    "since": 361,
+    "status": "stable",
+    "subject": "object",
+    "cr": [
+      "CR 611.2b",
+      "CR 502.3",
+      "CR 603.7",
+      "CR 122.1",
+      "CR 504.1"
+    ],
+    "pattern": "{d:Dur} , {o:Obj} doesn't untap during its controller 's untap step , and at the beginning of each of your draw steps , put a -1/-1 counter on that creature",
+    "build": [
+      {
+        "op": "effect",
+        "duration": "$d",
+        "effects": [
+          {
+            "s": "restrict",
+            "subject": "$o",
+            "mode": "cant",
+            "action": "untapDuringUntapStep"
+          }
+        ]
+      },
+      {
+        "op": "delay",
+        "when": {
+          "at": "step",
+          "step": "draw",
+          "whose": "you"
+        },
+        "duration": "$d",
+        "do": [
+          {
+            "op": "putCounters",
+            "on": "$o",
+            "kind": "-1/-1",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "not",
+      "as long as",
+      "each",
+      "during"
+    ],
+    "examples": [
+      {
+        "text": "{T}: For as long as ~ remains tapped, target tapped creature doesn't untap during its controller's untap step, and at the beginning of each of your draw steps, put a -1/-1 counter on that creature."
+      },
+      {
+        "text": "{2}{U}, {T}: For as long as ~ remains tapped, target tapped creature an opponent controls doesn't untap during its controller's untap step, and at the beginning of each of your draw steps, put a -1/-1 counter on that creature."
+      }
+    ],
+    "counterExamples": [
+      "{T}: For as long as ~ remains tapped, target tapped creature doesn't untap during its controller's untap step, and at the beginning of each of your upkeeps, put a -1/-1 counter on that creature.",
+      "{T}: For as long as ~ remains tapped, target tapped creature doesn't untap during its controller's untap step, and at the beginning of each opponent's draw step, put a -1/-1 counter on that creature.",
+      "{T}: For as long as you control ~, target tapped creature doesn't untap during its controller's untap step, and at the beginning of each of your draw steps, put a -1/-1 counter on that creature.",
+      "{T}: For as long as ~ remains tapped, target tapped creature doesn't untap during its controller's untap step, and at the beginning of each of your draw steps, put a +1/+1 counter on that creature."
+    ]
+  }
+]

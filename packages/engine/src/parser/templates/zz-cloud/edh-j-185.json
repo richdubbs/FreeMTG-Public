@@ -1,0 +1,142 @@
+[
+  {
+    "id": "eff.edhj185.chooseOppGraveyard.thenTheyChoose.mayReturnBoth",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 400.3",
+      "CR 110.2"
+    ],
+    "pattern": "choose ( a | an ) {f:Filter} , then that player chooses ( a | an ) {g:Filter} . you may return those cards to the battlefield under their owners' control",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": "$f"
+        },
+        "min": 1,
+        "max": 1,
+        "as": "a"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "exists",
+          "of": {
+            "ref": "bound",
+            "name": "a"
+          }
+        },
+        "then": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "ownerOf",
+              "object": {
+                "ref": "bound",
+                "name": "a"
+              }
+            },
+            "from": {
+              "ref": "each",
+              "filter": "$g"
+            },
+            "min": 1,
+            "max": 1,
+            "as": "b"
+          }
+        ],
+        "else": [
+          {
+            "op": "chooseValue",
+            "who": {
+              "ref": "you"
+            },
+            "what": "opponent",
+            "as": "chosenPlayer"
+          },
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "bound",
+              "name": "chosenPlayer"
+            },
+            "from": {
+              "ref": "each",
+              "filter": "$g"
+            },
+            "min": 1,
+            "max": 1,
+            "as": "b"
+          }
+        ]
+      },
+      {
+        "op": "may",
+        "who": {
+          "ref": "you"
+        },
+        "do": [
+          {
+            "op": "if",
+            "cond": {
+              "cond": "exists",
+              "of": {
+                "ref": "bound",
+                "name": "a"
+              }
+            },
+            "then": [
+              {
+                "op": "move",
+                "what": {
+                  "ref": "bound",
+                  "name": "a"
+                },
+                "to": {
+                  "zone": "battlefield",
+                  "controller": "owner"
+                }
+              }
+            ]
+          },
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "b"
+            },
+            "to": {
+              "zone": "battlefield",
+              "controller": "owner"
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "then",
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, choose a creature card in an opponent's graveyard, then that player chooses a creature card in your graveyard. You may return those cards to the battlefield under their owners' control."
+      },
+      {
+        "text": "At the beginning of your upkeep, choose an artifact card in an opponent's graveyard, then that player chooses an artifact card in your graveyard. You may return those cards to the battlefield under their owners' control."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your end step, choose a creature card in an opponent's graveyard, then that player chooses a creature card in your graveyard. Return those cards to the battlefield under their owners' control.",
+      "At the beginning of your end step, choose a creature card in an opponent's graveyard, then you choose a creature card in your graveyard. You may return those cards to the battlefield under their owners' control.",
+      "At the beginning of your end step, choose a creature card in an opponent's graveyard, then that player chooses a creature card in your graveyard. You may return those cards to the battlefield under your control."
+    ]
+  }
+]

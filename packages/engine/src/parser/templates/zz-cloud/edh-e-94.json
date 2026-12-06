@@ -1,0 +1,452 @@
+[
+  {
+    "id": "eff.edhe94.prevent.all.toObj.byObj.dur",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 615.1a",
+      "CR 611.2a",
+      "CR 120.3"
+    ],
+    "pattern": "prevent all damage that would be dealt to {o:Obj} by {s:Obj} {d:Dur}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "source": {
+              "is": "$s"
+            },
+            "recipient": {
+              "object": {
+                "is": "$o"
+              }
+            }
+          },
+          "body": {
+            "b": "prevent",
+            "amount": "all"
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "prevent",
+      "all",
+      "would"
+    ],
+    "examples": [
+      {
+        "text": "{1}{W}: Prevent all damage that would be dealt to ~ by target creature this turn."
+      },
+      {
+        "text": "{3}: Prevent all damage that would be dealt to ~ by target attacking creature this turn."
+      }
+    ],
+    "counterExamples": [
+      "{1}{W}: Prevent all damage that would be dealt to ~ by target creature.",
+      "{1}{W}: Prevent all damage that would be dealt to ~ by target creature this turn. Draw a card.x"
+    ]
+  },
+  {
+    "id": "eff.edhe94.prevent.all.dur.byObj",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 615.1a",
+      "CR 611.2a",
+      "CR 120.3"
+    ],
+    "pattern": "prevent all damage that would be dealt {d:Dur} by {o:Obj}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "source": {
+              "is": "$o"
+            }
+          },
+          "body": {
+            "b": "prevent",
+            "amount": "all"
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "prevent",
+      "all",
+      "would"
+    ],
+    "examples": [
+      {
+        "text": "{2}, {T}: Prevent all damage that would be dealt this turn by target creature you control."
+      },
+      {
+        "text": "{1}{W}: Prevent all damage that would be dealt this turn by target Wall you control."
+      }
+    ],
+    "counterExamples": [
+      "{2}, {T}: Prevent all combat damage that would be dealt this turn by target creature you control.",
+      "{2}, {T}: Prevent all damage that would be dealt by target creature you control."
+    ]
+  },
+  {
+    "id": "eff.edhe94.prevent.next.dur.toObj",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 615.1a",
+      "CR 615.7",
+      "CR 611.2c"
+    ],
+    "pattern": "prevent the next {n:Qty} damage that would be dealt {d:Dur} to {o:Obj}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "recipient": {
+              "object": {
+                "is": "$o"
+              }
+            }
+          },
+          "body": {
+            "b": "prevent",
+            "amount": "$n"
+          },
+          "shield": {
+            "uses": "all"
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "would",
+      "next"
+    ],
+    "examples": [
+      {
+        "text": "Prevent the next 4 damage that would be dealt this turn to target creature you control."
+      },
+      {
+        "text": "{2}{W}: Prevent the next 2 damage that would be dealt this turn to target Knight."
+      }
+    ],
+    "counterExamples": [
+      "Prevent the next 4 damage that would be dealt to target creature you control.",
+      "Prevent the next 4 damage that would be dealt this turn to each creature you control."
+    ]
+  },
+  {
+    "id": "eff.edhe94.redirect.next.dur.toObj",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.9",
+      "CR 615.7",
+      "CR 611.2c"
+    ],
+    "pattern": "the next {n:Qty} damage that would be dealt {d:Dur} to {o:Obj} is dealt to {t:Obj} instead",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "recipient": {
+              "object": {
+                "is": "$o"
+              }
+            }
+          },
+          "body": {
+            "b": "redirect",
+            "to": "$t",
+            "amount": "$n"
+          },
+          "shield": {
+            "uses": "all",
+            "amount": "$n"
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "would",
+      "instead",
+      "next"
+    ],
+    "examples": [
+      {
+        "text": "{X}: The next X damage that would be dealt this turn to target white creature you control is dealt to ~ instead."
+      },
+      {
+        "text": "{1}: The next 3 damage that would be dealt this turn to target Knight is dealt to ~ instead."
+      }
+    ],
+    "counterExamples": [
+      "{X}: The next X damage that would be dealt to target white creature you control is dealt to ~ instead.",
+      "{X}: The next X damage that would be dealt this turn to target white creature you control is dealt to ~."
+    ]
+  },
+  {
+    "id": "eff.edhe94.redirect.nextTime.toObj.toRecipient",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.9",
+      "CR 615.7",
+      "CR 611.2c"
+    ],
+    "pattern": "the next time damage would be dealt to {o:Obj} {d:Dur} , that damage is dealt to {t:Recipient} instead",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "recipient": {
+              "object": {
+                "is": "$o"
+              }
+            }
+          },
+          "body": {
+            "b": "redirect",
+            "to": "$t"
+          },
+          "shield": {
+            "uses": 1
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "would",
+      "instead",
+      "next"
+    ],
+    "examples": [
+      {
+        "text": "{2}{G}: The next time damage would be dealt to ~ this turn, that damage is dealt to any target instead."
+      },
+      {
+        "text": "{1}: The next time damage would be dealt to ~ this turn, that damage is dealt to target player instead."
+      }
+    ],
+    "counterExamples": [
+      "{2}{G}: The next time damage would be dealt to ~, that damage is dealt to any target instead.",
+      "{2}{G}: The next time a source of your choice would deal damage to ~ this turn, that damage is dealt to any target instead."
+    ]
+  },
+  {
+    "id": "eff.edhe94.redirect.all.toObj.bySourceChoice",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.9",
+      "CR 609.7a",
+      "CR 611.2a"
+    ],
+    "pattern": "all damage that would be dealt to {o:Obj} {d:Dur} by a source of your choice is dealt to {t:Obj} instead",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "zone": [
+              "battlefield",
+              "stack",
+              "command"
+            ]
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "damageSource",
+        "damageSource": true
+      },
+      {
+        "op": "effect",
+        "duration": "$d",
+        "effects": [
+          {
+            "s": "replace",
+            "replaces": {
+              "ev": "damage",
+              "source": {
+                "is": {
+                  "ref": "bound",
+                  "name": "damageSource"
+                }
+              },
+              "recipient": {
+                "object": {
+                  "is": "$o"
+                }
+              }
+            },
+            "body": {
+              "b": "redirect",
+              "to": "$t"
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "all",
+      "would",
+      "instead",
+      "choice"
+    ],
+    "examples": [
+      {
+        "text": "{1}{W}: All damage that would be dealt to target creature this turn by a source of your choice is dealt to ~ instead."
+      },
+      {
+        "text": "{T}: All damage that would be dealt to target Knight this turn by a source of your choice is dealt to ~ instead."
+      }
+    ],
+    "counterExamples": [
+      "{1}{W}: All damage that would be dealt to target creature by a source of your choice is dealt to ~ instead.",
+      "{1}{W}: All damage that would be dealt to target creature this turn by a source of your choice is dealt to ~."
+    ]
+  },
+  {
+    "id": "eff.edhe94.redirect.all.toYou.byObj.toObj",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.9",
+      "CR 611.2a",
+      "CR 120.3"
+    ],
+    "pattern": "all damage that would be dealt to you {d:Dur} by {o:Obj} is dealt to {t:Obj} instead",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "source": {
+              "is": "$o"
+            },
+            "recipient": {
+              "player": "you"
+            }
+          },
+          "body": {
+            "b": "redirect",
+            "to": "$t"
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "all",
+      "would",
+      "instead"
+    ],
+    "examples": [
+      {
+        "text": "{W}: All damage that would be dealt to you this turn by target attacking creature is dealt to ~ instead."
+      },
+      {
+        "text": "{2}, {T}: All damage that would be dealt to you this turn by target creature is dealt to ~ instead."
+      }
+    ],
+    "counterExamples": [
+      "{W}: All damage that would be dealt to you by target attacking creature is dealt to ~ instead.",
+      "{W}: All damage that would be dealt to an opponent this turn by target attacking creature is dealt to ~ instead."
+    ]
+  },
+  {
+    "id": "eff.edhe94.gains.becomes.color.dur",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 611.2a",
+      "CR 611.2c",
+      "CR 613.1e",
+      "CR 613.1f",
+      "CR 105.3"
+    ],
+    "pattern": "{o:Obj} gains {a:Abilities} and becomes {c:Color} {d:Dur}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 5,
+              "colors": {
+                "set": [
+                  "$c"
+                ]
+              }
+            },
+            {
+              "layer": 6,
+              "add": "$a"
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "{2}, {T}: Target creature gains flying and becomes blue until end of turn."
+      },
+      {
+        "text": "{1}{R}: ~ gains first strike and becomes green until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "{2}, {T}: Target creature gains flying and becomes blue.",
+      "{2}, {T}: Target creature loses flying and becomes blue until end of turn.",
+      "{2}, {T}: Target creature gains flying and becomes colorless until end of turn."
+    ]
+  }
+]

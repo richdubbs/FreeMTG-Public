@@ -1,0 +1,107 @@
+// Ashling, the Limitless — Dance of the Elements Upgraded
+// Format: Commander
+// Cover: Ashling, the Limitless
+// Notes: Ashling casts high-mana Elemental powerhouses for evoke {4}, doubling their enter-the-battlefield triggers and creating hasty attacking token copies that can be retained at end step. The deck overwhelms opponents through recursive sacrifice engines like Greater Good and massive value engines like Nyxbloom Ancient and Risen Reef.
+
+Commander
+1 Ashling, the Limitless
+
+Main
+1 Arcane Signet
+1 Avenger of Zendikar
+1 Bala Ged Recovery // Bala Ged Sanctuary
+1 Bane of Progress
+1 Beast Within
+1 Belonging
+1 Birds of Paradise
+1 Blasphemous Act
+1 Blood Crypt
+1 Bloom Tender
+1 Boseiju, Who Endures
+1 Breeding Pool
+1 Cavalier of Flame
+1 Cavalier of Night
+1 Cavalier of Thorns
+1 Chromatic Lantern
+1 City of Brass
+1 Clever Concealment
+1 Command Tower
+1 Cultivate
+1 Eclipsed Flamekin
+1 Elemental Bond
+1 Endurance
+1 Evolutionary Leap
+1 Exotic Orchard
+1 Faeburrow Elder
+1 Farseek
+1 Fell the Profane // Fell Mire
+1 Fellwar Stone
+1 Flamebraider
+1 Flamekin Village
+2 Forest
+1 Foundation Breaker
+1 Fury
+1 Garruk's Uprising
+1 Godless Shrine
+1 Greater Good
+1 Greenwarden of Murasa
+1 Hallowed Fountain
+1 Haunting Voyage
+1 Heroic Intervention
+1 Horde of Notions
+1 Impulsivity
+1 Incandescent Soulstoke
+1 Ingot Chewer
+1 Island
+1 Jegantha, the Wellspring
+1 Jetmir's Garden
+1 Jubilation
+1 Ketria Triome
+1 Lamentation
+1 Lightning Greaves
+1 Maelstrom Wanderer
+1 Mana Confluence
+1 Mountain
+1 Muldrotha, the Gravetide
+1 Mulldrifter
+1 Nature's Lore
+1 Nyxbloom Ancient
+1 Omnath, Locus of Rage
+1 Omnath, Locus of the Roil
+1 Overgrown Tomb
+1 Path of Ancestry
+1 Plains
+1 Plaza of Heroes
+1 Primal Beyond
+1 Reflecting Pool
+1 Risen Reef
+1 Roil Elemental
+1 Sacred Foundry
+1 Secluded Courtyard
+1 Selvala, Heart of the Wilds
+1 Shinestriker
+1 Shriekmaw
+1 Sink into Stupor // Soporific Springs
+1 Slithermuse
+1 Smokebraider
+1 Sol Ring
+1 Solitude
+1 Soul of the Harvest
+1 Spara's Headquarters
+1 Steam Vents
+1 Stomping Ground
+1 Subterfuge
+1 Swamp
+1 Swords to Plowshares
+1 Temple Garden
+1 Three Tree City
+1 Three Visits
+1 Timeless Lotus
+1 Titan of Industry
+1 Unclaimed Territory
+1 Up the Beanstalk
+1 Vernal Sovereign
+1 Watery Grave
+1 Yarok, the Desecrated
+1 Zagoth Triome
+1 Ziatora's Proving Ground

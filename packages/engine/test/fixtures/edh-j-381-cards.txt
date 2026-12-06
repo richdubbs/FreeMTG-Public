@@ -1,0 +1,2 @@
+# edh-j-381 (Commander, replacement round of group B/D): cost increases that add a sacrifice for each mana symbol of one color. After editing: npm run cards -- fixtures
+Drought

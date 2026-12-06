@@ -1,0 +1,605 @@
+[
+  {
+    "id": "eff.edhh33.nextSourceOfChoice.damageToYou.alsoDamageSourceController",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 609.7a",
+      "CR 615.7",
+      "CR 614.6",
+      "CR 120.3"
+    ],
+    "pattern": "the next time a source of your choice would deal damage to you {d:Dur} , instead that source deals that much damage to you and ~ deals that much damage to that source 's controller",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "zone": [
+              "battlefield",
+              "stack",
+              "command"
+            ]
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "damageSource": true,
+        "as": "damageSource"
+      },
+      {
+        "op": "effect",
+        "duration": "$d",
+        "effects": [
+          {
+            "s": "replace",
+            "replaces": {
+              "ev": "damage",
+              "source": {
+                "is": {
+                  "ref": "bound",
+                  "name": "damageSource"
+                }
+              },
+              "recipient": {
+                "player": "you"
+              }
+            },
+            "body": {
+              "b": "insteadThen",
+              "do": [
+                {
+                  "op": "damage",
+                  "source": {
+                    "ref": "self"
+                  },
+                  "to": {
+                    "ref": "controllerOf",
+                    "object": {
+                      "ref": "bound",
+                      "name": "damageSource"
+                    }
+                  },
+                  "amount": {
+                    "q": "eventAmount"
+                  }
+                }
+              ]
+            },
+            "shield": {
+              "uses": 1
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "next",
+      "would",
+      "instead",
+      "that much",
+      "source"
+    ],
+    "examples": [
+      {
+        "text": "The next time a source of your choice would deal damage to you until end of turn, instead that source deals that much damage to you and ~ deals that much damage to that source's controller."
+      },
+      {
+        "text": "The next time a source of your choice would deal damage to you this turn, instead that source deals that much damage to you and ~ deals that much damage to that source's controller. Draw a card."
+      }
+    ],
+    "counterExamples": [
+      "The next time a source of your choice would deal damage to you this turn, instead that source deals that much damage to you and ~ deals that much damage to you.",
+      "The next time a source of your choice would deal damage to you this turn, instead that source deals that much damage to you and ~ deals twice that much damage to that source's controller.",
+      "The next time a source of your choice would deal damage to target player this turn, instead that source deals that much damage to you and ~ deals that much damage to that source's controller."
+    ]
+  },
+  {
+    "id": "eff.edhh33.look.targetPlayer.handTopCardAndFaceDownCreatures",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.20",
+      "CR 701.20b",
+      "CR 708.2",
+      "CR 400.2"
+    ],
+    "pattern": "look at {p:Player} 's hand , the top card of that player 's library , and any face-down creatures they control",
+    "build": [
+      {
+        "op": "look",
+        "who": {
+          "ref": "you"
+        },
+        "at": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": "$p"
+          }
+        }
+      },
+      {
+        "op": "look",
+        "who": {
+          "ref": "you"
+        },
+        "at": {
+          "ref": "topCards",
+          "player": "$p",
+          "count": 1
+        }
+      },
+      {
+        "op": "look",
+        "who": {
+          "ref": "you"
+        },
+        "at": {
+          "ref": "each",
+          "filter": {
+            "faceDown": true,
+            "types": [
+              "Creature"
+            ],
+            "controller": "$p"
+          }
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "any"
+    ],
+    "examples": [
+      {
+        "text": "Look at target player's hand, the top card of that player's library, and any face-down creatures they control."
+      },
+      {
+        "text": "Look at target opponent's hand, the top card of that player's library, and any face-down creatures they control."
+      }
+    ],
+    "counterExamples": [
+      "Look at target player's hand, the top card of that player's library, and any face-up creatures they control.",
+      "Look at target player's hand, the top card of your library, and any face-down creatures they control.",
+      "Look at target player's hand, the top card of that player's library, and any face-down creatures you control."
+    ]
+  },
+  {
+    "id": "eff.edhh33.exile.selfOrUpToOneTargetCreature.returnNextUpkeep",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.13a",
+      "CR 608.2b",
+      "CR 603.7",
+      "CR 400.7",
+      "CR 110.2"
+    ],
+    "pattern": "exile ~ or up to one target creature . return that card to the battlefield under its owner 's control at the beginning of your next upkeep",
+    "build": [
+      {
+        "op": "if",
+        "cond": {
+          "cond": "exists",
+          "of": {
+            "ref": "target",
+            "id": "",
+            "$target": {
+              "kind": "object",
+              "min": 0,
+              "max": 1,
+              "text": "up to one target creature",
+              "filter": {
+                "types": [
+                  "Creature"
+                ]
+              }
+            }
+          }
+        },
+        "then": [
+          {
+            "op": "move",
+            "what": {
+              "ref": "target",
+              "id": "",
+              "$target": {
+                "kind": "object",
+                "min": 0,
+                "max": 1,
+                "text": "up to one target creature",
+                "filter": {
+                  "types": [
+                    "Creature"
+                  ]
+                }
+              }
+            },
+            "to": {
+              "zone": "exile"
+            },
+            "as": "moved"
+          }
+        ],
+        "else": [
+          {
+            "op": "move",
+            "what": {
+              "ref": "self"
+            },
+            "to": {
+              "zone": "exile"
+            },
+            "as": "moved"
+          }
+        ]
+      },
+      {
+        "op": "delay",
+        "when": {
+          "at": "step",
+          "step": "upkeep",
+          "whose": "you",
+          "next": true
+        },
+        "do": [
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "moved"
+            },
+            "to": {
+              "zone": "battlefield",
+              "controller": "owner"
+            }
+          }
+        ],
+        "capture": [
+          "moved"
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "or",
+      "next",
+      "up to"
+    ],
+    "examples": [
+      {
+        "text": "+1: Exile ~ or up to one target creature. Return that card to the battlefield under its owner's control at the beginning of your next upkeep."
+      },
+      {
+        "text": "-2: Exile ~ or up to one target creature. Return that card to the battlefield under its owner's control at the beginning of your next upkeep."
+      }
+    ],
+    "counterExamples": [
+      "0: Exile ~ or up to one target creature. Return that card to the battlefield under its owner's control at the beginning of the next end step.",
+      "0: Exile ~ or up to one target artifact. Return that card to the battlefield under its owner's control at the beginning of your next upkeep.",
+      "0: Exile ~ or up to one target creature. Return that card to the battlefield under your control at the beginning of your next upkeep."
+    ]
+  },
+  {
+    "id": "eff.edhh33.unlessPay.thisCombat.whenSelfBlocksOrBecomesBlocked.thatCreatureGainsFirstStrike",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 603.7",
+      "CR 509.1",
+      "CR 509.3",
+      "CR 118.12",
+      "CR 702.7a",
+      "CR 611.2a"
+    ],
+    "pattern": "unless you pay {m:ManaCost} , whenever ~ blocks or becomes blocked by a creature this combat , that creature gains first strike until end of turn",
+    "build": [
+      {
+        "op": "pay",
+        "who": {
+          "ref": "you"
+        },
+        "cost": {
+          "mana": "$m"
+        },
+        "else": [
+          {
+            "op": "delay",
+            "when": {
+              "at": "event",
+              "event": {
+                "ev": "blocks",
+                "blocker": {
+                  "self": true
+                },
+                "attacker": {
+                  "types": [
+                    "Creature"
+                  ]
+                }
+              },
+              "or": [
+                {
+                  "ev": "becomesBlocked",
+                  "attacker": {
+                    "self": true
+                  },
+                  "by": {
+                    "types": [
+                      "Creature"
+                    ]
+                  }
+                }
+              ]
+            },
+            "do": [
+              {
+                "op": "effect",
+                "duration": {
+                  "d": "endOfTurn"
+                },
+                "effects": [
+                  {
+                    "s": "continuous",
+                    "affects": {
+                      "ref": "event",
+                      "role": "object"
+                    },
+                    "mods": [
+                      {
+                        "layer": 6,
+                        "add": [
+                          {
+                            "kind": "keyword",
+                            "keyword": "first strike",
+                            "text": "first strike"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "duration": {
+              "d": "endOfCombat"
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "unless",
+      "whenever",
+      "this combat",
+      "until"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of each combat, unless you pay {1}{G}, whenever ~ blocks or becomes blocked by a creature this combat, that creature gains first strike until end of turn."
+      },
+      {
+        "text": "At the beginning of each combat, unless you pay {2}, whenever ~ blocks or becomes blocked by a creature this combat, that creature gains first strike until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of each combat, unless you pay {R}, whenever ~ blocks or becomes blocked by a creature this combat, that creature gains double strike until end of turn.",
+      "At the beginning of each combat, unless you pay {R}, whenever ~ blocks a creature this combat, that creature gains first strike until end of turn.",
+      "At the beginning of each combat, unless an opponent pays {R}, whenever ~ blocks or becomes blocked by a creature this combat, that creature gains first strike until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhh33.attackers.firstStrikeDrawThenCounterOnCombatDamage",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 508.1",
+      "CR 603.7",
+      "CR 603.7c",
+      "CR 510.2",
+      "CR 702.7a",
+      "CR 122.1"
+    ],
+    "pattern": "those creatures gain first strike until end of turn , then draw a card . whenever either of those creatures deals combat damage to a player this combat , put a +1/+1 counter on it",
+    "build": [
+      {
+        "op": "effect",
+        "duration": {
+          "d": "endOfTurn"
+        },
+        "effects": [
+          {
+            "s": "continuous",
+            "affects": {
+              "ref": "event",
+              "role": "attacker"
+            },
+            "mods": [
+              {
+                "layer": 6,
+                "add": [
+                  {
+                    "kind": "keyword",
+                    "keyword": "first strike",
+                    "text": "first strike"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "as": "those"
+      },
+      {
+        "op": "draw",
+        "who": {
+          "ref": "you"
+        },
+        "count": 1
+      },
+      {
+        "op": "delay",
+        "when": {
+          "at": "event",
+          "event": {
+            "ev": "damage",
+            "source": {
+              "is": {
+                "ref": "bound",
+                "name": "those"
+              }
+            },
+            "combat": true,
+            "recipient": {
+              "player": "any"
+            }
+          }
+        },
+        "do": [
+          {
+            "op": "putCounters",
+            "on": {
+              "ref": "event",
+              "role": "source"
+            },
+            "kind": "+1/+1",
+            "count": 1
+          }
+        ],
+        "capture": [
+          "those"
+        ],
+        "duration": {
+          "d": "endOfCombat"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "those",
+      "whenever",
+      "either",
+      "then",
+      "this combat",
+      "until"
+    ],
+    "examples": [
+      {
+        "text": "Whenever you attack with exactly three creatures, those creatures gain first strike until end of turn, then draw a card. Whenever either of those creatures deals combat damage to a player this combat, put a +1/+1 counter on it."
+      },
+      {
+        "text": "Whenever you attack with exactly four creatures, those creatures gain first strike until end of turn, then draw a card. Whenever either of those creatures deals combat damage to a player this combat, put a +1/+1 counter on it."
+      }
+    ],
+    "counterExamples": [
+      "Whenever you attack with exactly two creatures, those creatures gain first strike until end of turn, then draw a card. Whenever either of those creatures deals damage to a player this combat, put a +1/+1 counter on it.",
+      "Whenever you attack with exactly two creatures, those creatures gain double strike until end of turn, then draw a card. Whenever either of those creatures deals combat damage to a player this combat, put a +1/+1 counter on it.",
+      "Whenever you attack with exactly two creatures, those creatures gain first strike until end of turn, then draw a card. Whenever either of those creatures deals combat damage to a player this combat, put a +1/+1 counter on each of them."
+    ]
+  },
+  {
+    "id": "eff.edhh33.copy.forEachDiscarded.tappedAttacking.exileNextEnd",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 707.10",
+      "CR 111.1",
+      "CR 508.4",
+      "CR 603.7",
+      "CR 701.8"
+    ],
+    "pattern": "for each card you've discarded this turn , create a token that's a copy of ~ , except the token isn't legendary . the tokens enter tapped and attacking . exile the tokens at the beginning of the next end step",
+    "build": [
+      {
+        "op": "copy",
+        "what": {
+          "ref": "self"
+        },
+        "result": "token",
+        "who": {
+          "ref": "you"
+        },
+        "except": [
+          {
+            "layer": 4,
+            "supertypes": {
+              "remove": [
+                "Legendary"
+              ]
+            }
+          }
+        ],
+        "count": {
+          "q": "happenedCount",
+          "event": {
+            "ev": "action",
+            "verb": "discard",
+            "actor": "you"
+          },
+          "scope": "turn"
+        },
+        "as": "them",
+        "tapped": true,
+        "attacking": true
+      },
+      {
+        "op": "delay",
+        "when": {
+          "at": "step",
+          "step": "end",
+          "next": true
+        },
+        "do": [
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "them"
+            },
+            "to": {
+              "zone": "exile"
+            }
+          }
+        ],
+        "capture": [
+          "them"
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "except",
+      "next",
+      "tapped",
+      "attacking",
+      "this turn"
+    ],
+    "examples": [
+      {
+        "text": "When ~ attacks, for each card you've discarded this turn, create a token that's a copy of ~, except the token isn't legendary. The tokens enter tapped and attacking. Exile the tokens at the beginning of the next end step."
+      },
+      {
+        "text": "When ~ enters, for each card you've discarded this turn, create a token that's a copy of ~, except the token isn't legendary. The tokens enter tapped and attacking. Exile the tokens at the beginning of the next end step."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, for each card you've discarded this turn, create a token that's a copy of ~, except the token isn't legendary. The tokens enter tapped and attacking. Exile the tokens at the beginning of the next combat.",
+      "Whenever ~ attacks, for each card you've drawn this turn, create a token that's a copy of ~, except the token isn't legendary. The tokens enter tapped and attacking. Exile the tokens at the beginning of the next end step.",
+      "Whenever ~ attacks, for each card you've discarded this turn, create a token that's a copy of ~, except the token isn't legendary. The tokens enter tapped. Exile the tokens at the beginning of the next end step."
+    ]
+  }
+]

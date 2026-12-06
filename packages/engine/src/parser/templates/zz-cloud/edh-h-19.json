@@ -1,0 +1,260 @@
+[
+  {
+    "id": "eff.edhh19.spiritToken.ptOfCreature",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 111.1",
+      "CR 111.4",
+      "CR 208.3",
+      "CR 608.2h"
+    ],
+    "pattern": "create a black spirit creature token . its power is equal to {p:Qty} and its toughness is equal to {q:Qty}",
+    "build": {
+      "op": "createToken",
+      "who": {
+        "ref": "you"
+      },
+      "count": 1,
+      "token": {
+        "colors": [
+          "B"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Spirit"
+        ],
+        "power": "$p",
+        "toughness": "$q"
+      }
+    },
+    "subject": "none",
+    "consumes": [],
+    "examples": [
+      {
+        "text": "Destroy target tapped creature. Create a black Spirit creature token. Its power is equal to that creature's power and its toughness is equal to that creature's toughness."
+      },
+      {
+        "text": "Exile target creature with flying. Create a black Spirit creature token. Its power is equal to that creature's power and its toughness is equal to that creature's toughness."
+      }
+    ],
+    "counterExamples": [
+      "Destroy target tapped creature. Create a black Spirit creature token. Its power is equal to that creature's power and its toughness is equal to 1.",
+      "Destroy target tapped creature. Create a white Spirit creature token. Its power is equal to that creature's power and its toughness is equal to that creature's toughness.",
+      "Create a black Spirit creature token. Its power is equal to that creature's power and its toughness is equal to that creature's toughness."
+    ]
+  },
+  {
+    "id": "eff.edhh19.cont.base.cantBeBlocked",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 611.2a",
+      "CR 613.4b",
+      "CR 509.1b",
+      "CR 514.2"
+    ],
+    "pattern": "{o:Obj} has base power and toughness {pt:BasePT} until end of turn and can't be blocked this turn",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": "7b",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            }
+          ]
+        },
+        {
+          "s": "restrict",
+          "subject": "$o",
+          "mode": "cant",
+          "action": "beBlocked"
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "until",
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "{2}: ~ has base power and toughness 4/4 until end of turn and can't be blocked this turn."
+      },
+      {
+        "text": "{1}{U}: Target creature has base power and toughness 1/5 until end of turn and can't be blocked this turn."
+      }
+    ],
+    "counterExamples": [
+      "{2}: ~ has base power and toughness 4/4 until end of turn and can't block this turn.",
+      "{2}: ~ has base power and toughness 4/4 until end of turn and can't be blocked.",
+      "{2}: ~ gets +4/+4 until end of turn and can't be blocked this turn."
+    ]
+  },
+  {
+    "id": "eff.edhh19.eachPlayer.puts.handCard.top",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 101.4",
+      "CR 401.4",
+      "CR 400.3",
+      "CR 608.2d"
+    ],
+    "pattern": "each player puts a card from their hand on top of their library",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "iterating"
+        },
+        "perPlayer": {
+          "ref": "each",
+          "who": "player"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": {
+              "ref": "iterating"
+            },
+            "isCard": true
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "topped"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "topped"
+        },
+        "to": {
+          "zone": "library",
+          "position": "top"
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, each player puts a card from their hand on top of their library."
+      },
+      {
+        "text": "{3}, {T}: Each player puts a card from their hand on top of their library."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, each opponent puts a card from their hand on top of their library.",
+      "When ~ enters, each player puts a card from their hand on the bottom of their library.",
+      "When ~ enters, each player puts a card from their graveyard on top of their library.",
+      "When ~ enters, each player puts two cards from their hand on top of their library."
+    ]
+  },
+  {
+    "id": "trg.edhh19.self.blocksOneOrMore.described",
+    "kind": "trigger",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 509.1a",
+      "CR 509.3a",
+      "CR 509.3b",
+      "CR 603.2c"
+    ],
+    "pattern": "whenever ~ blocks one or more {f:Filter}",
+    "build": {
+      "on": [
+        {
+          "ev": "blocks",
+          "blocker": {
+            "self": true
+          },
+          "attacker": "$f",
+          "attackerAtLeast": 1
+        }
+      ]
+    },
+    "consumes": [
+      "whenever",
+      "or more"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ blocks one or more red creatures, ~ gets +2/+2 until end of turn."
+      },
+      {
+        "text": "Whenever ~ blocks one or more creatures with flying, you gain 3 life."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ blocks a red creature, you gain 3 life.",
+      "Whenever ~ blocks two or more red creatures, you gain 3 life.",
+      "Whenever ~ becomes blocked by one or more red creatures, you gain 3 life."
+    ]
+  },
+  {
+    "id": "eff.edhh19.ifWasAttachedToCreature.damage.thatCreature",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2h",
+      "CR 301.5",
+      "CR 120.3",
+      "CR 608.2c"
+    ],
+    "pattern": "if {o:Obj} was attached to a creature , {src:Obj} deal[s] {n:Qty} damage to that creature",
+    "build": {
+      "op": "damage",
+      "source": "$src",
+      "to": {
+        "ref": "hostOf",
+        "object": "$o",
+        "filter": {
+          "types": [
+            "Creature"
+          ]
+        },
+        "was": true
+      },
+      "amount": "$n"
+    },
+    "subject": "object",
+    "consumes": [
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "Destroy target Equipment. If that Equipment was attached to a creature, ~ deals 3 damage to that creature."
+      },
+      {
+        "text": "Exile target Aura. If that Aura was attached to a creature, ~ deals 1 damage to that creature."
+      }
+    ],
+    "counterExamples": [
+      "Destroy target Equipment. If that Equipment was attached to a creature, ~ deals 3 damage to that creature's controller.",
+      "Destroy target Equipment. If that Equipment was attached to a land, ~ deals 3 damage to that creature.",
+      "Destroy target Equipment. If that Equipment is attached to a creature, ~ deals 3 damage to that creature."
+    ]
+  }
+]

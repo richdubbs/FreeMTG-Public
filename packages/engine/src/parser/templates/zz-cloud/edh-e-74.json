@@ -1,0 +1,504 @@
+[
+  {
+    "id": "eff.edhe74.token.black.lotus",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 111.1",
+      "CR 111.3",
+      "CR 111.4",
+      "CR 111.11",
+      "CR 701.7a"
+    ],
+    "pattern": "create a black lotus token",
+    "build": {
+      "op": "createToken",
+      "who": {
+        "ref": "you"
+      },
+      "count": 1,
+      "token": {
+        "name": "Black Lotus",
+        "types": [
+          "Artifact"
+        ],
+        "abilities": [
+          {
+            "kind": "activated",
+            "text": "{T}, Sacrifice ~: Add three mana of any one color.",
+            "cost": {
+              "tap": true,
+              "other": [
+                {
+                  "kind": "sacrifice",
+                  "filter": {
+                    "self": true
+                  },
+                  "count": 1,
+                  "self": true
+                }
+              ]
+            },
+            "effect": {
+              "targets": [],
+              "steps": [
+                {
+                  "op": "addMana",
+                  "who": {
+                    "ref": "you"
+                  },
+                  "dynamic": {
+                    "kind": "anyOneColor",
+                    "count": 3
+                  }
+                }
+              ]
+            },
+            "isMana": true
+          }
+        ]
+      }
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "When ~ enters, create a Black Lotus token."
+      },
+      {
+        "text": "At the beginning of your end step, if you control no artifacts, create a Black Lotus token."
+      }
+    ],
+    "counterExamples": [
+      "Create two Black Lotus tokens.",
+      "Create a tapped Black Lotus token.",
+      "Create a Black Lotus token for each opponent."
+    ]
+  },
+  {
+    "id": "eff.edhe74.token.lord.of.the.pit",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 111.1",
+      "CR 111.3",
+      "CR 111.4",
+      "CR 111.11",
+      "CR 701.7a"
+    ],
+    "pattern": "create a lord of the pit token",
+    "build": {
+      "op": "createToken",
+      "who": {
+        "ref": "you"
+      },
+      "count": 1,
+      "token": {
+        "name": "Lord of the Pit",
+        "colors": [
+          "B"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Demon"
+        ],
+        "power": 7,
+        "toughness": 7,
+        "manaCost": [
+          {
+            "kind": "generic",
+            "amount": 4
+          },
+          {
+            "kind": "colored",
+            "color": "B"
+          },
+          {
+            "kind": "colored",
+            "color": "B"
+          },
+          {
+            "kind": "colored",
+            "color": "B"
+          }
+        ],
+        "abilities": [
+          {
+            "kind": "keyword",
+            "keyword": "flying",
+            "text": "Flying"
+          },
+          {
+            "kind": "keyword",
+            "keyword": "trample",
+            "text": "trample"
+          },
+          {
+            "kind": "triggered",
+            "text": "At the beginning of your upkeep, sacrifice a creature other than ~. If you can't, ~ deals 7 damage to you.",
+            "trigger": {
+              "on": [
+                {
+                  "ev": "step",
+                  "step": "upkeep",
+                  "whose": "you"
+                }
+              ]
+            },
+            "effect": {
+              "targets": [],
+              "steps": [
+                {
+                  "op": "sacrificeChoice",
+                  "who": {
+                    "ref": "you"
+                  },
+                  "filter": {
+                    "types": [
+                      "Creature"
+                    ],
+                    "other": true
+                  },
+                  "count": 1,
+                  "as": "did"
+                },
+                {
+                  "op": "if",
+                  "cond": {
+                    "cond": "did",
+                    "step": "did",
+                    "not": true
+                  },
+                  "then": [
+                    {
+                      "op": "damage",
+                      "source": {
+                        "ref": "self"
+                      },
+                      "to": {
+                        "ref": "you"
+                      },
+                      "amount": 7
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "When ~ enters, create a Lord of the Pit token."
+      },
+      {
+        "text": "At the beginning of your upkeep, create a Lord of the Pit token."
+      }
+    ],
+    "counterExamples": [
+      "Create two Lord of the Pit tokens.",
+      "Create a tapped Lord of the Pit token.",
+      "Create a Lord of the Pit token for each opponent."
+    ]
+  },
+  {
+    "id": "eff.edhe74.token.akroma.angel.of.wrath",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 111.1",
+      "CR 111.3",
+      "CR 111.4",
+      "CR 111.11",
+      "CR 701.7a"
+    ],
+    "pattern": "create an akroma , angel of wrath token",
+    "build": {
+      "op": "createToken",
+      "who": {
+        "ref": "you"
+      },
+      "count": 1,
+      "token": {
+        "name": "Akroma, Angel of Wrath",
+        "colors": [
+          "W"
+        ],
+        "supertypes": [
+          "Legendary"
+        ],
+        "types": [
+          "Creature"
+        ],
+        "subtypes": [
+          "Angel"
+        ],
+        "power": 6,
+        "toughness": 6,
+        "manaCost": [
+          {
+            "kind": "generic",
+            "amount": 5
+          },
+          {
+            "kind": "colored",
+            "color": "W"
+          },
+          {
+            "kind": "colored",
+            "color": "W"
+          },
+          {
+            "kind": "colored",
+            "color": "W"
+          }
+        ],
+        "abilities": [
+          {
+            "kind": "keyword",
+            "keyword": "flying",
+            "text": "Flying"
+          },
+          {
+            "kind": "keyword",
+            "keyword": "first strike",
+            "text": "first strike"
+          },
+          {
+            "kind": "keyword",
+            "keyword": "vigilance",
+            "text": "vigilance"
+          },
+          {
+            "kind": "keyword",
+            "keyword": "trample",
+            "text": "trample"
+          },
+          {
+            "kind": "keyword",
+            "keyword": "haste",
+            "text": "haste"
+          },
+          {
+            "kind": "keyword",
+            "keyword": "protection",
+            "quality": "color:B",
+            "text": "Protection from black"
+          },
+          {
+            "kind": "keyword",
+            "keyword": "protection",
+            "quality": "color:R",
+            "text": "Protection from red"
+          }
+        ]
+      }
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "When ~ enters, create an Akroma, Angel of Wrath token."
+      },
+      {
+        "text": "At the beginning of your end step, create an Akroma, Angel of Wrath token."
+      }
+    ],
+    "counterExamples": [
+      "Create two Akroma, Angel of Wrath tokens.",
+      "Create a tapped Akroma, Angel of Wrath token.",
+      "Create an Akroma, Angel of Wrath token for each opponent."
+    ]
+  },
+  {
+    "id": "eff.edhe74.token.feroz.ban",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 111.1",
+      "CR 111.3",
+      "CR 111.4",
+      "CR 111.11",
+      "CR 701.7a"
+    ],
+    "pattern": "create a ~ 's ban token",
+    "build": {
+      "op": "createToken",
+      "who": {
+        "ref": "you"
+      },
+      "count": 1,
+      "token": {
+        "name": "Feroz's Ban",
+        "types": [
+          "Artifact"
+        ],
+        "manaCost": [
+          {
+            "kind": "generic",
+            "amount": 6
+          }
+        ],
+        "abilities": [
+          {
+            "kind": "static",
+            "text": "Creature spells cost {2} more to cast.",
+            "zone": [
+              "battlefield"
+            ],
+            "effects": [
+              {
+                "s": "costMod",
+                "applies": {
+                  "spells": {
+                    "types": [
+                      "Creature"
+                    ],
+                    "stackKind": "spell",
+                    "zone": "stack"
+                  },
+                  "caster": "any"
+                },
+                "change": {
+                  "kind": "increase",
+                  "generic": 2
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "{2}, {T}: Create a ~'s Ban token."
+      },
+      {
+        "text": "When ~ dies, create a ~'s Ban token."
+      }
+    ],
+    "counterExamples": [
+      "Create two ~'s Ban tokens.",
+      "Create a tapped ~'s Ban token.",
+      "Create a ~'s Ban token for each opponent."
+    ]
+  },
+  {
+    "id": "eff.edhe74.effects.whereX.randomNumber",
+    "kind": "effect",
+    "since": 9,
+    "status": "experimental",
+    "subject": "none",
+    "cr": [
+      "CR 107.3",
+      "CR 608.2h",
+      "CR 608.2d",
+      "CR 608.2c"
+    ],
+    "pattern": "{e:Effects} , where x is a number from {lo:Count} to {hi:Count} chosen at random",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "number",
+        "min": "$lo",
+        "max": "$hi",
+        "random": true,
+        "as": "randomNumberX",
+        "link": "randomNumberX"
+      },
+      {
+        "lower": "whereX",
+        "value": {
+          "q": "chosenNumber",
+          "link": "randomNumberX"
+        },
+        "steps": "$e"
+      }
+    ],
+    "consumes": [
+      "random",
+      "at random",
+      "chosen"
+    ],
+    "examples": [
+      {
+        "text": "{T}: Create an X/X black Zombie creature token, where X is a number from 2 to 6 chosen at random."
+      },
+      {
+        "text": "{T}: Target creature gets +X/+X until end of turn, where X is a number from 1 to 4 chosen at random."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Draw X cards and gain X life, where X is a number from 1 to 4.",
+      "{T}: Draw X cards and gain X life, where Y is a number from 1 to 4 chosen at random.",
+      "{T}: Draw X cards and gain X life where X is a number from 1 to 4 chosen at random."
+    ],
+    "weak": 1
+  },
+  {
+    "id": "eff.edhe74.tap.x.chosen",
+    "kind": "effect",
+    "since": 9,
+    "status": "experimental",
+    "subject": "none",
+    "cr": [
+      "CR 701.26a",
+      "CR 608.2d",
+      "CR 107.3"
+    ],
+    "pattern": "tap x {f:Filter}",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": "$f"
+        },
+        "min": {
+          "q": "X"
+        },
+        "max": {
+          "q": "X"
+        },
+        "as": "tapChosen"
+      },
+      {
+        "op": "tap",
+        "what": {
+          "ref": "bound",
+          "name": "tapChosen"
+        }
+      }
+    ],
+    "consumes": [
+      "tap"
+    ],
+    "examples": [
+      {
+        "text": "{T}: Tap X creatures, where X is a number from 0 to 5 chosen at random."
+      },
+      {
+        "text": "{T}: Tap X artifacts, where X is a number from 1 to 3 chosen at random."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Tap two creatures, where X is a number from 0 to 5 chosen at random.",
+      "{T}: Tap X, where X is a number from 0 to 5 chosen at random.",
+      "{T}: Untap X creatures, where X is a number from 0 to 5 chosen at random."
+    ],
+    "weak": 1
+  }
+]

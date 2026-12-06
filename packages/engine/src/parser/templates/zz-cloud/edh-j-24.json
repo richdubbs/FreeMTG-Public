@@ -1,0 +1,99 @@
+[
+  {
+    "id": "sta.edhj24.draw.stepMaySkip.thenOnlyEvasionAttack",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 614.10",
+      "CR 504.1",
+      "CR 506.3",
+      "CR 508.1b",
+      "CR 611.2a",
+      "CR 702.9b",
+      "CR 702.14a"
+    ],
+    "pattern": "if you would draw a card during your draw step , instead you may skip that draw . if you do , until your next turn , you can't be attacked except by creatures with flying and/or islandwalk",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "draw",
+            "player": "you"
+          },
+          "condition": {
+            "cond": "turnOf",
+            "whose": "you",
+            "step": "draw"
+          },
+          "optional": true,
+          "body": {
+            "b": "instead",
+            "do": [
+              {
+                "op": "effect",
+                "duration": {
+                  "d": "untilNextTurn",
+                  "whose": {
+                    "ref": "you"
+                  }
+                },
+                "effects": [
+                  {
+                    "s": "restrict",
+                    "subject": {
+                      "ref": "each",
+                      "filter": {
+                        "types": [
+                          "Creature"
+                        ],
+                        "notKeyword": [
+                          "flying",
+                          "islandwalk"
+                        ]
+                      }
+                    },
+                    "mode": "cant",
+                    "action": "attackPlayer",
+                    "otherPlayer": {
+                      "ref": "you"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "may",
+      "would",
+      "during",
+      "instead",
+      "until",
+      "next",
+      "except",
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "If you would draw a card during your draw step, instead you may skip that draw. If you do, until your next turn, you can't be attacked except by creatures with flying and/or islandwalk."
+      },
+      {
+        "text": "If you would draw a card during your draw step, instead you may skip that draw. If you do, until your next turn, you can't be attacked except by creatures with flying and/or islandwalk. "
+      }
+    ],
+    "counterExamples": [
+      "If you would draw a card during your draw step, instead you may skip that draw. If you do, until end of turn, you can't be attacked except by creatures with flying and/or islandwalk.",
+      "If you would draw a card, instead you may skip that draw. If you do, until your next turn, you can't be attacked except by creatures with flying and/or islandwalk.",
+      "If you would draw a card during your draw step, you may skip that draw. If you do, until your next turn, you can't be attacked except by creatures with flying and/or islandwalk.",
+      "If you would draw a card during your draw step, instead you may skip that draw. If you do, until your next turn, you can't be attacked except by creatures with flying and islandwalk.",
+      "If you would draw a card during your draw step, instead you may skip that draw. If you do, until your next turn, you can't be attacked except by creatures with flying and/or swampwalk."
+    ]
+  }
+]

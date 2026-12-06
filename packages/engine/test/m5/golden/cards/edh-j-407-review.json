@@ -1,0 +1,86 @@
+[
+ {
+  "card": "Emblazoned Golem",
+  "expect": "full",
+  "verified": "edh-j-407 review, by hand against the Oracle text and CR 107.3a, 106.6, 601.2f (cites from memory, unverified): \"Spend only colored mana on X. No more than one mana of each color may be spent this way.\" is the rule xPaidWithDistinctColors (statics/rule, read by actions/cast.ts as the card is cast: the generic mana of X becomes a symbol only colored mana of pairwise different colors pays, rules/solver.ts); the kicker {X} (kw.line) and the counters (abl.kicked.counters) were already read.",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "keyword",
+      "keyword": "kicker",
+      "cost": {
+       "mana": [
+        {
+         "kind": "variable",
+         "name": "X"
+        }
+       ]
+      },
+      "text": "Kicker {X}",
+      "src": [
+       0
+      ],
+      "prov": {
+       "by": "keyword",
+       "id": "kicker"
+      }
+     },
+     {
+      "kind": "static",
+      "text": "Spend only colored mana on X. No more than one mana of each color may be spent this way.",
+      "src": [
+       1
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "effects": [
+       {
+        "s": "rule",
+        "rule": "xPaidWithDistinctColors"
+       }
+      ]
+     },
+     {
+      "kind": "static",
+      "text": "If ~ was kicked, it enters with X +1/+1 counters on it.",
+      "src": [
+       2
+      ],
+      "prov": {
+       "by": "template"
+      },
+      "condition": {
+       "cond": "wasCast",
+       "kicked": true
+      },
+      "effects": [
+       {
+        "s": "replace",
+        "replaces": {
+         "ev": "zoneChange",
+         "subject": {
+          "self": true
+         },
+         "to": "battlefield"
+        },
+        "body": {
+         "b": "enters",
+         "counters": [
+          {
+           "kind": "+1/+1",
+           "count": {
+            "q": "X"
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

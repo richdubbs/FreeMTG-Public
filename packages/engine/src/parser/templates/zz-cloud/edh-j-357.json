@@ -1,0 +1,176 @@
+[
+  {
+    "id": "eff.edhj357.return.ownerTappedAttacking.atOwnersNextDeclareAttackers",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 603.7",
+      "CR 603.7a",
+      "CR 508.4",
+      "CR 508.1",
+      "CR 400.7",
+      "CR 110.2"
+    ],
+    "pattern": "return {o:Obj} to the battlefield under its owner 's control tapped and attacking at the beginning of that player 's next declare attackers step",
+    "build": {
+      "op": "delay",
+      "when": {
+        "at": "step",
+        "step": "declareAttackers",
+        "whose": {
+          "ref": "ownerOf",
+          "object": "$o"
+        },
+        "next": true
+      },
+      "do": [
+        {
+          "op": "move",
+          "what": "$o",
+          "to": {
+            "zone": "battlefield",
+            "controller": "owner",
+            "tapped": true,
+            "attacking": true
+          },
+          "as": "returned"
+        }
+      ]
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "{3}: Exile ~. Return it to the battlefield under its owner's control tapped and attacking at the beginning of that player's next declare attackers step."
+      },
+      {
+        "text": "{2}{R}: Exile ~. Return it to the battlefield under its owner's control tapped and attacking at the beginning of that player's next declare attackers step."
+      }
+    ],
+    "counterExamples": [
+      "{3}: Exile ~. Return it to the battlefield under its owner's control tapped and attacking at the beginning of your next declare attackers step.",
+      "{3}: Exile ~. Return it to the battlefield under its owner's control tapped at the beginning of that player's next declare attackers step.",
+      "{3}: Exile ~. Return it to the battlefield under its owner's control tapped and attacking at the beginning of that player's next end step."
+    ],
+    "consumes": [
+      "next"
+    ]
+  },
+  {
+    "id": "rid.edhj357.delayedReturn.cantBeBlockedThatCombat",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 611.2a",
+      "CR 509.1b",
+      "CR 603.7c",
+      "CR 608.2c"
+    ],
+    "pattern": "it can't be blocked that combat",
+    "attachTo": "delay",
+    "build": {
+      "$patchPrevious": {
+        "do": {
+          "@append": [
+            {
+              "op": "effect",
+              "duration": {
+                "d": "endOfCombat"
+              },
+              "effects": [
+                {
+                  "s": "restrict",
+                  "subject": {
+                    "ref": "bound",
+                    "name": "returned"
+                  },
+                  "mode": "cant",
+                  "action": "beBlocked"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "{3}: Exile ~. Return it to the battlefield under its owner's control tapped and attacking at the beginning of that player's next declare attackers step. It can't be blocked that combat."
+      },
+      {
+        "text": "{2}{R}: Exile ~. Return it to the battlefield under its owner's control tapped and attacking at the beginning of that player's next declare attackers step. It can't be blocked that combat."
+      }
+    ],
+    "counterExamples": [
+      "{3}: Exile ~. Return it to the battlefield under its owner's control tapped and attacking at the beginning of that player's next declare attackers step. It can't be blocked this turn.",
+      "{3}: Exile ~. Return it to the battlefield under its owner's control tapped and attacking at the beginning of that player's next declare attackers step. It can be blocked that combat."
+    ]
+  },
+  {
+    "id": "eff.edhj357.mayPutFromHand.blocking",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 506.3e",
+      "CR 509.3a",
+      "CR 608.2d",
+      "CR 110.2"
+    ],
+    "pattern": "you may put {f:Filter} onto the battlefield blocking that creature",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": "$f"
+        },
+        "min": 0,
+        "max": 1,
+        "as": "put"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "put"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          },
+          "blocking": {
+            "ref": "event",
+            "role": "object"
+          }
+        }
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ blocks a creature, you may put a Goblin creature card from your hand onto the battlefield blocking that creature."
+      },
+      {
+        "text": "Whenever ~ blocks a creature, you may put an artifact creature card from your hand onto the battlefield blocking that creature."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ blocks a creature, you may put two Goblin creature cards from your hand onto the battlefield blocking that creature.",
+      "Whenever ~ blocks a creature, you may put a Goblin creature card from your hand onto the battlefield tapped and blocking that creature.",
+      "Whenever ~ blocks a creature, put a Goblin creature card from your hand onto the battlefield blocking that creature."
+    ]
+  }
+]

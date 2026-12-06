@@ -1,0 +1,76 @@
+[
+  {
+    "id": "eff.edhj512.destroySelf.unlessPay.perCounter",
+    "kind": "effect",
+    "since": 512,
+    "status": "stable",
+    "priority": 1,
+    "subject": "none",
+    "cr": [
+      "CR 118.12a",
+      "CR 118.12",
+      "CR 122.1",
+      "CR 701.8"
+    ],
+    "pattern": "destroy ~ unless you pay {m:ManaCost} for each {k:CounterKind} counter on it",
+    "build": {
+      "op": "pay",
+      "who": { "ref": "you" },
+      "cost": { "mana": "$m" },
+      "times": { "q": "counters", "on": { "ref": "self" }, "kind": "$k" },
+      "else": [
+        { "op": "destroy", "what": { "ref": "self" } }
+      ]
+    },
+    "consumes": ["unless", "each"],
+    "examples": [
+      { "text": "At the beginning of your upkeep, destroy ~ unless you pay {2} for each page counter on it." },
+      { "text": "At the beginning of each end step, destroy ~ unless you pay {1} for each +1/+1 counter on it." }
+    ],
+    "counterExamples": [
+      "At the beginning of your upkeep, destroy ~ unless you pay {2} and discard a card.",
+      "At the beginning of your upkeep, destroy ~ if you pay {2} for each page counter on it.",
+      "At the beginning of your upkeep, destroy ~ unless you pay {2} for each time it attacked."
+    ]
+  },
+  {
+    "id": "eff.edhj512.ifLacksAbility.gainsIt",
+    "kind": "effect",
+    "since": 512,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 113.1",
+      "CR 113.3",
+      "CR 611.2a",
+      "CR 613.1f"
+    ],
+    "pattern": "if {o:Obj} doesn't have {a:Abilities} it gains that ability",
+    "build": {
+      "op": "if",
+      "cond": {
+        "cond": "not",
+        "of": { "cond": "matches", "object": "$o", "filter": { "abilityText": "$a.0.text" } }
+      },
+      "then": [
+        {
+          "op": "effect",
+          "duration": { "d": "permanent" },
+          "effects": [
+            { "s": "continuous", "affects": "$o", "mods": [ { "layer": 6, "add": "$a" } ] }
+          ]
+        }
+      ]
+    },
+    "consumes": ["if"],
+    "examples": [
+      { "text": "{T}: Put a page counter on target creature. If it doesn't have \"At the beginning of your upkeep, you gain 1 life,\" it gains that ability." },
+      { "text": "{T}: Put a page counter on target artifact. If it doesn't have \"{T}: Add {G},\" it gains that ability." }
+    ],
+    "counterExamples": [
+      "{T}: Put a page counter on target creature. If it doesn't have \"At the beginning of your upkeep, you gain 1 life,\" it loses that ability.",
+      "{T}: Put a page counter on target creature. If it has \"At the beginning of your upkeep, you gain 1 life,\" it gains that ability.",
+      "{T}: Put a page counter on target creature. If it doesn't have flying and haste, it gains that ability."
+    ]
+  }
+]

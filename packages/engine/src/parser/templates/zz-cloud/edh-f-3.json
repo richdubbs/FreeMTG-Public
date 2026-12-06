@@ -1,0 +1,303 @@
+[
+  {
+    "id": "sta.edhf3.self.cantAttack.unlessSacrificeN",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 508.1g",
+      "CR 508.1h",
+      "CR 118.3",
+      "CR 604.1"
+    ],
+    "pattern": "~ can't attack unless you sacrifice {n:Count} {f:Filter}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "attackTax",
+          "of": {
+            "is": {
+              "ref": "self"
+            }
+          },
+          "cost": {
+            "other": [
+              {
+                "kind": "sacrifice",
+                "filter": "$f",
+                "count": "$n"
+              }
+            ]
+          },
+          "defenders": "any"
+        }
+      ]
+    },
+    "consumes": [
+      "can't",
+      "unless"
+    ],
+    "examples": [
+      {
+        "text": "~ can't attack unless you sacrifice two Forests."
+      },
+      {
+        "text": "~ can't attack unless you sacrifice three artifacts."
+      }
+    ],
+    "counterExamples": [
+      "~ can't block unless you sacrifice two Forests.",
+      "~ can't attack unless you sacrifice a Forest.",
+      "~ can't attack or block unless you sacrifice two Forests."
+    ]
+  },
+  {
+    "id": "sta.edhf3.self.cantAttack.unlessGreaterPowerAlso",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 508.1c",
+      "CR 506.5",
+      "CR 208.1",
+      "CR 604.1"
+    ],
+    "pattern": "~ can't attack unless ( a | another ) creature with greater power also attacks",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "self"
+          },
+          "mode": "cant",
+          "action": "attack",
+          "unlessAlso": {
+            "types": [
+              "Creature"
+            ],
+            "power": {
+              "op": ">",
+              "value": {
+                "q": "stat",
+                "stat": "power",
+                "of": {
+                  "ref": "self"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "can't",
+      "unless",
+      "also",
+      "another"
+    ],
+    "examples": [
+      {
+        "text": "~ can't attack unless another creature with greater power also attacks."
+      },
+      {
+        "text": "~ can't attack unless another creature with greater power also attacks.\n~ can't block unless another creature with greater power also blocks."
+      }
+    ],
+    "counterExamples": [
+      "~ can't attack unless another creature with greater toughness also attacks.",
+      "~ can't attack unless another creature with lesser power also attacks.",
+      "~ can't block unless another creature with greater power also blocks.",
+      "~ can't attack unless another creature also attacks."
+    ]
+  },
+  {
+    "id": "sta.edhf3.self.cantBlock.unlessGreaterPowerAlso",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 509.1b",
+      "CR 506.5",
+      "CR 208.1",
+      "CR 604.1"
+    ],
+    "pattern": "~ can't block unless ( a | another ) creature with greater power also blocks",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "self"
+          },
+          "mode": "cant",
+          "action": "block",
+          "unlessAlso": {
+            "types": [
+              "Creature"
+            ],
+            "power": {
+              "op": ">",
+              "value": {
+                "q": "stat",
+                "stat": "power",
+                "of": {
+                  "ref": "self"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "can't",
+      "unless",
+      "also",
+      "another"
+    ],
+    "examples": [
+      {
+        "text": "~ can't block unless another creature with greater power also blocks."
+      },
+      {
+        "text": "~ can't attack unless another creature with greater power also attacks.\n~ can't block unless another creature with greater power also blocks."
+      }
+    ],
+    "counterExamples": [
+      "~ can't block unless another creature with greater toughness also blocks.",
+      "~ can't block unless another creature with lesser power also blocks.",
+      "~ can't attack unless another creature with greater power also attacks.",
+      "~ can't block unless another creature also blocks."
+    ]
+  },
+  {
+    "id": "eff.edhf3.gameIsADraw",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 104.4c"
+    ],
+    "pattern": "the game is a draw",
+    "build": {
+      "op": "drawGame"
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, the game is a draw."
+      },
+      {
+        "text": "When ~ dies, the game is a draw."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your upkeep, you win the game.",
+      "At the beginning of your upkeep, the game is a draw unless you pay {2}.",
+      "At the beginning of your upkeep, each player loses the game."
+    ]
+  },
+  {
+    "id": "eff.edhf3.if.highestLifeWins.tiedDraw",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 104.2b",
+      "CR 104.4c",
+      "CR 119.1",
+      "CR 608.2c"
+    ],
+    "pattern": "if {c:Cond} , the player with the highest life total wins the game . if two or more players are tied for highest life total , the game is a draw",
+    "build": {
+      "op": "if",
+      "cond": "$c",
+      "then": [
+        {
+          "op": "if",
+          "cond": {
+            "cond": "hasPlayer",
+            "who": {
+              "ref": "extremePlayer",
+              "stat": "life",
+              "tied": true
+            }
+          },
+          "then": [
+            {
+              "op": "drawGame"
+            }
+          ],
+          "else": [
+            {
+              "op": "winGame",
+              "who": {
+                "ref": "extremePlayer",
+                "stat": "life"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "none",
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, remove a charge counter from ~. If there are no charge counters on ~, the player with the highest life total wins the game. If two or more players are tied for highest life total, the game is a draw."
+      },
+      {
+        "text": "If you control no creatures, the player with the highest life total wins the game. If two or more players are tied for highest life total, the game is a draw."
+      }
+    ],
+    "counterExamples": [
+      "If you control no creatures, the player with the highest life total wins the game.",
+      "If you control no creatures, the player with the lowest life total wins the game. If two or more players are tied for lowest life total, the game is a draw.",
+      "If you control no creatures, the player with the highest life total loses the game. If two or more players are tied for highest life total, the game is a draw."
+    ],
+    "consumes": [
+      "if"
+    ]
+  },
+  {
+    "id": "sta.edhf3.player.cantVentureMoreThanOnce",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.49",
+      "CR 614.17",
+      "CR 604.1",
+      "CR 101.2"
+    ],
+    "pattern": "{p:Player} can't venture into the dungeon more than once each turn",
+    "build": {
+      "s": "restrict",
+      "subject": "$p",
+      "mode": "cant",
+      "action": "venture",
+      "max": 1
+    },
+    "consumes": [
+      "each",
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "Each player can't venture into the dungeon more than once each turn."
+      },
+      {
+        "text": "Your opponents can't venture into the dungeon more than once each turn."
+      }
+    ],
+    "counterExamples": [
+      "Each player can't venture into the dungeon more than twice each turn.",
+      "Each player can't venture into the dungeon.",
+      "Each player can't venture into the dungeon more than once each combat."
+    ]
+  }
+]

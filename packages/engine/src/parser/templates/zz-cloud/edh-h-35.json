@@ -1,0 +1,82 @@
+[
+  {
+    "id": "eff.edhh35.preventNext.targetAndOthersSharingColor",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 615.1a",
+      "CR 615.7",
+      "CR 611.2c",
+      "CR 608.2c",
+      "CR 105.2"
+    ],
+    "pattern": "prevent the next {n:Qty} damage that would be dealt to {t:Obj} and each other creature that shares a color with {w:ItNotSource} {d:Dur}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "damage",
+            "recipient": {
+              "object": {
+                "is": {
+                  "ref": "union",
+                  "of": [
+                    "$t",
+                    {
+                      "ref": "each",
+                      "filter": {
+                        "types": [
+                          "Creature"
+                        ],
+                        "sharesWith": {
+                          "with": "$w",
+                          "quality": "color"
+                        },
+                        "not": {
+                          "is": "$t"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "body": {
+            "b": "prevent",
+            "amount": "$n"
+          },
+          "shield": {
+            "uses": "all",
+            "each": true
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "would",
+      "next",
+      "each other",
+      "each",
+      "other"
+    ],
+    "examples": [
+      {
+        "text": "{T}: Prevent the next 2 damage that would be dealt to target creature and each other creature that shares a color with it this turn."
+      },
+      {
+        "text": "Prevent the next 3 damage that would be dealt to target artifact creature and each other creature that shares a color with it this turn."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Prevent the next 2 damage that would be dealt to target creature and each other creature that shares a creature type with it this turn.",
+      "{T}: Prevent the next 2 damage that would be dealt to target creature and each other creature that shares a color with it.",
+      "{T}: Prevent all damage that would be dealt to target creature and each other creature that shares a color with it this turn."
+    ]
+  }
+]

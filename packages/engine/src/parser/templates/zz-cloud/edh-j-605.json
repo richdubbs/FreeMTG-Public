@@ -1,0 +1,45 @@
+[
+  {
+    "id": "eff.edhj605.eachOtherOpponent.chooseCopyTargets",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 707.10c",
+      "CR 608.2d",
+      "CR 115.1"
+    ],
+    "pattern": "for each other opponent , choose that player or a permanent they control , copy that spell , and the copy targets the chosen player or permanent",
+    "build": {
+      "op": "copy",
+      "what": {
+        "ref": "event",
+        "role": "spell"
+      },
+      "result": "spell",
+      "who": {
+        "ref": "you"
+      },
+      "eachOtherOpponent": true
+    },
+    "subject": "none",
+    "consumes": [
+      "each",
+      "each other",
+      "other",
+      "chosen"
+    ],
+    "examples": [
+      {
+        "text": "{T}: When you next cast an instant spell that targets only a single opponent or a single creature an opponent controls this turn, for each other opponent, choose that player or a permanent they control, copy that spell, and the copy targets the chosen player or permanent."
+      },
+      {
+        "text": "{T}: When you next cast a sorcery spell that targets only a single opponent or a single permanent an opponent controls this turn, for each other opponent, choose that player or a permanent they control, copy that spell, and the copy targets the chosen player or permanent."
+      }
+    ],
+    "counterExamples": [
+      "{T}: When you next cast an instant spell that targets only a single opponent or a single creature an opponent controls this turn, for each other opponent, choose that player or a permanent they control, copy that spell.",
+      "{T}: When you next cast an instant spell this turn, for each other player, choose that player or a permanent they control, copy that spell, and the copy targets the chosen player or permanent."
+    ]
+  }
+]

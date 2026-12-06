@@ -1,0 +1,188 @@
+[
+  {
+    "id": "sta.edhj752.deckConstruction.commanderPool.basicLands.cardsDescribed",
+    "kind": "static",
+    "since": 752,
+    "status": "stable",
+    "cr": [
+      "CR 903.4",
+      "CR 113.6n"
+    ],
+    "pattern": "a deck with this commander can have creature cards with mana value {n:Qty} or greater of any color identity and any basic land cards",
+    "build": {
+      "s": "deckConstruction",
+      "rule": "commanderPool",
+      "filter": {
+        "types": [
+          "Creature"
+        ],
+        "isCard": true,
+        "manaValue": {
+          "op": ">=",
+          "value": "$n"
+        }
+      },
+      "basicLands": true
+    },
+    "consumes": [
+      "any"
+    ],
+    "examples": [
+      {
+        "text": "A deck with this commander can have creature cards with mana value 6 or greater of any color identity and any basic land cards."
+      },
+      {
+        "text": "A deck with this commander can have creature cards with mana value 4 or greater of any color identity and any basic land cards."
+      }
+    ],
+    "counterExamples": [
+      "A deck with this commander can have creature cards with mana value 7 or greater of any color identity.",
+      "A deck with this commander can have creature cards with mana value 7 or greater of any color identity and any land cards.",
+      "A deck with this commander can have creature cards with mana value 7 or greater of any color identity and any nonbasic land cards."
+    ]
+  },
+  {
+    "id": "sta.edhj752.each.pump.notAttackingOrBlocking",
+    "kind": "static",
+    "since": 752,
+    "status": "stable",
+    "cr": [
+      "CR 611.3a",
+      "CR 613.4c",
+      "CR 506.4"
+    ],
+    "pattern": "each {f:Filter} gets {pt:PT} as long as it's not attacking or blocking",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "each",
+            "filter": {
+              "$merge": [
+                "$f",
+                {
+                  "attacking": false,
+                  "blocking": false
+                }
+              ]
+            }
+          },
+          "mods": [
+            {
+              "layer": "7c",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "each other",
+      "each",
+      "other",
+      "not",
+      "as long as",
+      "not attacking",
+      "blocking"
+    ],
+    "examples": [
+      {
+        "text": "Each other creature you control gets +2/+2 as long as it's not attacking or blocking."
+      },
+      {
+        "text": "Each other creature you control gets +1/+1 as long as it's not attacking or blocking."
+      }
+    ],
+    "counterExamples": [
+      "Each other creature you control gets +3/+3 as long as it's attacking or blocking.",
+      "Each other creature you control gets +3/+3 as long as it's not attacking.",
+      "Each other creature you control gets +3/+3 as long as it's not blocking."
+    ]
+  },
+  {
+    "id": "sta.edhj752.creatureSpellsAndCards.pump.anyZone",
+    "kind": "static",
+    "since": 752,
+    "status": "stable",
+    "cr": [
+      "CR 611.3a",
+      "CR 613.4c",
+      "CR 604.3",
+      "CR 400.1"
+    ],
+    "pattern": "creature spells you control and creature cards you own in any zone other than the battlefield or the stack get {pt:PT}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "stackKind": "spell",
+              "controller": "you",
+              "zone": "stack"
+            }
+          },
+          "mods": [
+            {
+              "layer": "7c",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            }
+          ]
+        },
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Creature"
+              ],
+              "isCard": true,
+              "owner": "you",
+              "zone": [
+                "hand",
+                "library",
+                "graveyard",
+                "exile",
+                "command"
+              ]
+            }
+          },
+          "mods": [
+            {
+              "layer": "7c",
+              "power": "$pt.p",
+              "toughness": "$pt.t"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "other",
+      "any zone other than"
+    ],
+    "examples": [
+      {
+        "text": "Creature spells you control and creature cards you own in any zone other than the battlefield or the stack get +2/+2."
+      },
+      {
+        "text": "Creature spells you control and creature cards you own in any zone other than the battlefield or the stack get +1/+1."
+      }
+    ],
+    "counterExamples": [
+      "Creature spells you control and creature cards you own in any zone other than the battlefield get +3/+3.",
+      "Creature spells you control and creature cards you own in any zone get +3/+3.",
+      "Creature spells you control and creature cards you own in any zone other than the battlefield or the stack get +3/+3 until end of turn."
+    ]
+  }
+]

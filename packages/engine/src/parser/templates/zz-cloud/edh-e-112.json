@@ -1,0 +1,357 @@
+[
+  {
+    "id": "eff.edhe112.pump.forEachBlockingBeyondFirst",
+    "kind": "effect",
+    "cr": [
+      "CR 509.1g",
+      "CR 608.2h",
+      "CR 611.2c",
+      "CR 613.4c",
+      "CR 509.1"
+    ],
+    "pattern": "{o:Obj} gets {pt:PT} {d:Dur} for each {f:Filter} blocking {b:Obj} beyond the first",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": "7c",
+              "power": {
+                "q": "math",
+                "op": "*",
+                "args": [
+                  "$pt.p",
+                  {
+                    "q": "math",
+                    "op": "max",
+                    "args": [
+                      0,
+                      {
+                        "q": "math",
+                        "op": "-",
+                        "args": [
+                          {
+                            "q": "count",
+                            "of": {
+                              "ref": "each",
+                              "filter": {
+                                "types": "$f.types",
+                                "subtypes": "$f.subtypes",
+                                "notSubtypes": "$f.notSubtypes",
+                                "colors": "$f.colors",
+                                "notColors": "$f.notColors",
+                                "controller": "$f.controller",
+                                "blockingObject": "$b"
+                              }
+                            }
+                          },
+                          1
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "toughness": {
+                "q": "math",
+                "op": "*",
+                "args": [
+                  "$pt.t",
+                  {
+                    "q": "math",
+                    "op": "max",
+                    "args": [
+                      0,
+                      {
+                        "q": "math",
+                        "op": "-",
+                        "args": [
+                          {
+                            "q": "count",
+                            "of": {
+                              "ref": "each",
+                              "filter": {
+                                "types": "$f.types",
+                                "subtypes": "$f.subtypes",
+                                "notSubtypes": "$f.notSubtypes",
+                                "colors": "$f.colors",
+                                "notColors": "$f.notColors",
+                                "controller": "$f.controller",
+                                "blockingObject": "$b"
+                              }
+                            }
+                          },
+                          1
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "Whenever ~ becomes blocked, it gets -3/-2 until end of turn for each creature blocking it beyond the first."
+      },
+      {
+        "text": "Whenever ~ becomes blocked, it gets +1/+1 until end of turn for each creature blocking it beyond the first."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ becomes blocked, it gets -3/-2 until end of turn for each creature blocking it.",
+      "Whenever ~ becomes blocked, it gets -3/-2 until end of turn for each creature attacking it beyond the first.",
+      "Whenever ~ becomes blocked, it gets -3/-2 for each creature blocking it beyond the first."
+    ],
+    "status": "stable",
+    "since": 8
+  },
+  {
+    "id": "eff.edhe112.self.gain.damageyou",
+    "kind": "effect",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 611.2a",
+      "CR 613.1f",
+      "CR 120.3",
+      "CR 608.2c"
+    ],
+    "pattern": "~ gains {a:Abilities} {d:Dur} and deals {n:Qty} damage to you",
+    "build": [
+      {
+        "op": "effect",
+        "duration": "$d",
+        "effects": [
+          {
+            "s": "continuous",
+            "affects": {
+              "ref": "self"
+            },
+            "mods": [
+              {
+                "layer": 6,
+                "add": "$a"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "damage",
+        "source": {
+          "ref": "self"
+        },
+        "to": {
+          "ref": "you"
+        },
+        "amount": "$n"
+      }
+    ],
+    "subject": "object",
+    "examples": [
+      {
+        "text": "{U}: ~ gains flying until end of turn and deals 2 damage to you."
+      },
+      {
+        "text": "Vigilance\n{R}: ~ gains first strike until end of turn and deals 1 damage to you."
+      }
+    ],
+    "counterExamples": [
+      "{U}: ~ gains flying until end of turn and deals 2 damage to any target.",
+      "{U}: ~ gains flying until end of turn and you lose 2 life.",
+      "{U}: Target creature gains flying until end of turn and deals 2 damage to you."
+    ]
+  },
+  {
+    "id": "sta.edhe112.self.noUntap.ifAttackedYourLastTurn",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 502.3",
+      "CR 500.1",
+      "CR 604.1",
+      "CR 611.3a"
+    ],
+    "pattern": "~ doesn't untap during your untap step if ( it | ~ ) attacked during your last turn",
+    "build": {
+      "s": "restrict",
+      "subject": {
+        "ref": "self"
+      },
+      "mode": "cant",
+      "action": "untapDuringUntapStep",
+      "when": {
+        "cond": "happened",
+        "event": {
+          "ev": "attacks",
+          "attacker": {
+            "self": true
+          }
+        },
+        "scope": "yourLastTurn"
+      }
+    },
+    "consumes": [
+      "not",
+      "if",
+      "last",
+      "during"
+    ],
+    "examples": [
+      {
+        "text": "~ doesn't untap during your untap step if ~ attacked during your last turn."
+      },
+      {
+        "text": "Flying\n~ doesn't untap during your untap step if ~ attacked during your last turn."
+      }
+    ],
+    "counterExamples": [
+      "~ doesn't untap during your untap step if it blocked during your last turn.",
+      "~ doesn't untap during your untap step if it attacked this turn.",
+      "~ doesn't untap during your untap step if an opponent attacked during your last turn."
+    ]
+  },
+  {
+    "id": "sta.edhe112.obj.cantBeTargeted.twoColorSpells",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 604.1",
+      "CR 115.1",
+      "CR 101.2",
+      "CR 105.1"
+    ],
+    "pattern": "{o:Obj} can't be the target of {c1:Color} or {c2:Color} spells",
+    "build": {
+      "s": "restrict",
+      "subject": "$o",
+      "mode": "cant",
+      "action": "beTargeted",
+      "other": {
+        "stackKind": "spell",
+        "colors": [
+          "$c1",
+          "$c2"
+        ]
+      }
+    },
+    "consumes": [
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "This creature can't be the target of white or blue spells."
+      },
+      {
+        "text": "Enchanted creature can't be the target of green or red spells."
+      }
+    ],
+    "counterExamples": [
+      "This creature can't be the target of black or red abilities.",
+      "This creature can't be the target of black spells.",
+      "This creature can't be the target of black or red spells your opponents control."
+    ]
+  },
+  {
+    "id": "sta.edhe112.obj.attacksEachCombat.unless",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 508.1d",
+      "CR 604.1",
+      "CR 611.3a",
+      "CR 101.2"
+    ],
+    "pattern": "{o:Obj} attacks each combat if able unless {c:Cond}",
+    "build": {
+      "s": "restrict",
+      "subject": "$o",
+      "mode": "mustIfAble",
+      "action": "attack",
+      "when": {
+        "cond": "not",
+        "of": "$c"
+      }
+    },
+    "consumes": [
+      "each",
+      "if",
+      "if able",
+      "unless"
+    ],
+    "examples": [
+      {
+        "text": "~ attacks each combat if able unless you control another Elf."
+      },
+      {
+        "text": "~ attacks each combat if able unless you control three or more creatures."
+      }
+    ],
+    "counterExamples": [
+      "~ attacks each combat if able if you control another Elf.",
+      "~ attacks each combat if able unless you control another Elf, and can't block.",
+      "~ can't attack unless you control another Elf."
+    ]
+  },
+  {
+    "id": "sta.edhe112.obj.noUntap.ifHasSleepCounter",
+    "kind": "static",
+    "since": 8,
+    "status": "stable",
+    "cr": [
+      "CR 502.3",
+      "CR 604.1",
+      "CR 611.3a",
+      "CR 122.1"
+    ],
+    "pattern": "{o:Obj} doesn't untap during its controller 's untap step if it has a sleep counter on it",
+    "build": {
+      "s": "restrict",
+      "subject": "$o",
+      "mode": "cant",
+      "action": "untapDuringUntapStep",
+      "when": {
+        "cond": "matches",
+        "object": "$o",
+        "filter": {
+          "counters": {
+            "kind": "sleep"
+          }
+        }
+      }
+    },
+    "consumes": [
+      "not",
+      "if",
+      "during"
+    ],
+    "examples": [
+      {
+        "text": "Enchanted creature doesn't untap during its controller's untap step if it has a sleep counter on it."
+      },
+      {
+        "text": "Enchanted land doesn't untap during its controller's untap step if it has a sleep counter on it."
+      }
+    ],
+    "counterExamples": [
+      "Enchanted creature doesn't untap during its controller's untap step if it has a sleep counter on it and an opponent controls a Wizard.",
+      "Enchanted creature doesn't untap during its controller's untap step unless it has a sleep counter on it.",
+      "Enchanted creature doesn't untap during its controller's untap step if it has a doom counter on it."
+    ]
+  }
+]

@@ -1,0 +1,252 @@
+[
+ {
+  "card": "Liberated Livestock",
+  "verified": "hand-verified against Oracle (eff.edhj105.createThreeTokens.auraEach): three tokens, then for each of them one optional Aura card from hand and/or graveyard put onto the battlefield attached to that token (CR 303.4f)",
+  "expect": "full",
+  "faces": [
+   {
+    "abilities": [
+     {
+      "kind": "triggered",
+      "trigger": {
+       "on": [
+        {
+         "ev": "zoneChange",
+         "subject": {
+          "self": true
+         },
+         "from": "battlefield",
+         "to": "graveyard"
+        }
+       ]
+      },
+      "effect": {
+       "targets": [],
+       "steps": [
+        {
+         "op": "createToken",
+         "who": {
+          "ref": "you"
+         },
+         "count": 1,
+         "token": {
+          "colors": [
+           "W"
+          ],
+          "types": [
+           "Creature"
+          ],
+          "subtypes": [
+           "Cat"
+          ],
+          "power": 1,
+          "toughness": 1,
+          "keywords": [
+           "lifelink"
+          ]
+         },
+         "as": "tokA"
+        },
+        {
+         "op": "createToken",
+         "who": {
+          "ref": "you"
+         },
+         "count": 1,
+         "token": {
+          "colors": [
+           "W"
+          ],
+          "types": [
+           "Creature"
+          ],
+          "subtypes": [
+           "Bird"
+          ],
+          "power": 1,
+          "toughness": 1,
+          "keywords": [
+           "flying"
+          ]
+         },
+         "as": "tokB"
+        },
+        {
+         "op": "createToken",
+         "who": {
+          "ref": "you"
+         },
+         "count": 1,
+         "token": {
+          "colors": [
+           "W"
+          ],
+          "types": [
+           "Creature"
+          ],
+          "subtypes": [
+           "Ox"
+          ],
+          "power": 2,
+          "toughness": 4
+         },
+         "as": "tokC"
+        },
+        {
+         "op": "forEach",
+         "over": {
+          "ref": "bound",
+          "name": "tokA"
+         },
+         "as": "ittokA",
+         "do": [
+          {
+           "op": "chooseObjects",
+           "who": {
+            "ref": "you"
+           },
+           "from": {
+            "ref": "each",
+            "filter": {
+             "subtypes": [
+              "Aura"
+             ],
+             "zone": [
+              "hand",
+              "graveyard"
+             ],
+             "owner": "you",
+             "isCard": true
+            }
+           },
+           "min": 0,
+           "max": 1,
+           "as": "put"
+          },
+          {
+           "op": "move",
+           "what": {
+            "ref": "bound",
+            "name": "put"
+           },
+           "to": {
+            "zone": "battlefield",
+            "controller": {
+             "ref": "you"
+            },
+            "attachedTo": {
+             "ref": "bound",
+             "name": "ittokA"
+            }
+           }
+          }
+         ]
+        },
+        {
+         "op": "forEach",
+         "over": {
+          "ref": "bound",
+          "name": "tokB"
+         },
+         "as": "ittokB",
+         "do": [
+          {
+           "op": "chooseObjects",
+           "who": {
+            "ref": "you"
+           },
+           "from": {
+            "ref": "each",
+            "filter": {
+             "subtypes": [
+              "Aura"
+             ],
+             "zone": [
+              "hand",
+              "graveyard"
+             ],
+             "owner": "you",
+             "isCard": true
+            }
+           },
+           "min": 0,
+           "max": 1,
+           "as": "put"
+          },
+          {
+           "op": "move",
+           "what": {
+            "ref": "bound",
+            "name": "put"
+           },
+           "to": {
+            "zone": "battlefield",
+            "controller": {
+             "ref": "you"
+            },
+            "attachedTo": {
+             "ref": "bound",
+             "name": "ittokB"
+            }
+           }
+          }
+         ]
+        },
+        {
+         "op": "forEach",
+         "over": {
+          "ref": "bound",
+          "name": "tokC"
+         },
+         "as": "ittokC",
+         "do": [
+          {
+           "op": "chooseObjects",
+           "who": {
+            "ref": "you"
+           },
+           "from": {
+            "ref": "each",
+            "filter": {
+             "subtypes": [
+              "Aura"
+             ],
+             "zone": [
+              "hand",
+              "graveyard"
+             ],
+             "owner": "you",
+             "isCard": true
+            }
+           },
+           "min": 0,
+           "max": 1,
+           "as": "put"
+          },
+          {
+           "op": "move",
+           "what": {
+            "ref": "bound",
+            "name": "put"
+           },
+           "to": {
+            "zone": "battlefield",
+            "controller": {
+             "ref": "you"
+            },
+            "attachedTo": {
+             "ref": "bound",
+             "name": "ittokC"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

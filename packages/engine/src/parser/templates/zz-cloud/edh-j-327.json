@@ -1,0 +1,181 @@
+[
+  {
+    "id": "eff.edhj327.chooseOneAtATime.pumpPerChosenBefore",
+    "kind": "effect",
+    "since": 327,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 611.2a",
+      "CR 611.2c",
+      "CR 613.4c"
+    ],
+    "pattern": "choose {f:Filter} one at a time until each {g:Filter} has been chosen . each of those creatures gets {pt:PT} {d:Dur} for each creature chosen before it",
+    "build": {
+      "op": "orderedPump",
+      "who": {
+        "ref": "you"
+      },
+      "among": {
+        "ref": "each",
+        "filter": "$f"
+      },
+      "power": "$pt.p",
+      "toughness": "$pt.t",
+      "duration": "$d"
+    },
+    "subject": "none",
+    "needs": [
+      "op:orderedPump"
+    ],
+    "consumes": [
+      "choose",
+      "one",
+      "chosen",
+      "before",
+      "until",
+      "those",
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of combat on your turn, choose creatures you control one at a time until each creature you control has been chosen. Each of those creatures gets +1/+1 until end of turn for each creature chosen before it."
+      },
+      {
+        "text": "Choose creatures you control one at a time until each creature you control has been chosen. Each of those creatures gets +2/+0 until end of turn for each creature chosen before it."
+      }
+    ],
+    "counterExamples": [
+      "Choose creatures you control one at a time until each creature you control has been chosen. Each of those creatures gets +1/+1 until end of turn.",
+      "Choose creatures you control one at a time until each creature you control has been chosen. Each of those creatures gets +1/+1 for each creature chosen before it.",
+      "Choose creatures you control one at a time until each creature an opponent controls has been chosen. Each of those creatures gets +1/+1 until end of turn for each creature chosen before it.",
+      "Choose creatures you control one at a time. Each of those creatures gets +1/+1 until end of turn for each creature chosen before it."
+    ]
+  },
+  {
+    "id": "eff.edhj327.ifControlNamedEquipment.createAttach",
+    "kind": "effect",
+    "since": 327,
+    "status": "stable",
+    "cr": [
+      "CR 608.2c",
+      "CR 701.3a",
+      "CR 111.1",
+      "CR 201.2"
+    ],
+    "pattern": "if you control equipment named {a:Name} , {b:Name} , and {c:Name} , create {t:NamedToken} . attach those equipment to it",
+    "build": {
+      "op": "if",
+      "cond": {
+        "cond": "all",
+        "of": [
+          {
+            "cond": "exists",
+            "of": {
+              "ref": "each",
+              "filter": {
+                "subtypes": [
+                  "Equipment"
+                ],
+                "name": "$a",
+                "controller": "you"
+              }
+            }
+          },
+          {
+            "cond": "exists",
+            "of": {
+              "ref": "each",
+              "filter": {
+                "subtypes": [
+                  "Equipment"
+                ],
+                "name": "$b",
+                "controller": "you"
+              }
+            }
+          },
+          {
+            "cond": "exists",
+            "of": {
+              "ref": "each",
+              "filter": {
+                "subtypes": [
+                  "Equipment"
+                ],
+                "name": "$c",
+                "controller": "you"
+              }
+            }
+          }
+        ]
+      },
+      "then": [
+        {
+          "op": "createToken",
+          "who": {
+            "ref": "you"
+          },
+          "count": 1,
+          "token": "$t",
+          "as": "created"
+        },
+        {
+          "op": "attach",
+          "what": {
+            "ref": "each",
+            "filter": {
+              "anyOf": [
+                {
+                  "subtypes": [
+                    "Equipment"
+                  ],
+                  "name": "$a",
+                  "controller": "you"
+                },
+                {
+                  "subtypes": [
+                    "Equipment"
+                  ],
+                  "name": "$b",
+                  "controller": "you"
+                },
+                {
+                  "subtypes": [
+                    "Equipment"
+                  ],
+                  "name": "$c",
+                  "controller": "you"
+                }
+              ]
+            }
+          },
+          "to": {
+            "ref": "bound",
+            "name": "created"
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "needs": [
+      "op:createToken"
+    ],
+    "consumes": [
+      "if",
+      "named",
+      "those"
+    ],
+    "examples": [
+      {
+        "text": "If you control Equipment named Example Helm, Example Sword, and Example Shield, create Example Hero, a legendary 4/4 colorless Avatar creature token. Attach those Equipment to it."
+      }
+    ],
+    "counterExamples": [
+      "If you control Equipment named Example Helm, Example Sword, and Example Shield, create Example Hero, a legendary 4/4 colorless Avatar creature token.",
+      "If you control Equipment named Example Helm, Example Sword, and Example Shield, create Example Hero, a legendary 4/4 colorless Avatar creature token. Attach that Equipment to it.",
+      "If you control Equipment named Example Helm, Example Sword, and Example Shield, create Example Hero, a legendary 4/4 colorless Avatar creature. Attach those Equipment to it.",
+      "If you control Creatures named Example Helm, Example Sword, and Example Shield, create Example Hero, a legendary 4/4 colorless Avatar creature token. Attach those Equipment to it."
+    ]
+  }
+]

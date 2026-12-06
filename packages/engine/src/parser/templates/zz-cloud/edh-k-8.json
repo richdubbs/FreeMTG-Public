@@ -1,0 +1,220 @@
+[
+  {
+    "id": "sta.edhk8.enters.chooseColorTypePair",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1c",
+      "CR 614.12",
+      "CR 607.2a",
+      "CR 105.1",
+      "CR 205.3m"
+    ],
+    "pattern": "as ~ enters , choose white citizen , blue camarid , black thrull , red goblin , or green saproling",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "choose": [
+              {
+                "what": "option",
+                "link": "color",
+                "options": [
+                  "white Citizen",
+                  "blue Camarid",
+                  "black Thrull",
+                  "red Goblin",
+                  "green Saproling"
+                ],
+                "mapped": {
+                  "values": [
+                    "W",
+                    "U",
+                    "B",
+                    "R",
+                    "G"
+                  ],
+                  "also": {
+                    "link": "type",
+                    "values": [
+                      "Citizen",
+                      "Camarid",
+                      "Thrull",
+                      "Goblin",
+                      "Saproling"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "As this permanent enters, choose white Citizen, blue Camarid, black Thrull, red Goblin, or green Saproling."
+      },
+      {
+        "text": "As this permanent enters, choose white Citizen, blue Camarid, black Thrull, red Goblin, or green Saproling."
+      }
+    ],
+    "counterExamples": [
+      "As ~ enters, choose white Citizen, blue Camarid, black Thrull, or red Goblin.",
+      "As ~ enters, choose white Citizen, blue Camarid, black Thrull, red Goblin, or green Elf.",
+      "As ~ enters, choose a color and a card type."
+    ]
+  },
+  {
+    "id": "sta.edhk8.enters.chooseTwoBasicLandTypes",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1c",
+      "CR 614.12",
+      "CR 607.2a",
+      "CR 205.3i"
+    ],
+    "pattern": "as ~ enters , choose ( two | 2 ) basic land types",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "choose": [
+              {
+                "what": "landType",
+                "link": "landType1",
+                "options": [
+                  "Plains",
+                  "Island",
+                  "Swamp",
+                  "Mountain",
+                  "Forest"
+                ]
+              },
+              {
+                "what": "landType",
+                "link": "landType2",
+                "options": [
+                  "Plains",
+                  "Island",
+                  "Swamp",
+                  "Mountain",
+                  "Forest"
+                ],
+                "distinctFrom": "landType1"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "examples": [
+      {
+        "text": "As this permanent enters, choose two basic land types."
+      },
+      {
+        "text": "As this permanent enters, choose 2 basic land types."
+      }
+    ],
+    "counterExamples": [
+      "As ~ enters, choose one basic land type.",
+      "As ~ enters, choose two creature types.",
+      "As ~ enters, choose three basic land types."
+    ]
+  },
+  {
+    "id": "sta.edhk8.basicLands.firstChosenAreSecondChosen",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 305.7",
+      "CR 613.1d",
+      "CR 607.2d",
+      "CR 205.3i"
+    ],
+    "pattern": "( all | ) basic lands of the first chosen type are the second chosen type",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": {
+            "ref": "each",
+            "filter": {
+              "types": [
+                "Land"
+              ],
+              "supertypes": [
+                "Basic"
+              ],
+              "chosen": {
+                "link": "landType1",
+                "quality": "landType"
+              }
+            }
+          },
+          "mods": [
+            {
+              "layer": 4,
+              "subtypes": {
+                "chosen": "landType2",
+                "chosenSets": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "all",
+      "first",
+      "second",
+      "chosen"
+    ],
+    "examples": [
+      {
+        "text": "All basic lands of the first chosen type are the second chosen type."
+      },
+      {
+        "text": "All basic lands of the first chosen type are the second chosen type."
+      }
+    ],
+    "counterExamples": [
+      "Basic lands of the second chosen type are the first chosen type.",
+      "Lands of the first chosen type are the second chosen type.",
+      "Basic lands of the first chosen type are the chosen type."
+    ]
+  }
+]

@@ -1,0 +1,144 @@
+[
+  {
+    "id": "eff.edhj620.obj.isASwamp.whileItHasCounter",
+    "kind": "effect",
+    "since": 620,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 305.7",
+      "CR 611.2a",
+      "CR 611.2b",
+      "CR 613.1d",
+      "CR 122.1"
+    ],
+    "pattern": "{o:Obj} is a swamp for as long as it has ( a | an ) {k:CounterKind} counter on it",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "whileObject",
+        "object": "$o",
+        "as": "counter",
+        "counter": "$k"
+      },
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "subtypes": {
+                "set": [
+                  "Swamp"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "as long as"
+    ],
+    "examples": [
+      {
+        "text": "Put a charge counter on target land. That land is a Swamp for as long as it has a charge counter on it."
+      },
+      {
+        "text": "When ~ enters, put a mire counter on target land an opponent controls. That land is a Swamp for as long as it has a mire counter on it."
+      }
+    ],
+    "counterExamples": [
+      "Put a charge counter on target land. That land is a Swamp until end of turn.",
+      "Put a charge counter on target land. That land is an Island for as long as it has a charge counter on it.",
+      "Put a charge counter on target land. That land is a Swamp for as long as ~ has a charge counter on it."
+    ]
+  },
+  {
+    "id": "eff.edhj620.eachYourUpkeep.removeMireFromLinkedLand",
+    "kind": "effect",
+    "since": 620,
+    "status": "stable",
+    "cr": [
+      "CR 603.7",
+      "CR 607.2a",
+      "CR 122.1",
+      "CR 400.7"
+    ],
+    "pattern": "at the beginning of each of your upkeeps for the rest of the game , remove all mire counters from a land that a mire counter was put onto with ~ but that a mire counter has not been removed from with ~",
+    "build": [
+      {
+        "op": "delay",
+        "when": {
+          "at": "step",
+          "step": "upkeep",
+          "whose": "you"
+        },
+        "once": false,
+        "duration": {
+          "d": "permanent"
+        },
+        "do": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "you"
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "types": [
+                  "Land"
+                ],
+                "is": {
+                  "ref": "linked",
+                  "link": "counteredOnto",
+                  "ever": true
+                },
+                "counters": {
+                  "kind": "mire"
+                }
+              }
+            },
+            "min": 1,
+            "max": 1,
+            "as": "mireLand"
+          },
+          {
+            "op": "removeCounters",
+            "from": {
+              "ref": "bound",
+              "name": "mireLand"
+            },
+            "kind": "mire",
+            "count": "all"
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "remove",
+      "all",
+      "but",
+      "not",
+      "with",
+      "for"
+    ],
+    "examples": [
+      {
+        "text": "{T}: Put a mire counter on target land.\nWhen ~ leaves the battlefield, at the beginning of each of your upkeeps for the rest of the game, remove all mire counters from a land that a mire counter was put onto with ~ but that a mire counter has not been removed from with ~."
+      },
+      {
+        "text": "{1}, {T}: Put a mire counter on target land an opponent controls.\nWhen ~ dies, at the beginning of each of your upkeeps for the rest of the game, remove all mire counters from a land that a mire counter was put onto with ~ but that a mire counter has not been removed from with ~."
+      }
+    ],
+    "counterExamples": [
+      "{T}: Put a mire counter on target land.\nWhen ~ dies, at the beginning of each of your upkeeps for the rest of the game, remove all mire counters from each land that a mire counter was put onto with ~ but that a mire counter has not been removed from with ~.",
+      "{T}: Put a mire counter on target land.\nWhen ~ dies, at the beginning of each of your upkeeps for the rest of the game, remove all gloom counters from a land that a gloom counter was put onto with ~ but that a gloom counter has not been removed from with ~.",
+      "{T}: Put a mire counter on target land.\nWhen ~ dies, at the beginning of each of your upkeeps, remove all mire counters from a land that a mire counter was put onto with ~ but that a mire counter has not been removed from with ~."
+    ]
+  }
+]

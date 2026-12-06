@@ -1,0 +1,280 @@
+[
+  {
+    "id": "rid.edhf1.instead.pump.if",
+    "kind": "rider",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.15",
+      "CR 608.2c",
+      "CR 613.4c"
+    ],
+    "pattern": "( that creature | it ) gets {pt:PT} instead if {c:Cond}",
+    "build": {
+      "$patchPrevious": {
+        "@replace": true,
+        "op": "if",
+        "cond": "$c",
+        "then": [
+          {
+            "op": "effect",
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": "@previous.effects.0.affects",
+                "mods": [
+                  {
+                    "layer": "7c",
+                    "power": "$pt.p",
+                    "toughness": "$pt.t"
+                  }
+                ]
+              }
+            ],
+            "duration": "@previous.duration"
+          }
+        ],
+        "else": [
+          "@previous"
+        ]
+      }
+    },
+    "attachTo": "effect",
+    "consumes": [
+      "instead",
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "When ~ dies, target creature gets -2/-2 until end of turn. That creature gets -5/-5 instead if you control a Wizard."
+      },
+      {
+        "text": "{1}: Target creature you control gets +1/+1 until end of turn. It gets +3/+3 instead if it's your turn."
+      }
+    ],
+    "counterExamples": [
+      "When ~ dies, target creature gets -2/-2 until end of turn. That creature gets -5/-5 if you control a Wizard.",
+      "When ~ dies, that creature gets -5/-5 instead if you control a Wizard.",
+      "When ~ dies, target creature gets -2/-2 until end of turn. Each creature gets -5/-5 instead if you control a Wizard."
+    ]
+  },
+  {
+    "id": "eff.edhf1.dur.group.cantPhaseIn",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 702.26b",
+      "CR 702.26c",
+      "CR 611.2b",
+      "CR 611.2c",
+      "CR 101.2"
+    ],
+    "pattern": "{d:Dur} , {o:They} can't phase in",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": "$o",
+          "mode": "cant",
+          "action": "phaseIn"
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "Each artifact target player controls phases out. Until the end of your next turn, they can't phase in."
+      },
+      {
+        "text": "Each creature you control phases out. Until your next turn, they can't phase in."
+      }
+    ],
+    "counterExamples": [
+      "Each artifact target player controls phases out. Until the end of your next turn, they can't phase out.",
+      "Each artifact target player controls phases out. Until the end of your next turn, they can't untap.",
+      "Until the end of your next turn, they can't phase in."
+    ]
+  },
+  {
+    "id": "rep.edhf1.enters.insteadSacrifice.thenPut",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 614.6",
+      "CR 614.12",
+      "CR 701.21a"
+    ],
+    "pattern": "if ~ would enter , instead sacrifice {o:Objs} , then put ~ onto the battlefield",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "insteadThen",
+            "do": [
+              {
+                "op": "sacrifice",
+                "what": "$o"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "would",
+      "instead",
+      "then"
+    ],
+    "examples": [
+      {
+        "text": "If ~ would enter, instead sacrifice each other artifact you control, then put ~ onto the battlefield."
+      },
+      {
+        "text": "If ~ would enter, instead sacrifice each other Goblin creature you control, then put ~ onto the battlefield."
+      }
+    ],
+    "counterExamples": [
+      "If ~ would enter, instead sacrifice each artifact you control, then put ~ onto the battlefield.",
+      "If ~ would enter, instead sacrifice each other artifact you control.",
+      "If ~ would enter, instead sacrifice each other artifact you control, then put ~ into your hand."
+    ]
+  },
+  {
+    "id": "ch.edhf1.put.attachedToIt",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 303.4f",
+      "CR 303.4d",
+      "CR 608.2c",
+      "CR 110.2"
+    ],
+    "pattern": "you may put {f:Filter} onto the battlefield attached to {o:Obj}",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": "$f"
+        },
+        "min": 0,
+        "max": 1,
+        "as": "put"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "put"
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          },
+          "attachedTo": "$o"
+        }
+      }
+    ],
+    "subject": "none",
+    "examples": [
+      {
+        "text": "{2}{W}: Return ~ from your graveyard to the battlefield. You may put an Aura card with mana value 3 or less from your hand onto the battlefield attached to it."
+      },
+      {
+        "text": "{3}: Return ~ from your graveyard to the battlefield. You may put an Equipment card with mana value 2 or less from your hand onto the battlefield attached to it."
+      }
+    ],
+    "counterExamples": [
+      "{2}{W}: Return ~ from your graveyard to the battlefield. Put an Aura card with mana value 3 or less from your hand onto the battlefield attached to it.",
+      "{2}{W}: Return ~ from your graveyard to the battlefield. You may put an Aura card with mana value 3 or less from your hand onto the battlefield.",
+      "{2}{W}: Return ~ from your graveyard to the battlefield. You may return an Aura card with mana value 3 or less from your hand attached to it."
+    ],
+    "consumes": [
+      "may"
+    ],
+    "weak": 2
+  },
+  {
+    "id": "eff.edhf1.put.choose.exile.yourHand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 400.3",
+      "CR 406.1",
+      "CR 122.1"
+    ],
+    "pattern": "put a card you own in exile with ( a | an ) {k:CounterKind} counter on it into your hand",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "owner": "you",
+            "zone": "exile",
+            "counters": {
+              "kind": "$k"
+            },
+            "isCard": true
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "regrow"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "regrow"
+        },
+        "to": {
+          "zone": "hand"
+        }
+      }
+    ],
+    "subject": "none",
+    "examples": [
+      {
+        "text": "{2}, {T}: Put a card you own in exile with a charge counter on it into your hand."
+      },
+      {
+        "text": "{1}, {T}: You may put a card you own in exile with an age counter on it into your hand."
+      }
+    ],
+    "counterExamples": [
+      "{2}, {T}: Put a card you own in exile with a charge counter on it into your graveyard.",
+      "{2}, {T}: Put a card an opponent owns in exile with a charge counter on it into your hand.",
+      "{2}, {T}: Put a creature card from your library into your hand.",
+      "{2}, {T}: Put each card you own in exile with a charge counter on it into your hand."
+    ]
+  }
+]

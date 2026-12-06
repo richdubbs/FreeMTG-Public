@@ -1,0 +1,336 @@
+[
+  {
+    "id": "trg.edhf46.threeOrMoreCreaturesYouControlWithFlying.attack",
+    "kind": "trigger",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 508.1a",
+      "CR 603.2c",
+      "CR 702.9a"
+    ],
+    "pattern": "whenever three or more creatures you control with flying attack",
+    "build": {
+      "on": [
+        {
+          "ev": "attacks",
+          "attacker": {
+            "types": [
+              "Creature"
+            ],
+            "controller": "you",
+            "keyword": "flying"
+          },
+          "count": {
+            "op": ">=",
+            "value": 3
+          }
+        }
+      ],
+      "batch": true
+    },
+    "consumes": [
+      "whenever"
+    ],
+    "examples": [
+      {
+        "text": "Whenever three or more creatures you control with flying attack, draw a card."
+      },
+      {
+        "text": "Whenever three or more creatures you control with flying attack, you gain 2 life."
+      }
+    ],
+    "counterExamples": [
+      "Whenever three or more creatures you control with trample attack, draw a card.",
+      "Whenever one or more creatures you control with flying attack, draw a card.",
+      "Whenever three or more creatures an opponent controls with flying attack, draw a card."
+    ]
+  },
+  {
+    "id": "eff.edhf46.eachPlayer.gainsControl.nonlandOfYourChoice.ofPlayerToTheirRight",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 608.2d",
+      "CR 101.4",
+      "CR 613.1b",
+      "CR 611.2a",
+      "CR 110.2"
+    ],
+    "pattern": "each player gains control of a nonland permanent of your choice controlled by the player to their right",
+    "build": [
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "each",
+          "who": "player"
+        },
+        "as": "gainer",
+        "gather": "gusted",
+        "do": [
+          {
+            "op": "chooseObjects",
+            "who": {
+              "ref": "you"
+            },
+            "from": {
+              "ref": "each",
+              "filter": {
+                "notTypes": [
+                  "Land"
+                ],
+                "controller": {
+                  "ref": "seat",
+                  "side": "right",
+                  "of": {
+                    "ref": "iterating"
+                  }
+                }
+              }
+            },
+            "min": 1,
+            "max": 1,
+            "as": "gusted"
+          }
+        ]
+      },
+      {
+        "op": "effect",
+        "duration": {
+          "d": "permanent"
+        },
+        "effects": [
+          {
+            "s": "continuous",
+            "affects": {
+              "ref": "bound",
+              "name": "gusted"
+            },
+            "mods": [
+              {
+                "layer": 2,
+                "controller": {
+                  "ref": "seat",
+                  "side": "right",
+                  "inverse": true,
+                  "of": {
+                    "ref": "controllerOf",
+                    "object": {
+                      "ref": "subject"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, each player gains control of a nonland permanent of your choice controlled by the player to their right."
+      },
+      {
+        "text": "{6}, {T}: Each player gains control of a nonland permanent of your choice controlled by the player to their right."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, each player gains control of a nonland permanent of your choice controlled by the player to their left.",
+      "When ~ enters, each player gains control of a land of your choice controlled by the player to their right."
+    ]
+  },
+  {
+    "id": "eff.edhf46.chooseAnyNumber.sameNumber.twoTargetPlayers.exchangeControl",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.12a",
+      "CR 701.12b",
+      "CR 608.2d",
+      "CR 613.1b",
+      "CR 611.2a"
+    ],
+    "pattern": "choose any number of creatures target player controls . choose the same number of creatures another target player controls . those players exchange control of those creatures",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "controller": {
+              "ref": "target",
+              "id": "",
+              "$target": {
+                "kind": "player",
+                "players": {
+                  "who": "any"
+                },
+                "min": 1,
+                "max": 1,
+                "text": "target player"
+              }
+            }
+          }
+        },
+        "min": 0,
+        "max": "any",
+        "as": "traded"
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "types": [
+              "Creature"
+            ],
+            "controller": {
+              "ref": "target",
+              "id": "",
+              "$target": {
+                "kind": "player",
+                "players": {
+                  "who": "any"
+                },
+                "min": 1,
+                "max": 1,
+                "text": "another target player",
+                "another": true
+              }
+            }
+          }
+        },
+        "min": {
+          "q": "count",
+          "of": {
+            "ref": "bound",
+            "name": "traded"
+          }
+        },
+        "max": {
+          "q": "count",
+          "of": {
+            "ref": "bound",
+            "name": "traded"
+          }
+        },
+        "as": "tradedBack"
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "compare",
+          "left": {
+            "q": "count",
+            "of": {
+              "ref": "bound",
+              "name": "tradedBack"
+            }
+          },
+          "op": "==",
+          "right": {
+            "q": "count",
+            "of": {
+              "ref": "bound",
+              "name": "traded"
+            }
+          }
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": {
+              "d": "permanent"
+            },
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": {
+                  "ref": "bound",
+                  "name": "traded"
+                },
+                "mods": [
+                  {
+                    "layer": 2,
+                    "controller": {
+                      "ref": "target",
+                      "id": "",
+                      "$target": {
+                        "kind": "player",
+                        "players": {
+                          "who": "any"
+                        },
+                        "min": 1,
+                        "max": 1,
+                        "text": "another target player",
+                        "another": true
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "s": "continuous",
+                "affects": {
+                  "ref": "bound",
+                  "name": "tradedBack"
+                },
+                "mods": [
+                  {
+                    "layer": 2,
+                    "controller": {
+                      "ref": "target",
+                      "id": "",
+                      "$target": {
+                        "kind": "player",
+                        "players": {
+                          "who": "any"
+                        },
+                        "min": 1,
+                        "max": 1,
+                        "text": "target player"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "any number",
+      "same",
+      "another"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, choose any number of creatures target player controls. Choose the same number of creatures another target player controls. Those players exchange control of those creatures."
+      },
+      {
+        "text": "{5}, {T}: Choose any number of creatures target player controls. Choose the same number of creatures another target player controls. Those players exchange control of those creatures."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, choose any number of creatures target player controls. Choose the same number of creatures another target player controls.",
+      "When ~ enters, choose any number of artifacts target player controls. Choose the same number of creatures another target player controls. Those players exchange control of those creatures."
+    ]
+  }
+]

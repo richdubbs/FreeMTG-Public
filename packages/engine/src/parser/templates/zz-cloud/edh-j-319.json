@@ -1,0 +1,40 @@
+[
+  {
+    "id": "eff.edhj319.openAttractions",
+    "kind": "effect",
+    "since": 9,
+    "priority": 1,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.51a",
+      "CR 701.51b",
+      "CR 107.3"
+    ],
+    "pattern": "open {n:Qty} Attractions",
+    "build": {
+      "op": "action",
+      "action": "openAttraction",
+      "who": {
+        "ref": "you"
+      },
+      "n": "$n"
+    },
+    "needs": [
+      "action:openAttraction"
+    ],
+    "examples": [
+      {
+        "text": "When this creature enters, open two Attractions."
+      },
+      {
+        "text": "Draw a card. Open three Attractions."
+      }
+    ],
+    "counterExamples": [
+      "When this creature enters, open two Contraptions.",
+      "When this creature enters, target opponent opens two Attractions.",
+      "When this creature enters, you may open two Attractions."
+    ]
+  }
+]

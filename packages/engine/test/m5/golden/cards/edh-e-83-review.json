@@ -1,0 +1,254 @@
+[
+  {
+    "card": "Brain Gorgers",
+    "expect": "full",
+    "verified": "edh-e-83 review (Commander group E, EDHREC top 30,000; held-out half), by hand against the Oracle text and the rulings: rank 20068; any player may sacrifice a creature of their choice when you cast it; if a player does, counter the spell (template eff.edhe83.anyPlayerMaySacrificeCreature.ifPlayerDoes; the cast trigger works on the stack, CR 113.6k, 601.2i); each player is offered the choice in turn, also after one has paid (ruling 2007-02-01), and only a player who controls a creature can choose it (CR 118.12, 701.21a)",
+    "faces": [
+      {
+        "abilities": [
+          {
+            "kind": "triggered",
+            "text": "When you cast ~, any player may sacrifice a creature of their choice. If a player does, counter ~.",
+            "src": [
+              0
+            ],
+            "prov": {
+              "by": "template"
+            },
+            "trigger": {
+              "on": [
+                {
+                  "ev": "cast",
+                  "player": "you",
+                  "spell": {
+                    "self": true
+                  }
+                }
+              ]
+            },
+            "effect": {
+              "targets": [],
+              "steps": [
+                {
+                  "op": "pay",
+                  "everyPlayer": true,
+                  "who": {
+                    "ref": "each",
+                    "who": "player"
+                  },
+                  "cost": {
+                    "other": [
+                      {
+                        "kind": "sacrifice",
+                        "filter": {
+                          "types": [
+                            "Creature"
+                          ]
+                        },
+                        "count": 1
+                      }
+                    ]
+                  },
+                  "then": [
+                    {
+                      "op": "counter",
+                      "what": {
+                        "ref": "self"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "zone": [
+              "stack"
+            ]
+          },
+          {
+            "kind": "keyword",
+            "keyword": "madness",
+            "cost": {
+              "mana": [
+                {
+                  "kind": "generic",
+                  "amount": 1
+                },
+                {
+                  "kind": "colored",
+                  "color": "B"
+                }
+              ]
+            },
+            "text": "Madness {1}{B}",
+            "src": [
+              1
+            ],
+            "prov": {
+              "by": "keyword",
+              "id": "madness"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "card": "Ice Cave",
+    "expect": "full",
+    "verified": "edh-e-83 review (Commander group E, EDHREC top 30,000; held-out half), by hand against the Oracle text and the rulings: rank 21350; whenever a player casts a spell, any other player may pay that spell's mana cost; if a player does, counter it (template eff.edhe83.anyOtherPlayerMayPayThatSpellsCost.ifPlayerDoes); the cost is the mana cost printed, no increases or reductions (ruling 2004-10-04); the casting player is not offered (CR 118.12, 202.1)",
+    "faces": [
+      {
+        "abilities": [
+          {
+            "kind": "triggered",
+            "text": "Whenever a player casts a spell, any other player may pay that spell's mana cost. If a player does, counter the spell.",
+            "src": [
+              0
+            ],
+            "prov": {
+              "by": "template"
+            },
+            "trigger": {
+              "on": [
+                {
+                  "ev": "cast",
+                  "player": "any"
+                }
+              ]
+            },
+            "effect": {
+              "targets": [],
+              "steps": [
+                {
+                  "op": "pay",
+                  "everyPlayer": true,
+                  "who": {
+                    "ref": "each",
+                    "who": "otherPlayer",
+                    "than": {
+                      "ref": "event",
+                      "role": "player"
+                    }
+                  },
+                  "cost": {},
+                  "manaCostOf": {
+                    "ref": "event",
+                    "role": "spell"
+                  },
+                  "then": [
+                    {
+                      "op": "counter",
+                      "what": {
+                        "ref": "event",
+                        "role": "spell"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "card": "Phantasmagorian",
+    "expect": "full",
+    "verified": "edh-e-83 review (Commander group E, EDHREC top 30,000; held-out half), by hand against the Oracle text and the rulings: rank 22388; when you cast it, any player may discard three cards; if a player does, counter it (template eff.edhe83.anyPlayerMayDiscardThree.ifPlayerDoes, CR 701.9a, 118.12, 113.6k); a player with fewer than three cards cannot choose it (ruling 2013-07-01); each player is offered the choice in turn (ruling 2007-02-01); the activated ability (discard three cards: return it from your graveyard to your hand) is the existing discard-cost reading",
+    "faces": [
+      {
+        "abilities": [
+          {
+            "kind": "triggered",
+            "text": "When you cast ~, any player may discard three cards. If a player does, counter ~.",
+            "src": [
+              0
+            ],
+            "prov": {
+              "by": "template"
+            },
+            "trigger": {
+              "on": [
+                {
+                  "ev": "cast",
+                  "player": "you",
+                  "spell": {
+                    "self": true
+                  }
+                }
+              ]
+            },
+            "effect": {
+              "targets": [],
+              "steps": [
+                {
+                  "op": "pay",
+                  "everyPlayer": true,
+                  "who": {
+                    "ref": "each",
+                    "who": "player"
+                  },
+                  "cost": {
+                    "other": [
+                      {
+                        "kind": "discard",
+                        "count": 3
+                      }
+                    ]
+                  },
+                  "then": [
+                    {
+                      "op": "counter",
+                      "what": {
+                        "ref": "self"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "zone": [
+              "stack"
+            ]
+          },
+          {
+            "kind": "activated",
+            "text": "Discard three cards: Return ~ from your graveyard to your hand.",
+            "src": [
+              1
+            ],
+            "prov": {
+              "by": "template"
+            },
+            "cost": {
+              "other": [
+                {
+                  "kind": "discard",
+                  "count": 3
+                }
+              ]
+            },
+            "effect": {
+              "targets": [],
+              "steps": [
+                {
+                  "op": "move",
+                  "what": {
+                    "ref": "self"
+                  },
+                  "to": {
+                    "zone": "hand"
+                  }
+                }
+              ]
+            },
+            "zone": [
+              "graveyard"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,347 @@
+[
+  {
+    "id": "eff.edhf4.pump.group.dur.forEachOther.scaled",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 611.2a",
+      "CR 611.2c",
+      "CR 613.4c",
+      "CR 109.2"
+    ],
+    "pattern": "{o:Objs} get {pt:PT} {d:Dur} for each other {g:Filter}",
+    "build": {
+      "op": "effect",
+      "duration": "$d",
+      "effects": [
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": "7c",
+              "power": {
+                "q": "math",
+                "op": "*",
+                "args": [
+                  "$pt.p",
+                  {
+                    "q": "count",
+                    "of": {
+                      "ref": "each",
+                      "filter": {
+                        "anyOf": [
+                          "$g"
+                        ],
+                        "not": {
+                          "is": {
+                            "ref": "subject"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "toughness": {
+                "q": "math",
+                "op": "*",
+                "args": [
+                  "$pt.t",
+                  {
+                    "q": "count",
+                    "of": {
+                      "ref": "each",
+                      "filter": {
+                        "anyOf": [
+                          "$g"
+                        ],
+                        "not": {
+                          "is": {
+                            "ref": "subject"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "each",
+      "other",
+      "each other"
+    ],
+    "examples": [
+      {
+        "text": "Blocking creatures you control get +0/+1 until end of turn for each other blocking creature."
+      },
+      {
+        "text": "Goblins you control get +1/+0 until end of turn for each other attacking Goblin."
+      }
+    ],
+    "counterExamples": [
+      "Blocking creatures you control get +0/+1 until end of turn for each blocking creature.",
+      "Blocking creatures you control get +0/+1 for each other blocking creature.",
+      "Blocking creatures you control get +0/+1 until end of turn for each other blocking creature and each Wall."
+    ]
+  },
+  {
+    "id": "eff.edhf4.obj.cantBlockThisTurn.becomesSubtype.inaddition",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 509.1a",
+      "CR 205.1b",
+      "CR 205.3m",
+      "CR 613.1d",
+      "CR 611.2a"
+    ],
+    "pattern": "{o:Obj} can't block this turn and becomes ( a | an ) {st:Subtypes} in addition to its other types until end of turn",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": "$o",
+          "mode": "cant",
+          "action": "block"
+        },
+        {
+          "s": "continuous",
+          "affects": "$o",
+          "mods": [
+            {
+              "layer": 4,
+              "subtypes": {
+                "add": "$st"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "subject": "object",
+    "consumes": [
+      "can't",
+      "in addition",
+      "other",
+      "until"
+    ],
+    "examples": [
+      {
+        "text": "Target creature can't block this turn and becomes a Bear in addition to its other types until end of turn."
+      },
+      {
+        "text": "Whenever ~ attacks, target creature defending player controls can't block this turn and becomes an Ogre in addition to its other types until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "Target creature can't block this turn and becomes a Bear until end of turn.",
+      "Target creature can't attack this turn and becomes a Bear in addition to its other types until end of turn.",
+      "Target creature can't block this turn and becomes a Bear in addition to its other types."
+    ]
+  },
+  {
+    "id": "eff.edhf4.return.allBlockingOrBlockedByTarget.hand",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 509.1g",
+      "CR 509.1h",
+      "CR 506.4",
+      "CR 115.1",
+      "CR 400.3"
+    ],
+    "pattern": "return all creatures blocking or blocked by {o:Obj} to their ( owner 's hand | owners' hands )",
+    "build": {
+      "op": "move",
+      "what": {
+        "ref": "each",
+        "filter": {
+          "types": [
+            "Creature"
+          ],
+          "blockingOrBlockedBy": "$o"
+        }
+      },
+      "to": {
+        "zone": "hand"
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "all"
+    ],
+    "examples": [
+      {
+        "text": "Return all creatures blocking or blocked by target attacking creature to their owners' hands."
+      },
+      {
+        "text": "{T}: Return all creatures blocking or blocked by target creature you control to their owner's hand."
+      }
+    ],
+    "counterExamples": [
+      "Return all creatures blocking target attacking creature to their owners' hands.",
+      "Return all creatures blocking or blocked by target attacking creature to their owners' libraries.",
+      "Return all lands blocking or blocked by target attacking creature to their owners' hands."
+    ]
+  },
+  {
+    "id": "eff.edhf4.whenIt.becomesBlocked.thisTurn",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 603.7",
+      "CR 603.7b",
+      "CR 603.7c",
+      "CR 509.3c",
+      "CR 509.1h"
+    ],
+    "pattern": "when {o:Obj} becomes blocked this turn , {x:Effects}",
+    "build": {
+      "op": "delay",
+      "when": {
+        "at": "event",
+        "event": {
+          "ev": "becomesBlocked",
+          "attacker": {
+            "is": "$o"
+          }
+        }
+      },
+      "do": "$x",
+      "duration": {
+        "d": "endOfTurn"
+      },
+      "once": true
+    },
+    "subject": "none",
+    "consumes": [
+      "when",
+      "this turn"
+    ],
+    "examples": [
+      {
+        "text": "Target creature gains haste until end of turn. When that creature becomes blocked this turn, draw a card."
+      },
+      {
+        "text": "Target creature gets +2/+0 until end of turn. When it becomes blocked this turn, you gain 2 life."
+      }
+    ],
+    "counterExamples": [
+      "Target creature gains haste until end of turn. When that creature becomes blocked, draw a card.",
+      "Target creature gains haste until end of turn. When that creature blocks this turn, draw a card.",
+      "Target creature gains haste until end of turn. Whenever that creature becomes blocked this turn, draw a card."
+    ]
+  },
+  {
+    "id": "eff.edhf4.effects.unless.playerSacrifices.choice",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 118.12a",
+      "CR 118.3",
+      "CR 701.21a",
+      "CR 608.2d"
+    ],
+    "pattern": "{e:Effects} unless defending player sacrifices ( a | an ) {f:Filter} of their choice",
+    "build": {
+      "op": "pay",
+      "who": {
+        "ref": "defending"
+      },
+      "cost": {
+        "other": [
+          {
+            "kind": "sacrifice",
+            "filter": "$f",
+            "count": 1
+          }
+        ]
+      },
+      "else": "$e"
+    },
+    "subject": "none",
+    "consumes": [
+      "unless"
+    ],
+    "weak": 1,
+    "examples": [
+      {
+        "text": "Whenever ~ attacks, it gains \"~ can't be blocked\" until end of turn unless defending player sacrifices a land of their choice."
+      },
+      {
+        "text": "Whenever ~ attacks, it gains flying until end of turn unless defending player sacrifices an artifact of their choice."
+      }
+    ],
+    "counterExamples": [
+      "Whenever ~ attacks, it gains flying until end of turn unless defending player sacrifices an artifact.",
+      "Whenever ~ attacks, it gains flying until end of turn if defending player sacrifices an artifact of their choice.",
+      "Whenever ~ attacks, it gains flying until end of turn unless defending player discards a card of their choice.",
+      "Whenever ~ attacks, it gains flying until end of turn unless each opponent sacrifices an artifact of their choice.",
+      "Whenever ~ attacks, it gains flying until end of turn unless an opponent sacrifices an artifact of their choice."
+    ]
+  },
+  {
+    "id": "sta.edhf4.exceptFor.twoGroups.cantAttack",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 508.1c",
+      "CR 604.1",
+      "CR 201.2"
+    ],
+    "pattern": "except for {x:Filter} and {y:Filter} , {f:Filter} can't attack",
+    "build": {
+      "s": "restrict",
+      "subject": {
+        "ref": "each",
+        "filter": {
+          "anyOf": [
+            "$f"
+          ],
+          "not": {
+            "anyOf": [
+              "$x",
+              "$y"
+            ]
+          }
+        }
+      },
+      "mode": "cant",
+      "action": "attack"
+    },
+    "consumes": [
+      "except",
+      "can't"
+    ],
+    "examples": [
+      {
+        "text": "Except for creatures named Example Relic and enchantment creatures, creatures you control can't attack."
+      },
+      {
+        "text": "Except for Walls and blue creatures, creatures you control can't attack."
+      }
+    ],
+    "counterExamples": [
+      "Except for Walls and blue creatures, creatures you control can't block.",
+      "Except for Walls, creatures you control can't attack.",
+      "Except for Walls and blue creatures, creatures you control can attack."
+    ]
+  }
+]

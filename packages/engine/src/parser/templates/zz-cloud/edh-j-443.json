@@ -1,0 +1,59 @@
+[
+  {
+    "id": "rep.edhj443.drawCycled.exileUntilSharesType.freeCast",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1a",
+      "CR 702.29a",
+      "CR 701.20a",
+      "CR 601.2f",
+      "CR 118.9"
+    ],
+    "pattern": "if a cycling ability of another nonland card would cause you to draw a card , instead {e:Effects}",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "draw",
+            "player": "you",
+            "cycled": {
+              "other": true,
+              "notTypes": [
+                "Land"
+              ]
+            }
+          },
+          "body": {
+            "b": "instead",
+            "do": "$e"
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "if",
+      "would",
+      "instead",
+      "cycling",
+      "another",
+      "nonland"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, you gain 7 life and scry 2.\nIf a cycling ability of another nonland card would cause you to draw a card, instead exile cards from the top of your library until you exile a card that shares a card type with the cycled card. You may cast that card without paying its mana cost. Then put the exiled cards that weren’t cast this way on the bottom of your library in a random order."
+      },
+      {
+        "text": "When ~ enters, scry 3 and you gain 2 life.\nIf a cycling ability of another nonland card would cause you to draw a card, instead exile cards from the top of your library until you exile a card that shares a card type with the cycled card. You may cast that card without paying its mana cost. Then put the exiled cards that weren’t cast this way on the bottom of your library in a random order."
+      }
+    ],
+    "counterExamples": [
+      "If a cycling ability of a nonland card would cause you to draw a card, instead exile cards from the top of your library until you exile a card that shares a card type with the cycled card. You may cast that card without paying its mana cost. Then put the exiled cards that weren't cast this way on the bottom of your library in a random order.",
+      "If a cycling ability of another nonland card would cause you to draw a card, instead exile cards from the top of your library until you exile a land card. You may cast that card without paying its mana cost. Then put the exiled cards that weren't cast this way on the bottom of your library in a random order.",
+      "If a cycling ability of another nonland card would cause an opponent to draw a card, instead exile cards from the top of your library until you exile a card that shares a card type with the cycled card. You may cast that card without paying its mana cost. Then put the exiled cards that weren't cast this way on the bottom of your library in a random order."
+    ]
+  }
+]

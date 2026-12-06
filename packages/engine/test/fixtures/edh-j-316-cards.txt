@@ -1,0 +1,3 @@
+# edh-j-316 (Commander replacement worker; test/cloud/edh-j-316, golden edh-j-316-review.json): spending mana from snow sources as though it were mana of any color to cast spells from exile; exchanging the text boxes of two creatures for as long as an enchantment remains
+Draugr Necromancer
+Exchange of Words

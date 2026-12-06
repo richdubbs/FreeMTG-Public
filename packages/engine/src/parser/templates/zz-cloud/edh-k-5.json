@@ -1,0 +1,349 @@
+[
+  {
+    "id": "sta.edhk5.asEnters.eachPlayerChooses.words",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 614.1c",
+      "CR 614.12",
+      "CR 614.12a",
+      "CR 607.2d",
+      "CR 101.4"
+    ],
+    "pattern": "as ~ enters , each player chooses {w:ChoiceWords}",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack",
+        "battlefield"
+      ],
+      "effects": [
+        {
+          "s": "replace",
+          "replaces": {
+            "ev": "zoneChange",
+            "subject": {
+              "self": true
+            },
+            "to": "battlefield"
+          },
+          "body": {
+            "b": "enters",
+            "choose": [
+              {
+                "what": "option",
+                "link": "namedOption",
+                "options": "$w",
+                "chooser": "eachPlayer"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "As ~ enters, each player chooses fame or fortune.\nCreatures controlled by players who chose fame get +1/+1."
+      },
+      {
+        "text": "As this creature enters, each player chooses money or friends.\nCreatures controlled by players who chose money get +2/+0."
+      }
+    ],
+    "counterExamples": [
+      "As ~ enters, each opponent chooses fame or fortune.\nCreatures controlled by players who chose fame get +1/+1.",
+      "As ~ enters, each player chooses fame.\nCreatures controlled by players who chose fame get +1/+1.",
+      "As ~ enters, each player secretly chooses fame or fortune.\nCreatures controlled by players who chose fame get +1/+1."
+    ]
+  },
+  {
+    "id": "sta.edhk5.creaturesControlledByPlayersWhoChose.pt",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 613.4c",
+      "CR 604.1",
+      "CR 607.2d",
+      "CR 608.2d"
+    ],
+    "pattern": "creatures controlled by players who chose {w:ChoiceWord} get {pt:PT}",
+    "build": {
+      "s": "continuous",
+      "affects": {
+        "ref": "each",
+        "filter": {
+          "types": [
+            "Creature"
+          ],
+          "controller": {
+            "ref": "chose",
+            "link": "namedOption",
+            "value": "$w"
+          }
+        }
+      },
+      "mods": [
+        {
+          "layer": "7c",
+          "power": "$pt.p",
+          "toughness": "$pt.t"
+        }
+      ]
+    },
+    "consumes": [
+      "chose"
+    ],
+    "examples": [
+      {
+        "text": "As ~ enters, each player chooses fame or fortune.\nCreatures controlled by players who chose fame get +1/+1."
+      },
+      {
+        "text": "As this creature enters, each player chooses money or friends.\nCreatures controlled by players who chose friends get +0/+3."
+      }
+    ],
+    "counterExamples": [
+      "Creatures controlled by players who chose fame get +1/+1 until end of turn.",
+      "As ~ enters, each player chooses fame or fortune.\nCreatures controlled by opponents who chose fame get +1/+1.",
+      "As ~ enters, each player chooses fame or fortune.\nCreatures controlled by players who chose silence get +1/+1."
+    ]
+  },
+  {
+    "id": "rst.edhk5.cast.self.opponentTurn.beforeAttackers",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 601.3",
+      "CR 101.2",
+      "CR 508.1",
+      "CR 500.8",
+      "CR 102.1"
+    ],
+    "pattern": "cast ~ only during an opponent 's turn , before attackers are declared",
+    "build": {
+      "kind": "static",
+      "zone": [
+        "stack"
+      ],
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": {
+            "ref": "self"
+          },
+          "mode": "onlyIf",
+          "action": "cast",
+          "when": {
+            "cond": "all",
+            "of": [
+              {
+                "cond": "turnOf",
+                "whose": "opponent",
+                "step": [
+                  "untap",
+                  "upkeep",
+                  "draw",
+                  "main1",
+                  "beginCombat"
+                ]
+              },
+              {
+                "cond": "not",
+                "of": {
+                  "cond": "happened",
+                  "event": {
+                    "ev": "step",
+                    "step": "declareAttackers"
+                  },
+                  "scope": "turn"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "only",
+      "during",
+      "before"
+    ],
+    "examples": [
+      {
+        "text": "Cast Example Relic only during an opponent's turn, before attackers are declared.\nExample Relic can't block."
+      },
+      {
+        "text": "Cast Example Relic only during an opponent's turn, before attackers are declared.\nExample Relic has flying."
+      }
+    ],
+    "counterExamples": [
+      "Cast Example Relic only during your turn, before attackers are declared.\nDraw two cards. You lose 3 life.",
+      "Cast Example Relic only during an opponent's turn, before blockers are declared.\nDraw two cards. You lose 3 life.",
+      "Cast Example Relic only during an opponent's turn, after attackers are declared.\nDraw two cards. You lose 3 life."
+    ]
+  },
+  {
+    "id": "eff.edhk5.activePlayerAttacksIfAble.nextEnd.destroyIdleNonWalls",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 508.1d",
+      "CR 611.2c",
+      "CR 603.7",
+      "CR 302.6",
+      "CR 701.8a"
+    ],
+    "pattern": "creatures the active player controls attack this turn if able . at the beginning of the next end step , destroy all non-wall creatures that player controls that didn't attack this turn . ignore this effect for each creature the player didn't control continuously since the beginning of the turn",
+    "build": [
+      {
+        "op": "effect",
+        "duration": {
+          "d": "endOfTurn"
+        },
+        "effects": [
+          {
+            "s": "restrict",
+            "subject": {
+              "ref": "each",
+              "filter": {
+                "types": [
+                  "Creature"
+                ],
+                "controller": {
+                  "ref": "active"
+                }
+              }
+            },
+            "mode": "mustIfAble",
+            "action": "attack"
+          }
+        ]
+      },
+      {
+        "op": "delay",
+        "when": {
+          "at": "step",
+          "step": "end",
+          "next": true
+        },
+        "do": [
+          {
+            "op": "destroy",
+            "what": {
+              "ref": "each",
+              "filter": {
+                "types": [
+                  "Creature"
+                ],
+                "notSubtypes": [
+                  "Wall"
+                ],
+                "controller": {
+                  "ref": "active"
+                },
+                "attackedThisTurn": false,
+                "controlledSinceTurnStart": true
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "each",
+      "all",
+      "next",
+      "if",
+      "if able",
+      "ignore",
+      "continuously"
+    ],
+    "examples": [
+      {
+        "text": "Cast Example Plan only during an opponent's turn, before attackers are declared.\nCreatures the active player controls attack this turn if able. At the beginning of the next end step, destroy all non-Wall creatures that player controls that didn't attack this turn. Ignore this effect for each creature the player didn't control continuously since the beginning of the turn."
+      },
+      {
+        "text": "Cast Example Plan only during an opponent's turn, before attackers are declared.\nCreatures the active player controls attack this turn if able. At the beginning of the next end step, destroy all non-Wall creatures that player controls that didn't attack this turn. Ignore this effect for each creature the player didn't control continuously since the beginning of the turn."
+      }
+    ],
+    "counterExamples": [
+      "Cast Example Plan only during an opponent's turn, before attackers are declared.\nCreatures the active player controls attack this turn if able. At the beginning of the next end step, destroy all non-Wall creatures that player controls that attacked this turn. Ignore this effect for each creature the player didn't control continuously since the beginning of the turn.",
+      "Cast Example Plan only during an opponent's turn, before attackers are declared.\nCreatures the active player controls attack this turn if able. At the beginning of the next end step, destroy all non-Wall creatures that player controls that didn't attack this turn.",
+      "Cast Example Plan only during an opponent's turn, before attackers are declared.\nCreatures the active player controls attack this turn if able. At the beginning of the next end step, destroy all non-Wall creatures that player controls that didn't attack this turn. Ignore this effect for each creature the player controlled continuously since the beginning of the turn.",
+      "Cast Example Plan only during an opponent's turn, before attackers are declared.\nCreatures the active player controls block this turn if able. At the beginning of the next end step, destroy all non-Wall creatures that player controls that didn't attack this turn. Ignore this effect for each creature the player didn't control continuously since the beginning of the turn."
+    ]
+  },
+  {
+    "id": "eff.edhk5.exile.andReturnItNextEnd",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 406.3",
+      "CR 400.7",
+      "CR 603.7",
+      "CR 610.3c",
+      "CR 110.2",
+      "CR 608.2c"
+    ],
+    "pattern": "exile {o:Obj} and return it to the battlefield under its owner 's control at the beginning of the next end step",
+    "build": [
+      {
+        "op": "move",
+        "what": "$o",
+        "to": {
+          "zone": "exile"
+        },
+        "as": "flickerBack"
+      },
+      {
+        "op": "delay",
+        "when": {
+          "at": "step",
+          "step": "end",
+          "next": true
+        },
+        "do": [
+          {
+            "op": "move",
+            "what": {
+              "ref": "bound",
+              "name": "flickerBack"
+            },
+            "to": {
+              "zone": "battlefield",
+              "controller": "owner"
+            }
+          }
+        ],
+        "capture": [
+          "flickerBack"
+        ]
+      }
+    ],
+    "subject": "none",
+    "priority": 1,
+    "consumes": [
+      "next"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, exile target creature you control and return it to the battlefield under its owner's control at the beginning of the next end step."
+      },
+      {
+        "text": "When ~ enters, exile target artifact you control and return it to the battlefield under its owner's control at the beginning of the next end step."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, exile target creature you control and return it to the battlefield under its owner's control.",
+      "When ~ enters, exile target creature you control and return it to the battlefield under your control at the beginning of the next end step.",
+      "When ~ enters, exile target creature you control and return it to the battlefield tapped under its owner's control at the beginning of the next end step."
+    ]
+  }
+]

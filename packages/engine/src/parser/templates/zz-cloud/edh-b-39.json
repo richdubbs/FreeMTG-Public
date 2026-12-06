@@ -1,0 +1,438 @@
+[
+  {
+    "id": "eff.edhb39.youAndGroup.gain.protectionChosenColor",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 702.16a",
+      "CR 702.16j",
+      "CR 608.2d",
+      "CR 611.2a",
+      "CR 611.2c"
+    ],
+    "pattern": "you and {o:Objs} gain protection from the color of your choice {d:Dur}",
+    "build": [
+      {
+        "op": "chooseValue",
+        "who": {
+          "ref": "you"
+        },
+        "what": "color",
+        "as": "protectionColor",
+        "link": "protectionColor"
+      },
+      {
+        "op": "effect",
+        "duration": "$d",
+        "effects": [
+          {
+            "s": "replace",
+            "replaces": {
+              "ev": "damage",
+              "source": {
+                "chosen": {
+                  "link": "protectionColor",
+                  "quality": "color"
+                }
+              },
+              "recipient": {
+                "player": "you"
+              }
+            },
+            "body": {
+              "b": "prevent",
+              "amount": "all"
+            }
+          },
+          {
+            "s": "restrict",
+            "subject": {
+              "ref": "you"
+            },
+            "mode": "cant",
+            "action": "beTargeted",
+            "other": {
+              "chosen": {
+                "link": "protectionColor",
+                "quality": "color"
+              }
+            }
+          },
+          {
+            "s": "restrict",
+            "subject": {
+              "ref": "you"
+            },
+            "mode": "cant",
+            "action": "beEnchanted",
+            "other": {
+              "chosen": {
+                "link": "protectionColor",
+                "quality": "color"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "protectionColor",
+          "equals": "W"
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": "$d",
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": "$o",
+                "mods": [
+                  {
+                    "layer": 6,
+                    "add": [
+                      {
+                        "kind": "keyword",
+                        "keyword": "protection",
+                        "quality": "color:W",
+                        "text": "protection from white"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "protectionColor",
+          "equals": "U"
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": "$d",
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": "$o",
+                "mods": [
+                  {
+                    "layer": 6,
+                    "add": [
+                      {
+                        "kind": "keyword",
+                        "keyword": "protection",
+                        "quality": "color:U",
+                        "text": "protection from blue"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "protectionColor",
+          "equals": "B"
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": "$d",
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": "$o",
+                "mods": [
+                  {
+                    "layer": 6,
+                    "add": [
+                      {
+                        "kind": "keyword",
+                        "keyword": "protection",
+                        "quality": "color:B",
+                        "text": "protection from black"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "protectionColor",
+          "equals": "R"
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": "$d",
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": "$o",
+                "mods": [
+                  {
+                    "layer": 6,
+                    "add": [
+                      {
+                        "kind": "keyword",
+                        "keyword": "protection",
+                        "quality": "color:R",
+                        "text": "protection from red"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "chosen",
+          "link": "protectionColor",
+          "equals": "G"
+        },
+        "then": [
+          {
+            "op": "effect",
+            "duration": "$d",
+            "effects": [
+              {
+                "s": "continuous",
+                "affects": "$o",
+                "mods": [
+                  {
+                    "layer": 6,
+                    "add": [
+                      {
+                        "kind": "keyword",
+                        "keyword": "protection",
+                        "quality": "color:G",
+                        "text": "protection from green"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "each"
+    ],
+    "examples": [
+      {
+        "text": "You and each creature you control gain protection from the color of your choice until end of turn."
+      },
+      {
+        "text": "When ~ enters, you and each artifact you control gain protection from the color of your choice until end of turn."
+      }
+    ],
+    "counterExamples": [
+      "You and each creature you control gain protection from the color of your choice.",
+      "You and each creature you control gain hexproof from the color of your choice until end of turn.",
+      "You or each creature you control gain protection from the color of your choice until end of turn."
+    ]
+  },
+  {
+    "id": "eff.edhb39.anyOpponent.mayTapUntapped.ifTheyDo",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 101.4",
+      "CR 118.12",
+      "CR 608.2c",
+      "CR 701.26a"
+    ],
+    "pattern": "any opponent may tap an untapped {f:Filter} they control . if they do , {e:Effects}",
+    "build": {
+      "op": "pay",
+      "everyPlayer": true,
+      "who": {
+        "ref": "each",
+        "who": "opponent"
+      },
+      "cost": {
+        "other": [
+          {
+            "kind": "tapUntapped",
+            "filter": "$f",
+            "count": 1
+          }
+        ]
+      },
+      "then": "$e"
+    },
+    "consumes": [
+      "may",
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of your upkeep, any opponent may tap an untapped artifact they control. If they do, tap ~."
+      },
+      {
+        "text": "When ~ enters, any opponent may tap an untapped land they control. If they do, you draw a card."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of your upkeep, any opponent may tap an untapped artifact they control.",
+      "At the beginning of your upkeep, any opponent may untap a tapped artifact they control. If they do, tap ~.",
+      "At the beginning of your upkeep, any opponent may tap an untapped artifact you control. If they do, tap ~."
+    ]
+  },
+  {
+    "id": "rid.edhb39.token.forEach.anotherOfThoseTokens",
+    "kind": "rider",
+    "attachTo": "createToken",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 111.1",
+      "CR 608.2c",
+      "CR 608.2h",
+      "CR 122.1f"
+    ],
+    "pattern": "then for each {n:Qty} , you create another one of those tokens",
+    "build": {
+      "$patchPrevious": {
+        "@require": {
+          "count": 1
+        },
+        "@after": [
+          {
+            "op": "createToken",
+            "who": {
+              "ref": "you"
+            },
+            "count": "$n",
+            "token": "@previous.token"
+          }
+        ]
+      }
+    },
+    "consumes": [
+      "then",
+      "each",
+      "another"
+    ],
+    "examples": [
+      {
+        "text": "Create a 2/2 green Bear creature token. Then for each opponent with three or more poison counters, you create another one of those tokens."
+      },
+      {
+        "text": "When ~ enters, create a 1/1 white Soldier creature token. Then for each opponent with five or more poison counters, you create another one of those tokens."
+      }
+    ],
+    "counterExamples": [
+      "Create a 2/2 green Bear creature token. Then for each opponent with three or more poison counters, you create another token.",
+      "Create two 2/2 green Bear creature tokens. Then for each opponent with three or more poison counters, you create another one of those tokens.",
+      "Then for each opponent with three or more poison counters, you create another one of those tokens."
+    ]
+  },
+  {
+    "id": "eff.edhb39.player.may.counters.putOrRemoveNamedKind",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 122.1",
+      "CR 608.2d",
+      "CR 101.4"
+    ],
+    "pattern": "{p:Player} may put {n:Qty} {k:CounterKind} counter[s] on {o:Obj} or remove {m:Qty} {j:CounterKind} counter[s] from it",
+    "build": {
+      "op": "may",
+      "who": "$p",
+      "do": [
+        {
+          "op": "chooseValue",
+          "who": "$p",
+          "what": "option",
+          "as": "counterMode",
+          "link": "counterMode",
+          "options": [
+            "put",
+            "remove"
+          ]
+        },
+        {
+          "op": "if",
+          "cond": {
+            "cond": "chosen",
+            "link": "counterMode",
+            "equals": "put"
+          },
+          "then": [
+            {
+              "op": "putCounters",
+              "on": "$o",
+              "kind": "$k",
+              "count": "$n"
+            }
+          ]
+        },
+        {
+          "op": "if",
+          "cond": {
+            "cond": "chosen",
+            "link": "counterMode",
+            "equals": "remove"
+          },
+          "then": [
+            {
+              "op": "removeCounters",
+              "from": "$o",
+              "kind": "$j",
+              "count": "$m"
+            }
+          ]
+        }
+      ]
+    },
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "At the beginning of each player's upkeep, that player may put a charge counter on ~ or remove a charge counter from it."
+      },
+      {
+        "text": "At the beginning of each opponent's upkeep, that player may put a storage counter on ~ or remove a storage counter from it."
+      }
+    ],
+    "counterExamples": [
+      "At the beginning of each player's upkeep, that player may put a charge counter on ~.",
+      "At the beginning of each player's upkeep, that player puts a charge counter on ~ or removes a charge counter from it.",
+      "At the beginning of each player's upkeep, that player may put a charge counter on ~ and remove a charge counter from it."
+    ]
+  }
+]

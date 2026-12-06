@@ -1,0 +1,78 @@
+[
+  {
+    "id": "eff.edhj303.thisTurn.whenObj.attacksUnblocked.noCombatDamage.cubeCounter",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 603.7",
+      "CR 603.7c",
+      "CR 506.4",
+      "CR 510.1",
+      "CR 122.1"
+    ],
+    "pattern": "this turn , when {o:Obj} attacks and isn't blocked , it assigns no combat damage this turn and you put a cube counter on ~",
+    "build": {
+      "op": "delay",
+      "when": {
+        "at": "event",
+        "event": {
+          "ev": "attacksUnblocked",
+          "attacker": {
+            "is": "$o"
+          }
+        }
+      },
+      "do": [
+        {
+          "op": "effect",
+          "duration": {
+            "d": "endOfTurn"
+          },
+          "effects": [
+            {
+              "s": "rule",
+              "rule": "assignsNoCombatDamage",
+              "of": {
+                "is": {
+                  "ref": "event",
+                  "role": "attacker"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "op": "putCounters",
+          "on": {
+            "ref": "self"
+          },
+          "kind": "cube",
+          "count": 1
+        }
+      ],
+      "duration": {
+        "d": "endOfTurn"
+      }
+    },
+    "subject": "none",
+    "consumes": [
+      "this turn",
+      "when",
+      "isn't"
+    ],
+    "examples": [
+      {
+        "text": "{3}: This turn, when target creature you control attacks and isn't blocked, it assigns no combat damage this turn and you put a cube counter on this artifact."
+      },
+      {
+        "text": "{1}: This turn, when target Elf attacks and isn't blocked, it assigns no combat damage this turn and you put a cube counter on this artifact."
+      }
+    ],
+    "counterExamples": [
+      "{2}, {T}: This turn, when target creature you control attacks, it assigns no combat damage this turn and you put a cube counter on this artifact.",
+      "{2}, {T}: This turn, when target creature you control attacks and isn't blocked, it assigns no combat damage this turn and you put a charge counter on this artifact.",
+      "{2}, {T}: This turn, when target creature you control attacks and isn't blocked, it assigns no combat damage this turn."
+    ]
+  }
+]

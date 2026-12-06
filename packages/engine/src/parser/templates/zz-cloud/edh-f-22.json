@@ -1,0 +1,495 @@
+[
+  {
+    "id": "eff.edhf22.payAnyLife.theyRevealThatMany.youExileOne",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 118.4",
+      "CR 119.4",
+      "CR 701.20a",
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 406.1"
+    ],
+    "pattern": "pay any amount of life . {p:Player} reveals that many cards from their hand . you choose one of them and exile it",
+    "build": [
+      {
+        "op": "pay",
+        "who": {
+          "ref": "you"
+        },
+        "cost": {
+          "other": [
+            {
+              "kind": "payLife",
+              "amount": 1
+            }
+          ]
+        },
+        "anyAmount": true,
+        "as": "confessed"
+      },
+      {
+        "op": "chooseObjects",
+        "who": "$p",
+        "from": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": "$p"
+          }
+        },
+        "min": {
+          "q": "resultCount",
+          "step": "confessed"
+        },
+        "max": {
+          "q": "resultCount",
+          "step": "confessed"
+        },
+        "as": "confessShown"
+      },
+      {
+        "op": "reveal",
+        "who": "$p",
+        "what": {
+          "ref": "bound",
+          "name": "confessShown"
+        }
+      },
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "you"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "confessShown"
+            },
+            "zone": "hand"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "confessPick"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "confessPick"
+        },
+        "to": {
+          "zone": "exile"
+        }
+      }
+    ],
+    "consumes": [
+      "that many",
+      "that",
+      "their",
+      "any"
+    ],
+    "examples": [
+      {
+        "text": "When ~ enters, pay any amount of life. Target opponent reveals that many cards from their hand. You choose one of them and exile it."
+      },
+      {
+        "text": "{T}: Pay any amount of life. Target opponent reveals that many cards from their hand. You choose one of them and exile it."
+      }
+    ],
+    "counterExamples": [
+      "When ~ enters, pay any amount of life. Target opponent reveals that many cards from their hand.",
+      "When ~ enters, pay any amount of life. Target opponent reveals that many cards from their hand. You choose one of them and that player discards it.",
+      "When ~ enters, pay 2 life. Target opponent reveals that many cards from their hand. You choose one of them and exile it."
+    ]
+  },
+  {
+    "id": "eff.edhf22.mayRevealTop.ifSharesType.counter.theyMayCastIt",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.20a",
+      "CR 205.1",
+      "CR 701.6a",
+      "CR 601.2",
+      "CR 608.2c",
+      "CR 118.9"
+    ],
+    "pattern": "you may reveal the top card of your library . if it shares a card type with that spell , counter that spell and that opponent may cast the revealed card without paying its mana cost",
+    "build": [
+      {
+        "op": "may",
+        "who": {
+          "ref": "you"
+        },
+        "do": [
+          {
+            "op": "reveal",
+            "who": {
+              "ref": "you"
+            },
+            "what": {
+              "ref": "topCards",
+              "player": {
+                "ref": "you"
+              },
+              "count": 1
+            },
+            "as": "swindled"
+          }
+        ]
+      },
+      {
+        "op": "if",
+        "cond": {
+          "cond": "matches",
+          "object": {
+            "ref": "bound",
+            "name": "swindled"
+          },
+          "filter": {
+            "sharesWith": {
+              "with": {
+                "ref": "event",
+                "role": "spell"
+              },
+              "quality": "cardType"
+            }
+          }
+        },
+        "then": [
+          {
+            "op": "counter",
+            "what": {
+              "ref": "event",
+              "role": "spell"
+            }
+          },
+          {
+            "op": "cast",
+            "who": {
+              "ref": "event",
+              "role": "player"
+            },
+            "what": {
+              "ref": "bound",
+              "name": "swindled"
+            },
+            "free": true,
+            "optional": true
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "may",
+      "if",
+      "that",
+      "shares"
+    ],
+    "examples": [
+      {
+        "text": "Whenever an opponent casts a noncreature spell, you may reveal the top card of your library. If it shares a card type with that spell, counter that spell and that opponent may cast the revealed card without paying its mana cost."
+      },
+      {
+        "text": "Whenever an opponent casts a creature spell, you may reveal the top card of your library. If it shares a card type with that spell, counter that spell and that opponent may cast the revealed card without paying its mana cost."
+      }
+    ],
+    "counterExamples": [
+      "Whenever an opponent casts a spell from their hand, you may reveal the top card of your library. If it shares a color with that spell, counter that spell and that opponent may cast the revealed card without paying its mana cost.",
+      "Whenever an opponent casts a spell from their hand, you may reveal the top card of your library.",
+      "Whenever an opponent casts a spell from their hand, you may reveal the top card of your library. If it shares a card type with that spell, counter that spell and you may cast the revealed card without paying its mana cost."
+    ]
+  },
+  {
+    "id": "eff.edhf22.opponentChoosesExiled.bottom.otherReturnsTapped",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 608.2c",
+      "CR 608.2d",
+      "CR 118.3",
+      "CR 401.4",
+      "CR 110.2a"
+    ],
+    "pattern": "an opponent chooses one of the exiled cards . you put that card on the bottom of your library and return the other to the battlefield tapped",
+    "build": [
+      {
+        "op": "chooseObjects",
+        "who": {
+          "ref": "anOpponent"
+        },
+        "from": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "costExiled"
+            },
+            "zone": "exile"
+          }
+        },
+        "min": 1,
+        "max": 1,
+        "as": "fated"
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "bound",
+          "name": "fated"
+        },
+        "to": {
+          "zone": "library",
+          "position": "bottom"
+        }
+      },
+      {
+        "op": "move",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "costExiled"
+            },
+            "not": {
+              "is": {
+                "ref": "bound",
+                "name": "fated"
+              }
+            },
+            "zone": "exile"
+          }
+        },
+        "to": {
+          "zone": "battlefield",
+          "controller": {
+            "ref": "you"
+          },
+          "tapped": true
+        }
+      }
+    ],
+    "consumes": [
+      "that",
+      "other"
+    ],
+    "examples": [
+      {
+        "text": "{3}{W}, {T}, Exile two creature cards from your graveyard: An opponent chooses one of the exiled cards. You put that card on the bottom of your library and return the other to the battlefield tapped."
+      },
+      {
+        "text": "{1}, Exile two artifact cards from your graveyard, Sacrifice ~: An opponent chooses one of the exiled cards. You put that card on the bottom of your library and return the other to the battlefield tapped. Draw a card."
+      }
+    ],
+    "counterExamples": [
+      "{3}{W}, {T}, Exile two creature cards from your graveyard: An opponent chooses one of the exiled cards. You put that card on the bottom of your library and return the other to your hand.",
+      "{3}{W}, {T}, Exile two creature cards from your graveyard: An opponent chooses one of the exiled cards.",
+      "{3}{W}, {T}, Exile two creature cards from your graveyard: You choose one of the exiled cards. You put that card on the bottom of your library and return the other to the battlefield tapped."
+    ]
+  },
+  {
+    "id": "eff.edhf22.revealsHand.eachBlueInstant.discardUnlessPay4Life",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 701.20a",
+      "CR 118.12",
+      "CR 701.9a",
+      "CR 608.2c",
+      "CR 119.4"
+    ],
+    "pattern": "{p:Player} reveals their hand . for each blue instant card revealed this way , that player discards that card unless they pay 4 life",
+    "build": [
+      {
+        "op": "reveal",
+        "who": "$p",
+        "what": {
+          "ref": "each",
+          "filter": {
+            "zone": "hand",
+            "owner": "$p"
+          }
+        },
+        "as": "siroccoSeen"
+      },
+      {
+        "op": "forEach",
+        "over": {
+          "ref": "each",
+          "filter": {
+            "is": {
+              "ref": "bound",
+              "name": "siroccoSeen"
+            },
+            "types": [
+              "Instant"
+            ],
+            "colors": [
+              "U"
+            ],
+            "zone": "hand"
+          }
+        },
+        "as": "gust",
+        "do": [
+          {
+            "op": "pay",
+            "who": "$p",
+            "cost": {
+              "other": [
+                {
+                  "kind": "payLife",
+                  "amount": 4
+                }
+              ]
+            },
+            "else": [
+              {
+                "op": "discard",
+                "who": "$p",
+                "count": 1,
+                "filter": {
+                  "is": {
+                    "ref": "bound",
+                    "name": "gust"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "consumes": [
+      "each",
+      "that",
+      "unless",
+      "their",
+      "this way"
+    ],
+    "examples": [
+      {
+        "text": "Target opponent reveals their hand. For each blue instant card revealed this way, that player discards that card unless they pay 4 life."
+      },
+      {
+        "text": "Target player reveals their hand. For each blue instant card revealed this way, that player discards that card unless they pay 4 life. Draw a card."
+      }
+    ],
+    "counterExamples": [
+      "Target player reveals their hand. For each blue instant card revealed this way, that player discards that card.",
+      "Target player reveals their hand. For each red instant card revealed this way, that player discards that card unless they pay 4 life.",
+      "Target player reveals their hand. For each blue instant card revealed this way, that player discards that card unless they pay 2 life."
+    ]
+  },
+  {
+    "id": "sta.edhf22.exert.asAttacks.whenYouDo.exileTop.playUntilEndOfNextTurn",
+    "kind": "static",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 701.43a",
+      "CR 603.12",
+      "CR 406.1",
+      "CR 611.2a",
+      "CR 601.2",
+      "CR 305.1"
+    ],
+    "pattern": "you may exert ~ as ( it | he | she | ~ ) attacks . when you do , exile the top {n:Qty} cards of your library . until the end of your next turn , you may play those cards",
+    "build": {
+      "kind": "static",
+      "effects": [
+        {
+          "s": "rule",
+          "rule": "mayExertAsAttacks",
+          "then": {
+            "as": "exerted",
+            "do": [
+              {
+                "op": "reflexive",
+                "when": {
+                  "did": "exerted"
+                },
+                "targets": [],
+                "do": [
+                  {
+                    "op": "move",
+                    "what": {
+                      "ref": "topCards",
+                      "player": {
+                        "ref": "you"
+                      },
+                      "count": "$n"
+                    },
+                    "to": {
+                      "zone": "exile"
+                    },
+                    "as": "them"
+                  },
+                  {
+                    "op": "effect",
+                    "duration": {
+                      "d": "endOfNextTurn",
+                      "whose": {
+                        "ref": "you"
+                      }
+                    },
+                    "effects": [
+                      {
+                        "s": "permit",
+                        "who": {
+                          "ref": "you"
+                        },
+                        "action": "play",
+                        "of": {
+                          "is": {
+                            "ref": "bound",
+                            "name": "them"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "consumes": [
+      "may",
+      "exert",
+      "as",
+      "when",
+      "until",
+      "those",
+      "next"
+    ],
+    "examples": [
+      {
+        "text": "You may exert ~ as it attacks. When you do, exile the top three cards of your library. Until the end of your next turn, you may play those cards."
+      },
+      {
+        "text": "Flying\nYou may exert ~ as it attacks. When you do, exile the top four cards of your library. Until the end of your next turn, you may play those cards."
+      }
+    ],
+    "counterExamples": [
+      "You may exert ~ as it attacks. When you do, exile the top three cards of your library.",
+      "You may exert ~ as it attacks. When you do, exile the top three cards of your library. Until end of turn, you may play those cards.",
+      "Whenever ~ attacks, exile the top three cards of your library. Until the end of your next turn, you may play those cards."
+    ],
+    "priority": 1
+  }
+]

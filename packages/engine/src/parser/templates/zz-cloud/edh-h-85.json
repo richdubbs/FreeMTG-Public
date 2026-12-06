@@ -1,0 +1,57 @@
+[
+  {
+    "id": "eff.edhh85.obj.attacksSelf.duringControllersNextTurn",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "cr": [
+      "CR 508.1d",
+      "CR 508.1c",
+      "CR 611.2a",
+      "CR 506.3",
+      "CR 109.4"
+    ],
+    "pattern": "{o:Obj} attacks ~ during its controller 's next turn if able",
+    "build": {
+      "op": "effect",
+      "duration": {
+        "d": "duringNextTurn",
+        "whose": {
+          "ref": "controllerOf",
+          "object": "$o"
+        }
+      },
+      "effects": [
+        {
+          "s": "restrict",
+          "subject": "$o",
+          "mode": "mustIfAble",
+          "action": "attack",
+          "other": {
+            "self": true
+          }
+        }
+      ]
+    },
+    "subject": "none",
+    "consumes": [
+      "next",
+      "if able",
+      "during",
+      "if"
+    ],
+    "examples": [
+      {
+        "text": "Target creature an opponent controls attacks ~ during its controller's next turn if able."
+      },
+      {
+        "text": "Up to one target creature an opponent controls attacks ~ during its controller's next turn if able."
+      }
+    ],
+    "counterExamples": [
+      "Target creature an opponent controls attacks ~ during its controller's next combat if able.",
+      "Target creature an opponent controls attacks you during its controller's next turn if able.",
+      "Target creature an opponent controls attacks ~ during your next turn if able."
+    ]
+  }
+]

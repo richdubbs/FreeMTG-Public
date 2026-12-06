@@ -1,0 +1,46 @@
+[
+  {
+    "id": "eff.edhj359.castFreeOutside.anyNumber.eldrazi",
+    "kind": "effect",
+    "since": 9,
+    "status": "stable",
+    "subject": "none",
+    "cr": [
+      "CR 400.11b",
+      "CR 601.2",
+      "CR 118.9a"
+    ],
+    "pattern": "cast any number of Eldrazi spells from among cards you own outside the game without paying their mana costs",
+    "build": {
+      "op": "fromOutside",
+      "who": {
+        "ref": "you"
+      },
+      "filter": {
+        "subtypes": [
+          "Eldrazi"
+        ]
+      },
+      "reveal": false,
+      "castFree": true,
+      "anyNumber": true,
+      "as": "cast"
+    },
+    "consumes": [
+      "any number"
+    ],
+    "examples": [
+      {
+        "text": "Draw a card. Cast any number of Eldrazi spells from among cards you own outside the game without paying their mana costs."
+      },
+      {
+        "text": "You gain 2 life. Cast any number of Eldrazi spells from among cards you own outside the game without paying their mana costs."
+      }
+    ],
+    "counterExamples": [
+      "Cast any number of Eldrazi spells from among cards you own outside the game.",
+      "Cast one Eldrazi spell from among cards you own outside the game without paying its mana cost.",
+      "Cast any number of Eldrazi spells from among cards in your graveyard without paying their mana costs."
+    ]
+  }
+]

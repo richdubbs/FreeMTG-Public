@@ -1,0 +1,2919 @@
+/*
+ * The Arcane Sanctum template (profiles/profiles.ts): an ancient Magic-inspired spellcaster sanctum of carved basalt, embossed dark leather, burnished
+ * bronze-gold filigree, spellfire braziers and five-color mana leylines. Navigation tabs hang like gilded tome banners from an engraved sanctum arch;
+ * buttons are forged bevelled spell-plates that lift toward the hand with a sweep of gold foil and sink onto stone with a rune-ring flare when pressed;
+ * panels are dark reliquary tablets with brass corner clasps; checkboxes and radios are faceted mana diamonds; behind Home a five-color mana astrolabe
+ * turns on a canvas (profiles/SanctumScene.tsx), and decks wear gilded grimoire sleeves (profiles/sanctumSleeve.ts).
+ *
+ * Every rule is scoped to :root[data-ui='sanctum'], leaving Neon Grid, LCARS and Reality Fracture untouched. Card faces and pictures are never restyled,
+ * covered or filtered, and board card sizes stay identical. Animations honor data-motion, data-animation and prefers-reduced-motion.
+ */
+
+:root[data-ui='sanctum'] {
+  --as-gilt: #e0a84b;
+  --as-ember: #eb6424;
+  --as-aether: #4aa8ff;
+  --as-alert: #d93b3b;
+  --as-text: #f5ebd6;
+  --as-stone: #120e0b;
+
+  /* Derived metals, stones and inks. */
+  --as-gold-bright: color-mix(in srgb, var(--as-gilt) 62%, #fff9eb);
+  --as-bronze: color-mix(in srgb, var(--as-gilt) 52%, #2c1808);
+  --as-bronze-deep: color-mix(in srgb, var(--as-gilt) 28%, #160c05);
+  --as-flame: color-mix(in srgb, var(--as-ember) 68%, #ffd470);
+  --as-aether-bright: color-mix(in srgb, var(--as-aether) 58%, #ffffff);
+  --as-deep: color-mix(in srgb, var(--as-stone) 65%, #000000);
+  --as-slate: color-mix(in srgb, var(--as-stone) 84%, #302015);
+  --as-muted: color-mix(in srgb, var(--as-text) 72%, transparent);
+  --as-dark-ink: #170b02;
+
+  /* Surfaces and rims. */
+  --as-tablet:
+    radial-gradient(90% 60% at 50% 0%, color-mix(in srgb, var(--as-gilt) 11%, transparent), transparent 65%),
+    radial-gradient(80% 55% at 50% 100%, color-mix(in srgb, var(--as-ember) 9%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--as-slate) 94%, transparent), color-mix(in srgb, var(--as-deep) 96%, transparent));
+  --as-tablet-solid:
+    radial-gradient(90% 60% at 50% 0%, color-mix(in srgb, var(--as-gilt) 12%, transparent), transparent 65%),
+    linear-gradient(180deg, var(--as-slate), var(--as-deep));
+  --as-filigree-rim: linear-gradient(
+    135deg,
+    var(--as-gold-bright) 0%,
+    var(--as-gilt) 22%,
+    var(--as-bronze) 50%,
+    var(--as-gilt) 78%,
+    var(--as-gold-bright) 100%
+  );
+  --as-mythic-rim: linear-gradient(
+    135deg,
+    #fff7df 0%,
+    var(--as-gold-bright) 25%,
+    var(--as-ember) 55%,
+    var(--as-gold-bright) 82%,
+    #fff7df 100%
+  );
+
+  /* Typography and motion curves. */
+  --as-font: 'Cinzel', 'Palatino Linotype', 'Book Antiqua', Palatino, 'Constantia', Georgia, serif;
+  --as-body-font: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --as-ease: cubic-bezier(0.16, 0.84, 0.24, 1);
+  --as-spring: cubic-bezier(0.22, 1.35, 0.36, 1);
+
+  /* Button slab defaults. */
+  --as-plate-face: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--as-gilt) 16%, var(--as-slate)) 0%,
+    var(--as-slate) 48%,
+    var(--as-deep) 100%
+  );
+  --as-plate-hover: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--as-gilt) 28%, var(--as-slate)) 0%,
+    color-mix(in srgb, var(--as-ember) 14%, var(--as-slate)) 52%,
+    var(--as-deep) 100%
+  );
+  --as-plate-rim: var(--as-filigree-rim);
+  --as-plate-lip: var(--as-bronze-deep);
+  --as-plate-ink: var(--as-text);
+  --as-plate-glow: color-mix(in srgb, var(--as-gilt) 45%, transparent);
+
+  /* Base token bridge. */
+  --hud-font: var(--as-body-font);
+  --glass: color-mix(in srgb, var(--as-stone) 90%, transparent);
+  --glass-strong: color-mix(in srgb, var(--as-deep) 96%, transparent);
+  --menu-bg: color-mix(in srgb, var(--as-stone) 84%, #000000);
+  --menu-hover: color-mix(in srgb, var(--as-ember) 42%, var(--as-stone));
+  --btn-depth: 3px;
+  --grid-line: color-mix(in srgb, var(--as-gilt) 16%, transparent);
+  --grid-line-strong: color-mix(in srgb, var(--as-gilt) 34%, transparent);
+  color-scheme: dark;
+}
+
+/* ---- Base ------------------------------------------------------------------------------------------------------------------------------ */
+
+:root[data-ui='sanctum'] body {
+  background: var(--as-deep);
+  color: var(--as-text);
+  font-family: var(--as-body-font);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+:root[data-ui='sanctum'] ::selection {
+  background: color-mix(in srgb, var(--as-ember) 55%, transparent);
+  color: #fffdf8;
+}
+
+:root[data-ui='sanctum'] * {
+  scrollbar-color: color-mix(in srgb, var(--as-gilt) 55%, transparent) transparent;
+}
+
+:root[data-ui='sanctum'] a {
+  color: var(--as-gold-bright);
+  text-decoration-color: color-mix(in srgb, var(--as-gilt) 52%, transparent);
+  text-underline-offset: 3px;
+  transition:
+    color 180ms ease,
+    text-decoration-color 180ms ease;
+}
+
+:root[data-ui='sanctum'] a:hover {
+  color: #fffdf4;
+  text-decoration-color: var(--as-gold-bright);
+}
+
+:root[data-ui='sanctum'] :focus-visible:not(.card, .board-card, .deck-tile-open, .deck-pick-art, .prompt-search-slot, .prompt-dmg-pick, .prompt-dmg-player, .replay-scrubber, .game-over-title) {
+  outline: 2px solid var(--as-aether-bright);
+  outline-offset: 3px;
+}
+
+:root[data-ui='sanctum'] .muted {
+  color: var(--as-muted);
+}
+
+:root[data-ui='sanctum'] .neon-title {
+  font-family: var(--as-font);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  background: linear-gradient(180deg, #fffdf5 0%, var(--as-gold-bright) 42%, var(--as-gilt) 78%, var(--as-bronze) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.78)) drop-shadow(0 0 16px color-mix(in srgb, var(--as-ember) 32%, transparent));
+}
+
+/* Engraved diamond crest before section headings. */
+:root[data-ui='sanctum'] .hud-panel:not(.new-game-player) h2::before,
+:root[data-ui='sanctum'] .new-game-options legend::before,
+:root[data-ui='sanctum'] .about h2::before,
+:root[data-ui='sanctum'] .update-panel h3::before {
+  content: '';
+  display: inline-block;
+  width: 0.58em;
+  height: 0.58em;
+  margin-right: 0.55em;
+  vertical-align: 0.08em;
+  background: linear-gradient(135deg, #fff8e3, var(--as-gilt) 55%, var(--as-ember));
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--as-ember) 55%, transparent));
+}
+
+/* ---- Sanctum chamber behind every screen ---------------------------------------------------------------------------------------------- */
+
+:root[data-ui='sanctum'] .app {
+  background: var(--as-deep);
+}
+
+/* Carved arcane leyline seal etched faintly into the chamber floor. */
+:root[data-ui='sanctum'] .app::before {
+  inset: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: auto;
+  transform: translateZ(0);
+  will-change: transform;
+  contain: strict;
+  background:
+    radial-gradient(circle at 50% 54%, transparent 18%, color-mix(in srgb, var(--as-gilt) 8%, transparent) 18.4%, transparent 18.9%),
+    radial-gradient(circle at 50% 54%, transparent 31%, color-mix(in srgb, var(--as-ember) 7%, transparent) 31.3%, transparent 31.8%),
+    radial-gradient(circle at 50% 54%, transparent 44%, color-mix(in srgb, var(--as-gilt) 6%, transparent) 44.3%, transparent 44.7%),
+    repeating-conic-gradient(from 0deg at 50% 54%, color-mix(in srgb, var(--as-gilt) 4.5%, transparent) 0deg 1.2deg, transparent 1.2deg 36deg);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 54%, rgba(0, 0, 0, 0.35) 15%, #000 62%, transparent 95%);
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 54%, rgba(0, 0, 0, 0.35) 15%, #000 62%, transparent 95%);
+  opacity: 0.85;
+  animation: none;
+}
+
+/* Fixed chamber lighting and warm lower brazier glow composited once on a static viewport layer instead of repainting on scroll. */
+:root[data-ui='sanctum'] .app::after {
+  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: auto;
+  z-index: -2;
+  transform: translateZ(0);
+  will-change: transform;
+  contain: strict;
+  background:
+    radial-gradient(70% 36% at 50% 100%, color-mix(in srgb, var(--as-ember) 11%, transparent), color-mix(in srgb, var(--as-gilt) 5%, transparent) 48%, transparent 80%),
+    radial-gradient(85% 55% at 50% 0%, color-mix(in srgb, var(--as-gilt) 11%, transparent), transparent 65%),
+    radial-gradient(75% 50% at 50% 100%, color-mix(in srgb, var(--as-ember) 13%, transparent), transparent 68%),
+    radial-gradient(45% 45% at 8% 48%, color-mix(in srgb, var(--as-aether) 7%, transparent), transparent 70%),
+    radial-gradient(45% 45% at 92% 52%, color-mix(in srgb, var(--as-gilt) 8%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--as-deep) 0%, var(--as-stone) 45%, var(--as-slate) 78%, var(--as-deep) 100%);
+  box-shadow: none;
+  opacity: 1;
+}
+
+:root[data-ui='sanctum'][data-scene='off'] .app::before,
+:root[data-ui='sanctum'][data-scene='off'] .app::after {
+  display: none;
+}
+
+/* Hide shell rings on Home when the full astrolabe canvas is live. */
+:root[data-ui='sanctum'] .app:has(.sanctum-scene)::before {
+  opacity: 0.25;
+}
+
+/* ---- Top navigation: forged sanctum arch and gilded tome banners ---------------------------------------------------------------------- */
+
+:root[data-ui='sanctum'] .app-nav {
+  align-items: stretch;
+  gap: 14px;
+  height: 62px;
+  padding: 0 16px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--as-gilt) 10%, var(--as-deep)) 0%, color-mix(in srgb, var(--as-stone) 96%, #000000) 100%);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 color-mix(in srgb, var(--as-gold-bright) 24%, transparent);
+}
+
+/* Inlaid double-brass molding with a travelling spellfire gleam parked cleanly off-screen at rest. */
+:root[data-ui='sanctum'] .app-nav::after {
+  height: 3px;
+  background:
+    linear-gradient(90deg, transparent 0%, #fff9e6 50%, transparent 100%) -65% 0 / 32% 100% no-repeat,
+    linear-gradient(90deg, var(--as-bronze), var(--as-gilt) 20%, var(--as-gold-bright) 50%, var(--as-gilt) 80%, var(--as-bronze));
+  box-shadow:
+    0 1px 12px color-mix(in srgb, var(--as-ember) 38%, transparent),
+    0 0 24px color-mix(in srgb, var(--as-gilt) 22%, transparent);
+  opacity: 0.95;
+}
+
+:root[data-ui='sanctum'] .app-nav-home {
+  isolation: isolate;
+  position: relative;
+  gap: 10px;
+  height: 48px;
+  padding: 0 12px 0 8px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--as-gilt) 28%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--as-gilt) 10%, transparent), transparent);
+  transition:
+    border-color 220ms ease,
+    box-shadow 240ms ease,
+    background 220ms ease;
+}
+
+:root[data-ui='sanctum'] .app-nav[data-fit='1'] .app-nav-home,
+:root[data-ui='sanctum'] .app-nav[data-fit='2'] .app-nav-home,
+:root[data-ui='sanctum'] .app-nav[data-fit='3'] .app-nav-home {
+  padding: 0 8px;
+}
+
+:root[data-ui='sanctum'] .app-nav-home:hover,
+:root[data-ui='sanctum'] .app-nav-home:active {
+  border-color: var(--as-gilt);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--as-gilt) 20%, transparent), color-mix(in srgb, var(--as-ember) 10%, transparent));
+  box-shadow:
+    0 0 20px color-mix(in srgb, var(--as-gilt) 28%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #ffffff 22%, transparent);
+  transform: none;
+}
+
+:root[data-ui='sanctum'] .app-nav-name {
+  font-family: var(--as-font);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  color: var(--as-text);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.75);
+}
+
+:root[data-ui='sanctum'] .app-nav-name b {
+  font-weight: 800;
+  color: var(--as-gold-bright);
+}
+
+:root[data-ui='sanctum'] .app-nav-tabs {
+  align-items: center;
+  gap: 6px;
+}
+
+:root[data-ui='sanctum'] .app-nav-tab {
+  position: relative;
+  isolation: isolate;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: color-mix(in srgb, var(--as-text) 82%, transparent);
+  font-family: var(--as-font);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transition:
+    color 200ms ease,
+    border-color 200ms ease,
+    background 220ms ease,
+    box-shadow 220ms ease,
+    transform 140ms var(--as-spring);
+}
+
+:root[data-ui='sanctum'] .app-nav[data-fit='1'] .app-nav-tab,
+:root[data-ui='sanctum'] .app-nav[data-fit='2'] .app-nav-tab,
+:root[data-ui='sanctum'] .app-nav[data-fit='3'] .app-nav-tab {
+  padding: 0 9px;
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+}
+
+:root[data-ui='sanctum'] .app-nav[data-fit='3'] .app-nav-tab {
+  padding: 0 4px;
+}
+
+:root[data-ui='sanctum'] .app-nav .nav-icon {
+  color: var(--as-gilt);
+  transition:
+    color 200ms ease,
+    transform 240ms var(--as-spring),
+    filter 220ms ease;
+}
+
+:root[data-ui='sanctum'] .app-nav-tab:hover {
+  color: #fffaf0;
+  border-color: color-mix(in srgb, var(--as-gilt) 48%, transparent);
+  background:
+    radial-gradient(80% 90% at 50% 100%, color-mix(in srgb, var(--as-ember) 24%, transparent), transparent 72%),
+    color-mix(in srgb, var(--as-slate) 75%, transparent);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-ui='sanctum'] .app-nav-tab:not(.app-nav-tab-active):active {
+  color: #fffdf7;
+  border-color: var(--as-gilt);
+  background:
+    radial-gradient(80% 90% at 50% 100%, color-mix(in srgb, var(--as-ember) 34%, transparent), transparent 72%),
+    color-mix(in srgb, var(--as-deep) 88%, transparent);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
+  transform: translateY(1.5px);
+  transition-duration: 45ms;
+}
+
+:root[data-ui='sanctum'] .app-nav-tab:hover .nav-icon {
+  color: var(--as-gold-bright);
+  transform: translateY(-1.5px) scale(1.06);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--as-ember) 65%, transparent));
+}
+
+:root[data-ui='sanctum'] .app-nav-tab-active,
+:root[data-ui='sanctum'] .app-nav-tab-active:hover {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, #ffffff 32%, transparent), transparent 46%) padding-box,
+    linear-gradient(180deg, var(--as-gold-bright) 0%, var(--as-gilt) 48%, color-mix(in srgb, var(--as-ember) 65%, var(--as-gilt)) 100%) padding-box,
+    var(--as-mythic-rim) border-box;
+  color: var(--as-dark-ink);
+  box-shadow:
+    0 3px 0 0 var(--as-bronze-deep),
+    0 6px 18px rgba(0, 0, 0, 0.6),
+    0 0 22px color-mix(in srgb, var(--as-ember) 42%, transparent);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+:root[data-ui='sanctum'] .app-nav-tab-active .nav-icon,
+:root[data-ui='sanctum'] .app-nav-tab-active:hover .nav-icon {
+  color: var(--as-dark-ink);
+  transform: none;
+  filter: none;
+}
+
+/* Glowing diamond seal centered on the arch rail beneath the active navigation banner. */
+:root[data-ui='sanctum'] .app-nav-tab-active::after {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: auto;
+  left: 50%;
+  bottom: -14px;
+  z-index: 3;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border: 1.5px solid #fffdf5;
+  border-radius: 1.5px;
+  rotate: 45deg;
+  background: linear-gradient(135deg, #ffffff, var(--as-gold-bright) 50%, var(--as-ember));
+  box-shadow:
+    0 0 8px var(--as-gold-bright),
+    0 0 16px var(--as-ember);
+  opacity: 1;
+}
+
+@media (max-width: 720px) {
+  :root[data-ui='sanctum'] .app-nav {
+    gap: 6px;
+    padding: 0 8px;
+  }
+
+  :root[data-ui='sanctum'] .app-nav-tabs {
+    gap: 3px;
+  }
+
+  :root[data-ui='sanctum'] .app-nav-tab {
+    padding-inline: 10px;
+  }
+}
+
+/* ---- Screen headers and footer -------------------------------------------------------------------------------------------------------- */
+
+:root[data-ui='sanctum'] .screen-header {
+  position: relative;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: none;
+}
+
+:root[data-ui='sanctum'] .screen-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 0%, #fff9e6 50%, transparent 100%) -65% 0 / 32% 100% no-repeat,
+    linear-gradient(90deg, var(--as-gold-bright), var(--as-gilt) 35%, color-mix(in srgb, var(--as-ember) 55%, transparent) 72%, transparent);
+}
+
+:root[data-ui='sanctum'] .screen-header h1 {
+  font-family: var(--as-font);
+  font-size: 1.7rem;
+  letter-spacing: 0.14em;
+}
+
+:root[data-ui='sanctum'] .footer {
+  padding: 12px 24px 16px;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--as-deep) 94%, transparent) 42%);
+  color: var(--as-muted);
+}
+
+:root[data-ui='sanctum'] .footer::before {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--as-bronze) 18%, var(--as-gilt) 50%, var(--as-bronze) 82%, transparent);
+}
+
+:root[data-ui='sanctum'] .footer strong {
+  color: var(--as-gold-bright);
+  font-family: var(--as-font);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---- Buttons: forged bevelled spell-plates with gold-foil sweep and rune-burst press -------------------------------------------------- */
+
+:root[data-ui='sanctum'] button:not(.zone-button, .deck-pick-art, .card-face-toggle, .stop-toggle, .deck-tile-open, .strip-focus, .app-nav-home, .app-nav-tab, .button-link, .deck-clear),
+:root[data-ui='sanctum'] .button:not(.app-nav-home, .app-nav-tab) {
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background:
+    var(--as-plate-face) padding-box,
+    var(--as-plate-rim) border-box;
+  color: var(--as-plate-ink);
+  font-family: var(--as-font);
+  font-variant-caps: normal;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72);
+  transform: translateY(0);
+  box-shadow:
+    0 3px 0 0 var(--as-plate-lip),
+    0 7px 16px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 248, 226, 0.2),
+    inset 0 -8px 14px rgba(0, 0, 0, 0.28);
+  transition:
+    transform 150ms var(--as-spring),
+    box-shadow 180ms ease,
+    background 180ms ease,
+    color 160ms ease;
+}
+
+:root[data-ui='sanctum'] button:not(.zone-button, .deck-pick-art, .card-face-toggle, .stop-toggle, .deck-tile-open, .strip-focus, .app-nav-home, .app-nav-tab, .button-link, .deck-clear):hover,
+:root[data-ui='sanctum'] .button:hover {
+  border-color: transparent;
+  background:
+    var(--as-plate-hover) padding-box,
+    var(--as-mythic-rim) border-box;
+  color: #fffdf6;
+  transform: translateY(-2px);
+  box-shadow:
+    0 5px 0 0 var(--as-plate-lip),
+    0 11px 22px rgba(0, 0, 0, 0.65),
+    0 0 22px var(--as-plate-glow),
+    inset 0 1px 0 rgba(255, 252, 240, 0.34),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.2);
+}
+
+:root[data-ui='sanctum'] button:not(.zone-button, .deck-pick-art, .card-face-toggle, .stop-toggle, .deck-tile-open, .strip-focus, .app-nav-home, .app-nav-tab, .button-link, .deck-clear):active,
+:root[data-ui='sanctum'] .button:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 0 var(--as-plate-lip),
+    0 3px 8px rgba(0, 0, 0, 0.72),
+    0 0 28px var(--as-plate-glow),
+    inset 0 2px 10px rgba(0, 0, 0, 0.55),
+    inset 0 0 18px color-mix(in srgb, var(--as-ember) 35%, transparent);
+  transition-duration: 45ms;
+}
+
+/* Gold-foil diagonal sheen sweep on hover/focus. */
+:root[data-ui='sanctum'] button:not(.zone-button, .deck-pick-art, .card-face-toggle, .stop-toggle, .deck-tile-open, .strip-focus, .app-nav-home, .app-nav-tab, .button-link, .deck-clear)::after,
+:root[data-ui='sanctum'] .button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    108deg,
+    transparent 34%,
+    color-mix(in srgb, var(--as-gold-bright) 28%, transparent) 44%,
+    rgba(255, 253, 244, 0.52) 50%,
+    color-mix(in srgb, var(--as-ember) 28%, transparent) 56%,
+    transparent 66%
+  ) 120% 0 / 260% 100% no-repeat;
+  opacity: 0;
+  transition: none;
+}
+
+/* Spellfire radial rune-ring burst when struck. */
+:root[data-ui='sanctum'] button:not(.zone-button, .deck-pick-art, .card-face-toggle, .stop-toggle, .deck-tile-open, .strip-focus, .app-nav-home, .app-nav-tab, .button-link, .deck-clear)::before,
+:root[data-ui='sanctum'] .button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 250, 230, 0.55) 0%, color-mix(in srgb, var(--as-ember) 45%, transparent) 38%, transparent 72%);
+  opacity: 0;
+  scale: 0.55;
+  transition:
+    opacity 420ms ease-out,
+    scale 420ms var(--as-ease);
+}
+
+:root[data-ui='sanctum'] button:not(.zone-button, .deck-pick-art, .card-face-toggle, .stop-toggle, .deck-tile-open, .strip-focus, .app-nav-home, .app-nav-tab, .button-link, .deck-clear):active::before,
+:root[data-ui='sanctum'] .button:active::before {
+  opacity: 0.95;
+  scale: 1.15;
+  transition-duration: 50ms;
+}
+
+/* Mythic gold & spellfire primary plates and chosen toggles. */
+:root[data-ui='sanctum'] .button-primary,
+:root[data-ui='sanctum'] .prompt-chip.is-selected,
+:root[data-ui='sanctum'] .prompt-chip[aria-selected='true'],
+:root[data-ui='sanctum'] .hold-toggle.is-on,
+:root[data-ui='sanctum'] .table-chip[aria-pressed='true'],
+:root[data-ui='sanctum'] .deck-segment button[aria-pressed='true'],
+:root[data-ui='sanctum'] .replays-end-buttons button[aria-pressed='true'],
+:root[data-ui='sanctum'] .replays-row-actions button[aria-pressed='true'],
+:root[data-ui='sanctum'] .log-toggle.is-open {
+  --as-plate-face:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, transparent 44%),
+    linear-gradient(180deg, var(--as-gold-bright) 0%, var(--as-gilt) 46%, color-mix(in srgb, var(--as-ember) 76%, var(--as-gilt)) 100%);
+  --as-plate-hover:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, transparent 48%),
+    linear-gradient(180deg, #fff6dd 0%, var(--as-gold-bright) 44%, var(--as-flame) 100%);
+  --as-plate-rim: var(--as-mythic-rim);
+  --as-plate-lip: color-mix(in srgb, var(--as-ember) 45%, #2b1203);
+  --as-plate-ink: var(--as-dark-ink);
+  --as-plate-glow: color-mix(in srgb, var(--as-ember) 65%, transparent);
+  font-weight: 700;
+  text-shadow: 0 1px 0 rgba(255, 252, 236, 0.45);
+}
+
+:root[data-ui='sanctum'] button.button-primary:hover,
+:root[data-ui='sanctum'] .button.button-primary:hover,
+:root[data-ui='sanctum'] button.prompt-chip.is-selected:hover,
+:root[data-ui='sanctum'] button.prompt-chip[aria-selected='true']:hover,
+:root[data-ui='sanctum'] button.hold-toggle.is-on:hover,
+:root[data-ui='sanctum'] button.table-chip[aria-pressed='true']:hover,
+:root[data-ui='sanctum'] .deck-segment button[aria-pressed='true']:hover,
+:root[data-ui='sanctum'] .replays-end-buttons button[aria-pressed='true']:hover,
+:root[data-ui='sanctum'] .replays-row-actions button[aria-pressed='true']:hover,
+:root[data-ui='sanctum'] button.log-toggle.is-open:hover {
+  color: var(--as-dark-ink);
+}
+
+/* Keep Deckbuilder Build / Details / Export buttons completely stationary with uniform metrics, preserving joined inner seam radii. */
+:root[data-ui='sanctum'] .deck-header-actions button,
+:root[data-ui='sanctum'] .deck-header-actions button:hover,
+:root[data-ui='sanctum'] .deck-header-actions button:active,
+:root[data-ui='sanctum'] .deck-header-actions button:disabled:active,
+:root[data-ui='sanctum'] .deck-header-actions .deck-segment button[aria-pressed='true'] {
+  transform: none;
+  translate: none;
+  scale: none;
+  font-weight: 600;
+}
+
+:root[data-ui='sanctum'] .deck-segment button:first-child {
+  border-radius: 9px 0 0 9px;
+}
+
+:root[data-ui='sanctum'] .deck-segment button:last-child {
+  border-radius: 0 9px 9px 0;
+}
+
+/* Bloodfire danger plates. */
+:root[data-ui='sanctum'] .button-danger,
+:root[data-ui='sanctum'] .game-bar-concede,
+:root[data-ui='sanctum'] .deck-icon-danger {
+  --as-plate-face: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--as-alert) 34%, var(--as-slate)) 0%,
+    color-mix(in srgb, var(--as-alert) 18%, var(--as-stone)) 55%,
+    var(--as-deep) 100%
+  );
+  --as-plate-hover: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--as-alert) 50%, var(--as-slate)) 0%,
+    color-mix(in srgb, var(--as-alert) 28%, var(--as-stone)) 55%,
+    var(--as-deep) 100%
+  );
+  --as-plate-rim: linear-gradient(135deg, color-mix(in srgb, var(--as-alert) 65%, #ffffff), var(--as-alert) 50%, var(--as-gilt));
+  --as-plate-lip: color-mix(in srgb, var(--as-alert) 42%, #1a0404);
+  --as-plate-ink: color-mix(in srgb, var(--as-alert) 22%, #fff8f5);
+  --as-plate-glow: color-mix(in srgb, var(--as-alert) 55%, transparent);
+}
+
+/* Disabled plates: weathered unlit stone with readable engraved contrast and zero hover/press bleed. */
+:root[data-ui='sanctum'] button:not(.zone-button, .deck-pick-art, .card-face-toggle, .stop-toggle, .deck-tile-open, .strip-focus, .app-nav-home, .app-nav-tab, .button-link, .deck-clear):disabled,
+:root[data-ui='sanctum'] button:not(.zone-button, .deck-pick-art, .card-face-toggle, .stop-toggle, .deck-tile-open, .strip-focus, .app-nav-home, .app-nav-tab, .button-link, .deck-clear):disabled:hover,
+:root[data-ui='sanctum'] button:not(.zone-button, .deck-pick-art, .card-face-toggle, .stop-toggle, .deck-tile-open, .strip-focus, .app-nav-home, .app-nav-tab, .button-link, .deck-clear):disabled:active,
+:root[data-ui='sanctum'] .button[aria-disabled='true'],
+:root[data-ui='sanctum'] .button[aria-disabled='true']:hover,
+:root[data-ui='sanctum'] .button[aria-disabled='true']:active {
+  --as-plate-face: linear-gradient(180deg, color-mix(in srgb, var(--as-text) 9%, var(--as-stone)), var(--as-deep));
+  --as-plate-hover: var(--as-plate-face);
+  --as-plate-rim: linear-gradient(135deg, color-mix(in srgb, var(--as-gilt) 34%, transparent), color-mix(in srgb, var(--as-text) 16%, transparent));
+  --as-plate-lip: #090705;
+  --as-plate-ink: color-mix(in srgb, var(--as-text) 62%, transparent);
+  --as-plate-glow: transparent;
+  background:
+    var(--as-plate-face) padding-box,
+    var(--as-plate-rim) border-box;
+  color: var(--as-plate-ink);
+  cursor: default;
+  opacity: 1;
+  transform: none;
+  text-shadow: none;
+  box-shadow:
+    0 2px 0 0 #090705,
+    0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+:root[data-ui='sanctum'] .game-bar-actions button:disabled {
+  opacity: 1;
+}
+
+:root[data-ui='sanctum'] button:disabled::before,
+:root[data-ui='sanctum'] button:disabled::after,
+:root[data-ui='sanctum'] .button[aria-disabled='true']::before,
+:root[data-ui='sanctum'] .button[aria-disabled='true']::after {
+  display: none;
+}
+
+/* Text link buttons. */
+:root[data-ui='sanctum'] .button-link,
+:root[data-ui='sanctum'] .button-link:active {
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: var(--as-gold-bright);
+  font-family: var(--as-font);
+  letter-spacing: 0.06em;
+  transform: none;
+}
+
+:root[data-ui='sanctum'] .button-link:hover {
+  background: linear-gradient(90deg, var(--as-gilt), var(--as-ember)) 0 100% / 100% 1px no-repeat;
+  color: #fffdf4;
+  box-shadow: none;
+  transform: none;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--as-gilt) 40%, transparent);
+}
+
+:root[data-ui='sanctum'] .deck-modal .button-link:hover {
+  text-shadow: none;
+  text-decoration: none;
+}
+
+/* ---- Fields, gem checkboxes/radios and mana-orb sliders ------------------------------------------------------------------------------- */
+
+:root[data-ui='sanctum'] input:not([type]),
+:root[data-ui='sanctum'] input[type='text'],
+:root[data-ui='sanctum'] input[type='search'],
+:root[data-ui='sanctum'] input[type='number'],
+:root[data-ui='sanctum'] input[type='url'],
+:root[data-ui='sanctum'] textarea,
+:root[data-ui='sanctum'] select {
+  border: 1px solid color-mix(in srgb, var(--as-gilt) 38%, transparent);
+  border-radius: 7px;
+  background-color: var(--menu-bg);
+  background-image: linear-gradient(180deg, color-mix(in srgb, #000000 45%, var(--menu-bg)), var(--menu-bg));
+  color: var(--as-text);
+  box-shadow:
+    inset 0 2px 7px rgba(0, 0, 0, 0.65),
+    0 1px 0 color-mix(in srgb, var(--as-gold-bright) 12%, transparent);
+  transition:
+    border-color 180ms ease,
+    box-shadow 220ms ease;
+}
+
+:root[data-ui='sanctum'] input:not([type]):hover,
+:root[data-ui='sanctum'] input[type='text']:hover,
+:root[data-ui='sanctum'] input[type='search']:hover,
+:root[data-ui='sanctum'] input[type='number']:hover,
+:root[data-ui='sanctum'] input[type='url']:hover,
+:root[data-ui='sanctum'] textarea:hover,
+:root[data-ui='sanctum'] select:hover {
+  border-color: color-mix(in srgb, var(--as-gilt) 68%, transparent);
+}
+
+:root[data-ui='sanctum'] input:not([type]):focus,
+:root[data-ui='sanctum'] input[type='text']:focus,
+:root[data-ui='sanctum'] input[type='search']:focus,
+:root[data-ui='sanctum'] input[type='number']:focus,
+:root[data-ui='sanctum'] input[type='url']:focus,
+:root[data-ui='sanctum'] textarea:focus,
+:root[data-ui='sanctum'] select:focus {
+  outline: none;
+  border-color: var(--as-gold-bright);
+  box-shadow:
+    inset 0 2px 7px rgba(0, 0, 0, 0.65),
+    0 0 0 1px color-mix(in srgb, var(--as-gilt) 65%, transparent),
+    0 0 18px color-mix(in srgb, var(--as-ember) 34%, transparent);
+}
+
+:root[data-ui='sanctum'] select:not([multiple]) {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  min-height: 34px;
+  padding: 6px 34px 6px 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.2 1.6L6 6.4L10.8 1.6' fill='none' stroke='%23f6d584' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, color-mix(in srgb, #000000 45%, var(--menu-bg)), var(--menu-bg));
+  background-position:
+    right 11px center,
+    0 0;
+  background-size:
+    12px 8px,
+    100% 100%;
+  background-repeat: no-repeat;
+}
+
+:root[data-ui='sanctum'] select::picker-icon {
+  display: none;
+}
+
+:root[data-ui='sanctum'] select::-ms-expand {
+  display: none;
+}
+
+:root[data-ui='sanctum'] .new-game select:not([multiple]) {
+  min-height: 35px;
+  padding: 7px 32px 7px 10px;
+  font-size: 0.92rem;
+  max-width: 100%;
+}
+
+:root[data-ui='sanctum'] .replays-tools select:not([multiple]) {
+  min-height: 35px;
+  padding: 6px 32px 6px 11px;
+  font-size: 0.88rem;
+}
+
+:root[data-ui='sanctum'] .deck-list-sub .deck-format select:not([multiple]),
+:root[data-ui='sanctum'] .log-filter select:not([multiple]) {
+  min-height: 0;
+  padding: 3px 28px 3px 8px;
+}
+
+:root[data-ui='sanctum'] select option,
+:root[data-ui='sanctum'] select optgroup {
+  background-color: var(--menu-bg);
+  color: var(--as-text);
+}
+
+:root[data-ui='sanctum'] select option:checked,
+:root[data-ui='sanctum'] select option:hover {
+  background-color: var(--menu-hover);
+  color: #ffffff;
+}
+
+:root[data-ui='sanctum'] select option:disabled {
+  color: var(--as-muted);
+}
+
+/* Faceted diamond checkboxes and circular gem radios. */
+:root[data-ui='sanctum'] input[type='checkbox'],
+:root[data-ui='sanctum'] input[type='radio'] {
+  appearance: none;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0 3px;
+  border: 1.5px solid var(--as-gilt);
+  background: var(--as-deep);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.72);
+  vertical-align: -3px;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    box-shadow 220ms ease,
+    background 180ms ease,
+    transform 200ms var(--as-spring);
+}
+
+:root[data-ui='sanctum'] input[type='checkbox'] {
+  border-radius: 3px;
+  transform: rotate(45deg) scale(0.82);
+}
+
+:root[data-ui='sanctum'] input[type='radio'] {
+  border-radius: 50%;
+}
+
+:root[data-ui='sanctum'] input[type='checkbox']:hover,
+:root[data-ui='sanctum'] input[type='radio']:hover {
+  border-color: var(--as-gold-bright);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--as-ember) 48%, transparent);
+}
+
+:root[data-ui='sanctum'] input[type='checkbox']:checked {
+  border-color: #fff8e6;
+  background: linear-gradient(135deg, #fff7df 0%, var(--as-gold-bright) 42%, var(--as-ember) 100%);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--as-ember) 65%, transparent);
+}
+
+:root[data-ui='sanctum'] input[type='radio']:checked {
+  border-color: var(--as-gold-bright);
+  background:
+    radial-gradient(circle, #fff9e6 0 24%, var(--as-ember) 26% 52%, transparent 56%),
+    color-mix(in srgb, var(--as-deep) 88%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--as-ember) 58%, transparent);
+}
+
+:root[data-ui='sanctum'] label:has(> input[type='checkbox']:focus-visible),
+:root[data-ui='sanctum'] label:has(> input[type='radio']:focus-visible) {
+  outline: 2px solid var(--as-aether-bright);
+  outline-offset: 4px;
+}
+
+:root[data-ui='sanctum'] label > input[type='checkbox']:focus-visible,
+:root[data-ui='sanctum'] label > input[type='radio']:focus-visible {
+  outline: none;
+  border-color: var(--as-aether-bright);
+}
+
+:root[data-ui='sanctum'] input[type='checkbox']:disabled,
+:root[data-ui='sanctum'] input[type='radio']:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+:root[data-ui='sanctum'] .deck-toggle input[type='checkbox'],
+:root[data-ui='sanctum'] .deck-toggle input[type='checkbox']:hover,
+:root[data-ui='sanctum'] .deck-toggle input[type='checkbox']:checked {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  animation: none;
+}
+
+/* Engraved brass conduit sliders with glowing mana-orb thumb. */
+:root[data-ui='sanctum'] input[type='range'] {
+  appearance: none;
+  height: 22px;
+  background: none;
+  cursor: pointer;
+}
+
+:root[data-ui='sanctum'] input[type='range']::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--as-gilt) 45%, transparent);
+  background: linear-gradient(90deg, var(--as-bronze), var(--as-gilt) 55%, var(--as-ember));
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
+:root[data-ui='sanctum'] input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border: 2px solid #fff8e6;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #fffdf4, var(--as-gold-bright) 42%, var(--as-ember) 100%);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.65),
+    0 0 12px color-mix(in srgb, var(--as-ember) 75%, transparent);
+  transition: transform 160ms var(--as-spring);
+}
+
+:root[data-ui='sanctum'] input[type='range']:hover::-webkit-slider-thumb {
+  transform: scale(1.14);
+}
+
+:root[data-ui='sanctum'] input[type='range']::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--as-bronze), var(--as-gilt) 55%, var(--as-ember));
+}
+
+:root[data-ui='sanctum'] input[type='range']::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border: 2px solid #fff8e6;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #fffdf4, var(--as-gold-bright) 42%, var(--as-ember) 100%);
+}
+
+:root[data-ui='sanctum'] progress {
+  accent-color: var(--as-gilt);
+}
+
+/* ---- Panels and modals: dark basalt reliquaries with gilded corner clasps ------------------------------------------------------------- */
+
+:root[data-ui='sanctum'] .hud-panel {
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background:
+    var(--as-tablet) padding-box,
+    var(--as-filigree-rim) border-box;
+  box-shadow:
+    inset 0 0 0 3px color-mix(in srgb, var(--as-deep) 78%, transparent),
+    inset 0 0 0 4px color-mix(in srgb, var(--as-gilt) 22%, transparent),
+    0 16px 42px rgba(0, 0, 0, 0.62),
+    0 0 28px color-mix(in srgb, var(--as-gilt) 8%, transparent);
+}
+
+/* Ornate brass corner brackets painted inside the border box (never overflowing scrollable panes). */
+:root[data-ui='sanctum'] .hud-panel::before {
+  inset: 3px;
+  border-radius: 10px;
+  background:
+    linear-gradient(var(--as-gold-bright), var(--as-gold-bright)) left top / 20px 2px no-repeat,
+    linear-gradient(var(--as-gold-bright), var(--as-gold-bright)) left top / 2px 20px no-repeat,
+    linear-gradient(var(--as-gold-bright), var(--as-gold-bright)) right top / 20px 2px no-repeat,
+    linear-gradient(var(--as-gold-bright), var(--as-gold-bright)) right top / 2px 20px no-repeat,
+    linear-gradient(var(--as-gilt), var(--as-gilt)) left bottom / 20px 2px no-repeat,
+    linear-gradient(var(--as-gilt), var(--as-gilt)) left bottom / 2px 20px no-repeat,
+    linear-gradient(var(--as-gilt), var(--as-gilt)) right bottom / 20px 2px no-repeat,
+    linear-gradient(var(--as-gilt), var(--as-gilt)) right bottom / 2px 20px no-repeat;
+  opacity: 0.72;
+}
+
+:root[data-ui='sanctum'] .hud-panel h2 {
+  padding-bottom: 8px;
+  background: linear-gradient(90deg, var(--as-gilt), color-mix(in srgb, var(--as-ember) 50%, transparent) 55%, transparent) 0 100% / 100% 1px no-repeat;
+  color: var(--as-gold-bright);
+  font-family: var(--as-font);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.75);
+}
+
+:root[data-ui='sanctum'] .deck-modal,
+:root[data-ui='sanctum'] .deck-filter-drawer,
+:root[data-ui='sanctum'] .card-preview,
+:root[data-ui='sanctum'] .zone-viewer,
+:root[data-ui='sanctum'] .game-menu,
+:root[data-ui='sanctum'] .game-confirm,
+:root[data-ui='sanctum'] .commander-table {
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background:
+    var(--as-tablet-solid) padding-box,
+    var(--as-mythic-rim) border-box;
+  box-shadow:
+    inset 0 0 0 3px color-mix(in srgb, var(--as-deep) 82%, transparent),
+    inset 0 0 0 4px color-mix(in srgb, var(--as-gilt) 28%, transparent),
+    0 24px 60px rgba(0, 0, 0, 0.8),
+    0 0 40px color-mix(in srgb, var(--as-ember) 20%, transparent);
+}
+
+:root[data-ui='sanctum'] .game-confirm {
+  background:
+    var(--as-tablet-solid) padding-box,
+    linear-gradient(135deg, var(--as-alert), var(--as-gilt)) border-box;
+}
+
+:root[data-ui='sanctum'] .game-menu {
+  min-width: 216px;
+  gap: 7px;
+  padding: 12px 14px 14px;
+}
+
+:root[data-ui='sanctum'] .game-menu::before {
+  content: '◆ SANCTUM MENU ◆';
+  display: block;
+  margin-bottom: 3px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--as-gilt) 38%, transparent);
+  color: var(--as-gold-bright);
+  font-family: var(--as-font);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-align: center;
+}
+
+:root[data-ui='sanctum'] .game-menu button {
+  justify-content: flex-start;
+  padding: 8px 14px 8px 30px;
+  font-size: 0.82rem;
+  text-align: left;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0.7L9.3 5L5 9.3L0.7 5Z' fill='%23f6d584' stroke='%232b1606' stroke-width='0.9'/%3E%3C/svg%3E") left 11px center / 9px 9px no-repeat padding-box,
+    var(--as-plate-face) padding-box,
+    var(--as-plate-rim) border-box;
+}
+
+:root[data-ui='sanctum'] .game-menu button:hover {
+  transform: translateX(2px);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0.7L9.3 5L5 9.3L0.7 5Z' fill='%23fffdf4' stroke='%23eb6424' stroke-width='0.9'/%3E%3C/svg%3E") left 11px center / 9px 9px no-repeat padding-box,
+    var(--as-plate-hover) padding-box,
+    var(--as-mythic-rim) border-box;
+}
+
+:root[data-ui='sanctum'] .game-menu button[data-menu-divider='true'] {
+  margin-top: 6px;
+}
+
+:root[data-ui='sanctum'] .game-menu .donate-quiet {
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid color-mix(in srgb, var(--as-gilt) 28%, transparent);
+  color: var(--as-gold-bright);
+  font-family: var(--as-font);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+
+:root[data-ui='sanctum'] .deck-modal-backdrop,
+:root[data-ui='sanctum'] .zone-backdrop {
+  background:
+    radial-gradient(60% 60% at 50% 45%, color-mix(in srgb, var(--as-ember) 10%, transparent), transparent 70%),
+    color-mix(in srgb, var(--as-deep) 84%, transparent);
+}
+
+:root[data-ui='sanctum'] .new-game-problems,
+:root[data-ui='sanctum'] .settings-warning,
+:root[data-ui='sanctum'] .deck-error,
+:root[data-ui='sanctum'] .card-picker-error,
+:root[data-ui='sanctum'] .images-warning,
+:root[data-ui='sanctum'] .online-error,
+:root[data-ui='sanctum'] .game-error,
+:root[data-ui='sanctum'] .prompt-error,
+:root[data-ui='sanctum'] .replay-error {
+  color: color-mix(in srgb, var(--as-alert) 78%, #ffffff);
+}
+
+/* ---- Home: the five-color mana astrolabe and gilded codex wings ----------------------------------------------------------------------- */
+
+:root[data-ui='sanctum'] .sanctum-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 0 68%, rgba(0, 0, 0, 0.58) 100%);
+  mask-image: linear-gradient(180deg, #000 0 68%, rgba(0, 0, 0, 0.58) 100%);
+}
+
+:root[data-ui='sanctum'] .sanctum-scene.home-plane-scene {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+:root[data-ui='sanctum'] .app:has(.home-plane-scene.is-live)::before,
+:root[data-ui='sanctum'] .app:has(.home-plane-scene.is-live)::after {
+  display: none;
+}
+
+:root[data-ui='sanctum'] .home-planes .hpl-chip {
+  border: 1.5px solid color-mix(in srgb, var(--hpl-color) 48%, transparent);
+  border-radius: 10px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--hpl-color) 12%, var(--as-slate)), var(--as-deep));
+  color: var(--hpl-color);
+  box-shadow:
+    0 2px 0 0 var(--as-bronze-deep),
+    0 4px 10px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+:root[data-ui='sanctum'] .home-planes .hpl-chip:hover {
+  border-color: var(--hpl-color);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--hpl-color) 26%, var(--as-slate)), var(--as-deep));
+  color: var(--hpl-glow);
+  box-shadow:
+    0 3px 0 0 var(--as-bronze-deep),
+    0 0 16px color-mix(in srgb, var(--hpl-color) 55%, transparent);
+}
+
+:root[data-ui='sanctum'] .home-planes .hpl-chip.is-active {
+  border-color: var(--hpl-glow);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--hpl-color) 34%, var(--as-slate)), color-mix(in srgb, var(--hpl-color) 10%, var(--as-deep)));
+  color: var(--hpl-glow);
+  box-shadow:
+    0 2px 0 0 var(--as-bronze-deep),
+    0 0 18px color-mix(in srgb, var(--hpl-color) 70%, transparent),
+    inset 0 0 12px color-mix(in srgb, var(--hpl-color) 32%, transparent);
+}
+
+:root[data-ui='sanctum'] .home-planes .hpl-cycle {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  border: 1px solid color-mix(in srgb, var(--as-gilt) 48%, transparent);
+  background: var(--as-deep);
+  color: var(--as-muted);
+}
+
+:root[data-ui='sanctum'] .home-planes .hpl-cycle[aria-pressed='true'] {
+  border-color: var(--as-gold-bright);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--as-ember) 28%, var(--as-slate)), var(--as-deep));
+  color: #fff9eb;
+  box-shadow:
+    0 2px 0 0 var(--as-bronze-deep),
+    0 0 12px color-mix(in srgb, var(--as-ember) 45%, transparent);
+}
+
+:root[data-ui='sanctum'] .home-logo::before,
+:root[data-ui='sanctum'] .home-logo::after {
+  display: none;
+}
+
+:root[data-ui='sanctum'] .home-emblem {
+  isolation: isolate;
+  margin-bottom: 24px;
+}
+
+/* Engraved gold inner seal and octagram brass halo behind the 3D DigiDice emblem. */
+:root[data-ui='sanctum'] .home-orbit {
+  z-index: -1;
+  border-radius: 50%;
+}
+
+:root[data-ui='sanctum'] .home-orbit-inner {
+  inset: -16%;
+  border: 1.5px solid color-mix(in srgb, var(--as-gold-bright) 58%, transparent);
+  background: radial-gradient(circle, color-mix(in srgb, var(--as-ember) 22%, transparent) 0%, color-mix(in srgb, var(--as-deep) 68%, transparent) 68%, transparent 74%);
+  box-shadow:
+    0 0 28px color-mix(in srgb, var(--as-ember) 28%, transparent),
+    inset 0 0 22px color-mix(in srgb, var(--as-gilt) 22%, transparent);
+}
+
+:root[data-ui='sanctum'] .home-orbit-inner::before {
+  background: #fff9e6;
+  box-shadow:
+    0 0 8px 2px var(--as-gold-bright),
+    0 0 20px 5px var(--as-ember);
+}
+
+:root[data-ui='sanctum'] .home-orbit-inner::after {
+  background: conic-gradient(from 0deg, transparent 0deg 285deg, color-mix(in srgb, var(--as-gold-bright) 80%, transparent) 360deg);
+}
+
+:root[data-ui='sanctum'] .home-orbit-outer {
+  inset: -29%;
+  border: 1px dashed color-mix(in srgb, var(--as-gilt) 42%, transparent);
+}
+
+:root[data-ui='sanctum'] .home-orbit-outer::before {
+  background: #e6f6ff;
+  box-shadow:
+    0 0 8px 2px var(--as-aether-bright),
+    0 0 20px 6px var(--as-aether);
+}
+
+:root[data-ui='sanctum'] .home-orbit-outer::after {
+  background: conic-gradient(from 0deg, color-mix(in srgb, var(--as-aether-bright) 78%, transparent) 0deg, transparent 85deg);
+}
+
+/* Warm golden spellfire aura around the custom 3D Sanctum Relic Seal. */
+:root[data-ui='sanctum'] .logo3d-front {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--as-gold-bright) 68%, transparent)) drop-shadow(0 0 18px color-mix(in srgb, var(--as-ember) 44%, transparent));
+}
+
+:root[data-ui='sanctum'] .logo3d-glow {
+  background: radial-gradient(circle, color-mix(in srgb, var(--as-ember) 34%, transparent) 0%, color-mix(in srgb, var(--as-gilt) 18%, transparent) 46%, transparent 72%);
+}
+
+:root[data-ui='sanctum'] .logo3d-shadow {
+  background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--as-ember) 48%, transparent), color-mix(in srgb, var(--as-gilt) 20%, transparent) 55%, transparent 76%);
+}
+
+:root[data-ui='sanctum'] .home-hero {
+  position: relative;
+}
+
+:root[data-ui='sanctum'] .home-hero::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: min(100vw, 100% + 90px);
+  height: 110px;
+  translate: -50% 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--as-deep) 88%, transparent), color-mix(in srgb, var(--as-deep) 60%, transparent) 58%, transparent);
+}
+
+:root[data-ui='sanctum'] .home-title {
+  font-size: clamp(1.55rem, 2.45vw, 2.5rem);
+  letter-spacing: 0.11em;
+}
+
+:root[data-ui='sanctum'] .home-title::after {
+  width: min(460px, 84%);
+  height: 3px;
+  margin-top: 12px;
+  background: linear-gradient(90deg, transparent, var(--as-bronze) 18%, var(--as-gold-bright) 50%, var(--as-bronze) 82%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--as-ember) 45%, transparent);
+}
+
+:root[data-ui='sanctum'] .home-menu {
+  position: relative;
+  isolation: isolate;
+}
+
+:root[data-ui='sanctum'] .home-menu::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -22px;
+  z-index: -1;
+  width: min(460px, 100vw);
+  height: 120px;
+  translate: -50% 0;
+  pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--as-ember) 34%, transparent), color-mix(in srgb, var(--as-gilt) 16%, transparent) 56%, transparent);
+  opacity: 0.8;
+}
+
+:root[data-ui='sanctum'] button.home-play {
+  min-width: 320px;
+  padding: 17px 52px;
+  border-radius: 12px;
+  font-family: var(--as-font);
+  font-size: 1.55rem;
+  letter-spacing: 0.26em;
+  animation: none;
+  box-shadow:
+    0 5px 0 0 color-mix(in srgb, var(--as-ember) 45%, #2b1203),
+    0 14px 28px rgba(0, 0, 0, 0.72),
+    0 0 32px color-mix(in srgb, var(--as-ember) 48%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+:root[data-ui='sanctum'] button.home-play:hover {
+  animation: none;
+}
+
+:root[data-ui='sanctum'] .home-play::before,
+:root[data-ui='sanctum'] .home-play:hover::before {
+  left: 0;
+  width: auto;
+  transform: none;
+}
+
+@media (max-width: 1240px) {
+  :root[data-ui='sanctum'] .home {
+    gap: 12px;
+    padding-block: 14px;
+  }
+
+  :root[data-ui='sanctum'] .home-emblem {
+    margin-bottom: 12px;
+  }
+}
+
+:root[data-ui='sanctum'] .home-play svg {
+  width: 27px;
+  height: 27px;
+  filter: none;
+}
+
+:root[data-ui='sanctum'] .home-secondary svg {
+  color: var(--as-gold-bright);
+}
+
+/* Home panel: Automation progress. */
+@media (min-width: 1101px) {
+  :root[data-ui='sanctum'] .home-progress.hud-panel {
+    top: 76px;
+  }
+}
+
+:root[data-ui='sanctum'] .hp-title {
+  font-family: var(--as-font);
+  letter-spacing: 0.05em;
+}
+
+:root[data-ui='sanctum'] .hp-name {
+  font-family: var(--as-font);
+  letter-spacing: 0.08em;
+}
+
+:root[data-ui='sanctum'] .hp-track {
+  border-color: color-mix(in srgb, var(--as-gilt) 42%, transparent);
+  background: color-mix(in srgb, var(--as-deep) 90%, transparent);
+}
+
+:root[data-ui='sanctum'] .hp-fill {
+  background: linear-gradient(90deg, var(--as-ember), var(--as-gilt) 50%, var(--as-gold-bright));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--as-ember) 48%, transparent);
+}
+
+:root[data-ui='sanctum'] .hp-complete {
+  color: var(--as-gold-bright);
+}
+
+:root[data-ui='sanctum'] .hp-togo {
+  color: var(--as-aether-bright);
+}
+
+:root[data-ui='sanctum'] .hp-hero,
+:root[data-ui='sanctum'] .hp-spot {
+  border-color: color-mix(in srgb, var(--as-gilt) 45%, transparent);
+  background:
+    radial-gradient(85% 75% at 50% 0%, color-mix(in srgb, var(--as-ember) 16%, transparent), transparent 68%),
+    color-mix(in srgb, var(--as-deep) 65%, transparent);
+}
+
+/* ---- New Game, Settings, Decks, Replays and Online screens ---------------------------------------------------------------------------- */
+
+:root[data-ui='sanctum'] .screen.new-game {
+  padding-block: 14px 20px;
+}
+
+:root[data-ui='sanctum'] .new-game .screen-header {
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+}
+
+:root[data-ui='sanctum'] .new-game-online {
+  margin-bottom: 10px;
+  padding: 14px 16px 10px;
+}
+
+:root[data-ui='sanctum'] .new-game-online .coming-soon {
+  overflow: visible;
+}
+
+:root[data-ui='sanctum'] .coming-soon-ribbon {
+  top: -8px;
+  right: -12px;
+  border: 1px solid #fff8e6;
+  border-radius: 4px;
+  background: linear-gradient(135deg, var(--as-gold-bright), var(--as-ember));
+  color: var(--as-dark-ink);
+  font-family: var(--as-font);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.72),
+    0 0 12px color-mix(in srgb, var(--as-ember) 55%, transparent);
+}
+
+:root[data-ui='sanctum'] .new-game-quick {
+  margin-bottom: 10px;
+}
+
+:root[data-ui='sanctum'] .new-game .new-game-quick input[type='number'] {
+  min-height: 35px;
+  padding: 6px 10px;
+  box-sizing: border-box;
+}
+
+:root[data-ui='sanctum'] .new-game label {
+  margin: 6px 0;
+}
+
+@media (max-height: 860px) {
+  :root[data-ui='sanctum'] .screen.new-game {
+    padding-block: 10px 14px;
+  }
+
+  :root[data-ui='sanctum'] .new-game .screen-header {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+  }
+
+  :root[data-ui='sanctum'] .new-game-online {
+    margin-bottom: 8px;
+    padding: 12px 14px 8px;
+  }
+
+  :root[data-ui='sanctum'] .new-game-player {
+    padding: 12px 14px;
+  }
+}
+
+:root[data-ui='sanctum'] .new-game .new-game-count-choices label,
+:root[data-ui='sanctum'] .new-game .new-game-segment label {
+  border-color: color-mix(in srgb, var(--as-gilt) 34%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--as-slate) 82%, transparent);
+  font-family: var(--as-body-font);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition:
+    border-color 180ms ease,
+    box-shadow 220ms ease,
+    background 220ms ease;
+}
+
+:root[data-ui='sanctum'] .new-game .new-game-count-choices label:hover,
+:root[data-ui='sanctum'] .new-game .new-game-segment label:hover {
+  border-color: var(--as-gilt);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--as-gilt) 22%, transparent);
+}
+
+:root[data-ui='sanctum'] .new-game .new-game-count-choices label:has(input:checked),
+:root[data-ui='sanctum'] .new-game .new-game-segment label:has(input:checked),
+:root[data-ui='sanctum'] .new-game-you {
+  border-color: var(--as-gold-bright);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--as-ember) 28%, transparent), color-mix(in srgb, var(--as-gilt) 14%, transparent)),
+    var(--as-slate);
+  color: #fffdf6;
+  font-family: var(--as-body-font);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--as-gold-bright) 35%, transparent),
+    0 0 20px color-mix(in srgb, var(--as-ember) 28%, transparent);
+}
+
+:root[data-ui='sanctum'] .deck-pick {
+  transition:
+    transform 160ms var(--as-spring),
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+:root[data-ui='sanctum'] .deck-pick:active {
+  transform: translateY(1.5px);
+  transition-duration: 45ms;
+}
+
+:root[data-ui='sanctum'] .new-game-player h2,
+:root[data-ui='sanctum'] .new-game-options legend {
+  color: var(--as-gold-bright);
+  font-family: var(--as-font);
+  letter-spacing: 0.12em;
+}
+
+:root[data-ui='sanctum'] .new-game-player h2::before {
+  border: 1.5px solid #fff8e6;
+  background: linear-gradient(135deg, var(--as-gold-bright), var(--as-ember));
+  color: var(--as-dark-ink);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--as-ember) 55%, transparent);
+}
+
+:root[data-ui='sanctum'] .new-game-player-2 h2::before {
+  background: linear-gradient(135deg, var(--as-aether-bright), var(--as-aether));
+  color: #041322;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--as-aether) 55%, transparent);
+}
+
+:root[data-ui='sanctum'] .new-game-players::after {
+  border: 1.5px solid #fff8e6;
+  background: linear-gradient(135deg, var(--as-ember), var(--as-gilt));
+  color: var(--as-dark-ink);
+  font-family: var(--as-font);
+  font-weight: 800;
+  box-shadow:
+    0 0 0 4px var(--as-deep),
+    0 0 26px color-mix(in srgb, var(--as-ember) 60%, transparent);
+}
+
+:root[data-ui='sanctum'] .new-game-preview {
+  border-color: color-mix(in srgb, var(--as-gilt) 36%, transparent);
+  border-radius: 12px;
+  background:
+    radial-gradient(80% 60% at 50% 90%, color-mix(in srgb, var(--as-ember) 18%, transparent), transparent 72%),
+    var(--as-deep);
+}
+
+:root[data-ui='sanctum'] button.new-game-go {
+  font-size: 1.25rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+:root[data-ui='sanctum'] .settings-stops {
+  width: 100%;
+}
+
+:root[data-ui='sanctum'] .settings-stops tbody tr:nth-child(odd),
+:root[data-ui='sanctum'] .settings-sound-row:nth-child(odd) {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--as-gilt) 8%, transparent), color-mix(in srgb, var(--as-ember) 6%, transparent));
+}
+
+:root[data-ui='sanctum'] .settings-stops thead th {
+  padding-bottom: 7px;
+  border-bottom: 1px solid color-mix(in srgb, var(--as-gilt) 42%, transparent);
+  font-weight: 700;
+}
+
+:root[data-ui='sanctum'] .settings-stops thead th,
+:root[data-ui='sanctum'] .profile-label,
+:root[data-ui='sanctum'] .profile-group {
+  color: var(--as-gold-bright);
+  font-family: var(--as-font);
+  letter-spacing: 0.1em;
+}
+
+:root[data-ui='sanctum'] .profile-option {
+  border-color: color-mix(in srgb, var(--as-gilt) 30%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--as-slate) 78%, transparent);
+  transition:
+    border-color 200ms ease,
+    box-shadow 220ms ease,
+    transform 180ms var(--as-spring);
+}
+
+:root[data-ui='sanctum'] .profile-option:hover {
+  border-color: var(--as-gilt);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), 0 0 16px color-mix(in srgb, var(--as-gilt) 18%, transparent);
+}
+
+:root[data-ui='sanctum'] .profile-option.is-active {
+  border-color: var(--as-gold-bright);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--as-gilt) 20%, transparent), color-mix(in srgb, var(--as-ember) 18%, transparent)),
+    var(--as-slate);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--as-gold-bright) 40%, transparent),
+    0 0 24px color-mix(in srgb, var(--as-ember) 24%, transparent);
+}
+
+:root[data-ui='sanctum'] .profile-swatches {
+  gap: 6px;
+}
+
+:root[data-ui='sanctum'] .profile-swatches span {
+  width: 13px;
+  height: 13px;
+  border: 1px solid rgba(255, 238, 190, 0.65);
+  border-radius: 3px;
+  transform: rotate(45deg) scale(0.84);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+:root[data-ui='sanctum'] .about ul {
+  list-style: none;
+  padding-left: 1.35em;
+}
+
+:root[data-ui='sanctum'] .about li {
+  position: relative;
+  margin-bottom: 0.35em;
+}
+
+:root[data-ui='sanctum'] .about li::before {
+  content: '';
+  position: absolute;
+  left: -1.1em;
+  top: 0.52em;
+  width: 0.44em;
+  height: 0.44em;
+  background: linear-gradient(135deg, #fff8e3, var(--as-gilt) 55%, var(--as-ember));
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+/* Replays chronicle list and empty notice. */
+:root[data-ui='sanctum'] .replays-dragging {
+  outline-color: var(--as-gold-bright);
+}
+
+:root[data-ui='sanctum'] .replays-note,
+:root[data-ui='sanctum'] .replays-message,
+:root[data-ui='sanctum'] .deck-notice,
+:root[data-ui='sanctum'] .deck-message {
+  border-left-color: var(--as-gold-bright);
+  background: color-mix(in srgb, var(--as-gilt) 12%, var(--as-deep));
+}
+
+:root[data-ui='sanctum'] .replays-empty,
+:root[data-ui='sanctum'] .replays > p {
+  padding: 20px 22px;
+  border: 1px solid color-mix(in srgb, var(--as-gilt) 30%, transparent);
+  border-radius: 12px;
+  background: var(--as-tablet);
+  color: var(--as-muted);
+  text-align: center;
+}
+
+:root[data-ui='sanctum'] .replays-row {
+  transition:
+    transform 180ms var(--as-spring),
+    box-shadow 200ms ease,
+    border-color 180ms ease;
+}
+
+:root[data-ui='sanctum'] .replays-row:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 0 0 3px color-mix(in srgb, var(--as-deep) 78%, transparent),
+    inset 0 0 0 4px color-mix(in srgb, var(--as-gold-bright) 34%, transparent),
+    0 18px 36px rgba(0, 0, 0, 0.68),
+    0 0 22px color-mix(in srgb, var(--as-gilt) 18%, transparent);
+}
+
+/* Decks, Deckbuilder, faceted mana medallions, and deck boxes. */
+:root[data-ui='sanctum'] .decks-screen .deck-titlebar,
+:root[data-ui='sanctum'] .deckbuilder-screen .deck-titlebar {
+  position: relative;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: none;
+}
+
+:root[data-ui='sanctum'] .decks-screen .deck-titlebar::after,
+:root[data-ui='sanctum'] .deckbuilder-screen .deck-titlebar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--as-gold-bright), var(--as-gilt) 35%, color-mix(in srgb, var(--as-ember) 55%, transparent) 72%, transparent);
+}
+
+:root[data-ui='sanctum'] .deck-back {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+}
+
+:root[data-ui='sanctum'] .deck-title {
+  font-family: var(--as-font);
+  font-size: 1.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--as-gold-bright);
+}
+
+:root[data-ui='sanctum'] .deckbuilder-screen input.deck-title {
+  font-size: 1.35rem;
+  text-transform: none;
+  letter-spacing: 0.06em;
+}
+
+:root[data-ui='sanctum'] .deck-total {
+  border-color: color-mix(in srgb, var(--as-gilt) 55%, transparent);
+  background: color-mix(in srgb, var(--as-ember) 20%, var(--as-deep));
+  color: var(--as-text);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+:root[data-ui='sanctum'] .deck-search-bar {
+  gap: 8px 10px;
+}
+
+:root[data-ui='sanctum'] .deck-searchbox {
+  flex: 1 1 210px;
+  min-width: 185px;
+}
+
+:root[data-ui='sanctum'] .deck-tile:has(.deck-tile-open:active) {
+  transform: translateY(1px) scale(0.992);
+  transition-duration: 50ms;
+}
+
+/* Avoid hundreds of idle pseudo-element sheen/burst layers across large deck libraries until a tile button is interacted with. */
+:root[data-ui='sanctum'] .deck-library .deck-tile-actions button:not(:hover):not(:active):not(:focus-visible) {
+  isolation: auto;
+}
+
+:root[data-ui='sanctum'] .deck-library .deck-tile-actions button:not(:hover):not(:active):not(:focus-visible)::before,
+:root[data-ui='sanctum'] .deck-library .deck-tile-actions button:not(:hover):not(:active):not(:focus-visible)::after {
+  display: none;
+}
+
+:root[data-ui='sanctum'] .deck-search-bar button:not(.deck-clear) {
+  min-width: 0;
+  padding: 9px 11px;
+  font-size: 0.8rem;
+}
+
+:root[data-ui='sanctum'] .deck-filter-count {
+  border: 1px solid #fff8e6;
+  background: var(--as-ember);
+  color: #fffdf6;
+}
+
+:root[data-ui='sanctum'] .deck-mana {
+  border: 1.5px solid color-mix(in srgb, var(--as-gold-bright) 72%, transparent);
+  font-family: var(--as-font);
+  font-weight: 700;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.55),
+    inset 0 2px 3px rgba(255, 252, 236, 0.42),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-ui='sanctum'] .deck-mana-W {
+  background: radial-gradient(circle at 36% 30%, #ffffff, #fff2c2 48%, #c9a452 100%);
+  color: #211204;
+}
+
+:root[data-ui='sanctum'] .deck-mana-U {
+  background: radial-gradient(circle at 36% 30%, #d8f4ff, #2f98e8 52%, #113a6e 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+:root[data-ui='sanctum'] .deck-mana-B {
+  background: radial-gradient(circle at 36% 30%, #ebd8ff, #7c47b8 50%, #241338 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+}
+
+:root[data-ui='sanctum'] .deck-mana-R {
+  background: radial-gradient(circle at 36% 30%, #ffe6d6, #e64d25 50%, #6e1708 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+}
+
+:root[data-ui='sanctum'] .deck-mana-G {
+  background: radial-gradient(circle at 36% 30%, #dcffe8, #2ca85a 50%, #104223 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+}
+
+:root[data-ui='sanctum'] .deck-mana-C {
+  background: radial-gradient(circle at 36% 30%, #f5f0e6, #a89f91 52%, #4a4238 100%);
+  color: #1a120b;
+}
+
+:root[data-ui='sanctum'] .deck-toggle .deck-mana {
+  border: 1.5px solid color-mix(in srgb, var(--as-gilt) 34%, transparent);
+  opacity: 0.46;
+  filter: saturate(0.46) brightness(0.82);
+  transition:
+    transform 160ms var(--as-spring),
+    box-shadow 180ms ease,
+    border-color 160ms ease,
+    opacity 160ms ease,
+    filter 160ms ease;
+}
+
+:root[data-ui='sanctum'] .deck-toggle:hover .deck-mana {
+  opacity: 0.96;
+  filter: none;
+  border-color: var(--as-gold-bright);
+  transform: translateY(-2px) scale(1.04);
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.6),
+    0 0 12px color-mix(in srgb, var(--as-gilt) 42%, transparent),
+    inset 0 2px 3px rgba(255, 252, 236, 0.45);
+}
+
+:root[data-ui='sanctum'] .deck-toggle input:checked + .deck-mana {
+  opacity: 1;
+  filter: none;
+  transform: translateY(-2px) scale(1.1);
+  border-color: #fff9eb;
+  box-shadow:
+    0 0 0 2px var(--as-gold-bright),
+    0 0 18px color-mix(in srgb, var(--as-ember) 75%, transparent),
+    inset 0 2px 4px rgba(255, 255, 255, 0.5),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.4);
+}
+
+:root[data-ui='sanctum'] .deck-toggle input:focus-visible + .deck-mana {
+  outline: 2px solid var(--as-gold-bright);
+  outline-offset: 3px;
+}
+
+:root[data-ui='sanctum'] .deck-ok {
+  color: #9be3a8;
+}
+
+:root[data-ui='sanctum'] .deck-searching,
+:root[data-ui='sanctum'] .card-preview-keywords strong,
+:root[data-ui='sanctum'] .replays-badge-exact,
+:root[data-ui='sanctum'] .deck-partner-hint {
+  color: var(--as-gold-bright);
+}
+
+:root[data-ui='sanctum'] .in-deck {
+  border-color: color-mix(in srgb, var(--as-gilt) 58%, transparent);
+  background: color-mix(in srgb, var(--as-gilt) 18%, var(--as-deep));
+  color: var(--as-gold-bright);
+}
+
+:root[data-ui='sanctum'] .deck-progress {
+  height: 3px;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, transparent, var(--as-gold-bright), var(--as-ember), transparent) -60% 0 / 35% 100% no-repeat,
+    color-mix(in srgb, var(--as-gilt) 18%, var(--as-deep));
+  animation: as-deck-progress 1.1s ease-in-out infinite;
+}
+
+:root[data-ui='sanctum'] .deck-card {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--as-slate) 92%, transparent), var(--as-deep));
+}
+
+:root[data-ui='sanctum'] .deck-card-actions {
+  background: linear-gradient(90deg, transparent, var(--as-deep) 24px);
+}
+
+:root[data-ui='sanctum'] .deck-validation,
+:root[data-ui='sanctum'] .deck-plate,
+:root[data-ui='sanctum'] .deck-details .deck-details-left,
+:root[data-ui='sanctum'] .deck-details .deck-details-right {
+  background: var(--as-tablet);
+}
+
+:root[data-ui='sanctum'] .deck-box-side {
+  background: linear-gradient(90deg, var(--as-deep), color-mix(in srgb, var(--as-gilt) 34%, var(--as-deep)));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--as-gold-bright) 52%, transparent);
+}
+
+:root[data-ui='sanctum'] .deck-box-top,
+:root[data-ui='sanctum'] .deck-box-bottom {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--as-gilt) 36%, var(--as-deep)), var(--as-deep));
+}
+
+:root[data-ui='sanctum'] .online-code {
+  border-color: var(--as-gilt);
+  color: var(--as-gold-bright);
+  font-family: var(--as-font);
+  letter-spacing: 0.18em;
+}
+
+:root[data-ui='sanctum'] .deck-pick-line {
+  flex-wrap: wrap;
+  row-gap: 3px;
+}
+
+:root[data-ui='sanctum'] .automation-badge {
+  flex-shrink: 1;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-family: var(--as-body-font);
+  font-variant-caps: normal;
+  text-transform: none;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+:root[data-ui='sanctum'] .automation-full {
+  border: 1px solid #4ca871;
+  background: linear-gradient(180deg, #163323, #0c1f15);
+  color: #aaf2bb;
+}
+
+:root[data-ui='sanctum'] .automation-partial {
+  border: 1px solid #cb9639;
+  background: linear-gradient(180deg, #33250c, #1d1406);
+  color: #f8dc94;
+}
+
+:root[data-ui='sanctum'] .automation-manual {
+  border: 1px solid #be4d45;
+  background: linear-gradient(180deg, #341515, #1e0b0b);
+  color: #f7aca5;
+}
+
+/* ---- The game screen and battlefield spell table -------------------------------------------------------------------------------------- */
+
+:root[data-ui='sanctum'] .game-screen,
+:root[data-ui='sanctum'] .game-board,
+:root[data-ui='sanctum'] .arena-backdrop {
+  background: var(--as-deep);
+}
+
+:root[data-ui='sanctum'] .game-board {
+  --hl-select: var(--as-aether-bright);
+}
+
+:root[data-ui='sanctum'] .game-bar {
+  border-bottom: 2px solid color-mix(in srgb, var(--as-gilt) 48%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--as-gilt) 12%, var(--as-deep)), color-mix(in srgb, var(--as-stone) 96%, #000000));
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+}
+
+:root[data-ui='sanctum'] .game-bar button {
+  font-size: 0.78rem;
+}
+
+:root[data-ui='sanctum'] .game-bar-title {
+  color: var(--as-gold-bright);
+  font-family: var(--as-font);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+:root[data-ui='sanctum'] .game-bar-turn {
+  border-color: color-mix(in srgb, var(--as-gilt) 45%, transparent);
+  background: color-mix(in srgb, var(--as-slate) 88%, transparent);
+  color: var(--as-text);
+  font-family: var(--as-font);
+}
+
+:root[data-ui='sanctum'] .zoom-symbols {
+  border-color: color-mix(in srgb, var(--as-gilt) 55%, transparent);
+  background: var(--as-tablet-solid);
+  box-shadow:
+    0 0 22px color-mix(in srgb, var(--as-gilt) 22%, transparent),
+    0 14px 32px rgba(0, 0, 0, 0.85);
+}
+
+:root[data-ui='sanctum'] .zoom-symbol-title {
+  color: var(--as-gold-bright);
+  font-family: var(--as-font);
+  letter-spacing: 0.04em;
+}
+
+:root[data-ui='sanctum'] .zoom-symbol-desc {
+  color: var(--as-text);
+}
+
+/* Carved basalt sanctum arena: warm spellfire on your side, arcane aether across the table. */
+:root[data-ui='sanctum'] .arena-room {
+  background:
+    radial-gradient(72% 36% at 50% 14%, color-mix(in srgb, var(--as-aether) 20%, transparent), transparent 72%),
+    radial-gradient(88% 54% at 50% 98%, color-mix(in srgb, var(--as-ember) 18%, transparent), transparent 72%),
+    radial-gradient(60% 42% at 50% 52%, color-mix(in srgb, var(--as-gilt) 10%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--as-deep) 0%, color-mix(in srgb, var(--as-stone) 84%, var(--as-aether)) 20%, var(--as-stone) 52%, color-mix(in srgb, var(--as-stone) 84%, var(--as-ember)) 85%, var(--as-deep) 100%);
+}
+
+:root[data-ui='sanctum'] .arena-fog {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--as-deep) 92%, #000000) 0%, color-mix(in srgb, var(--as-stone) 42%, transparent) 10%, transparent 24%);
+}
+
+:root[data-ui='sanctum'] .arena-vignette {
+  box-shadow:
+    inset 0 0 90px rgba(0, 0, 0, 0.72),
+    inset 0 0 36px color-mix(in srgb, var(--as-gilt) 8%, transparent);
+}
+
+:root[data-ui='sanctum'] .arena-horizon {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--as-aether) 22%, var(--as-gold-bright) 50%, var(--as-aether) 78%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--as-gilt) 48%, transparent);
+}
+
+/* Carved diagonal stone flagstones & inlaid brass joints instead of Neon Grid's square cyber grid. */
+:root[data-ui='sanctum'] .arena-floor-grid {
+  background:
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--as-gilt) 11%, transparent) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--as-gilt) 11%, transparent) 0 1px, transparent 1px 64px),
+    radial-gradient(50% 42% at 50% 50%, color-mix(in srgb, var(--as-ember) 10%, transparent), transparent 72%);
+  animation: none;
+}
+
+/* Hide Neon Grid's vertical sci-fi laser streaks. */
+:root[data-ui='sanctum'] .arena-streaks {
+  display: none;
+}
+
+:root[data-ui='sanctum'] .arena-mat-far {
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--as-aether) 30%, transparent));
+}
+
+:root[data-ui='sanctum'] .arena-mat-near {
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--as-ember) 26%, transparent));
+}
+
+:root[data-ui='sanctum'] .arena-mat .mat-plate {
+  fill: color-mix(in srgb, var(--as-ember) 11%, var(--as-stone));
+  fill-opacity: 0.5;
+  stroke: color-mix(in srgb, var(--as-gilt) 42%, transparent);
+}
+
+:root[data-ui='sanctum'] .arena-mat-far .mat-plate {
+  fill: color-mix(in srgb, var(--as-aether) 14%, var(--as-stone));
+  fill-opacity: 0.56;
+  stroke: color-mix(in srgb, var(--as-aether) 42%, transparent);
+}
+
+:root[data-ui='sanctum'] .arena-mat .mat-bevel {
+  stroke: color-mix(in srgb, var(--as-gold-bright) 22%, transparent);
+}
+
+:root[data-ui='sanctum'] .arena-mat-far .mat-bevel {
+  stroke: color-mix(in srgb, var(--as-aether-bright) 22%, transparent);
+}
+
+:root[data-ui='sanctum'] .arena-mat .mat-edge {
+  fill: color-mix(in srgb, var(--as-aether) 16%, var(--as-deep));
+  stroke: color-mix(in srgb, var(--as-aether) 52%, transparent);
+}
+
+:root[data-ui='sanctum'] .arena-mat .mat-corners {
+  stroke: var(--as-gold-bright);
+}
+
+/* Aspect-compensated ~4:1 viewBox corner chamfers and true 45-degree diamond studs. */
+:root[data-ui='sanctum'] .arena-mat-far .mat-corners {
+  stroke: var(--as-aether-bright);
+  d: path('M2,22 V6.5 L3.6,0 H8.5 M91.5,0 H96.4 L98,6.5 V22 M99.5,78 V93.5 L97.9,100 H93 M7,100 H2.1 L0.5,93.5 V78 M4.2,5 L4.92,8 L4.2,11 L3.48,8 Z M95.8,5 L96.52,8 L95.8,11 L95.08,8 Z M97.2,95 L97.92,92 L97.2,89 L96.48,92 Z M2.8,95 L3.52,92 L2.8,89 L2.08,92 Z');
+}
+
+:root[data-ui='sanctum'] .arena-mat-near .mat-corners {
+  d: path('M0.5,22 V6.5 L2.1,0 H7 M93,0 H97.9 L99.5,6.5 V22 M2.8,5 L3.52,8 L2.8,11 L2.08,8 Z M97.2,5 L97.92,8 L97.2,11 L96.48,8 Z');
+}
+
+/* Warm spellfire & arcane brazier columns flanking the spell table. */
+:root[data-ui='sanctum'] .arena-pillar {
+  background:
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--as-gilt) 10%, transparent) 38%, color-mix(in srgb, var(--as-gold-bright) 22%, transparent) 50%, color-mix(in srgb, var(--as-gilt) 10%, transparent) 62%, transparent),
+    linear-gradient(180deg, color-mix(in srgb, var(--as-aether) 16%, transparent), transparent 36%, transparent 68%, color-mix(in srgb, var(--as-ember) 18%, transparent));
+}
+
+/* Replace Neon Grid's cyan/magenta rings with an inlaid golden astrolabe spell-circle across the midline. */
+:root[data-ui='sanctum'] .arena-emblem {
+  display: none;
+}
+
+:root[data-ui='sanctum'] .arena-decal::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(46%, 480px);
+  height: 132px;
+  translate: -50% -50%;
+  opacity: 0.68;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--as-aether-bright) 52%, transparent) 0%, transparent 40%, transparent 60%, color-mix(in srgb, var(--as-ember) 62%, transparent) 100%);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 170' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='white'%3E%3Cellipse cx='260' cy='85' rx='236' ry='74' stroke-width='2' stroke-opacity='0.82'/%3E%3Cellipse cx='260' cy='85' rx='206' ry='64' stroke-width='1.4' stroke-opacity='0.52' stroke-dasharray='5 9'/%3E%3Cellipse cx='260' cy='85' rx='154' ry='48' stroke-width='1.6' stroke-opacity='0.65'/%3E%3Cpath fill='white' fill-opacity='0.9' stroke='none' d='M260 4L268 11L260 18L252 11ZM260 152L268 159L260 166L252 159ZM14 85L24 80L34 85L24 90ZM486 85L496 80L506 85L496 90Z'/%3E%3C/g%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 170' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='white'%3E%3Cellipse cx='260' cy='85' rx='236' ry='74' stroke-width='2' stroke-opacity='0.82'/%3E%3Cellipse cx='260' cy='85' rx='206' ry='64' stroke-width='1.4' stroke-opacity='0.52' stroke-dasharray='5 9'/%3E%3Cellipse cx='260' cy='85' rx='154' ry='48' stroke-width='1.6' stroke-opacity='0.65'/%3E%3Cpath fill='white' fill-opacity='0.9' stroke='none' d='M260 4L268 11L260 18L252 11ZM260 152L268 159L260 166L252 159ZM14 85L24 80L34 85L24 90ZM486 85L496 80L506 85L496 90Z'/%3E%3C/g%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+:root[data-ui='sanctum'] .arena-beam {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--as-bronze) 14%, var(--as-gold-bright) 48%, #ffffff 50%, var(--as-gold-bright) 52%, var(--as-bronze) 86%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--as-ember) 48%, transparent);
+}
+
+/* Center line and forged step seal, with dark obsidian plates so midline beams never slice through letters. */
+:root[data-ui='sanctum'] .center-line {
+  color: var(--as-text);
+  font-family: var(--as-font);
+}
+
+:root[data-ui='sanctum'] .center-turn,
+:root[data-ui='sanctum'] .center-player,
+:root[data-ui='sanctum'] .center-controller {
+  padding: 2px 11px;
+  border: 1px solid color-mix(in srgb, var(--as-gilt) 42%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--as-deep) 94%, #000000);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.78);
+}
+
+:root[data-ui='sanctum'] .center-line::before {
+  background: linear-gradient(90deg, transparent, var(--as-gilt) 60%, var(--as-gold-bright));
+}
+
+:root[data-ui='sanctum'] .center-line::after {
+  background: linear-gradient(90deg, var(--as-gold-bright), var(--as-gilt) 40%, transparent);
+}
+
+:root[data-ui='sanctum'] .center-line.is-theirs::before {
+  background: linear-gradient(90deg, transparent, var(--as-aether) 60%, var(--as-aether-bright));
+}
+
+:root[data-ui='sanctum'] .center-line.is-theirs::after {
+  background: linear-gradient(90deg, var(--as-aether-bright), var(--as-aether) 40%, transparent);
+}
+
+:root[data-ui='sanctum'] .center-step {
+  border: 1.5px solid #fff8e6;
+  border-radius: 999px;
+  padding: 2px 18px;
+  background: linear-gradient(180deg, #fff6dd 0%, var(--as-gold-bright) 44%, var(--as-ember) 100%);
+  color: var(--as-dark-ink);
+  font-family: var(--as-font);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-shadow: none;
+  box-shadow: 0 0 20px color-mix(in srgb, var(--as-ember) 55%, transparent);
+}
+
+:root[data-ui='sanctum'] .center-line.is-theirs .center-step {
+  background: linear-gradient(180deg, #eef9ff 0%, var(--as-aether-bright) 48%, var(--as-aether) 100%);
+  color: #041322;
+  box-shadow: 0 0 20px color-mix(in srgb, var(--as-aether) 55%, transparent);
+}
+
+/* Life total reliquary medallions: warm gold-and-spellfire for you, arcane aether across the table. */
+:root[data-ui='sanctum'] .panel-top,
+:root[data-ui='sanctum'] .panel-top .avatar-disc {
+  --disc-c: var(--as-aether-bright);
+  --disc-glow: color-mix(in srgb, var(--as-aether) 55%, transparent);
+}
+
+:root[data-ui='sanctum'] .panel-bottom,
+:root[data-ui='sanctum'] .panel-bottom .avatar-disc {
+  --disc-c: var(--as-gold-bright);
+  --disc-glow: color-mix(in srgb, var(--as-ember) 55%, transparent);
+}
+
+:root[data-ui='sanctum'] .avatar-disc {
+  border: calc(var(--disc) * 0.055) solid transparent;
+  background:
+    radial-gradient(circle at 50% 28%, rgba(255, 250, 236, 0.2), transparent 44%) padding-box,
+    radial-gradient(circle at 50% 62%, color-mix(in srgb, var(--disc-c) 26%, var(--as-slate)) 0%, var(--as-deep) 65%, #000000 100%) padding-box,
+    linear-gradient(135deg, var(--as-gold-bright), var(--disc-c) 55%, var(--as-bronze)) border-box;
+  box-shadow:
+    0 0 26px var(--disc-glow),
+    0 12px 22px rgba(0, 0, 0, 0.7);
+}
+
+:root[data-ui='sanctum'] .panel-top .avatar-disc {
+  background:
+    radial-gradient(circle at 50% 28%, rgba(235, 248, 255, 0.22), transparent 44%) padding-box,
+    radial-gradient(circle at 50% 62%, color-mix(in srgb, var(--as-aether) 28%, var(--as-slate)) 0%, var(--as-deep) 65%, #000000 100%) padding-box,
+    linear-gradient(135deg, #eef9ff, var(--as-aether-bright) 48%, color-mix(in srgb, var(--as-aether) 55%, var(--as-bronze))) border-box;
+}
+
+:root[data-ui='sanctum'] .avatar-disc::before {
+  background: conic-gradient(
+    from 210deg,
+    #1c1008,
+    color-mix(in srgb, var(--disc-c) 72%, #fff8e6) 12%,
+    #241409 28%,
+    color-mix(in srgb, var(--disc-c) 54%, var(--as-bronze)) 48%,
+    #0e0805 66%,
+    color-mix(in srgb, var(--disc-c) 82%, #fff8e6) 88%,
+    #1c1008
+  );
+}
+
+:root[data-ui='sanctum'] .avatar-disc::after {
+  inset: 18%;
+  border: none;
+  border-radius: 0;
+  rotate: 0deg;
+  background: var(--disc-c);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='white' fill-rule='evenodd' d='M32 4l6.5 14.5L53 12l-6.5 14.5L61 32l-14.5 5.5L53 52l-14.5-6.5L32 60l-6.5-14.5L11 52l6.5-14.5L3 32l14.5-5.5L11 12l14.5 6.5ZM32 18a14 14 0 1 0 0 28 14 14 0 0 0 0-28Z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='white' fill-rule='evenodd' d='M32 4l6.5 14.5L53 12l-6.5 14.5L61 32l-14.5 5.5L53 52l-14.5-6.5L32 60l-6.5-14.5L11 52l6.5-14.5L3 32l14.5-5.5L11 12l14.5 6.5ZM32 18a14 14 0 1 0 0 28 14 14 0 0 0 0-28Z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  opacity: 0.16;
+}
+
+:root[data-ui='sanctum'] .panel-top .disc-badges {
+  bottom: -12px;
+}
+
+:root[data-ui='sanctum'] .side-bottom .hand-own {
+  height: calc(var(--cw-hand) * var(--ratio) * 0.48 + 16px);
+  padding-bottom: 4px;
+}
+
+:root[data-ui='sanctum'] .stat-life {
+  color: #fffdf7;
+  font-family: var(--as-font);
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.85),
+    0 0 14px var(--disc-glow);
+}
+
+:root[data-ui='sanctum'] .avatar-disc.is-low .stat-life {
+  color: var(--as-gold-bright);
+}
+
+:root[data-ui='sanctum'] .avatar-disc.is-critical .stat-life {
+  color: color-mix(in srgb, var(--as-alert) 80%, #ffffff);
+}
+
+:root[data-ui='sanctum'] .marker {
+  border-color: color-mix(in srgb, var(--as-gilt) 45%, transparent);
+  background: color-mix(in srgb, var(--as-deep) 92%, transparent);
+  color: var(--as-text);
+}
+
+:root[data-ui='sanctum'] .marker-automation.is-compact {
+  border: 0;
+  background: transparent;
+  color: color-mix(in srgb, var(--as-gold-bright) 78%, transparent);
+}
+
+/* Side rail, stack scrolls, phase steps and prompt bar. */
+:root[data-ui='sanctum'] .board-side {
+  border-left-color: color-mix(in srgb, var(--as-gilt) 42%, transparent);
+  background:
+    radial-gradient(90% 40% at 50% 100%, color-mix(in srgb, var(--as-ember) 10%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--as-stone) 0%, var(--as-deep) 100%);
+  box-shadow:
+    inset 1px 0 0 color-mix(in srgb, var(--as-gold-bright) 22%, transparent),
+    -12px 0 32px rgba(0, 0, 0, 0.62);
+}
+
+:root[data-ui='sanctum'] .panel-title,
+:root[data-ui='sanctum'] .phase-turn,
+:root[data-ui='sanctum'] .log-turn,
+:root[data-ui='sanctum'] .prompt-heading,
+:root[data-ui='sanctum'] .prompt-stage-title {
+  color: var(--as-gold-bright);
+  font-family: var(--as-font);
+  letter-spacing: 0.1em;
+}
+
+:root[data-ui='sanctum'] .stack-item {
+  border-color: color-mix(in srgb, var(--as-gilt) 48%, transparent);
+  border-radius: 10px;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--as-ember) 18%, var(--as-slate)) 0%, var(--as-stone) 65%, var(--as-deep) 100%);
+}
+
+:root[data-ui='sanctum'] .stack-item.is-theirs {
+  border-color: color-mix(in srgb, var(--as-aether) 48%, transparent);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--as-aether) 20%, var(--as-slate)) 0%, var(--as-stone) 65%, var(--as-deep) 100%);
+}
+
+:root[data-ui='sanctum'] .phase-bar,
+:root[data-ui='sanctum'] .board-prompt,
+:root[data-ui='sanctum'] .game-log,
+:root[data-ui='sanctum'] .prompt-on-table {
+  border-color: color-mix(in srgb, var(--as-gilt) 42%, transparent);
+  border-radius: 12px;
+  background: var(--as-tablet);
+}
+
+:root[data-ui='sanctum'] .phase-bar {
+  --phase-cols: 1.45em repeat(12, minmax(0, 1fr));
+  padding: 6px 7px;
+}
+
+:root[data-ui='sanctum'] .phase-row,
+:root[data-ui='sanctum'] .stop-row {
+  gap: 1.5px;
+}
+
+:root[data-ui='sanctum'] .prompt-on-table {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--as-gold-bright) 18%, transparent),
+    0 14px 32px rgba(0, 0, 0, 0.72),
+    0 0 24px color-mix(in srgb, var(--as-ember) 18%, transparent);
+}
+
+:root[data-ui='sanctum'] .board-prompt:has(.prompt-bar[data-decision]) {
+  border-color: var(--as-gold-bright);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--as-gold-bright) 38%, transparent),
+    0 0 26px color-mix(in srgb, var(--as-ember) 30%, transparent);
+}
+
+:root[data-ui='sanctum'] button.prompt-chip {
+  min-width: 0;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-family: var(--as-body-font);
+  font-variant-caps: normal;
+  text-transform: none;
+  font-size: 0.71875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Prevent arena.css's primary-breathe keyframe from clashing with Sanctum's button::before press burst. */
+:root[data-ui='sanctum'] .board-prompt .button-primary:not(:disabled)::before,
+:root[data-ui='sanctum'] .table-actions .button-primary:not(:disabled)::before {
+  animation: none;
+  box-shadow: none;
+}
+
+:root[data-ui='sanctum'] .phase-step {
+  border-color: color-mix(in srgb, var(--as-gilt) 34%, transparent);
+  border-radius: 4px;
+  padding: 3px 0;
+  background: color-mix(in srgb, var(--as-deep) 86%, transparent);
+  color: #decbb2;
+  font-family: var(--as-body-font);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+:root[data-ui='sanctum'] .phase-step.is-current {
+  border-color: #fff8e6;
+  background: linear-gradient(180deg, #fff6dd 0%, var(--as-gold-bright) 48%, var(--as-ember) 100%);
+  color: var(--as-dark-ink);
+  font-weight: 800;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--as-ember) 58%, transparent);
+}
+
+:root[data-ui='sanctum'] .phase-bar:not(.is-my-turn) .phase-step.is-current {
+  border-color: #eef9ff;
+  background: linear-gradient(180deg, #eef9ff 0%, var(--as-aether-bright) 48%, var(--as-aether) 100%);
+  color: #041322;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--as-aether) 58%, transparent);
+}
+
+:root[data-ui='sanctum'] .full-control input[type='checkbox'] {
+  width: 11px;
+  height: 11px;
+  margin: 0 3px;
+}
+
+:root[data-ui='sanctum'] .game-board .stop-toggle {
+  border-radius: 2px;
+  transform: rotate(45deg) scale(0.68);
+  border-color: color-mix(in srgb, var(--as-gilt) 75%, transparent);
+}
+
+:root[data-ui='sanctum'] .game-board .stop-toggle.is-on {
+  border-color: #fff8e6;
+  background: linear-gradient(135deg, var(--as-gold-bright), var(--as-ember));
+  box-shadow: 0 0 8px var(--as-ember);
+}
+
+:root[data-ui='sanctum'] .badge {
+  border: 1px solid color-mix(in srgb, var(--as-gilt) 45%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--as-deep) 90%, transparent);
+  color: var(--as-text);
+  font-family: var(--as-font);
+  letter-spacing: 0.1em;
+}
+
+:root[data-ui='sanctum'] .badge-turn,
+:root[data-ui='sanctum'] .badge-top {
+  border-color: #fff8e6;
+  background: linear-gradient(135deg, var(--as-gold-bright), var(--as-ember));
+  color: var(--as-dark-ink);
+}
+
+:root[data-ui='sanctum'] .badge-deciding {
+  border-color: #ffffff;
+  background: linear-gradient(135deg, var(--as-aether-bright), var(--as-aether));
+  color: #041322;
+}
+
+:root[data-ui='sanctum'] .game-board button.pile {
+  padding: 0;
+}
+
+:root[data-ui='sanctum'] .pile .pile-art {
+  transition:
+    translate 180ms var(--as-spring),
+    box-shadow 180ms ease;
+}
+
+:root[data-ui='sanctum'] .zone-button:hover .pile-art {
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.72),
+    0 0 14px color-mix(in srgb, var(--as-gilt) 42%, transparent);
+}
+
+:root[data-ui='sanctum'] .pile-empty {
+  border: 1px solid color-mix(in srgb, var(--as-gilt) 42%, transparent);
+  border-radius: 5px;
+  background-color: color-mix(in srgb, var(--as-deep) 90%, #000000);
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.8),
+    0 1px 0 color-mix(in srgb, var(--as-gold-bright) 14%, transparent);
+}
+
+:root[data-ui='sanctum'] .pile-graveyard .pile-empty {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 48'%3E%3Cg fill='none' stroke='%23e0a84b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' opacity='0.48'%3E%3Cpath d='M9 39h18M11 39V22a7 7 0 0 1 14 0v17'/%3E%3Cpath d='M18 18v11M14.5 22.5h7'/%3E%3C/g%3E%3C/svg%3E");
+  background-position: center;
+  background-size: 74% 74%;
+  background-repeat: no-repeat;
+}
+
+:root[data-ui='sanctum'] .pile-exile .pile-empty {
+  border-color: color-mix(in srgb, var(--as-aether) 48%, transparent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 48'%3E%3Cg fill='none' stroke='%236cc0ff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' opacity='0.52'%3E%3Cpath d='M18 11l9 13-9 13-9-13Z'/%3E%3Ccircle cx='18' cy='24' r='4.2'/%3E%3Cpath d='M18 7v3M18 38v3M6 24h3M27 24h3'/%3E%3C/g%3E%3C/svg%3E");
+  background-position: center;
+  background-size: 74% 74%;
+  background-repeat: no-repeat;
+}
+
+:root[data-ui='sanctum'] .pile .count {
+  border-color: color-mix(in srgb, var(--as-gilt) 55%, transparent);
+  background: color-mix(in srgb, var(--as-deep) 92%, transparent);
+  color: var(--as-gold-bright);
+  font-family: var(--as-font);
+}
+
+/* Turn banners, pass cover and Victory/Defeat screens. */
+:root[data-ui='sanctum'] .fx-banner {
+  border-block: 1.5px solid var(--as-gold-bright);
+  border-radius: 12px;
+  padding: 10px 58px;
+  background:
+    radial-gradient(70% 90% at 50% 50%, color-mix(in srgb, var(--as-ember) 28%, transparent), transparent 72%),
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--as-deep) 94%, transparent) 16%, color-mix(in srgb, var(--as-deep) 94%, transparent) 84%, transparent);
+  font-family: var(--as-font);
+  font-weight: 700;
+  color: #fff9ec;
+  box-shadow: 0 0 38px color-mix(in srgb, var(--as-ember) 38%, transparent);
+}
+
+:root[data-ui='sanctum'] .pass-cover {
+  background:
+    radial-gradient(55% 55% at 50% 50%, color-mix(in srgb, var(--as-ember) 18%, transparent), transparent 72%),
+    var(--as-deep);
+}
+
+:root[data-ui='sanctum'] .pass-cover::before {
+  background:
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--as-gilt) 14%, transparent) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--as-gilt) 14%, transparent) 0 1px, transparent 1px 64px);
+}
+
+:root[data-ui='sanctum'] .pass-cover::after {
+  background: linear-gradient(90deg, transparent, var(--as-bronze) 22%, var(--as-gold-bright) 50%, var(--as-bronze) 78%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--as-ember) 42%, transparent);
+}
+
+:root[data-ui='sanctum'] .pass-cover-body {
+  flex: none;
+  margin: auto;
+  width: min(460px, calc(100% - 32px));
+  padding: 36px 44px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  background:
+    var(--as-tablet-solid) padding-box,
+    var(--as-mythic-rim) border-box;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.78),
+    0 0 46px color-mix(in srgb, var(--as-ember) 24%, transparent);
+}
+
+:root[data-ui='sanctum'] .pass-cover-title,
+:root[data-ui='sanctum'] .game-over-title,
+:root[data-ui='sanctum'] .result-word {
+  font-family: var(--as-font);
+  color: var(--as-gold-bright);
+}
+
+:root[data-ui='sanctum'] .result-hero {
+  border-color: color-mix(in srgb, var(--as-gold-bright) 78%, transparent);
+  background: var(--as-tablet-solid);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.82),
+    0 0 42px color-mix(in srgb, var(--as-ember) 34%, transparent);
+}
+
+:root[data-ui='sanctum'] .result-sub {
+  color: var(--as-text);
+}
+
+:root[data-ui='sanctum'] .result-lose .result-hero {
+  border-color: color-mix(in srgb, var(--as-alert) 78%, transparent);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.82),
+    0 0 42px color-mix(in srgb, var(--as-alert) 34%, transparent);
+}
+
+:root[data-ui='sanctum'] .result-lose .result-word {
+  color: #ffebe6;
+  text-shadow:
+    0 1px 0 #e0554c,
+    0 2px 0 #c63c35,
+    0 3px 0 #a32924,
+    0 4px 0 #7f1b17,
+    0 5px 0 #5e110e,
+    0 6px 0 #400a08,
+    0 7px 0 #260504,
+    0 14px 22px rgba(0, 0, 0, 0.78),
+    0 0 42px color-mix(in srgb, var(--as-alert) 62%, transparent);
+}
+
+:root[data-ui='sanctum'] .result-draw .result-hero {
+  border-color: color-mix(in srgb, var(--as-aether-bright) 78%, transparent);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.82),
+    0 0 42px color-mix(in srgb, var(--as-aether) 34%, transparent);
+}
+
+:root[data-ui='sanctum'] .result-draw .result-word {
+  color: #eef8ff;
+}
+
+/* Shared multiplayer table accents. */
+:root[data-ui='sanctum'] .game-board .seat-plate-button,
+:root[data-ui='sanctum'] .seat-placement,
+:root[data-ui='sanctum'] .seat-out-label,
+:root[data-ui='sanctum'] .table-layout-switch,
+:root[data-ui='sanctum'] .opponent-strip {
+  border-color: color-mix(in srgb, var(--as-gilt) 38%, transparent);
+  background: var(--as-tablet);
+}
+
+:root[data-ui='sanctum'] .seat-mat {
+  border-color: color-mix(in srgb, var(--as-aether) 34%, transparent);
+}
+
+:root[data-ui='sanctum'] .seat-mat.is-own {
+  border-color: color-mix(in srgb, var(--as-gilt) 52%, transparent);
+}
+
+/* ---- Animations and tactile motion ---------------------------------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-ui='sanctum'] .app-main > .screen:not(.home, .deckbuilder-screen) {
+    animation: as-screen-in 380ms var(--as-ease) backwards;
+  }
+
+  :root[data-ui='sanctum'] .app-main > .deckbuilder-screen {
+    animation: as-rise 360ms var(--as-ease) backwards;
+  }
+
+  :root[data-ui='sanctum'] .app-main > .home {
+    animation: as-fade-in 560ms ease-out backwards;
+  }
+
+  :root[data-ui='sanctum'] .screen:not(.decks-screen) .hud-panel {
+    animation: as-panel-in 520ms var(--as-ease) backwards;
+  }
+
+  :root[data-ui='sanctum'] .screen:not(.decks-screen) .hud-panel:nth-child(2) {
+    animation-delay: 65ms;
+  }
+
+  :root[data-ui='sanctum'] .screen:not(.decks-screen) .hud-panel:nth-child(3) {
+    animation-delay: 130ms;
+  }
+
+  :root[data-ui='sanctum'] .screen:not(.decks-screen) .hud-panel:nth-child(4) {
+    animation-delay: 195ms;
+  }
+
+  :root[data-ui='sanctum'] .deckbuilder-screen .hud-panel {
+    animation-name: as-rise;
+  }
+
+  :root[data-ui='sanctum'] .deck-modal,
+  :root[data-ui='sanctum'] .deck-filter-drawer,
+  :root[data-ui='sanctum'] .game-menu,
+  :root[data-ui='sanctum'] .game-confirm,
+  :root[data-ui='sanctum'] .commander-table {
+    animation: as-dialog-in 360ms var(--as-spring) backwards;
+  }
+
+  /* Travelling golden gleam along the top arch and headers once on arrival, then parked cleanly off-canvas at rest. */
+  :root[data-ui='sanctum'] .app-nav::after,
+  :root[data-ui='sanctum'] .screen-header::after {
+    animation: as-arch-gleam 2.4s ease-in-out 0.3s 1 both;
+  }
+
+  :root[data-ui='sanctum'] .app-nav-tab-active::after {
+    animation: as-tab-seal 260ms var(--as-spring) backwards;
+  }
+
+  /* Foil sheen sweep across any enabled spell-plate button on hover or focus. */
+  :root[data-ui='sanctum'] button:not(.zone-button, .deck-pick-art, .card-face-toggle, .stop-toggle, .deck-tile-open, .strip-focus, .app-nav-home, .app-nav-tab, .button-link, .deck-clear):enabled:hover::after,
+  :root[data-ui='sanctum'] button:not(.zone-button, .deck-pick-art, .card-face-toggle, .stop-toggle, .deck-tile-open, .strip-focus, .app-nav-home, .app-nav-tab, .button-link, .deck-clear):enabled:focus-visible::after,
+  :root[data-ui='sanctum'] .button:not(.app-nav-home, .app-nav-tab):not([aria-disabled='true']):hover::after,
+  :root[data-ui='sanctum'] .button:not(.app-nav-home, .app-nav-tab):not([aria-disabled='true']):focus-visible::after {
+    animation: as-foil-sweep 760ms ease-out;
+  }
+
+  /* Periodic living gold glint across the hero and priority action plates. */
+  :root[data-ui='sanctum'] .home-play:not(:hover)::after,
+  :root[data-ui='sanctum'] .new-game-go:not(:disabled):not(:hover)::after,
+  :root[data-ui='sanctum'] .pass-cover-button:not(:disabled):not(:hover)::after,
+  :root[data-ui='sanctum'] .board-prompt .button-primary:not(:disabled):not(:hover)::after,
+  :root[data-ui='sanctum'] .table-actions .button-primary:not(:disabled):not(:hover)::after {
+    animation: as-foil-idle 6s ease-in-out 1.4s infinite;
+  }
+
+  :root[data-ui='sanctum'] .home-play:hover::after,
+  :root[data-ui='sanctum'] .home-play:focus-visible::after {
+    animation: as-foil-sweep 760ms ease-out;
+  }
+
+  /* Levitating Home emblem and breathing spellfire brazier. */
+  :root[data-ui='sanctum'] .home-logo {
+    animation: as-float 6.4s ease-in-out infinite;
+  }
+
+  :root[data-ui='sanctum'] .home-menu::before {
+    animation: as-brazier 4.4s ease-in-out infinite;
+  }
+
+  /* Gem pop once upon checking a diamond checkbox or radio (never repeating on passive hover). */
+  :root[data-ui='sanctum'] input[type='checkbox']:checked {
+    animation: as-diamond-pop 260ms var(--as-spring);
+  }
+
+  :root[data-ui='sanctum'] .deck-toggle input[type='checkbox']:checked {
+    animation: none;
+  }
+
+  :root[data-ui='sanctum'] input[type='radio']:checked {
+    animation: as-radio-pop 260ms var(--as-spring);
+  }
+
+  /* Battlefield turn seal, priority flare and active avatar aura. */
+  :root[data-ui='sanctum'] .center-step {
+    animation: as-seal-arrive 520ms var(--as-spring);
+  }
+
+  :root[data-ui='sanctum'] .phase-step.is-current {
+    animation: as-step-swell 420ms var(--as-spring);
+  }
+
+  :root[data-ui='sanctum'] .board-prompt:has(.prompt-bar[data-decision]) {
+    animation: as-priority-flare 680ms ease-out;
+  }
+
+  :root[data-ui='sanctum'] .game-log .log-entry:first-child {
+    animation: as-log-slide 720ms var(--as-ease);
+  }
+
+  :root[data-ui='sanctum'][data-motion='on'] .arena-beam {
+    animation: as-brazier 5.5s ease-in-out infinite;
+  }
+}
+
+:root[data-ui='sanctum'][data-motion='off'] .app::after,
+:root[data-ui='sanctum'][data-motion='off'] .app-nav::after,
+:root[data-ui='sanctum'][data-motion='off'] .screen-header::after,
+:root[data-ui='sanctum'][data-motion='off'] .home-logo,
+:root[data-ui='sanctum'][data-motion='off'] .logo3d-sway,
+:root[data-ui='sanctum'][data-motion='off'] .logo3d-glow,
+:root[data-ui='sanctum'][data-motion='off'] .logo3d-shadow,
+:root[data-ui='sanctum'][data-motion='off'] .home-menu::before,
+:root[data-ui='sanctum'][data-motion='off'] .home-play::after,
+:root[data-ui='sanctum'][data-motion='off'] .new-game-go::after,
+:root[data-ui='sanctum'][data-motion='off'] .pass-cover-button::after,
+:root[data-ui='sanctum'][data-motion='off'] .board-prompt .button-primary::after,
+:root[data-ui='sanctum'][data-motion='off'] .table-actions .button-primary::after,
+:root[data-ui='sanctum'][data-motion='off'] .deck-progress,
+:root[data-ui='sanctum'][data-motion='off'] .deck-box-lg .deck-box-body,
+:root[data-ui='sanctum'][data-motion='off'] .hp-bar.is-done .hp-track,
+:root[data-ui='sanctum'][data-motion='off'] .hp-bar.is-done .hp-fill,
+:root[data-ui='sanctum'][data-motion='off'] .hp-bar.is-done .hp-fill::before,
+:root[data-ui='sanctum'][data-motion='off'] .hp-pct,
+:root[data-ui='sanctum'][data-motion='off'] .hp-bar.is-done .hp-pct,
+:root[data-ui='sanctum'][data-motion='off'] .hp-hero.is-done,
+:root[data-ui='sanctum'][data-motion='off'] .arena-floor-grid,
+:root[data-ui='sanctum'][data-motion='off'] .arena-streaks span,
+:root[data-ui='sanctum'][data-motion='off'] .arena-beam,
+:root[data-ui='sanctum'][data-motion='off'] .arena-emblem-ring,
+:root[data-ui='sanctum'][data-motion='off'] .home-orbit,
+:root[data-ui='sanctum'] .game-screen[data-animation='off'] .arena-floor-grid,
+:root[data-ui='sanctum'] .game-screen[data-animation='off'] .arena-streaks span,
+:root[data-ui='sanctum'] .game-screen[data-animation='off'] .arena-beam,
+:root[data-ui='sanctum'] .game-screen[data-animation='off'] .arena-emblem-ring,
+:root[data-ui='sanctum'] .game-screen[data-animation='off'] .center-step,
+:root[data-ui='sanctum'] .game-screen[data-animation='off'] .phase-step.is-current,
+:root[data-ui='sanctum'] .game-screen[data-animation='off'] .board-prompt,
+:root[data-ui='sanctum'] .game-screen[data-animation='off'] .board-prompt .button-primary::after,
+:root[data-ui='sanctum'] .game-screen[data-animation='off'] .table-actions .button-primary::after,
+:root[data-ui='sanctum'] .game-screen[data-animation='off'] .log-entry,
+:root[data-ui='sanctum'] .game-screen[data-animation='off'] .avatar-ring,
+:root[data-ui='sanctum'] .game-screen[data-animation='off'] .disc-badges::before,
+:root[data-ui='sanctum'] .game-screen[data-animation='off'] .board-card.hl-playable > .board-card-image::after,
+:root[data-ui='sanctum'] .game-screen[data-animation='off'] .stack-item.is-top,
+:root[data-ui='sanctum'] .game-screen[data-animation='off'] .arrow-line {
+  animation: none;
+}
+
+:root[data-ui='sanctum'][data-motion='off'] .logo3d-sway {
+  transform: rotateY(-14deg) rotateX(3deg);
+}
+
+:root[data-ui='sanctum'][data-motion='off'] .deck-box-tracers,
+:root[data-ui='sanctum'][data-motion='off'] .card-back-tracers,
+:root[data-ui='sanctum'] .game-screen[data-animation='off'] .deck-box-tracers,
+:root[data-ui='sanctum'] .game-screen[data-animation='off'] .card-back-tracers {
+  display: none;
+}
+
+@keyframes as-screen-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+@keyframes as-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes as-rise {
+  from {
+    translate: 0 12px;
+  }
+}
+
+@keyframes as-panel-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+    scale: 0.985;
+  }
+}
+
+@keyframes as-dialog-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+    scale: 0.95;
+  }
+}
+
+@keyframes as-tab-seal {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+}
+
+@keyframes as-arch-gleam {
+  0% {
+    background-position:
+      -65% 0,
+      0 0;
+  }
+  26%,
+  100% {
+    background-position:
+      165% 0,
+      0 0;
+  }
+}
+
+@keyframes as-deck-progress {
+  0% {
+    background-position:
+      -65% 0,
+      0 0;
+  }
+  100% {
+    background-position:
+      165% 0,
+      0 0;
+  }
+}
+
+@keyframes as-foil-sweep {
+  from {
+    opacity: 1;
+    background-position: 115% 0;
+  }
+  to {
+    opacity: 1;
+    background-position: -15% 0;
+  }
+}
+
+@keyframes as-foil-idle {
+  0% {
+    opacity: 1;
+    background-position: 115% 0;
+  }
+  24%,
+  100% {
+    opacity: 1;
+    background-position: -15% 0;
+  }
+}
+
+@keyframes as-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+@keyframes as-brazier {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.98;
+  }
+}
+
+@keyframes as-diamond-pop {
+  45% {
+    transform: rotate(45deg) scale(1.08);
+  }
+}
+
+@keyframes as-radio-pop {
+  45% {
+    transform: scale(1.25);
+  }
+}
+
+@keyframes as-seal-arrive {
+  from {
+    transform: perspective(260px) rotateX(-90deg) scale(0.9);
+  }
+}
+
+@keyframes as-step-swell {
+  40% {
+    scale: 1.04;
+    filter: brightness(1.2);
+  }
+}
+
+@keyframes as-priority-flare {
+  from {
+    box-shadow:
+      0 0 0 2px var(--as-gold-bright),
+      0 0 42px color-mix(in srgb, var(--as-ember) 65%, transparent);
+  }
+}
+
+@keyframes as-log-slide {
+  from {
+    translate: -8px 0;
+    box-shadow: inset 2px 0 0 var(--as-gold-bright);
+  }
+  to {
+    box-shadow: inset 2px 0 0 transparent;
+  }
+}
+
+/* ---- High-contrast forced-colors support ---------------------------------------------------------------------------------------------- */
+
+@media (forced-colors: active) {
+  :root[data-ui='sanctum'] input[type='checkbox'],
+  :root[data-ui='sanctum'] input[type='radio'],
+  :root[data-ui='sanctum'] input[type='range'],
+  :root[data-ui='sanctum'] select {
+    appearance: auto;
+    transform: none;
+  }
+
+  :root[data-ui='sanctum'] input[type='range']::-webkit-slider-thumb,
+  :root[data-ui='sanctum'] input[type='range']::-webkit-slider-runnable-track {
+    appearance: auto;
+  }
+
+  :root[data-ui='sanctum'] .app-nav,
+  :root[data-ui='sanctum'] .game-bar {
+    background: Canvas;
+    border-bottom: 1px solid CanvasText;
+  }
+
+  :root[data-ui='sanctum'] .app-nav-tab-active,
+  :root[data-ui='sanctum'] .app-nav-tab-active:hover,
+  :root[data-ui='sanctum'] .game-board .stop-toggle.is-on,
+  :root[data-ui='sanctum'] .phase-step.is-current,
+  :root[data-ui='sanctum'] .hp-fill {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+/* The narrowest phones (320px wide): the icon-only tabs a little narrower, so the bar fits the screen and the page does not slide sideways. */
+@media (max-width: 360px) {
+  :root[data-ui='sanctum'] .app-nav[data-fit] .app-nav-tab {
+    padding: 0 7px;
+  }
+}

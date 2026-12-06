@@ -1,0 +1,145 @@
+[
+  {
+    "id": "sta.edhj736.startingPlayer",
+    "kind": "static",
+    "since": 10,
+    "status": "stable",
+    "cr": [
+      "CR 103.1",
+      "CR 113.6p",
+      "CR 313.2"
+    ],
+    "pattern": "you are the starting player",
+    "build": {
+      "s": "pregame",
+      "action": "startingPlayer",
+      "optional": false
+    },
+    "examples": [
+      {
+        "text": "You are the starting player."
+      },
+      {
+        "text": "You are the starting player.\nFlying"
+      }
+    ],
+    "counterExamples": [
+      "You are the starting player first.",
+      "You are the starting player. You win the game.",
+      "You are not the starting player."
+    ]
+  },
+  {
+    "id": "sta.edhj736.startingPlayerTie",
+    "kind": "static",
+    "since": 10,
+    "status": "stable",
+    "cr": [
+      "CR 103.1",
+      "CR 113.6p",
+      "CR 313.2"
+    ],
+    "pattern": "if multiple players would be the starting player , one of those players is chosen at random",
+    "build": {
+      "s": "pregame",
+      "action": "startingPlayerTie",
+      "optional": false
+    },
+    "consumes": [
+      "if",
+      "would",
+      "chosen",
+      "random"
+    ],
+    "examples": [
+      {
+        "text": "If multiple players would be the starting player, one of those players is chosen at random."
+      },
+      {
+        "text": "If multiple players would be the starting player, one of those players is chosen at random.\nFlying"
+      }
+    ],
+    "counterExamples": [
+      "If multiple players would be the starting player, you choose one of those players.",
+      "If multiple players would be the starting player, you are.",
+      "If two players would be the starting player, one of those players is chosen at random."
+    ]
+  },
+  {
+    "id": "eff.edhj736.mayCopy.andMayNewTargets",
+    "kind": "effect",
+    "since": 10,
+    "status": "stable",
+    "cr": [
+      "CR 707.10",
+      "CR 707.10c",
+      "CR 115.7"
+    ],
+    "pattern": "you may copy {o:Obj} and may choose new targets for the copy",
+    "build": [
+      {
+        "op": "may",
+        "who": {
+          "ref": "you"
+        },
+        "do": [
+          {
+            "op": "copy",
+            "what": "$o",
+            "result": "spell",
+            "who": {
+              "ref": "you"
+            },
+            "newTargets": "may"
+          }
+        ]
+      }
+    ],
+    "subject": "none",
+    "consumes": [
+      "may"
+    ],
+    "examples": [
+      {
+        "text": "You may copy target instant spell and may choose new targets for the copy."
+      },
+      {
+        "text": "You may copy target sorcery spell and may choose new targets for the copy."
+      }
+    ],
+    "counterExamples": [
+      "You may copy target instant spell and choose new targets for the copy.",
+      "You may copy target instant spell and may choose new targets for the copies.",
+      "Copy target instant spell and may choose new targets for the copy."
+    ]
+  },
+  {
+    "id": "sta.edhj736.minDeckSize.reducedByFive",
+    "kind": "static",
+    "since": 10,
+    "status": "stable",
+    "cr": [
+      "CR 100.2a",
+      "CR 113.6n"
+    ],
+    "pattern": "your minimum deck size is reduced by five",
+    "build": {
+      "s": "deckConstruction",
+      "rule": "minDeckSize",
+      "value": 5
+    },
+    "examples": [
+      {
+        "text": "Your minimum deck size is reduced by five."
+      },
+      {
+        "text": "Your minimum deck size is reduced by five.\nFlying"
+      }
+    ],
+    "counterExamples": [
+      "Your minimum deck size is reduced by six.",
+      "Your maximum hand size is reduced by five.",
+      "Your minimum deck size is increased by five."
+    ]
+  }
+]

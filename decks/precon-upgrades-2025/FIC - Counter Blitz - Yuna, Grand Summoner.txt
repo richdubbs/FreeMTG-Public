@@ -1,0 +1,101 @@
+// Yuna, Grand Summoner — Counter Blitz Reimagined
+// Format: Commander
+// Cover: Yuna, Grand Summoner
+// Notes: Summons towering Saga creatures with Grand Summon mana bonus and recycles expiring lore counters and death triggers into cascading +1/+1 counters. Uses sacrifice engines and power-based card draw to overwhelm the board with massive resilient threats.
+
+Commander
+1 Yuna, Grand Summoner
+
+Main
+1 Adarkar Wastes
+1 Angelic Sleuth
+1 Arcane Signet
+1 Aven Courier
+1 Bala Ged Recovery // Bala Ged Sanctuary
+1 Bane of Progress
+1 Beast Within
+1 Birds of Paradise
+1 Boseiju, Who Endures
+1 Bountiful Promenade
+1 Breeding Pool
+1 Brushland
+1 Chasm Skulker
+1 Clever Concealment
+1 Command Tower
+1 Counterspell
+1 Cultivate
+1 Damning Verdict
+1 Delighted Halfling
+1 Deserted Beach
+1 Dovin's Veto
+1 Dreamroot Cascade
+1 Eiganjo, Seat of the Empire
+1 Elemental Bond
+1 Elspeth Conquers Death
+1 Evolutionary Leap
+1 Exotic Orchard
+1 Farewell
+1 Farseek
+1 Fathom Mage
+1 Flooded Strand
+4 Forest
+1 Forgotten Ancient
+1 Garruk's Uprising
+1 Generous Gift
+1 Greater Good
+1 Gyre Sage
+1 Hallowed Fountain
+1 Hangarback Walker
+1 Hardened Scales
+1 Heroic Intervention
+1 High Market
+1 Incubation Druid
+1 Inspiring Call
+1 Iron Apprentice
+3 Island
+1 Kami of Whispered Hopes
+1 Kiora's Follower
+1 Luminous Broodmoth
+1 Minamo, School at Water's Edge
+1 Mindless Automaton
+1 Misty Rainforest
+1 Nature's Lore
+1 Nesting Grounds
+1 Otawara, Soaring City
+1 Overgrown Farmland
+1 Path to Exile
+1 Patriar's Seal
+3 Plains
+1 Rampant Rejuvenator
+1 Rejuvenating Springs
+1 Resourceful Defense
+1 Return of the Wildspeaker
+1 Rishkar's Expertise
+1 Sea of Clouds
+1 Servant of the Scale
+1 Sink into Stupor // Soporific Springs
+1 Skullclamp
+1 Sol Ring
+1 Song of Freyalise
+1 Spara's Headquarters
+1 Star Pupil
+1 Summon: Choco/Mog
+1 Summon: Fenrir
+1 Summon: Ixion
+1 Summon: Magus Sisters
+1 Summon: Valefor
+1 Summon: Yojimbo
+1 Swords to Plowshares
+1 Talisman of Curiosity
+1 Talisman of Progress
+1 Talisman of Unity
+1 Temple Garden
+1 The Ozolith
+1 Thousand-Year Elixir
+1 Three Visits
+1 Together Forever
+1 Tribute to the World Tree
+1 Walking Ballista
+1 Windswept Heath
+1 Witch Enchanter // Witch-Blessed Meadow
+1 Yavimaya Coast
